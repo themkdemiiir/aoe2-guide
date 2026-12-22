@@ -1,138 +1,138 @@
 {
-  "patch": "v100.1.84",
+  "patch": "188329",
   "ages": {
     "feudal": {
       "intro": {
-        "en": "The Feudal Age has one core counter cycle plus Men-at-Arms and towers. Counters here are about pierce armour and speed as much as bonus damage.",
-        "tr": "Feodal Çağ'da bir temel counter döngüsü var; buna Men-at-Arms ve kuleler de eklenir. Buradaki counter ilişkileri bonus hasar kadar delici zırh ve hızla da ilgilidir."
+        "en": "Archers, Skirmishers, Scouts and Spearmen form the basic circle. Pierce armor and speed decide as much as bonus damage does.",
+        "tr": "Temel döngü Archer, Skirmisher, Scout ve Spearman arasındadır. Delici zırh ve hız, en az bonus hasar kadar belirleyicidir."
       },
       "relations": [
         {
           "winner": "skirmisher",
           "loser": "archer",
           "why": {
-            "en": "Bonus damage + 3 pierce armour reduces the archer's hit to 1 damage.",
-            "tr": "Bonus hasar ve 3 delici zırh, Archer'ın isabetiyle yapabileceği hasarı 1'e indirir."
+            "en": "Bonus damage against archers, and 3 pierce armor that cuts an arrow to 1 damage.",
+            "tr": "Okçulara karşı bonus hasarı vardır. 3 delici zırhı her oku 1 hasara indirir."
           }
         },
         {
           "winner": "scout-cavalry",
           "loser": "skirmisher",
           "why": {
-            "en": "2 pierce armour (skirm deals 1) and enough speed to chase fleeing skirmishers down.",
-            "tr": "2 delici zırh (Skirmisher yalnızca 1 hasar verir) ve kaçan Skirmisher'ları yakalamaya yetecek hız."
+            "en": "A javelin does 1 damage to it, and it is fast enough to catch every Skirmisher that runs.",
+            "tr": "Mızraklar ona yalnızca 1 hasar verir. Kaçan her Skirmisher birimini yakalayacak kadar hızlıdır."
           }
         },
         {
           "winner": "spearman",
           "loser": "scout-cavalry",
           "why": {
-            "en": "Large attack bonus vs cavalry — the hardest counter in Feudal, but slow and fragile vs everything else.",
-            "tr": "Süvariye karşı büyük saldırı bonusu var — Feodal'ın en sert counter'ı, ama geri her şeye karşı yavaş ve kırılgan."
+            "en": "A large bonus against cavalry. It only works when the Scouts come to it, because they are faster.",
+            "tr": "Süvariye karşı bonusu büyüktür. Scout daha hızlı olduğu için yalnızca dövüş ona geldiğinde işe yarar."
           }
         },
         {
           "winner": "archer",
           "loser": "spearman",
           "why": {
-            "en": "Spearmen have low pierce armour and no answer to ranged fire.",
-            "tr": "Spearman'ların delici zırhı düşük ve menzilli atışa karşı hiçbir cevapları yok."
+            "en": "Spearmen have no pierce armor and are too slow to reach archers that keep moving.",
+            "tr": "Spearman biriminin delici zırhı yoktur ve hareket eden okçulara yetişemez."
           }
         },
         {
           "winner": "skirmisher",
           "loser": "spearman",
           "why": {
-            "en": "Skirmishers also carry a bonus vs spearmen — don't use spears into skirms.",
-            "tr": "Skirmisher'ların Spearman'a karşı da bonusu var — Skirmisher'a karşı mızrakçı kullanma."
+            "en": "Skirmishers also have a bonus against Spearmen. Do not send spears into them.",
+            "tr": "Skirmisher biriminin Spearman için de bonusu vardır. Üzerine mızrakçı gönderme."
           }
         },
         {
           "winner": "man-at-arms",
           "loser": "spearman",
           "why": {
-            "en": "Men-at-Arms beat most Feudal units in a straight fight; only hit-and-run archers trouble them. Safe under a tower.",
-            "tr": "Men-at-Arms doğrudan dövüşte Feodal'ın çoğu birimini yener; yalnızca vur-kaç yapan okçular onları zorlar. Kule altında güvenli."
+            "en": "More health, more attack and more armor. Archers that hit and run are the answer to Men-at-Arms.",
+            "tr": "Canı, saldırısı ve zırhı daha yüksektir. Man-at-Arms birimine karşı çözüm, vurup kaçan okçulardır."
           }
         }
       ]
     },
     "castle": {
       "intro": {
-        "en": "Castle Age adds compositions: a counter must actually kill its target, do it before the target tech-spikes, and not simply be kited. Knights dominate; Crossbows are the most common answer.",
-        "tr": "Kale Çağı kompozisyon getirir: iyi bir counter hedefini gerçekten öldürmeli, bunu hedef teknoloji sıçraması yapmadan önce başarmalı ve kolayca vur-kaça düşmemeli. Knight'lar sahneye hâkim; Crossbow ise en yaygın yanıt."
+        "en": "Knights set the tone. A counter has to reach its target and survive the way there, so speed and range matter more than in Feudal Age.",
+        "tr": "Tempoyu Knight belirler. Bir karşı birim hedefine ulaşmalı ve yolda ölmemelidir. Bu yüzden hız ve menzil Feodal Çağ'dakinden daha önemlidir."
       },
       "relations": [
         {
           "winner": "knight",
           "loser": "crossbowman",
           "why": {
-            "en": "Speed + armour close the gap; crossbows need big numbers or a Mangonel to hold.",
-            "tr": "Hız ve zırh mesafeyi kapatıyor; Crossbow'ların tutunmak için büyük sayı ya da bir Mangonel'e ihtiyacı var."
+            "en": "Speed closes the gap and armor takes most of each bolt. A large group of Crossbowmen can still win from range.",
+            "tr": "Hızı mesafeyi kapatır, zırhı her atışın çoğunu keser. Kalabalık bir Crossbowman grubu yine de uzaktan kazanabilir."
           }
         },
         {
           "winner": "pikeman",
           "loser": "knight",
           "why": {
-            "en": "Anti-cavalry bonus — but you need numbers, and pikes die to archers/infantry support.",
-            "tr": "Süvari karşıtı bonusu var — ama sayıya ihtiyacın var; Pikeman'lar okçu ve piyade desteğine karşı ölür."
+            "en": "A very large bonus against cavalry. One Knight still beats one Pikeman, but a Pikeman costs less than half and no gold.",
+            "tr": "Süvariye karşı bonusu çok büyüktür. Tek bir Knight tek bir Pikeman birimini yine yener, ama Pikeman yarısından ucuzdur ve altın istemez."
           }
         },
         {
           "winner": "camel-rider",
           "loser": "knight",
           "why": {
-            "en": "Bonus vs cavalry and mobile enough to catch them; the cleanest mobile anti-knight.",
-            "tr": "Süvariye karşı bonusu var ve onları yakalayacak kadar hızlı; Knight'a karşı en temiz mobil seçenek."
+            "en": "Bonus damage against cavalry, and it is fast enough to force the fight.",
+            "tr": "Süvariye karşı bonus hasarı vardır ve dövüşü başlatacak kadar hızlıdır."
           }
         },
         {
           "winner": "crossbowman",
           "loser": "pikeman",
           "why": {
-            "en": "Ranged fire shreds low-pierce-armour trash; protect them from cavalry.",
-            "tr": "Menzilli atış, düşük delici zırhlı trash birimleri parçalar; Crossbow'larını süvariden koru."
+            "en": "Pikemen have no pierce armor and cannot catch a ranged unit. Keep enemy cavalry away from the Crossbowmen.",
+            "tr": "Pikeman biriminin delici zırhı yoktur ve menzilli birimlere yetişemez. Crossbowman birimlerini düşman süvarisinden uzak tut."
           }
         },
         {
           "winner": "mangonel",
           "loser": "crossbowman",
           "why": {
-            "en": "Splash devastates massed archers — unless they are microed apart.",
-            "tr": "Alan hasarı yığılmış okçuları biçer — micro ile dağıtılmadıkça."
+            "en": "One shot kills every Crossbowman that it hits. Players who split their archers in time lose far fewer.",
+            "tr": "Tek atış, isabet ettiği her Crossbowman birimini öldürür. Okçularını zamanında dağıtan oyuncu çok daha az kayıp verir."
           }
         },
         {
           "winner": "light-cavalry",
           "loser": "mangonel",
           "why": {
-            "en": "Fast melee closes and snipes siege; also great vs Monks and raiding.",
-            "tr": "Hızlı yakın dövüş birimi mesafeyi kapatıp kuşatma makinelerini ayıklar (sniping); Monk'lara karşı ve akın için de harika."
+            "en": "Fast enough to get under the shots. One alone loses to a Mangonel, so send several.",
+            "tr": "Atışların altına girecek kadar hızlıdır. Tek başına Mangonel karşısında kaybeder, bu yüzden birkaç tane gönder."
           }
         },
         {
           "winner": "elite-skirmisher",
           "loser": "cavalry-archer",
           "why": {
-            "en": "High pierce armour hard-counters all archer-line and cavalry archers.",
-            "tr": "Yüksek delici zırh, tüm okçu serisi ve Cavalry Archer'ları doğrudan counter'lıyor."
+            "en": "High pierce armor and a bonus against archers, for no gold.",
+            "tr": "Yüksek delici zırhı ve okçulara karşı bonusu vardır, altın da istemez."
           }
         },
         {
           "winner": "monk",
           "loser": "knight",
           "why": {
-            "en": "Conversion removes expensive units outright — but Monks die to archers and light cav.",
-            "tr": "Dönüştürme pahalı birimleri tamamen safdışı eder — ama Monk'lar okçulara ve hafif süvariye karşı ölür."
+            "en": "A conversion takes the expensive unit and gives it to you. Monks die fast to archers and Light Cavalry.",
+            "tr": "Dönüştürme, pahalı birimi alıp sana verir. Monk birimleri okçulara ve Light Cavalry birimine karşı çabuk ölür."
           }
         },
         {
           "winner": "eagle-warrior",
           "loser": "monk",
           "why": {
-            "en": "Fast, gold-light, with bonus vs monks/siege/archers; a mesoamerican raiding answer.",
-            "tr": "Hızlı, az altın tüketir; Monk, kuşatma ve okçulara karşı bonusu var — Mesoamerika'nın akın cevabı."
+            "en": "Fast, with a bonus against Monks. Two hits are enough.",
+            "tr": "Hızlıdır ve Monk için bonusu vardır. İki vuruş yeter."
           }
         }
       ]
@@ -140,131 +140,257 @@
   },
   "units": {
     "archer": {
-      "strongVs": ["spearman", "militia", "man-at-arms"],
-      "weakVs": ["skirmisher", "scout-cavalry", "knight"],
+      "strongVs": [
+        "spearman",
+        "militia",
+        "man-at-arms"
+      ],
+      "weakVs": [
+        "skirmisher",
+        "scout-cavalry",
+        "knight"
+      ],
       "note": {
-        "en": "Cheap ranged DPS; fragile. Fletching/Bodkin are huge power spikes.",
-        "tr": "Ucuz menzilli DPS, ama kırılgan. Fletching ve Bodkin büyük güç sıçramaları."
+        "en": "Cheap ranged damage with 30 health. It beats slow infantry only while it keeps its distance.",
+        "tr": "30 canlı, ucuz bir menzilli birim. Yavaş piyadeyi yalnızca mesafesini koruduğu sürece yener."
       }
     },
     "skirmisher": {
-      "strongVs": ["archer", "cavalry-archer", "crossbowman", "spearman"],
-      "weakVs": ["scout-cavalry", "knight", "militia"],
+      "strongVs": [
+        "archer",
+        "cavalry-archer",
+        "crossbowman",
+        "spearman"
+      ],
+      "weakVs": [
+        "scout-cavalry",
+        "knight",
+        "man-at-arms"
+      ],
       "note": {
-        "en": "Trash counter to archers thanks to high pierce armour; useless vs melee.",
-        "tr": "Yüksek delici zırhı sayesinde okçulara karşı trash counter; yakın dövüşe karşı işe yaramaz."
+        "en": "Costs no gold and has high pierce armor. It does almost nothing to melee units.",
+        "tr": "Altın istemez ve delici zırhı yüksektir. Yakın dövüş birimlerine neredeyse hiç zarar vermez."
       }
     },
     "spearman": {
-      "strongVs": ["scout-cavalry", "knight", "camel-rider"],
-      "weakVs": ["archer", "skirmisher", "militia"],
+      "strongVs": [
+        "scout-cavalry",
+        "knight",
+        "camel-rider"
+      ],
+      "weakVs": [
+        "archer",
+        "skirmisher",
+        "man-at-arms"
+      ],
       "note": {
-        "en": "Anti-cavalry trash. Slow and fragile to anything ranged or infantry.",
-        "tr": "Süvari karşıtı trash birim. Menzilli ve piyade birimlere karşı yavaş ve kırılgan."
+        "en": "Costs no gold and has a large bonus against cavalry. Archers and swordsmen beat it easily.",
+        "tr": "Altın istemez ve süvariye karşı büyük bonusu vardır. Okçular ve kılıçlı piyade onu kolayca yener."
       }
     },
     "scout-cavalry": {
-      "strongVs": ["skirmisher", "archer", "monk"],
-      "weakVs": ["spearman", "camel-rider"],
+      "strongVs": [
+        "skirmisher",
+        "archer",
+        "monk"
+      ],
+      "weakVs": [
+        "spearman",
+        "camel-rider"
+      ],
       "note": {
-        "en": "Fast raider; 2 pierce armour beats skirms. Stopped cold by spears.",
-        "tr": "Hızlı akıncı; 2 delici zırh Skirmisher'ları geçer. Mızrakçılar karşısında tamamen durur."
+        "en": "A fast raider that costs only food. 2 pierce armor protects it from Skirmishers.",
+        "tr": "Yalnızca yiyecek isteyen hızlı bir akıncı. 2 delici zırhı onu Skirmisher atışlarından korur."
       }
     },
     "man-at-arms": {
-      "strongVs": ["spearman", "skirmisher", "eagle-scout"],
-      "weakVs": ["archer", "scout-cavalry"],
+      "strongVs": [
+        "spearman",
+        "skirmisher",
+        "eagle-scout"
+      ],
+      "weakVs": [
+        "archer"
+      ],
       "note": {
-        "en": "Strong early Feudal aggression; safe under a tower. Kited by archers.",
-        "tr": "Feodal'ın başında güçlü saldırı aracı; kule altında güvenli. Okçular tarafından vur-kaça getirilir."
+        "en": "An early attack unit that wins most melee fights in Feudal Age. Archers wear it down from range.",
+        "tr": "Feodal Çağ'daki yakın dövüşlerin çoğunu kazanan erken bir saldırı birimi. Okçular onu uzaktan yıpratır."
       }
     },
     "knight": {
-      "strongVs": ["crossbowman", "archer", "mangonel", "skirmisher"],
-      "weakVs": ["pikeman", "camel-rider", "monk"],
+      "strongVs": [
+        "crossbowman",
+        "archer",
+        "mangonel",
+        "skirmisher"
+      ],
+      "weakVs": [
+        "pikeman",
+        "camel-rider",
+        "monk"
+      ],
       "note": {
-        "en": "The dominant Castle-Age unit: HP, attack, armour, speed — at ~2x cost.",
-        "tr": "Kale Çağı'nın hâkim birimi: can, saldırı, zırh, hız — yaklaşık 2x maliyetle."
+        "en": "100 health, 10 attack and high speed. It costs 75 gold, so avoid even trades with Pikemen.",
+        "tr": "100 can, 10 saldırı ve yüksek hız. 75 altın ister, bu yüzden Pikeman ile başa baş takastan kaçın."
       }
     },
     "crossbowman": {
-      "strongVs": ["spearman", "pikeman", "militia"],
-      "weakVs": ["skirmisher", "elite-skirmisher", "knight", "mangonel", "light-cavalry"],
+      "strongVs": [
+        "spearman",
+        "pikeman",
+        "militia"
+      ],
+      "weakVs": [
+        "elite-skirmisher",
+        "knight",
+        "mangonel",
+        "light-cavalry"
+      ],
       "note": {
-        "en": "Cheap upgrade from archers; the Xbow+Bodkin spike is unbeatable by Feudal units.",
-        "tr": "Okçulardan ucuz yükseltme; Crossbow+Bodkin sıçraması Feodal birimi tarafından durdurulamaz."
+        "en": "Strong in large groups, because all of them shoot at once. Mangonel shots punish exactly that.",
+        "tr": "Hepsi aynı anda ateş ettiği için kalabalıkken güçlüdür. Mangonel atışları da tam olarak bunu cezalandırır."
       }
     },
     "pikeman": {
-      "strongVs": ["knight", "camel-rider", "cavalry-archer", "scout-cavalry"],
-      "weakVs": ["archer", "crossbowman", "militia", "mangonel"],
+      "strongVs": [
+        "knight",
+        "camel-rider",
+        "cavalry-archer",
+        "scout-cavalry"
+      ],
+      "weakVs": [
+        "archer",
+        "crossbowman",
+        "mangonel"
+      ],
       "note": {
-        "en": "Upgraded anti-cavalry trash; needs numbers and ranged support.",
-        "tr": "Yükseltilmiş süvari karşıtı trash birim; sayıya ve menzilli desteğe ihtiyaç duyar."
+        "en": "The no-gold answer to cavalry. It needs your own ranged units behind it.",
+        "tr": "Süvariye karşı altın istemeyen çözüm. Arkasında kendi menzilli birimlerin olmalıdır."
       }
     },
     "light-cavalry": {
-      "strongVs": ["mangonel", "scorpion", "monk", "archer"],
-      "weakVs": ["spearman", "pikeman", "camel-rider"],
+      "strongVs": [
+        "mangonel",
+        "scorpion",
+        "monk",
+        "archer"
+      ],
+      "weakVs": [
+        "spearman",
+        "pikeman",
+        "camel-rider"
+      ],
       "note": {
-        "en": "Fast raider that snipes siege and Monks; trash-line so gold-free.",
-        "tr": "Kuşatma ve Monk'ları ayıklayan (sniping) hızlı akıncı; trash serisi olduğu için altın gerektirmez."
+        "en": "Costs only food. Use it to hunt siege and Monks and to raid villagers.",
+        "tr": "Yalnızca yiyecek ister. Kuşatma birimlerini ve Monk birimlerini avlamak, köylülere akın etmek için kullan."
       }
     },
     "camel-rider": {
-      "strongVs": ["knight", "scout-cavalry", "cavalry-archer"],
-      "weakVs": ["pikeman", "militia", "archer"],
+      "strongVs": [
+        "knight",
+        "scout-cavalry",
+        "cavalry-archer"
+      ],
+      "weakVs": [
+        "pikeman",
+        "monk"
+      ],
       "note": {
-        "en": "Bonus vs cavalry and mobile — the answer to Knight-heavy play.",
-        "tr": "Süvariye karşı bonusu var ve mobil — Knight ağırlıklı oyuna karşı cevap."
+        "en": "A bonus against cavalry with the speed of cavalry. It has no pierce armor.",
+        "tr": "Süvariye karşı bonusu ve süvari hızı vardır. Delici zırhı yoktur."
       }
     },
     "cavalry-archer": {
-      "strongVs": ["long-swordsman", "spearman", "mangonel"],
-      "weakVs": ["skirmisher", "elite-skirmisher", "camel-rider"],
+      "strongVs": [
+        "long-swordsman",
+        "spearman"
+      ],
+      "weakVs": [
+        "skirmisher",
+        "elite-skirmisher",
+        "camel-rider"
+      ],
       "note": {
-        "en": "Mobile ranged DPS; expensive and hard-countered by Skirmishers.",
-        "tr": "Mobil menzilli DPS; pahalı ve Skirmisher'lar tarafından doğrudan counter'lanır."
+        "en": "Shoots and rides away from slow infantry. Expensive, and Skirmishers take little damage from it.",
+        "tr": "Ateş edip yavaş piyadeden uzaklaşır. Pahalıdır ve Skirmisher birimlerine az hasar verir."
       }
     },
     "mangonel": {
-      "strongVs": ["archer", "crossbowman", "skirmisher", "spearman"],
-      "weakVs": ["knight", "light-cavalry"],
+      "strongVs": [
+        "archer",
+        "crossbowman",
+        "skirmisher",
+        "spearman"
+      ],
+      "weakVs": [
+        "knight",
+        "light-cavalry"
+      ],
       "note": {
-        "en": "Splash murders massed foot; dies to mobile melee and is beaten by micro.",
-        "tr": "Alan hasarı yığılmış piyadeleri biçer; mobil yakın dövüş birimlere karşı ölür ve micro ile etkisizleştirilebilir."
+        "en": "One shot can kill a whole group of archers. It is slow, and cavalry that reaches it wins.",
+        "tr": "Tek atış koca bir okçu grubunu öldürebilir. Yavaştır, ona ulaşan süvari kazanır."
       }
     },
     "scorpion": {
-      "strongVs": ["spearman", "skirmisher", "archer"],
-      "weakVs": ["mangonel", "knight", "light-cavalry"],
+      "strongVs": [
+        "spearman",
+        "skirmisher",
+        "archer"
+      ],
+      "weakVs": [
+        "mangonel",
+        "knight",
+        "light-cavalry"
+      ],
       "note": {
-        "en": "Linear bolt shreds tight formations; immobile and siege-vulnerable.",
-        "tr": "Düz ateş sıkı düzenleri parçalar; hareketsiz ve kuşatmaya karşı savunmasız."
+        "en": "The bolt passes through a line of units, so it is best against dense groups on foot.",
+        "tr": "Ok, sıradaki birimlerin içinden geçer. Bu yüzden en çok sıkışık yaya gruplarına karşı iyidir."
       }
     },
     "monk": {
-      "strongVs": ["knight", "cavalier", "war-elephant"],
-      "weakVs": ["archer", "light-cavalry", "mangonel"],
+      "strongVs": [
+        "knight",
+        "cavalier",
+        "war-elephant"
+      ],
+      "weakVs": [
+        "archer",
+        "light-cavalry",
+        "mangonel"
+      ],
       "note": {
-        "en": "Converts single expensive units and heals; very fragile to ranged + speed.",
-        "tr": "Tek tek pahalı birimleri dönüştürür ve iyileştirir; menzil ve hıza karşı çok kırılgan."
+        "en": "Converts expensive units and heals your own. 30 health and slow, so keep it behind the army.",
+        "tr": "Pahalı birimleri dönüştürür ve kendi birimlerini iyileştirir. 30 canı vardır ve yavaştır, ordunun arkasında tut."
       }
     },
     "eagle-warrior": {
-      "strongVs": ["monk", "mangonel", "archer", "cavalry-archer"],
-      "weakVs": ["militia", "knight"],
+      "strongVs": [
+        "monk",
+        "mangonel",
+        "archer",
+        "cavalry-archer"
+      ],
+      "weakVs": [
+        "long-swordsman",
+        "knight"
+      ],
       "note": {
-        "en": "Fast, gold-light raider; bonus vs siege/monks/archers but loses to heavy infantry.",
-        "tr": "Hızlı, az altın tüketen akıncı; kuşatma/monk/okçulara karşı bonusu var ama ağır piyadeye yenik düşer."
+        "en": "Fast infantry with 3 pierce armor and bonuses against Monks and siege. It costs 50 gold.",
+        "tr": "3 delici zırhı, Monk ve kuşatma birimlerine karşı bonusu olan hızlı piyade. 50 altın ister."
       }
     },
     "battering-ram": {
-      "strongVs": ["archer", "skirmisher"],
-      "weakVs": ["militia", "monk"],
+      "strongVs": [
+        "archer",
+        "skirmisher"
+      ],
+      "weakVs": [
+        "knight",
+        "light-cavalry"
+      ],
       "note": {
-        "en": "Demolishes buildings and absorbs arrows for your army; helpless once units swarm it.",
-        "tr": "Binaları yıkar ve ordun için okları absorbe eder; birimler üzerine üşüştüğünde tamamen savunmasız kalır."
+        "en": "Destroys buildings and takes almost no damage from arrows. Any melee unit next to it wins.",
+        "tr": "Binaları yıkar ve oklardan neredeyse hiç hasar almaz. Yanına gelen her yakın dövüş birimi onu yener."
       }
     }
   }

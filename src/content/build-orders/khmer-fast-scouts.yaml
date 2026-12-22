@@ -1,10 +1,11 @@
 slug: khmer-fast-scouts
 name:
   en: Khmer Super Fast Scouts
-  tr: Khmer Süper Hızlı Atlı Keşifçiler
+  tr: Khmer Süper Hızlı Scout Cavalry
 difficulty: advanced
 targetAge: feudal
 durationMin: 8
+checkedPatch: "188329"
 civsRecommended:
   - khmer
 steps:
@@ -64,7 +65,7 @@ steps:
       - house
   - assign:
       en: Build a stable with 2 vils; start Scout Cavalry the moment it finishes
-      tr: 2 köylüyle ahır kur; biter bitmez Atlı Keşifçi üretmeye başla
+      tr: 2 köylüyle ahır kur; biter bitmez Scout Cavalry üretmeye başla
     note:
       en: No barracks — Khmer go straight to the stable, and houses near resources garrison vils against raids
       tr: Kışla yok — Khmer doğrudan ahıra geçer; kaynakların yanındaki evler baskınlara karşı köylüleri içine alır
@@ -97,7 +98,7 @@ intro:
     Scout Cavalry before your opponent can react.
   tr: >-
     Khmer'in yapı gerektirmeden çağ atlama bonusunu sömürerek 7:35 civarında 16 nüfusla Feudal'a geç ve rakip tepki
-    veremeden haritayı Atlı Keşifçilerle doldur.
+    veremeden haritayı Scout Cavalry ile doldur.
 strategy:
   en:
     - >-

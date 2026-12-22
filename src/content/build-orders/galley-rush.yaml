@@ -5,6 +5,7 @@ name:
 difficulty: intermediate
 targetAge: feudal
 durationMin: 10
+checkedPatch: "188329"
 civsRecommended:
   - vikings
   - portuguese
@@ -103,7 +104,7 @@ intro:
     **Hedef:** 21 köylüde Feodal Çağ'a ulaş ve birden çok Dock'tan Fire Galley üreterek düşmanın Fishing Ship'lerini
     batır, suyu kontrol et. Karanlık Çağ'daki dört Fishing Ship, gemi üretimini sürdüren odun-altın ekonomisini fonlar.
     **Önerilen uygarlıklar:** Vikings (daha ucuz savaş gemileri), Portuguese (gemiler daha yavaş ölür), Italians (daha
-    ucuz Dock teknolojileri + Balıkçı Gemileri), Byzantines (Kale Çağı'nda Greek Fire), Malay (%66 daha hızlı çağ atlama).
+    ucuz Dock teknolojileri + Fishing Ship), Byzantines (Kale Çağı'nda Greek Fire), Malay (%66 daha hızlı çağ atlama).
 strategy:
   en:
     - Build 2 Houses; 6 villagers on sheep under the TC

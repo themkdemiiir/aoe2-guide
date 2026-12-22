@@ -1,23 +1,36 @@
 ---
 import BaseLayout from "@/components/layout/BaseLayout.astro";
+import PageHead from "@/components/layout/PageHead.astro";
 import PagefindConfig from "astro-pagefind/components/PagefindConfig.astro";
 import { locales, type Locale } from "@/i18n/locales";
-import { t } from "@/i18n/utils";
+import { localizedPath, t } from "@/i18n/utils";
 
 export function getStaticPaths() {
   return locales.map((lang) => ({ params: { lang } }));
 }
 const lang = Astro.params.lang as Locale;
+const START = [
+  { path: "/civs", key: "nav.civs" },
+  { path: "/builds", key: "nav.builds" },
+  { path: "/units", key: "nav.units" },
+  { path: "/maps", key: "nav.maps" },
+  { path: "/matchups", key: "nav.matchups" },
+  { path: "/units/compare", key: "nav.unitCompare" },
+  { path: "/glossary", key: "nav.glossary" },
+] as const;
 ---
 <BaseLayout title={t(lang, "nav.search")} description={t(lang, "meta.search")} canonicalPath="/search" noindex>
-  <section class="mx-auto max-w-prose px-4 py-12">
-    <h1 class="font-display text-4xl text-ink">{t(lang, "nav.search")}</h1>
-
-    <PagefindConfig lang={lang} preload={true} />
-
-    <div class="mt-6">
-      <pagefind-searchbox placeholder={t(lang, "ui.search.placeholder")}></pagefind-searchbox>
-      <pagefind-results></pagefind-results>
+  <PageHead title={t(lang, "nav.search")} scene="mountains" />
+  <PagefindConfig lang={lang} preload={true} />
+  <div class="mx-auto min-h-96 max-w-6xl px-4 pt-8">
+    <div class="max-w-prose">
+      <pagefind-input placeholder={t(lang, "ui.search.placeholder")}></pagefind-input>
+      <pagefind-summary class="mt-3 block"></pagefind-summary>
+      <pagefind-results class="mt-3 block"></pagefind-results>
+      <h2 class="section-title mt-8">{t(lang, "search.start")}</h2>
+      <ul class="chips">
+        {START.map(({ path, key }) => <li><a class="chip" href={localizedPath(path, lang)}>{t(lang, key)}</a></li>)}
+      </ul>
     </div>
-  </section>
+  </div>
 </BaseLayout>

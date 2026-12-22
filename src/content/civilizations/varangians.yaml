@@ -1,0 +1,65 @@
+slug: varangians
+name:
+  en: Varangians
+  tr: Varangians
+tagline:
+  en: Varangians — a Cavalry and Naval civilization from Northern Europe.
+  tr: Varangians, Kuzey Avrupa'dan bir Süvari ve Donanma uygarlığıdır.
+bonuses:
+  en:
+    - Shepherding, fishing, and hunting also generate gold
+    - Bloodlines and Caravan effects +50%
+    - Varangian Guards attack +25% faster and generate +50% gold
+    - Longships and Catapult Galleons attack +15% faster
+  tr:
+    - Çobanlık, balıkçılık ve avcılık da altın üretir
+    - Nesiller ve Kervan etkileri %50 artar
+    - Vareg Muhafızları %25 daha hızlı saldırır ve %50 daha fazla altın üretir
+    - Uzun Yelkenliler ve Mancınıklı Kalyonlar %15 daha hızlı saldırır
+teamBonus:
+  en: Knight-line +1 attack vs. Infantry
+  tr: Şövalyeler, Piyadelere karşı +1 saldırı kazanır
+uniqueTechs:
+  castle:
+    name:
+      en: Vendel Legacy
+      tr: Vendel Legacy
+    effect:
+      en: Knight-line deals trample damage
+      tr: Şövalye türleri ezme hasarı verir
+  imperial:
+    name:
+      en: Gothikon
+      tr: Gothikon
+    effect:
+      en: Varangian Guards throw axes periodically
+      tr: Vareg Muhafızları belirli aralıklarla balta fırlatır
+strategy:
+  en: >
+    ## How to Play Varangians
+
+
+    **Ideal opening (Dark → Castle):** Shepherding, fishing and hunting also generate gold, so you have some gold before
+    your first mine. Open with a Scout Rush; Bloodlines has a 50% larger effect for you.
+
+
+    **Ideal late-game composition:** Combine Jarls, which are strong against infantry, with Cavaliers or Varangian
+    Guards, and keep Halberdiers against Camel Riders, which counter Jarls. Vendel Legacy gives the Knight-line trample
+    damage, and Gothikon makes Varangian Guards throw axes. Varangians have no Paladin or Champion.
+
+
+    **Recommended build:** [1-Stable Scouts](/en/builds/18pop-scouts/)
+  tr: >
+    ## Varangians Nasıl Oynanır
+
+
+    **İdeal açılış (Karanlık → Kale):** Çobanlık, balıkçılık ve avcılık altın da üretir; ilk madenden önce bir miktar
+    altının olur. Scout Rush ile aç; Bloodlines sende %50 daha güçlü etki eder.
+
+
+    **İdeal geç oyun kompozisyonu:** Piyadeye karşı güçlü Jarl'ları Cavalier veya Varangian Guard ile birleştir; Jarl'ı
+    karşılayan Camel Rider'lara karşı Halberdier tut. Vendel Legacy, Knight hattına alan hasarı verir; Gothikon,
+    Varangian Guard'lara balta attırır. Varangians'ta Paladin ve Champion yoktur.
+
+
+    **Önerilen build:** [1-Stable Scouts](/tr/builds/18pop-scouts/)

@@ -36,9 +36,6 @@ uniqueTechs:
       tr: Katapultların menzili +2 artar
 strategy:
   en: >-
-    Tatars are a Cavalry Archer civilization from Central Asia.
-
-
     ## How to Play Tatars
 
 
@@ -52,15 +49,12 @@ strategy:
     a longer game.
 
 
-    **Deathball composition (closed maps / team games):** Long-range Trebuchets — 18 tiles with Siege Engineers plus
-    your unique tech — paired with Heavy Cavalry Archers and Keshiks to shred buildings and armies from a safe distance.
+    **Deathball composition (closed maps / team games):** Long-range Trebuchets — 18 tiles with Timurid Siegecraft —
+    paired with Heavy Cavalry Archers and Keshiks to shred buildings and armies from a safe distance.
 
 
     **Recommended build:** [Scout Rush](/en/builds/18pop-scouts/)
   tr: >-
-    Tatars, Orta Asya kökenli bir Cavalry Archer uygarlığıdır.
-
-
     ## Tatars Nasıl Oynanır
 
 
@@ -74,9 +68,9 @@ strategy:
     ikinci seçenektir.
 
 
-    **Deathball kompozisyonu (kapalı haritalar / takım maçları):** Siege Engineers artı özgün teknolojinle 18 karo
-    menzile ulaşan uzun menzilli Trebuchet'ler — Heavy Cavalry Archer'lar ve Keshik'lerle eşleştirerek binaları ve
-    orduları güvenli bir mesafeden ezip geç.
+    **Deathball kompozisyonu (kapalı haritalar / takım maçları):** Timurid Siegecraft ile 18 karo menzile ulaşan uzun
+    menzilli Trebuchet'ler — Heavy Cavalry Archer'lar ve Keshik'lerle eşleştirerek binaları ve orduları güvenli bir
+    mesafeden ezip geç.
 
 
     **Önerilen build:** [Scout Rush](/tr/builds/18pop-scouts/)

@@ -6,6 +6,8 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import icon from "astro-icon";
 import pagefind from "astro-pagefind";
+import { dateFor } from "./scripts/lib/content-dates.mjs";
+import contentDates from "./src/data/content-dates.json" with { type: "json" };
 import { remarkBuildOrderTruncate } from "./src/lib/remark/build-order-truncate.mjs";
 
 export default defineConfig({
@@ -31,6 +33,12 @@ export default defineConfig({
       filter: (page) => {
         const p = new URL(page).pathname;
         return p !== "/" && !p.endsWith("/search/");
+      },
+      // Google uses lastmod only when it is accurate, so it is the date of the last content change
+      // (scripts/content-dates.mjs), never the build time. A page with no known date gets none.
+      serialize(item) {
+        const lastmod = dateFor(contentDates, item.url);
+        return lastmod ? { ...item, lastmod } : item;
       },
     }),
     pagefind(),

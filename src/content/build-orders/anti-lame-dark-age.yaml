@@ -5,6 +5,7 @@ name:
 difficulty: advanced
 targetAge: feudal
 durationMin: 8
+checkedPatch: "188329"
 civsRecommended: []
 steps:
   - villagers: 6
@@ -91,7 +92,7 @@ steps:
       - house
   - assign:
       en: "Archer opening: send 4 villagers to gold; or run Scouts/Spears/Skirmishers and keep villagers on food and wood"
-      tr: "Okçu açılışı: 4 köylüyü altına gönder; ya da Scout/Mızraklı/Skirmisher yap ve köylüleri yemek ve odunda tut"
+      tr: "Archer açılışı: 4 köylüyü altına gönder; ya da Scout/Spearman/Skirmisher yap ve köylüleri yemek ve odunda tut"
     icons:
       - archer
       - scout-cavalry

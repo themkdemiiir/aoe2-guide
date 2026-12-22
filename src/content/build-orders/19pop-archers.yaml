@@ -1,10 +1,11 @@
 slug: 19pop-archers
 name:
   en: 19 Pop 1-Range Archers
-  tr: 19 Köylü Tek Range Okçu
+  tr: 19 Köylü Tek Menzilli Archer
 difficulty: intermediate
 targetAge: feudal
 durationMin: 9
+checkedPatch: "188329"
 civsRecommended:
   - britons
   - mayans
@@ -142,8 +143,7 @@ strategy:
       Default follow-up is Castle Age with 10-15 Archers, then Crossbow plus Bodkin Arrow for a hard timing attack. Add
       a second Archery Range or a Stable depending on the matchup.
     - >-
-      Britons can lean hardest into this: extra range from the civ bonus means a third range and Thumb Ring in Castle
-      Age turn the Archer mass into a snowball.
+      Britons can lean hardest into this: extra range from the civ bonus means a third range in Castle Age turns the Archer mass into a snowball.
   tr:
     - >-
       Bu, menzilli açılışın temel kalıbıdır: tek range, oduna akan üretimi besleyen Double-Bit Axe ve ilk yaylım ateşin
@@ -159,5 +159,4 @@ strategy:
       Varsayılan devamı, 10-15 Archer'la Castle Age'e çıkmak, ardından sert bir timing saldırısı için Crossbow ve Bodkin
       Arrow'dur. Eşleşmeye göre ikinci bir Archery Range veya Stable ekle.
     - >-
-      Britons buna en çok yaslanabilir: medeniyet bonusundan gelen ekstra menzille Castle Age'de üçüncü range ve Thumb
-      Ring, Archer kütlesini çığ gibi büyütür.
+      Britons buna en çok yaslanabilir: medeniyet bonusundan gelen ekstra menzille Castle Age'de üçüncü range, Archer kütlesini çığ gibi büyütür.

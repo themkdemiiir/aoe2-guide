@@ -7,12 +7,12 @@ tagline:
   tr: Hindustanis, Güney Asya'dan bir Deve ve Barut uygarlığıdır.
 bonuses:
   en:
-    - Villagers cost -8/13/18/23% in Dark/Feudal/Castle/
+    - Villagers cost -8/13/18/23% in Dark/Feudal/Castle/Imperial Age
     - Camel Riders attack +20% faster
     - Gunpowder Units +1 melee/+1 pierce armor
     - Can build Caravanserai in Imperial Age
   tr:
-    - Köylüler; Karanlık Çağ'da %8, Feodal Çağ'da %13, Kale Çağı'nda %18,
+    - Köylüler; Karanlık Çağ'da %8, Feodal Çağ'da %13, Kale Çağı'nda %18, İmparatorluk Çağı'nda %23 daha ucuzdur
     - Deve Binicileri %20 daha hızlı saldırır
     - Barut Birimleri +1 yakın dövüş/+1 delici zırh kazanır
     - İmparatorluk Çağı'nda Kervansaray inşa edilebilir
@@ -36,9 +36,6 @@ uniqueTechs:
       tr: Tüfekçilerin menzili +2 artar
 strategy:
   en: >-
-    Hindustanis are a Gunpowder and Cavalry civilization from South Asia.
-
-
     ## How to Play Hindustanis
 
 
@@ -59,9 +56,6 @@ strategy:
 
     **Recommended build:** [Scout Rush](/en/builds/18pop-scouts/)
   tr: >-
-    Hindustanis, Güney Asya kökenli bir Barut ve Süvari uygarlığıdır.
-
-
     ## Hindustanis Nasıl Oynanır
 
 

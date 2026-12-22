@@ -5,6 +5,7 @@ name:
 difficulty: advanced
 targetAge: imperial
 durationMin: 20
+checkedPatch: "188329"
 civsRecommended:
   - turks
 steps:
@@ -91,7 +92,7 @@ steps:
       - imperial-age
   - assign:
       en: "Imperial: 11 → Farms, 8 → wood, 13 → gold; mass Hand Cannoneers + Bombard Cannons"
-      tr: "Imperial: 11 → Farm, 8 → odun, 13 → altın; El Topçusu + Bombard Cannon yığ"
+      tr: "Imperial: 11 → Farm, 8 → odun, 13 → altın; Hand Cannoneer + Bombard Cannon yığ"
     icons:
       - hand-cannoneer
       - bombard-cannon
@@ -110,7 +111,7 @@ strategy:
       is no awkward gunpowder research delay. Pump Hand Cannoneers and add one or two Bombard Cannons for siege.
     - >-
       Keep buying wood and seeding Farms through the transition; your bottleneck is wood for production buildings, not
-      food. The free, faster gold mining keeps a heavy gunpowder army affordable.
+      food. The faster gold mining keeps a heavy gunpowder army affordable.
     - >-
       Use the Monastery to heal damaged Hand Cannoneers and pick up a relic or two for trickle gold. Protect the Bombard
       Cannons at all costs — losing them stalls your siege answer.
@@ -127,7 +128,7 @@ strategy:
       barut araştırması için sıkıntılı bir bekleme yoktur. El Topçusu bas, kuşatma için bir veya iki Bombard Cannon ekle.
     - >-
       Geçiş boyunca odun almaya ve Farm ekmeye devam et; darboğazın yiyecek değil, üretim binaları için odundur.
-      Ücretsiz ve daha hızlı altın madenciliği, ağır barut ordusunu karşılanabilir kılar.
+      Daha hızlı altın madenciliği, ağır barut ordusunu karşılanabilir kılar.
     - >-
       Hasarlı El Topçularını iyileştirmek için Manastır'ı kullan ve damlama altın için bir iki kalıntı topla. Bombard
       Cannon'ları ne pahasına olursa olsun koru — onları kaybetmek kuşatma cevabını durdurur.

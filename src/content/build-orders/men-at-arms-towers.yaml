@@ -5,9 +5,9 @@ name:
 difficulty: advanced
 targetAge: feudal
 durationMin: 10
+checkedPatch: "188329"
 civsRecommended:
   - koreans
-  - incas
   - japanese
   - ethiopians
   - vikings
@@ -101,12 +101,12 @@ intro:
   en: >-
     **Goal:** Control your opponent's access to resources by placing towers in strategic locations in their base and
     severely restrict their economy. **Recommended civs:** The source guide is civ-agnostic — any civ can run it. It
-    works best with civilizations that have cheap or strong towers (Koreans, Incas, Japanese) or extra resources to fund
+    works best with civilizations that have cheap or strong towers (Koreans, Japanese) or extra resources to fund
     the forward commitment (Ethiopians, Vikings).
   tr: >-
     **Hedef:** Rakibinin üssünde stratejik noktalara tower'lar dikerek kaynaklarına erişimini kes ve ekonomisini ciddi
     ölçüde kısıtla. **Önerilen uygarlıklar:** Kaynak kılavuzu uygarlıktan bağımsızdır — her uygarlık bu build order'ı
-    uygulayabilir. Ucuz veya güçlü tower'lara sahip uygarlıklarla (Koreans, Incas, Japanese) ya da öne atılma masrafını
+    uygulayabilir. Ucuz veya güçlü tower'lara sahip uygarlıklarla (Koreans, Japanese) ya da öne atılma masrafını
     karşılayacak ekstra kaynakları olanlarla (Ethiopians, Vikings) en iyi sonucu alırsın.
 strategy:
   en:

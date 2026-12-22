@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "node scripts/validate-icons.mjs && node scripts/verify-build-facts.mjs && node scripts/validate-data.mjs && node scripts/validate-stats.mjs && node scripts/audit-yaml-translations.mjs && node scripts/build-llms.mjs && node scripts/build-og.mjs && node scripts/optimize-images.mjs",
+    "prebuild": "node scripts/validate-icons.mjs && node scripts/verify-build-facts.mjs && node scripts/validate-data.mjs && node scripts/validate-stats.mjs && node scripts/audit-yaml-translations.mjs && node scripts/build-matchup-data.mjs && node scripts/content-dates.mjs && node scripts/build-llms.mjs && node scripts/build-og.mjs && node scripts/optimize-images.mjs",
     "validate:data": "node scripts/validate-data.mjs",
     "validate:stats": "node scripts/validate-stats.mjs",
     "build:og": "node scripts/build-og.mjs",
@@ -23,6 +23,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "test:e2e:update": "playwright test --update-snapshots",
+    "data:slice": "node scripts/slice-reference-data.mjs",
     "assets:sync": "node scripts/sync-assets.mjs && node scripts/optimize-images.mjs",
     "icons:map": "pnpm build:refdata",
     "validate:icons": "node scripts/validate-icons.mjs",
@@ -39,6 +40,10 @@
     "build:unit-tech-names": "pnpm build:refdata",
     "build:facts": "pnpm build:refdata",
     "verify:facts": "node scripts/verify-build-facts.mjs",
+    "verify:site": "node scripts/check-built-site.mjs dist",
+    "content:dates": "node scripts/content-dates.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
+    "stats:weekly": "cargo run --release --manifest-path pipeline/Cargo.toml -p export -- weekly --site . --week",
     "build:refdata": "cargo run -q --manifest-path pipeline/Cargo.toml -p refdata -- --out .cache/refdata-out && cp .cache/refdata-out/unit-stats.json .cache/refdata-out/game-facts.json .cache/refdata-out/unit-names.json .cache/refdata-out/tech-names.json .cache/refdata-out/icon-map.json .cache/refdata-out/civilizations.json src/data/ && node scripts/build-civilizations.mjs && node scripts/build-unit-descriptions.mjs"
   },
   "devDependencies": {
@@ -70,7 +75,6 @@
   "dependencies": {
     "@fontsource/cinzel": "^5.2.8",
     "@fontsource/inter": "^5.2.8",
-    "@fontsource/jetbrains-mono": "^5.2.8",
     "astro-icon": "^1.1.5",
     "astro-seo": "^1.1.0",
     "echarts": "^6.1.0"

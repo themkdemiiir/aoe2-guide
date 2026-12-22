@@ -3,154 +3,124 @@ name:
   en: Nomad
   tr: Nomad
 type: nomad
-recommendedCivs:
-  - chinese
-  - mayans
-  - malians
-  - persians
-  - cumans
 teamComps:
   2v2:
     flank:
       civs:
         - huns
-        - cumans
-        - mongols
         - berbers
+        - lithuanians
       strategy:
         en: >-
-          Cavalry civs who don't need houses (Huns) or build fast (Cumans, Mongols). Secure your starting area and raid
-          before the opponent can settle safely.
+          Cavalry flank settles and then raids before the enemy is safe. Huns need no houses, Berber villagers move
+          faster and Lithuanians get +100 food from their Town Center.
         tr: >-
-          Ev inşa etmesi gerekmeyen (Huns) ya da hızlı kurulan (Cumans, Mongols) süvari uygarlıkları. Başlangıç alanını
-          güvence altına al ve rakip rahatça yerleşmeden önce baskı uygula.
+          Süvari flank'ı yerleşir ve düşman güvene kavuşmadan akın eder. Huns eve ihtiyaç duymaz, Berbers köylüleri daha
+          hızlı yürür ve Lithuanians Town Center'ından +100 yiyecek alır.
     pocket:
       civs:
-        - chinese
-        - aztecs
-        - slavs
-        - byzantines
+        - persians
+        - spanish
+        - incas
       strategy:
         en: >-
-          Settle your TC in the most defensible spot and boom. Chinese extra starting resources are extremely powerful
-          in Nomad where every resource matters in the first 2 minutes.
+          Pocket puts the Town Center in a safe spot and booms. Persian Town Centers work faster, Spanish builders work
+          30% faster and Inca buildings need 15% less stone.
         tr: >-
-          Town Center'ı en savunulabilir noktaya kur ve boom yap. Chinese'nin ekstra başlangıç kaynakları, her kaynağın
-          kritik olduğu ilk 2 dakikada Nomad'da son derece güçlüdür.
+          Pocket, Town Center'ı güvenli bir noktaya kurar ve boom yapar. Persians Town Center'ları daha hızlı çalışır,
+          Spanish inşaatçıları %30 daha hızlıdır ve Incas binaları %15 daha az taş ister.
   4v4:
     flank:
       civs:
         - huns
-        - mongols
-        - cumans
-        - tatars
+        - berbers
+        - lithuanians
       strategy:
         en: >-
-          Cavalry flanks settle fast and immediately harass. Huns skip house building completely; Tatars have sheep that
-          produce extra food.
+          Cavalry flanks settle fast and start to harass. Huns skip houses, Berber villagers move faster and Stable
+          units are cheaper, and Lithuanians get extra food from their Town Center.
         tr: >-
-          Süvari flank'lar hızla yerleşir ve hemen baskı başlatır. Huns ev inşaatını tamamen atlar; Tatars'ın koyunları
-          ekstra Yiyecek üretir.
+          Süvari flank'ları hızla yerleşir ve taciz etmeye başlar. Huns ev yapmaz, Berbers köylüleri daha hızlıdır ve
+          Stable birimleri daha ucuzdur, Lithuanians Town Center'ından ek yiyecek alır.
     pocket:
       civs:
-        - chinese
-        - slavs
         - persians
-        - byzantines
+        - spanish
+        - incas
       strategy:
         en: >-
-          Pocket settles in the most secure location and booms. Persians get extra TC work rate; Slavs farm faster for
-          sustained eco.
+          Pocket settles in the safest spot and booms. Persian Town Centers work faster, Spanish build the Town Center
+          faster and Incas need less stone for extra Town Centers.
         tr: >-
-          Pocket en güvenli konuma yerleşir ve boom yapar. Persians Town Center çalışma hızı bonusu alır; Slavs daha
-          hızlı çiftçilik yaparak ekonomiyi sürdürür.
+          Pocket en güvenli yere yerleşir ve boom yapar. Persians Town Center'ları daha hızlı çalışır, Spanish Town
+          Center'ı daha hızlı kurar ve Incas ek Town Center'lar için daha az taş harcar.
 body:
   en: >-
-    Nomad is defined by its no-Town-Center start. You begin with 3–4 scattered villagers — Chinese get 6, Mayans get 4 —
-    and must find wood, build a Lumber Camp, and construct a Town Center before producing any new villagers. Extreme
-    early vulnerability makes TC placement the single most important decision of the game. Matches can be chaotic in the
-    opening minutes but extend to normal Castle or Imperial Age play once TCs are established.
+    On Nomad you start with villagers scattered across the map, with no Town Center and no Scout Cavalry. Where you put
+    your first Town Center is the most important early decision. You start with 3 villagers (Chinese 6, Mayans 4).
 
 
     ## Opening
 
 
-    Scout aggressively to find safe locations offering nearby wood, food, and accessible gold. Wood comes first — you
-    need 275 wood for the TC. Chinese and Mayans have the strongest starts since extra villagers gather wood faster.
-    Malians benefit from free wood upgrades, Persians from faster TC build time. Build the TC in a defensible location
-    not too close to the enemy, with water access on hybrid variants. If opponents are nearby, a Tower Rush in Dark Age
-    is viable to disrupt their TC construction. Vietnamese have a unique advantage: their team bonus reveals each
-    enemy's first TC location the moment it is placed.
+    The map adds the cost of a Town Center (275 wood, 100 stone) to your starting resources, using your civ's own price.
+    Explore with your villagers and find a spot with wood, food and gold, not too close to an enemy. If the map has
+    water, a spot near the coast gives you fish. A treaty stops fighting until all players have a Town Center, for at
+    most 5 minutes.
 
 
     ## Mid game
 
 
-    Once TCs are built, the game roughly normalizes to a standard Feudal-to-Castle transition on a compressed timeline.
-    A late TC placement creates a permanent villager-count deficit that is very difficult to overcome. The common arc is
-    Fast Castle into Knights if the start was clean, or Feudal aggression (Scouts + Spears, or Towers) if the start was
-    contested. Cumans can build a second TC in Feudal Age, accelerating their Nomad economy dramatically and often
-    reaching Castle Age with a significant villager lead.
+    After the Town Centers are up, the game is close to a normal Feudal to Castle Age game. A late Town Center leaves
+    you behind in villagers. After a clean start, a Fast Castle into Knights works. In a contested start, attack in
+    Feudal Age with Scouts and Spearmen or with towers. Cumans can add a second Town Center in Feudal Age.
 
 
     ## Watch out for
 
 
-    - **Bad TC placement** — too close to the enemy invites a Dark Age Tower Rush before your first new villager is
-    produced.
+    - **A bad Town Center spot** — too close to the enemy brings early pressure.
 
-    - **Not prioritizing wood** — delaying the TC by 30 seconds puts you a full villager behind for the entire game.
+    - **A slow Town Center** — every villager after it comes later.
 
-    - **Isolated resource pockets** — wood without nearby food or gold forces costly long-distance trekking and wastes
-    villager time.
+    - **Split resources** — wood with no food or gold nearby wastes villager time.
 
-    - **Not scouting for enemy TC location** — lets the opponent optimize aggression timing around your production gap.
+    - **Not scouting the enemy** — you will not know when to attack or defend.
 
-    - **Over-committing to navy on hybrid variants** — building fishing ships while the enemy land-rushes can lose the
-    land game entirely.
+    - **Too much navy** — you lose the land while you build ships.
   tr: >-
-    Nomad, Town Center'sız başlangıcıyla tanımlanır. 3–4 dağınık köylüyle başlarsın — Chinese 6, Mayans 4 tane alır — ve
-    yeni köylü üretebilmek için odun bulman, bir Lumber Camp kurman ve bir Town Center inşa etmen gerekir. İlk dönemdeki
-    aşırı kırılganlık, Town Center yerleşimini oyunun en kritik kararı haline getirir. Açılış dakikaları kaotik
-    olabilir; ancak Town Center'lar kurulduktan sonra oyun normal Kale Çağı ya da İmparatorluk Çağı akışına döner.
+    Nomad'da köylülerin haritaya dağılmış halde, Town Center ve Scout Cavalry olmadan başlarsın. İlk Town Center'ı
+    nereye kuracağın en önemli erken karardır. 3 köylüyle başlarsın (Chinese 6, Mayans 4).
 
 
     ## Açılış
 
 
-    Yakınında odun, yiyecek ve erişilebilir altın bulunan güvenli konumlar bulmak için agresif keşif yap. Önce odun
-    gelir — Town Center için 275 Odun'a ihtiyacın var. Chinese ve Mayans, ekstra köylüler odunu daha hızlı toplayacağı
-    için en güçlü başlangıca sahiptir. Malians ücretsiz odun yükseltmelerinden, Persians ise daha hızlı Town Center inşa
-    süresinden yararlanır. Town Center'ı düşmana çok yakın olmayan, savunulabilir bir konuma ve hibrit haritalarda su
-    erişimi olan bir yere inşa et. Rakipler yakınsa, onların Town Center inşaatını aksatmak için Karanlık Çağ'da Tower
-    Rush uygulanabilir. Vietnamese'nin benzersiz bir avantajı vardır: takım bonusları, her düşmanın ilk Town Center'ının
-    konumunu yerleştirildiği anda ortaya çıkarır.
+    Harita, başlangıç kaynaklarına bir Town Center'ın maliyetini (275 odun, 100 taş) uygarlığının kendi fiyatına göre
+    ekler. Köylülerinle keşfet ve düşmana çok yakın olmayan, odun, yiyecek ve altın bulunan bir yer bul. Haritada su
+    varsa kıyıya yakın bir yer sana balık sağlar. Bir ateşkes, tüm oyuncular Town Center kurana kadar, en fazla 5 dakika
+    boyunca savaşı engeller.
 
 
     ## Orta Oyun
 
 
-    Town Center'lar kurulunca oyun, kısalmış bir zaman çizelgesinde standart Feodal Çağ'dan Kale Çağı'na geçişe
-    yaklaşır. Geç kurulan bir Town Center, üstesinden gelinmesi çok zor kalıcı bir köylü sayısı açığı oluşturur. Yaygın
-    akış, başlangıç temiz geçtiyse Knight rush'a giden Fast Castle; başlangıç zorlu geçtiyse Feodal saldırı (Scout'lar +
-    mızrakçılar ya da Tower'lar) şeklindedir. Cumans, Feodal Çağ'da ikinci bir Town Center kurarak Nomad ekonomisini
-    dramatik biçimde hızlandırır ve genellikle Kale Çağı'na belirgin bir köylü üstünlüğüyle ulaşır.
+    Town Center'lar kurulduktan sonra oyun normal bir Feodal'dan Kale Çağı'na geçiş oyununa yaklaşır. Geç kurulan bir
+    Town Center seni köylü sayısında geride bırakır. Temiz bir başlangıçtan sonra Fast Castle'dan Knight'a geçmek işe
+    yarar. Çekişmeli bir başlangıçta Feodal Çağ'da Scout ve Spearman ya da tower ile saldır. Cumans Feodal Çağ'da ikinci
+    bir Town Center ekleyebilir.
 
 
     ## Dikkat Et
 
 
-    - **Kötü Town Center yerleşimi** — düşmana çok yakın olmak, ilk yeni köylün üretilmeden önce Karanlık Çağ Tower
-    Rush'ına davetiye çıkarır.
+    - **Kötü Town Center yeri** — düşmana çok yakın olmak erken baskı getirir.
 
-    - **Odunu önceliklendirmemek** — Town Center'ı 30 saniye geciktirmek seni tüm oyun boyunca tam bir köylü gerisinde
-    bırakır.
+    - **Geç Town Center** — ondan sonraki her köylü geç gelir.
 
-    - **Yalıtılmış kaynak cepleri** — yakınında yiyecek veya altın olmayan odun, maliyetli uzak mesafe yürüyüşlerine ve
-    köylü kaybına yol açar.
+    - **Dağınık kaynaklar** — yakınında yiyecek veya altın olmayan odun köylü zamanını harcar.
 
-    - **Düşman Town Center konumunu keşfetmemek** — rakibin saldırı zamanlamasını senin üretim açığına göre optimize
-    etmesine izin verir.
+    - **Düşmanı keşfetmemek** — ne zaman saldıracağını veya savunacağını bilemezsin.
 
-    - **Hibrit haritalarda deniz kuvvetlerine aşırı kaynak aktarmak** — düşman kara saldırısı yaparken balıkçı gemisi
-    inşa etmek, kara oyununu tamamen kaybettirabilir.
+    - **Fazla donanma** — gemi yaparken karayı kaybedersin.

@@ -1,0 +1,24 @@
+slug: elite-hearth-troop
+name:
+  en: Elite Hearth Troop
+  tr: Elite Hearth Troop
+role:
+  en: unique unit
+  tr: özgün birim
+civ: saxons
+line: hearth-troop-line
+lineRank: 2
+description:
+  en: >-
+    Saxon unique Infantry that throws a javelin before engaging in melee combat. Strong vs. Ranged Soldiers. Weak vs.
+    Cavalry.
+  tr: >-
+    Yakın dövüşe girmeden önce mızrak fırlatan, Saksonlara özgü Piyade. Menzilli Askerlere karşı güçlüdür. Süvarilere
+    karşı zayıftır.
+upgrades:
+  en: >-
+    attack, range, armor (Blacksmith); attack, accuracy (University); speed (Barracks); creation speed (Castle); more
+    resistant to Monks (Monastery).
+  tr: >-
+    saldırı, menzil, zırh (Demirci); saldırı, isabet (Üniversite); hız (Kışla); oluşturma hızı (Kale); Keşişlere karşı
+    daha fazla direnç (Manastır).

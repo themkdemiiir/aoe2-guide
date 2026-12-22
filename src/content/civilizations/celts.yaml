@@ -9,12 +9,14 @@ bonuses:
   en:
     - Lumberjacks work +15% faster
     - Livestock animals within Celt unit line of sight cannot be stolen
-    - Infantry moves +5/10/15/20% faster in Dark/Feudal/
+    - Infantry moves +5/10/15/20% faster in Dark/Feudal/Castle/Imperial Age
     - Siege Weapons attack +25% faster
   tr:
     - Oduncular %15 daha hızlı çalışır
     - Kelt birimlerinin görüş hattındaki besi hayvanları çalınamaz
-    - Piyadeler; Karanlık Çağ'da %5, Feodal Çağ'da %10,
+    - >-
+      Piyadeler; Karanlık Çağ'da %5, Feodal Çağ'da %10, Kale Çağı'nda %15, İmparatorluk Çağı'nda %20 daha hızlı hareket
+      eder
     - Kuşatma Silahları %25 daha hızlı saldırır
 teamBonus:
   en: Siege Workshops work +20% faster
@@ -38,9 +40,6 @@ uniqueTechs:
       tr: Kuşatma Silahlarının DP'si %40 artar
 strategy:
   en: >-
-    Celts are an Infantry civilization from Western Europe.
-
-
     ## How to Play Celts
 
 
@@ -59,9 +58,6 @@ strategy:
 
     **Recommended build:** [18 Pop Feudal Drush](/en/builds/18pop-feudal-drush/)
   tr: >-
-    Celts, Batı Avrupa'dan bir Yaya uygarlığıdır.
-
-
     ## Celts Nasıl Oynanır
 
 

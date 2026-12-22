@@ -1,11 +1,15 @@
 ---
-import BaseLayout from "@layouts/BaseLayout.astro";
+import BaseLayout from "@/components/layout/BaseLayout.astro";
+import PageHead from "@/components/layout/PageHead.astro";
 import JsonLd from "@/components/ui/JsonLd.astro";
 import { locales, type Locale } from "@/i18n/locales";
 import { ui } from "@/i18n/ui";
 import { t } from "@/i18n/utils";
 import { displayName } from "@/lib/display";
+import { crest } from "@/lib/icons";
+import { ORGANIZATION } from "@/lib/structured-data";
 import civIdMap from "@data/civ-id-map.json";
+import iconMap from "@data/icon-map.json";
 
 export function getStaticPaths() {
   return locales.map((lang) => ({ params: { lang } }));
@@ -18,7 +22,7 @@ const lang = Astro.params.lang as Locale;
 const civs = Object.fromEntries(
   Object.entries(civIdMap as Record<string, string>).map(([id, slug]) => [
     id,
-    { slug, name: displayName(slug) },
+    { slug, name: displayName(slug), icon: slug in iconMap.civs ? crest(slug, 64) : null },
   ]),
 );
 
@@ -54,48 +58,40 @@ const analyzerLd = {
   inLanguage: lang,
   isAccessibleForFree: true,
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-  publisher: { "@type": "Organization", name: "AOE2 Guide", url: "https://aoe2guide.com" },
+  publisher: { "@id": ORGANIZATION["@id"], "@type": "Organization", name: ORGANIZATION.name },
 };
 ---
 
-<BaseLayout title={t(lang, "analyzer.title")} description={t(lang, "analyzer.tagline")} canonicalPath="/analyzer">
+<BaseLayout title={t(lang, "analyzer.title")} description={t(lang, "meta.analyzer")} canonicalPath="/analyzer">
   <JsonLd slot="head" data={analyzerLd} />
-  <section class="mx-auto max-w-5xl px-4 py-10">
-    <h1 class="font-display text-4xl text-ink">{t(lang, "analyzer.title")}</h1>
-    <p class="mt-3 max-w-3xl text-stone-700">{t(lang, "analyzer.tagline")}</p>
-
-    <div id="az-drop" role="button" tabindex="0" aria-label={t(lang, "analyzer.dropAria")} class="group mt-8 cursor-pointer rounded-lg border-2 border-dashed border-gold-500/45 bg-gold-500/5 px-6 py-14 text-center transition-colors hover:border-gold-500 hover:bg-gold-500/10 data-[over=true]:border-gold-500 data-[over=true]:bg-gold-500/15">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="mx-auto h-12 w-12 text-gold-700" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15V4m0 0L8 8m4-4 4 4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" />
-      </svg>
-      <p class="mt-4 hidden font-display text-xl text-ink sm:block">{t(lang, "analyzer.drop")}</p>
-      <p class="mt-4 font-display text-xl text-ink sm:hidden">{t(lang, "analyzer.dropTap")}</p>
-      <span class="mt-3 inline-flex min-h-11 items-center rounded border border-gold-500 bg-gold-500/10 px-4 py-2 font-display text-ink transition-colors group-hover:bg-gold-500/20">
-        {t(lang, "analyzer.browse")}
-      </span>
-      <input id="az-file" type="file" accept=".aoe2record" class="sr-only" />
-      <p class="mt-4 font-mono text-[11px] uppercase tracking-wide text-stone-700/80">{t(lang, "analyzer.privacy")}</p>
+  <PageHead title={t(lang, "analyzer.title")} lead={t(lang, "analyzer.tagline")} scene="walls" />
+  <div class="mx-auto max-w-6xl px-4 pt-8">
+    <div id="az-drop" role="button" tabindex="0" aria-label={t(lang, "analyzer.dropAria")} class="az-drop">
+      <p class="hidden text-xl font-bold sm:block">{t(lang, "analyzer.drop")}</p>
+      <p class="text-xl font-bold sm:hidden">{t(lang, "analyzer.dropTap")}</p>
+      <span class="button">{t(lang, "analyzer.browse")}</span>
+      <input id="az-file" type="file" accept=".aoe2record" class="sr-only" tabindex="-1" />
+      <p class="text-quiet">{t(lang, "analyzer.privacy")}</p>
     </div>
 
-    <div class="mt-4 grid gap-2 text-sm text-stone-700 sm:grid-cols-2">
+    <div class="mt-4 grid gap-x-12 gap-y-2 text-quiet sm:grid-cols-2">
       <p>{t(lang, "analyzer.where")}</p>
       <p>{t(lang, "analyzer.version")}</p>
     </div>
 
-    <p id="az-status" class="mt-6 hidden font-mono text-sm text-stone-700" aria-live="polite"></p>
+    <p id="az-status" class="mt-6 hidden font-bold" aria-live="polite"></p>
 
-    <div id="az-error" class="mt-6 hidden rounded border border-royal/40 bg-royal/10 p-4">
-      <p class="font-display font-bold text-royal">{t(lang, "analyzer.error")}</p>
-      <p id="az-error-msg" class="mt-1 font-mono text-sm text-stone-700"></p>
+    <div id="az-error" class="mt-6 hidden rounded bg-surface p-4" role="alert">
+      <p class="font-bold text-gules">{t(lang, "analyzer.error")}</p>
+      <p id="az-error-msg" class="mt-1"></p>
     </div>
 
-    <div id="az-report" class="mt-10 hidden"></div>
+    <div id="az-report" class="az-report mt-12 hidden"></div>
 
-    <p class="mt-12 border-t border-stone-700/20 pt-4 text-sm text-stone-700">
-      {t(lang, "analyzer.cli")}
-      <a href="https://github.com/themkdemiiir/aoe2-guide" class="text-gold-700 underline underline-offset-2 hover:text-gold-500">GitHub</a>
+    <p class="mt-12 text-quiet">
+      {t(lang, "analyzer.cli")} <a href="https://github.com/themkdemiiir/aoe2-guide" class="text-link">GitHub</a>
     </p>
-  </section>
+  </div>
 
   <script is:inline type="application/json" id="az-data" set:html={JSON.stringify({ L, civs, ecoTechs })} />
 
@@ -106,8 +102,11 @@ const analyzerLd = {
     import { esc } from "@/scripts/html";
 
     echarts.use([LineChart, GridComponent, TooltipComponent]);
-    const mono = "'JetBrains Mono', ui-monospace, monospace";
+    document.addEventListener("astro:page-load", () => {
+      if (document.getElementById("az-drop")) start();
+    });
 
+    function start() {
     const { L, civs, ecoTechs } = JSON.parse(document.getElementById("az-data")!.textContent!);
 
     // AoE2 DE slot colors by replay color_id (1=Blue … 7=Gray, 0|8=Orange).
@@ -174,21 +173,21 @@ const analyzerLd = {
           borderColor: c.gold,
           borderWidth: 1,
           padding: [6, 10],
-          textStyle: { color: c.ink, fontFamily: mono, fontSize: 11 },
+          textStyle: { color: c.ink },
           extraCssText: "border-radius:4px;box-shadow:0 3px 14px rgba(0,0,0,0.2);",
         },
         xAxis: {
           type: "category" as const,
           data: labels,
           boundaryGap: false,
-          axisLabel: { color: c.muted, fontFamily: mono, fontSize: 10 },
+          axisLabel: { color: c.muted },
           axisLine: { lineStyle: { color: c.muted, opacity: 0.3 } },
           axisTick: { show: false },
         },
         yAxis: {
           type: "value" as const,
           min: 0,
-          axisLabel: { color: c.muted, fontFamily: mono, fontSize: 10 },
+          axisLabel: { color: c.muted },
           splitLine: { lineStyle: { color: c.muted, opacity: 0.14 } },
         },
         series,
@@ -223,29 +222,26 @@ const analyzerLd = {
     }
 
     const civOf = (id: number) => civs[String(id)] ?? { slug: null, name: `?${id}` };
-    const civCell = (id: number, size: number) => {
-      const c = civOf(id);
-      const icon = c.slug
-        ? `<img src="/images/aoe2/Civs/${c.slug}-${size}.webp" alt="" width="${size / 2}" height="${size / 2}" class="inline-block h-[1.1em] w-auto align-[-0.15em]" loading="lazy" onerror="this.remove()" /> `
-        : "";
-      return `${icon}${esc(c.name)}`;
+    const civCell = (id: number) => {
+      const { icon, name } = civOf(id);
+      return `${icon ? `<img src="${icon}" alt="" width="20" height="20" class="inline-block align-[-0.25em]" /> ` : ""}${esc(name)}`;
     };
     const resultOf = (won: boolean | null) =>
       won === true ? L["analyzer.result.win"] : won === false ? L["analyzer.result.loss"] : L["analyzer.result.unknown"];
 
     function tile(label: string, value: string, note?: string) {
-      return `<div class="rounded border border-stone-700/25 bg-parchment/60 p-2.5">
-        <div class="font-mono text-[10px] uppercase tracking-wide text-stone-700">${esc(label)}</div>
-        <div class="mt-1 font-display text-lg font-bold text-ink">${value}</div>
-        ${note ? `<div class="font-mono text-[10px] text-stone-700/80">${esc(note)}</div>` : ""}
+      return `<div class="rounded bg-surface p-2.5">
+        <div class="text-sm text-quiet">${esc(label)}</div>
+        <div class="mt-1 text-lg font-bold text-ink">${value}</div>
+        ${note ? `<div class="text-sm text-quiet">${esc(note)}</div>` : ""}
       </div>`;
     }
 
     function scorecard(m: any) {
       const tiles: string[] = [];
-      tiles.push(tile(L["analyzer.tile.feudal"], esc(mmss(m.feudal_ms))));
-      tiles.push(tile(L["analyzer.tile.castle"], esc(mmss(m.castle_ms))));
-      tiles.push(tile(L["analyzer.tile.imperial"], esc(mmss(m.imperial_ms))));
+      tiles.push(tile(L["analyzer.tile.feudal"], esc(mmss(m.feudal_ms)), L["analyzer.clicked"]));
+      tiles.push(tile(L["analyzer.tile.castle"], esc(mmss(m.castle_ms)), L["analyzer.clicked"]));
+      tiles.push(tile(L["analyzer.tile.imperial"], esc(mmss(m.imperial_ms)), L["analyzer.clicked"]));
       tiles.push(tile(L["analyzer.tile.vils"], m.castle_ms != null ? esc(String(m.vils_castle)) : "—"));
       tiles.push(tile(L["analyzer.tile.idleDark"], esc(secs(m.idle_dark_ms)), L["analyzer.estimate"]));
       tiles.push(tile(L["analyzer.tile.idleFeudal"], esc(secs(m.idle_feudal_ms)), L["analyzer.estimate"]));
@@ -497,11 +493,11 @@ const analyzerLd = {
           : (kind === "count" ? L["analyzer.phrase.fewer"] : L["analyzer.phrase.behind"]);
       const txt = fill(tpl, { d: mag, who });
       const cls = !colored || even
-        ? "border-stone-700/30 text-stone-700"
+        ? "border-line text-quiet"
         : d > 0
-          ? "border-forest/40 bg-forest/10 text-forest"
-          : "border-royal/40 bg-royal/10 text-royal";
-      return `<span class="rounded border px-1.5 py-0.5 font-mono text-[10px] ${cls}">${esc(txt)}</span>`;
+          ? "border-lapis text-lapis"
+          : "border-gules text-gules";
+      return `<span class="rounded border px-1.5 py-0.5 text-sm ${cls}">${esc(txt)}</span>`;
     }
 
     // Plain-language coach paragraph — every sentence assembled from real data,
@@ -574,9 +570,9 @@ const analyzerLd = {
         }));
       }
 
-      return `<div class="mt-5 rounded border-l-4 border-gold-500 bg-gold-500/10 px-4 py-3">
-          <h3 class="font-display text-sm font-bold uppercase tracking-wide text-gold-700">${esc(L["analyzer.summary"])}</h3>
-          <p class="mt-1 text-sm leading-relaxed text-ink">${sentences.map(esc).join(" ")}</p>
+      return `<div class="mt-5 rounded bg-surface px-4 py-3">
+          <h3 class="font-bold">${esc(L["analyzer.summary"])}</h3>
+          <p class="mt-1 max-w-prose text-lg">${sentences.map(esc).join(" ")}</p>
         </div>`;
     }
 
@@ -596,31 +592,31 @@ const analyzerLd = {
               (aheadR + behindR ? ` · ${L["analyzer.matrix.vsRef"]}: ${aheadR} ${L["analyzer.matrix.ahead"]} / ${behindR} ${L["analyzer.matrix.behind"]}` : "")
             : "";
           const body = rows
-            .map((x) => `<div class="border-b border-stone-700/10 py-1.5 last:border-b-0">
+            .map((x) => `<div class="border-b border-line py-1.5 last:border-b-0">
                 <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                  <span class="font-display text-[13px] font-bold text-ink${x.help ? " cursor-help border-b border-dotted border-stone-700/40" : ""}"${x.help ? ` title="${esc(x.help)}"` : ""}>${esc(x.label)}${x.est ? ' <span class="font-mono text-[9px] text-stone-700/70">~</span>' : ""}</span>
+                  <span class="font-bold${x.help ? " cursor-help border-b border-dotted border-line" : ""}"${x.help ? ` title="${esc(x.help)}"` : ""}>${esc(x.label)}${x.est ? ' <span class="text-sm text-quiet">~</span>' : ""}</span>
                   ${phrasePill(x.dOpp, x.colored, oppShort, x.kind)}
                   ${phrasePill(x.dRef, x.colored, L["analyzer.phrase.refName"], x.kind)}
                 </div>
-                <div class="mt-0.5 font-mono text-[11px] text-stone-700">
+                <div class="mt-0.5 text-sm text-quiet">
                   ${esc(L["analyzer.matrix.you"])} <span class="text-ink">${esc(x.you)}</span>
                   · ${esc(oppShort)} <span class="text-ink">${esc(x.opp)}</span>
-                  · ${esc(L["analyzer.matrix.winnersShort"])} <span class="text-ink">${x.ref === L["analyzer.matrix.noRef"] ? "—" : esc(x.ref)}</span>${x.refBasis ? ` <span class="text-[9px] text-stone-700/70">[${esc(x.refBasis)}]</span>` : ""}
+                  · ${esc(L["analyzer.matrix.winnersShort"])} <span class="text-ink">${x.ref === L["analyzer.matrix.noRef"] ? "—" : esc(x.ref)}</span>${x.refBasis ? ` <span class="text-sm text-quiet">[${esc(x.refBasis)}]</span>` : ""}
                 </div>
               </div>`)
             .join("");
-          return `<div class="rounded border border-stone-700/25 bg-parchment/60 px-3 py-2">
+          return `<div class="rounded bg-surface px-3 py-2">
               <div class="flex flex-wrap items-baseline justify-between gap-x-3">
-                <h4 class="font-display text-sm font-bold uppercase tracking-wide text-gold-700">${esc(group)}</h4>
-                <span class="font-mono text-[10px] text-stone-700/80">${esc(verdict)}</span>
+                <h4 class="font-bold">${esc(group)}</h4>
+                <span class="text-sm text-quiet">${esc(verdict)}</span>
               </div>
               <div class="mt-1">${body}</div>
             </div>`;
         })
         .join("");
       const oppNote = oppInfo && players.length > 2 ? ` · ${esc(L["analyzer.matrix.opp"])}: ${esc(oppInfo.label)}` : "";
-      return `<h3 class="mt-8 font-display text-xl text-ink">${esc(L["analyzer.matrix"])}</h3>
-        <p class="mt-1 text-xs text-stone-700/80">${esc(L["analyzer.matrix.note"])}${oppNote}</p>
+      return `<h3 class="mt-8 section-title">${esc(L["analyzer.matrix"])}</h3>
+        <p class="mt-1 text-sm text-quiet">${esc(L["analyzer.matrix.note"])}${oppNote}</p>
         <div class="mt-2 grid gap-2.5 lg:grid-cols-2">${sections}</div>`;
     }
 
@@ -650,12 +646,12 @@ const analyzerLd = {
       if (!cell?.units?.length) return "";
       const chips = cell.units
         .map(
-          (u: any) => `<span class="inline-flex items-center gap-1.5 rounded border border-stone-700/25 bg-parchment px-2 py-1 text-xs text-ink">${esc(displayUnit(u.unit))} <span class="font-mono text-gold-700">${esc(String(u.pct))}%</span> <span class="font-mono text-[10px] text-stone-700/50">·</span> <span class="font-mono text-[10px] text-stone-700/80">~${esc(String(Math.round(u.med)))}</span></span>`,
+          (u: any) => `<span class="inline-flex items-center gap-1.5 rounded bg-surface px-2 py-1 text-sm text-ink">${esc(displayUnit(u.unit))} <span class="text-lapis">${esc(String(u.pct))}%</span> <span class="text-sm text-quiet">·</span> <span class="text-sm text-quiet">~${esc(String(Math.round(u.med)))}</span></span>`,
         )
         .join("");
-      return `<h3 class="mt-6 font-display text-sm font-bold uppercase tracking-wide text-stone-700">${esc(L["analyzer.winners"])}</h3>
-        <p class="mt-1 text-xs text-stone-700/80">${esc(L["analyzer.winners.note"])}</p>
-        <p class="mt-1 font-mono text-[10px] text-stone-700/70">${esc(L["analyzer.medianLegend"])}</p>
+      return `<h3 class="mt-6 font-bold">${esc(L["analyzer.winners"])}</h3>
+        <p class="mt-1 text-sm text-quiet">${esc(L["analyzer.winners.note"])}</p>
+        <p class="mt-1 text-sm text-quiet">${esc(L["analyzer.medianLegend"])}</p>
         <div class="mt-2 flex flex-wrap gap-2">${chips}</div>`;
     }
     const displayUnit = (u: string) => u.replace(/\b\w/g, (c) => c.toUpperCase());
@@ -686,10 +682,10 @@ const analyzerLd = {
         award("analyzer.badge.marketRegular", (m) => (m.market_buys + m.market_sells > 0 ? m.market_buys + m.market_sells : null), "max"),
       ].filter(Boolean) as Array<{ key: string; who: any }>;
       if (!found.length) return "";
-      return `<h3 class="mt-6 font-display text-sm font-bold uppercase tracking-wide text-stone-700">${esc(L["analyzer.badges"])}</h3>
+      return `<h3 class="mt-6 font-bold">${esc(L["analyzer.badges"])}</h3>
         <div class="mt-2 flex flex-wrap gap-2">${found
           .map(
-            (b) => `<span class="inline-flex items-center gap-1.5 rounded border border-gold-500/40 bg-gold-500/10 px-2 py-1 text-xs text-ink">🏅 <strong class="font-display">${esc(L[b.key])}</strong><span class="text-stone-700">·</span><span class="flex items-center gap-1"><span class="inline-block h-2 w-2 rounded-sm" style="background:${colorOf(b.who.info.color_id)}"></span>${esc(b.who.info.name)}</span></span>`,
+            (b) => `<span class="inline-flex items-center gap-1.5 rounded border border-line bg-surface px-2 py-1 text-sm"><strong class="font-bold">${esc(L[b.key])}</strong><span class="text-quiet">·</span><span class="flex items-center gap-1"><span class="inline-block h-2 w-2 rounded-sm" style="background:${colorOf(b.who.info.color_id)}"></span>${esc(b.who.info.name)}</span></span>`,
           )
           .join("")}</div>`;
     }
@@ -703,8 +699,8 @@ const analyzerLd = {
       const hasBands = refByTech.size > 0;
       // verdict → color of YOUR time (green ahead/on-pace, amber inside band, red slow).
       const vColor: Record<string, string> = {
-        ahead: "text-forest", on_pace: "text-forest",
-        behind: "text-gold-700", slow: "text-royal", not_researched: "text-stone-700/70",
+        ahead: "text-lapis", on_pace: "text-lapis",
+        behind: "text-ink", slow: "text-gules", not_researched: "text-quiet",
       };
       const ordered = Object.entries(ecoTechs).sort(([a], [b]) => {
         const ta = done.get(Number(a)), tb = done.get(Number(b));
@@ -716,32 +712,32 @@ const analyzerLd = {
       // Winner median + range, muted; "*" flags a slice rolled up beyond the exact map+elo cell.
       const bandOf = (ref: any) =>
         ref
-          ? ` <span class="font-mono text-[10px] text-stone-700/70">${esc(mmss(ref.p50_s * 1000))} <span class="opacity-70">(${esc(mmss(ref.p25_s * 1000))}–${esc(mmss(ref.p75_s * 1000))})</span>${ref.kind !== "exact" ? "*" : ""}</span>`
+          ? ` <span class="text-sm text-quiet">${esc(mmss(ref.p50_s * 1000))} <span class="opacity-70">(${esc(mmss(ref.p25_s * 1000))}–${esc(mmss(ref.p75_s * 1000))})</span>${ref.kind !== "exact" ? "*" : ""}</span>`
           : "";
       const chips = ordered.map(([id, name]) => {
         const at = done.get(Number(id));
         const ref = refByTech.get(Number(id));
         if (at != null) {
-          const col = ref ? (vColor[ref.verdict] ?? "text-gold-700") : "text-gold-700";
-          return `<span class="inline-flex items-center gap-1.5 rounded border border-stone-700/25 bg-parchment px-2 py-1 text-xs text-ink">${esc(name)} <span class="font-mono ${col}">${esc(mmss(at))}</span>${bandOf(ref)}</span>`;
+          const col = ref ? (vColor[ref.verdict] ?? "text-lapis") : "text-lapis";
+          return `<span class="inline-flex items-center gap-1.5 rounded bg-surface px-2 py-1 text-sm text-ink">${esc(name)} <span class="${col}">${esc(mmss(at))}</span>${bandOf(ref)}</span>`;
         }
-        return `<span class="inline-flex items-center gap-1.5 rounded border border-dashed border-stone-700/25 px-2 py-1 text-xs text-stone-700/70">${esc(name)} <span class="font-mono text-[10px]">${esc(L["analyzer.eco.missing"])}</span>${bandOf(ref)}</span>`;
+        return `<span class="inline-flex items-center gap-1.5 rounded border border-dashed border-line px-2 py-1 text-sm text-quiet">${esc(name)} <span class="text-sm">${esc(L["analyzer.eco.missing"])}</span>${bandOf(ref)}</span>`;
       });
-      return `<h3 class="mt-6 font-display text-sm font-bold uppercase tracking-wide text-stone-700">${esc(L["analyzer.eco"])}</h3>
-        ${hasBands ? `<p class="mt-1 max-w-prose text-[11px] leading-snug text-stone-700/80">${esc(L["analyzer.eco.bandNote"])}</p>` : ""}
+      return `<h3 class="mt-6 font-bold">${esc(L["analyzer.eco"])}</h3>
+        ${hasBands ? `<p class="mt-1 max-w-prose text-sm leading-snug text-quiet">${esc(L["analyzer.eco.bandNote"])}</p>` : ""}
         <div class="mt-2 flex flex-wrap gap-2">${chips.join("")}</div>`;
     }
 
     function findingsList(pn: number) {
       const sevStyle: Record<string, string> = {
-        high: "bg-royal text-parchment",
-        med: "bg-gold-500 text-ink",
-        low: "bg-stone-700/30 text-ink",
+        high: "bg-side-b text-on-side",
+        med: "bg-gold text-keep",
+        low: "bg-sunken text-ink",
       };
       const rows = report.findings
         .filter((f: any) => f.player_number === pn)
         .map((f: any) => {
-          const basis = f.basis && f.basis !== "absolute" ? ` <span class="font-mono text-[10px] text-stone-700/80">[${esc(L[`analyzer.basis.${f.basis}`] ?? f.basis)}]</span>` : "";
+          const basis = f.basis && f.basis !== "absolute" ? ` <span class="text-sm text-quiet">[${esc(L[`analyzer.basis.${f.basis}`] ?? f.basis)}]</span>` : "";
           // Localize metric + note via the stable finding code; the English strings
           // (f.metric/f.note from the engine) fall back for unmapped codes.
           const metricTxt = L[`analyzer.fix.${f.code}`] ?? f.metric;
@@ -754,12 +750,12 @@ const analyzerLd = {
             const refDesc = v.ref_kind ? fill(L[`analyzer.fixref.${v.ref_kind}`] ?? "", { ...v, map: nameOf(v.map) }) : "";
             noteTxt = fill(noteTxt, { ...v, refDesc, civ: nameOf(v.civ ?? ""), map: nameOf(v.map ?? "") });
           }
-          return `<li class="flex items-start gap-2.5 border-b border-stone-700/15 py-2 last:border-b-0">
-            <span class="mt-0.5 inline-block rounded px-1.5 font-mono text-[10px] uppercase ${sevStyle[f.severity] ?? sevStyle.low}">${esc(L[`analyzer.sev.${f.severity}`] ?? f.severity)}</span>
-            <span class="text-sm text-ink"><strong class="font-display">${esc(metricTxt)}</strong> — ${esc(L["analyzer.you"])} <span class="font-mono">${esc(f.your)}</span> (${esc(L["analyzer.ref"])} <span class="font-mono">${esc(f.reference)}</span>)${basis}<br /><span class="text-stone-700">${esc(noteTxt)}</span></span>
+          return `<li class="flex items-start gap-2.5 border-b border-line py-2 last:border-b-0">
+            <span class="mt-0.5 inline-block rounded px-1.5 text-sm font-bold ${sevStyle[f.severity] ?? sevStyle.low}">${esc(L[`analyzer.sev.${f.severity}`] ?? f.severity)}</span>
+            <span class="text-sm text-ink"><strong class="font-bold">${esc(metricTxt)}</strong> — ${esc(L["analyzer.you"])} <span>${esc(f.your)}</span> (${esc(L["analyzer.ref"])} <span>${esc(f.reference)}</span>)${basis}<br /><span class="text-quiet">${esc(noteTxt)}</span></span>
           </li>`;
         });
-      if (!rows.length) return `<p class="text-sm text-forest">${esc(L["analyzer.noFindings"])}</p>`;
+      if (!rows.length) return `<p class="text-sm text-lapis">${esc(L["analyzer.noFindings"])}</p>`;
       return `<ul>${rows.join("")}</ul>`;
     }
 
@@ -781,38 +777,38 @@ const analyzerLd = {
         .map((m: any) => {
           const you = m.info.player_number === selPn;
           const elo = m.elo_team ?? m.elo_1v1;
-          return `<tr data-pn="${m.info.player_number}" class="cursor-pointer border-b border-stone-700/15 last:border-b-0 ${you ? "bg-gold-500/15" : "hover:bg-gold-500/10"}">
-            <td class="sticky left-0 bg-parchment px-2 py-1.5 font-display font-bold text-ink"><span class="mr-1.5 inline-block h-2.5 w-2.5 rounded-sm align-baseline" style="background:${colorOf(m.info.color_id)}"></span>${you ? "➤ " : ""}${esc(m.info.name)}</td>
-            <td class="px-2 py-1.5">${civCell(m.info.civ_id, 24)}</td>
-            <td class="px-2 py-1.5 text-xs">${m.opening ? esc(m.opening) : "—"}</td>
-            <td class="px-2 py-1.5 text-right font-mono tabular-nums">${esc(mmss(m.feudal_ms))}</td>
-            <td class="px-2 py-1.5 text-right font-mono tabular-nums">${esc(mmss(m.castle_ms))}</td>
-            <td class="px-2 py-1.5 text-right font-mono tabular-nums">${esc(mmss(m.imperial_ms))}</td>
-            <td class="px-2 py-1.5 text-right font-mono tabular-nums">${m.castle_ms != null ? esc(String(m.vils_castle)) : "—"}</td>
-            <td class="px-2 py-1.5 text-right font-mono tabular-nums">${esc(secs(m.idle_dark_ms))}</td>
-            <td class="px-2 py-1.5 text-right font-mono tabular-nums">${esc(String(Math.round(m.apm)))}</td>
-            <td class="px-2 py-1.5 text-right font-mono tabular-nums">${elo != null ? esc(String(elo)) : "—"}</td>
-            <td class="px-2 py-1.5">${m.info.won === true ? `<span class="text-forest">${esc(L["analyzer.table.win"])}</span>` : m.info.won === false ? `<span class="text-royal">${esc(L["analyzer.table.loss"])}</span>` : "—"}</td>
+          return `<tr data-pn="${m.info.player_number}" class="cursor-pointer border-b border-line last:border-b-0 ${you ? "bg-lapis/10" : "hover:bg-lapis/10"}">
+            <td class="sticky left-0 bg-surface px-2 py-1.5 font-bold text-ink"><span class="mr-1.5 inline-block h-2.5 w-2.5 rounded-sm align-baseline" style="background:${colorOf(m.info.color_id)}"></span>${esc(m.info.name)}</td>
+            <td class="px-2 py-1.5">${civCell(m.info.civ_id)}</td>
+            <td class="px-2 py-1.5 text-sm">${m.opening ? esc(m.opening) : "—"}</td>
+            <td class="px-2 py-1.5 text-right ">${esc(mmss(m.feudal_ms))}</td>
+            <td class="px-2 py-1.5 text-right ">${esc(mmss(m.castle_ms))}</td>
+            <td class="px-2 py-1.5 text-right ">${esc(mmss(m.imperial_ms))}</td>
+            <td class="px-2 py-1.5 text-right ">${m.castle_ms != null ? esc(String(m.vils_castle)) : "—"}</td>
+            <td class="px-2 py-1.5 text-right ">${esc(secs(m.idle_dark_ms))}</td>
+            <td class="px-2 py-1.5 text-right ">${esc(String(Math.round(m.apm)))}</td>
+            <td class="px-2 py-1.5 text-right ">${elo != null ? esc(String(elo)) : "—"}</td>
+            <td class="px-2 py-1.5">${m.info.won === true ? `<span class="text-lapis">${esc(L["analyzer.table.win"])}</span>` : m.info.won === false ? `<span class="text-gules">${esc(L["analyzer.table.loss"])}</span>` : "—"}</td>
           </tr>`;
         })
         .join("");
 
       reportEl.innerHTML = `
-        <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b-2 border-gold-500/60 pb-3">
-          <h2 class="font-display text-2xl text-ink">${esc(meta.map_name)}</h2>
-          <span class="rounded border border-stone-700/30 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wide text-stone-700">${esc(meta.family)}</span>
-          <span class="font-mono text-sm text-stone-700">${esc(meta.mode)} · ${players.length} ${esc(L["analyzer.players"])} · ${esc(L["analyzer.duration"])} ${esc(mmss(meta.duration_ms))}</span>
+        <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b-2 border-ink pb-3">
+          <h2 class="text-2xl font-bold">${esc(meta.map_name)}</h2>
+          <span class="rounded border border-line px-1.5 py-0.5 text-sm text-quiet">${esc(meta.family)}</span>
+          <span class="text-sm text-quiet">${esc(meta.mode)} · ${players.length} ${esc(L["analyzer.players"])} · ${esc(L["analyzer.duration"])} ${esc(mmss(meta.duration_ms))}</span>
         </div>
 
         <div class="mt-5 flex flex-wrap items-center gap-3">
-          <label class="font-mono text-[11px] uppercase tracking-wide text-stone-700">${esc(L["analyzer.viewAs"])}
-            <select id="az-viewas" class="ml-2 rounded border border-stone-700/40 bg-parchment px-2 py-1 font-body text-sm text-ink">${options}</select>
+          <label class="text-sm text-quiet">${esc(L["analyzer.viewAs"])}
+            <select id="az-viewas" class="select-field ml-2">${options}</select>
           </label>
-          <span class="font-display text-lg font-bold ${sel.info.won === true ? "text-forest" : sel.info.won === false ? "text-royal" : "text-stone-700"}" ${sel.info.won == null ? `title="${esc(L["analyzer.result.note"])}"` : ""}>${esc(resultOf(sel.info.won))}</span>
-          <span class="text-sm text-stone-700">${civCell(sel.info.civ_id, 24)}</span>
-          ${sel.opening ? `<span class="rounded border border-gold-500/50 bg-gold-500/10 px-2 py-0.5 font-mono text-[11px] uppercase tracking-wide text-gold-700">${esc(L["analyzer.opening"])}: ${esc(sel.opening)}</span>` : ""}
+          <span class="text-lg font-bold ${sel.info.won === true ? "text-lapis" : sel.info.won === false ? "text-gules" : "text-quiet"}" ${sel.info.won == null ? `title="${esc(L["analyzer.result.note"])}"` : ""}>${esc(resultOf(sel.info.won))}</span>
+          <span class="text-sm text-quiet">${civCell(sel.info.civ_id)}</span>
+          ${sel.opening ? `<span class="rounded border border-line px-2 py-0.5 text-sm">${esc(L["analyzer.opening"])}: ${esc(sel.opening)}</span>` : ""}
         </div>
-        ${sel.info.won == null ? `<p class="mt-1 text-xs text-stone-700/80">${esc(L["analyzer.result.note"])}</p>` : ""}
+        ${sel.info.won == null ? `<p class="mt-1 text-sm text-quiet">${esc(L["analyzer.result.note"])}</p>` : ""}
         <div id="az-summary"></div>
 
         <div class="mt-4">${scorecard(sel)}</div>
@@ -821,23 +817,23 @@ const analyzerLd = {
         <div id="az-winners"></div>
         ${badges(players)}
 
-        <h3 class="mt-8 font-display text-xl text-ink">${esc(L["analyzer.charts.production"])}</h3>
-        <p class="mt-1 text-xs text-stone-700/80">${esc(L["analyzer.charts.productionNote"])}</p>
+        <h3 class="mt-8 section-title">${esc(L["analyzer.charts.production"])}</h3>
+        <p class="mt-1 text-sm text-quiet">${esc(L["analyzer.charts.productionNote"])}</p>
         <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1">
-          ${players.map((m: any) => `<span class="flex items-center gap-1.5 font-mono text-[11px] text-stone-700"><span class="inline-block h-2.5 w-2.5 rounded-sm" style="background:${colorOf(m.info.color_id)}"></span>${esc(m.info.name)}</span>`).join("")}
+          ${players.map((m: any) => `<span class="flex items-center gap-1.5 text-sm text-quiet"><span class="inline-block h-2.5 w-2.5 rounded-sm" style="background:${colorOf(m.info.color_id)}"></span>${esc(m.info.name)}</span>`).join("")}
         </div>
-        <div class="mt-2 h-64 rounded border border-stone-700/25 bg-parchment/60 p-3"><div id="az-chart-prod" role="img" aria-label="${esc(L["analyzer.chartProdLabel"])}" class="h-full w-full"></div></div>
-        <h3 class="mt-6 font-display text-xl text-ink">${esc(L["analyzer.charts.apm"])}</h3>
-        <div class="mt-2 h-48 rounded border border-stone-700/25 bg-parchment/60 p-3"><div id="az-chart-apm" role="img" aria-label="${esc(L["analyzer.chartApmLabel"])}" class="h-full w-full"></div></div>
+        <div class="mt-2 h-64 rounded bg-surface p-3"><div id="az-chart-prod" role="img" aria-label="${esc(L["analyzer.chartProdLabel"])}" class="h-full w-full"></div></div>
+        <h3 class="mt-6 section-title">${esc(L["analyzer.charts.apm"])}</h3>
+        <div class="mt-2 h-48 rounded bg-surface p-3"><div id="az-chart-apm" role="img" aria-label="${esc(L["analyzer.chartApmLabel"])}" class="h-full w-full"></div></div>
 
-        <h3 class="mt-8 font-display text-xl text-ink">${esc(L["analyzer.fixes"])}</h3>
-        <div class="mt-2 rounded border border-stone-700/25 bg-parchment/60 px-4 py-2">${findingsList(selPn)}</div>
+        <h3 class="mt-8 section-title">${esc(L["analyzer.fixes"])}</h3>
+        <div class="mt-2 rounded bg-surface px-4 py-2">${findingsList(selPn)}</div>
 
-        <h3 class="mt-8 font-display text-xl text-ink">${esc(L["analyzer.table.title"])}</h3>
-        <div class="mt-2 overflow-x-auto rounded border border-stone-700/25">
+        <h3 class="mt-8 section-title">${esc(L["analyzer.table.title"])}</h3>
+        <div class="mt-2 overflow-x-auto rounded border border-line">
           <table class="w-full min-w-[860px] text-left text-sm">
-            <thead><tr class="border-b border-stone-700/30 bg-parchment/80 font-mono text-[10px] uppercase tracking-wide text-stone-700">
-              <th class="sticky left-0 bg-parchment/95 px-2 py-2">${esc(L["analyzer.table.player"])}</th><th class="px-2 py-2">${esc(L["analyzer.table.civ"])}</th>
+            <thead><tr class="border-b border-line bg-surface text-sm text-quiet">
+              <th class="sticky left-0 bg-surface px-2 py-2">${esc(L["analyzer.table.player"])}</th><th class="px-2 py-2">${esc(L["analyzer.table.civ"])}</th>
               <th class="px-2 py-2">${esc(L["analyzer.opening"])}</th>
               <th class="px-2 py-2">${esc(L["analyzer.tile.feudal"])}</th><th class="px-2 py-2">${esc(L["analyzer.tile.castle"])}</th>
               <th class="px-2 py-2">${esc(L["analyzer.tile.imperial"])}</th><th class="px-2 py-2">${esc(L["analyzer.tile.vils"])}</th>
@@ -848,8 +844,8 @@ const analyzerLd = {
           </table>
         </div>
 
-        <h4 class="mt-6 font-display text-sm font-bold uppercase tracking-wide text-stone-700">${esc(L["analyzer.notes"])}</h4>
-        <ul class="mt-1 list-disc pl-5 text-xs text-stone-700">
+        <h4 class="mt-6 font-bold">${esc(L["analyzer.notes"])}</h4>
+        <ul class="mt-1 list-disc pl-5 text-sm text-quiet">
           ${report.caveats.map((c: string) => `<li>${esc(c)}</li>`).join("")}
         </ul>
       `;
@@ -939,14 +935,42 @@ const analyzerLd = {
 
     // Rebuild already-rendered charts with theme-appropriate colors when the
     // site's light/dark toggle flips html[data-theme].
-    new MutationObserver(() => {
+    const themeWatch = new MutationObserver(() => {
       if (lastPlayers) drawCharts(lastPlayers, lastSelPn);
-    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    });
+    themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
     // Dispose ECharts instances on ClientRouter navigation so they don't leak.
-    document.addEventListener("astro:before-swap", () => {
-      for (const m of mounted) m.dispose();
-      mounted = [];
-    });
+    document.addEventListener(
+      "astro:before-swap",
+      () => {
+        themeWatch.disconnect();
+        for (const m of mounted) m.dispose();
+        mounted = [];
+      },
+      { once: true },
+    );
+    }
   </script>
 </BaseLayout>
+
+<style is:global>
+  .az-drop {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    padding: 3.5rem 1.5rem;
+    text-align: center;
+    background: var(--color-surface);
+    border: 2px dashed var(--color-lapis);
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+  .az-drop:is(:hover, [data-over]) {
+    background: color-mix(in oklch, var(--color-lapis) 10%, var(--color-surface));
+  }
+  .az-report {
+    font-variant-numeric: tabular-nums;
+    scroll-margin-top: 5rem;
+  }
+</style>

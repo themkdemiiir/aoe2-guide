@@ -1,0 +1,97 @@
+---
+// ReadingLayout: the text column of a chapter or an article, with its table of contents beside it.
+// The slot `after` stands below the text.
+import type { MarkdownHeading } from "astro";
+import TableOfContents from "@/components/content/TableOfContents.astro";
+import type { Locale } from "@/i18n/locales";
+import { t } from "@/i18n/utils";
+
+interface Props {
+  headings: MarkdownHeading[];
+  lang: Locale;
+  /** The text is English because no translation exists. */
+  fallback: boolean;
+}
+const { headings, lang, fallback } = Astro.props;
+const sections = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const showContents = sections.length >= 3;
+---
+<div class="reading mx-auto max-w-6xl px-4 pt-8">
+  <article class="min-w-0">
+    {fallback && <p class="mb-6 text-quiet">{t(lang, "ui.translation.missing")}</p>}
+    {showContents && (
+      <details class="reading-contents">
+        <summary>{t(lang, "toc.title")}</summary>
+        <TableOfContents headings={sections} title={t(lang, "toc.title")} />
+      </details>
+    )}
+    <div class="prose" lang={fallback ? "en" : undefined}><slot /></div>
+    <slot name="after" />
+  </article>
+  {showContents && (
+    <aside>
+      <p class="font-bold">{t(lang, "toc.title")}</p>
+      <TableOfContents headings={sections} title={t(lang, "toc.title")} />
+    </aside>
+  )}
+</div>
+
+<script>
+  // Mark the section that the reader is in.
+  document.addEventListener("astro:page-load", () => {
+    const links = new Map(
+      [...document.querySelectorAll<HTMLElement>(".reading aside [data-toc-link]")].map((a) => [a.dataset.tocLink!, a]),
+    );
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const seen = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (!seen) return;
+        for (const [id, link] of links) {
+          if (id === seen.target.id) link.setAttribute("aria-current", "true");
+          else link.removeAttribute("aria-current");
+        }
+      },
+      { rootMargin: "-80px 0px -70% 0px" },
+    );
+    for (const heading of document.querySelectorAll(".reading .prose :is(h2, h3)")) if (links.has(heading.id)) observer.observe(heading);
+  });
+</script>
+
+<style>
+  .reading aside {
+    display: none;
+  }
+  .reading-contents {
+    max-width: 65ch;
+    margin-bottom: 1.5rem;
+    padding-inline: 1rem;
+    background: var(--color-surface);
+    border-radius: var(--radius);
+  }
+  .reading-contents summary {
+    padding-block: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .reading-contents[open] {
+    padding-bottom: 0.75rem;
+  }
+  @media (width >= 64rem) {
+    .reading {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 17rem;
+      gap: 4rem;
+    }
+    .reading aside {
+      display: block;
+      position: sticky;
+      top: 5.5rem;
+      align-self: start;
+      max-height: calc(100vh - 7rem);
+      overflow-y: auto;
+    }
+    .reading-contents {
+      display: none;
+    }
+  }
+</style>

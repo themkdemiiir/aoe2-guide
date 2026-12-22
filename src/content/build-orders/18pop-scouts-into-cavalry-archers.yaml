@@ -5,6 +5,7 @@ name:
 difficulty: intermediate
 targetAge: castle
 durationMin: 18
+checkedPatch: "188329"
 civsRecommended:
   - huns
   - mongols
@@ -136,7 +137,7 @@ strategy:
       Strong against static, defensive opponents and slow armies that cannot chase mobile ranged units; weak against a
       heavy Skirmisher response, so keep some Spearmen and never overcommit Scouts.
     - >-
-      Late game, fold into Cavalry Archers plus Hussars or Cavalry Archers plus Halberdiers, backed by Siege, for a
+      Late game, fold into Cavalry Archers plus Hussars or Cavalry Archers plus Halberdiers (whichever your civ has), backed by Siege, for a
       flexible mid- and post-imperial composition.
   tr:
     - >-
@@ -152,7 +153,7 @@ strategy:
       Statik, savunmacı rakiplere ve mobil menzilli birimleri kovalayamayan yavaş ordulara karşı güçlüdür; ağır
       Skirmisher yanıtına karşı zayıftır, bu yüzden birkaç Spearman tut ve Scout'ları asla fazla riske atma.
     - >-
-      Geç oyunda Cavalry Archers + Hussar ya da Cavalry Archers + Halberdier kompozisyonuna geç; Siege ile desteklersen
+      Geç oyunda Cavalry Archers + Hussar ya da Cavalry Archers + Halberdier (uygarlığında hangisi varsa) kompozisyonuna geç; Siege ile desteklersen
       esnek bir orta ve imparatorluk sonrası gücün olur.
 source:
   author: Hera

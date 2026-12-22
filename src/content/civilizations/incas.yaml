@@ -38,21 +38,17 @@ uniqueTechs:
       tr: Kamayuklar, Sapancılar ve Champi Savaşçıları +1 yakın dövüş/+1 delici zırh kazanır
 strategy:
   en: >-
-    Incas are an Infantry civilization from South America.
-
-
     ## How to Play Incas
 
 
-    **Ideal opening (Dark → Castle):** Lean on the cheaper food economy to mix Eagle Warriors with a Skirmisher-heavy
-    Archery Range — Eagles pressure the enemy and pick off vulnerable units while Skirmishers shred any archer response.
-    A defensive Skirmisher-plus-Spearman setup is a solid alternative when you simply need to hold ground before
-    transitioning into the Castle Age.
+    **Ideal opening (Dark → Castle):** Lean on the cheaper food economy to mix Champi Warriors with a Skirmisher-heavy
+    Archery Range — Champi Warriors pressure the enemy and pick off vulnerable units while Skirmishers shred any archer
+    response. A defensive Skirmisher-plus-Spearman setup is a solid alternative when you simply need to hold ground
+    before transitioning into the Castle Age.
 
 
-    **Ideal late-game composition:** Pair Kamayuks (or Elite Eagle Warriors) as your gold-and-melee core with mass
-    Skirmishers as the cheap trash backbone, then add Trebuchets — or Caltrop-laced siege — to crack buildings and break
-    stalemates.
+    **Ideal late-game composition:** Pair Kamayuks (or Elite Champi Warriors) as your gold-and-melee core with mass
+    Skirmishers as the cheap trash backbone, then add Trebuchets or Siege Rams to crack buildings and break stalemates.
 
 
     **Deathball composition (closed maps / team games):** Stack Kamayuks for their reach against cavalry and stacked
@@ -60,23 +56,20 @@ strategy:
     positions.
 
 
-    **Recommended build:** [Eagle + Range (Feudal)](/en/builds/eagle-range-feudal/)
+    **Recommended build:** [18 Pop Spear-Skirm](/en/builds/korean-spear-skirm/)
   tr: >-
-    Incas, Güney Amerika'dan bir Piyade uygarlığıdır.
-
-
     ## Incas Nasıl Oynanır
 
 
-    **İdeal açılış (Karanlık → Kale):** Ucuzlayan Yiyecek ekonomisine yaslanarak Eagle Warrior'ları Skirmisher ağırlıklı
-    Archery Range ile karıştır — Eagle'lar düşmanı baskılar ve savunmasız birimleri etkisiz hale getirirken
-    Skirmisher'lar okçu yanıtını parçalar. Kale Çağı'na geçmeden önce sadece tutunman gerekiyorsa Skirmisher ve
-    Spearman'dan oluşan savunma kurulumu sağlam bir alternatiftir.
+    **İdeal açılış (Karanlık → Kale):** Ucuzlayan Yiyecek ekonomisine yaslanarak Champi Warrior'ları Skirmisher
+    ağırlıklı Archery Range ile karıştır — Champi Warrior'lar düşmanı baskılar ve savunmasız birimleri etkisiz hale
+    getirirken Skirmisher'lar okçu yanıtını parçalar. Kale Çağı'na geçmeden önce sadece tutunman gerekiyorsa Skirmisher
+    ve Spearman'dan oluşan savunma kurulumu sağlam bir alternatiftir.
 
 
-    **İdeal geç oyun kompozisyonu:** Kamayuk'ları (ya da Elite Eagle Warrior'ları) altın-yakın dövüş çekirdeği olarak
+    **İdeal geç oyun kompozisyonu:** Kamayuk'ları (ya da Elite Champi Warrior'ları) altın-yakın dövüş çekirdeği olarak
     kullan, ucuz trash omurgası için toplu Skirmisher ekle; binaları kırmak ve durgunluğu kırmak için Trebuchet'ler ya
-    da Caltrop destekli kuşatma araçları kullan.
+    da Siege Ram kullan.
 
 
     **Deathball kompozisyonu (kapalı haritalar / takım maçları):** Kamayuk'ları süvariye ve yığılmış düzenlere karşı
@@ -84,4 +77,4 @@ strategy:
     yerle bir etmek için Trebuchet'leri ilerlet.
 
 
-    **Önerilen build:** [Eagle + Range (Feudal)](/en/builds/eagle-range-feudal/)
+    **Önerilen build:** [18 Pop Spear-Skirm](/tr/builds/korean-spear-skirm/)

@@ -49,8 +49,4 @@ Use these to measure yourself against the meta:
 
 If your real games land a few minutes behind these, the leak is almost always **idle production** or **floating resources** — not a missing trick. Fix the boring stuff first.
 
-## Next chapter
-
-Coming soon: stitching timings, army composition, and map awareness into a single repeatable gameplan.
-
 _Adapted from ptee's Noob Guide for AoE2._

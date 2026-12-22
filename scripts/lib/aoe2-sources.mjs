@@ -11,6 +11,6 @@
 // AOE2TT_SHA / AALISES_SHA env vars for a one-off run.
 
 export const AOE2TECHTREE_SHA =
-  process.env.AOE2TT_SHA || "b9d494df6921d4080df69b22f9dbb7a4d1dcd9f0";
+  process.env.AOE2TT_SHA || "e56728e76b7d08301fba7b18d5f16bc8554c109a";
 
 export const AALISES_SHA = process.env.AALISES_SHA || "3ec582fa0ebd5ea11b2d1ff405e61836c6f3a99d";

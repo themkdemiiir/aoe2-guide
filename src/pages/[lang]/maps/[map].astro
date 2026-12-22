@@ -1,156 +1,166 @@
 ---
 import BaseLayout from "@/components/layout/BaseLayout.astro";
-import { getCollection, type CollectionEntry } from "astro:content";
-import { locales, type Locale } from "@/i18n/locales";
-import { t } from "@/i18n/utils";
-import iconMap from "@data/icon-map.json";
-import mapMeta from "@data/map-meta.json";
+import PageHead from "@/components/layout/PageHead.astro";
 import MapCivRankings from "@/components/content/MapCivRankings.astro";
-import SectionEyebrow from "@/components/ui/SectionEyebrow.astro";
-import { canon, dedupedMetaMaps, resolveMetaKey } from "@/lib/data-maps";
-import { displayName } from "@/lib/display";
+import mapMeta from "@data/map-meta.json";
+import { getCollection } from "astro:content";
+import { locales, type Locale } from "@/i18n/locales";
+import { localizedPath, t } from "@/i18n/utils";
+import { dedupedMetaMaps, leaders, type MapCiv, mapData, metaKeyOf } from "@/lib/data-maps";
+import { numberLocale } from "@/lib/dates";
+import { crest } from "@/lib/icons";
+import { canon, mapName } from "@/lib/map-names";
+import { mapScene } from "@/lib/map-scenes";
+import { percentFormat } from "@/lib/rates";
+import { gamesText, periodText } from "@/lib/site-stats";
 import { marked } from "marked";
 
-const META_MAPS = (mapMeta as { maps: Record<string, { games: { "1v1": number; team: number } }> }).maps;
-
 export async function getStaticPaths() {
-  const curated = (await getCollection("maps")).map((m) => m.id);
-  const curatedCanon = new Set(curated.map(canon));
-  // archived maps with no curated page (compared canonically so golden_pit data
-  // doesn't spawn a /goldenpit page alongside the curated /golden-pit)
-  const dataOnly = dedupedMetaMaps().map((m) => m.slug).filter((s) => !curatedCanon.has(canon(s)));
-  return locales.flatMap((lang) => [...curated, ...dataOnly].map((map) => ({ params: { lang, map } })));
+  const curated = await getCollection("maps");
+  const written = new Set(curated.map((m) => canon(m.id)));
+  const pages = [
+    ...curated.map((entry) => ({ map: entry.id, entry })),
+    ...dedupedMetaMaps().filter((m) => !written.has(canon(m.slug))).map((m) => ({ map: m.slug, entry: undefined })),
+  ];
+  return locales.flatMap((lang) => pages.map(({ map, entry }) => ({ params: { lang, map }, props: { entry } })));
 }
-
 const lang = Astro.params.lang as Locale;
 const slug = Astro.params.map as string;
-const entry = ((await getCollection("maps")) as CollectionEntry<"maps">[]).find((m) => m.id === slug);
-const metaKey = resolveMetaKey(slug);
-const md = metaKey ? META_MAPS[metaKey] : undefined;
-if (!entry && !md) return Astro.redirect("/404");
+const { entry } = Astro.props;
+const metaKey = metaKeyOf(slug);
+if (!metaKey) throw new Error(`maps/[map]: map-meta.json has no data for "${slug}"`);
 
-const name = entry ? entry.data.name[lang] : displayName(slug);
-const totalGames = md ? md.games["1v1"] + md.games.team : 0;
-const numFmt = new Intl.NumberFormat(lang === "tr" ? "tr-TR" : "en-US");
+const meta = mapData(metaKey);
+const solo = meta["1v1"]?.all ?? [];
+const team = meta.team?.all ?? [];
+const name = entry?.data.name[lang] ?? mapName(metaKey);
+const civNames = new Map((await getCollection("civilizations")).map((c) => [c.id, c.data.name[lang]]));
+const percent = percentFormat(numberLocale(lang));
+const fill = (text: string, values: Record<string, string>) => text.replace(/\{(\w+)\}/g, (_, key) => values[key]);
+const rated = ({ civ, winRate }: MapCiv) => `${civNames.get(civ)} (${percent(winRate)})`;
 
-const bodyHtml = entry?.data.body?.[lang] ? (marked.parse(entry.data.body[lang]) as string) : "";
-const civIcons = (iconMap as { civs?: Record<string, string> }).civs ?? {};
+// The answer in the first lines: who wins on this map, who follows and who struggles.
+const [main, other] = solo.length > 0 ? [solo, team] : [team, []];
+const [best, second, third] = leaders(main);
+const [otherBest] = leaders(other);
+const summary = [
+  ...(entry ? [t(lang, `mapIs.${entry.data.type}`).replace("{map}", name)] : []),
+  best
+    ? fill(t(lang, main === solo ? "map.best" : "map.bestTeam"), { map: name, civ: civNames.get(best.civ)!, rate: percent(best.winRate), games: gamesText(best.games, lang) })
+    : fill(t(lang, "map.noLeader"), { map: name }),
+  ...(second && third ? [fill(t(lang, "map.next"), { second: rated(second), third: rated(third), last: rated(main[main.length - 1]) })] : []),
+  ...(otherBest ? [fill(t(lang, "map.alsoTeam"), { civ: rated(otherBest) })] : []),
+].join(" ");
 
-// MapCivRankings renders nothing when the map has no ladder rows in any bucket.
-// Mirror that check so we can show a localized placeholder instead of a gap.
-const rankSrc = metaKey
-  ? (mapMeta.maps as Record<string, { "1v1"?: Record<string, unknown[]> | null; team?: Record<string, unknown[]> | null }>)[metaKey]
-  : null;
-const hasRankings = !!rankSrc && (["1v1", "team"] as const).some((l) => {
-  const lad = rankSrc[l];
-  return !!lad && Object.values(lad).some((rows) => Array.isArray(rows) && rows.length > 0);
+// The best civ of each rating bracket.
+const ladder = solo.length > 0 ? meta["1v1"]! : meta.team!;
+const byRating = mapMeta.eloBuckets.flatMap((bucket) => {
+  if (bucket === "all" || !ladder[bucket]) return [];
+  const [top] = leaders(ladder[bucket]);
+  return [{ bucket, top }];
 });
 
-// Meta description: unique per map — curated pages lead with the localized map type,
-// data-only pages with their ranked-game volume; both close with a live top-civ line.
-const topRow = (rankSrc?.["1v1"]?.all as { civ: string; winRate: number }[] | undefined)?.[0];
-const civNames = new Map((await getCollection("civilizations")).map((c) => [c.id, c.data.name[lang]]));
-const topCivSentence = topRow
-  ? t(lang, "maps.metaTopCiv")
-      .replace("{civ}", civNames.get(topRow.civ) ?? displayName(topRow.civ))
-      .replace("{wr}", topRow.winRate.toFixed(1))
-  : "";
-const description = entry
-  ? t(lang, "maps.metaCurated")
-      .replace("{name}", name)
-      .replace("{type}", t(lang, `mapType.${entry.data.type}`).toLocaleLowerCase(lang === "tr" ? "tr-TR" : "en-US")) + topCivSentence
-  : t(lang, "maps.metaData").replace("{name}", name).replace("{games}", numFmt.format(totalGames)) + topCivSentence;
+const figures = [
+  { label: t(lang, "map.bestSolo"), row: leaders(solo)[0] },
+  { label: t(lang, "map.bestInTeam"), row: leaders(team)[0] },
+];
+const description = [
+  entry
+    ? fill(t(lang, "maps.metaCurated"), { name, type: t(lang, `mapType.${entry.data.type}`).toLocaleLowerCase(lang) })
+    : fill(t(lang, "maps.metaData"), { name }),
+  ...(best ? [fill(t(lang, "maps.metaTopCiv"), { civ: civNames.get(best.civ)!, rate: percent(best.winRate) })] : []),
+].join(" ");
+const body = entry?.data.body?.[lang] ? (marked.parse(entry.data.body[lang]) as string) : "";
 ---
-<BaseLayout
-  title={`${name} — ${t(lang, "maps.seoTitle")}`}
-  breadcrumbName={name}
-  description={description}
-  canonicalPath={`/maps/${slug}`}
->
-  <article class="mx-auto max-w-3xl px-4 py-8">
-    <header class="mb-6">
-      <SectionEyebrow label={entry ? (lang === "tr" ? "Harita rehberi" : "Map guide") : (lang === "tr" ? "Veri kaynaklı" : "Data-derived")} class="mb-2" />
-      <h1 class="font-display text-4xl text-ink">{name}</h1>
-      <p class="mt-1.5 font-mono text-xs uppercase tracking-wide text-stone-700/80">
-        {[
-          entry?.data.type,
-          entry?.data.size,
-          totalGames ? `${numFmt.format(totalGames)} ${lang === "tr" ? "ranked maç" : "ranked games"}` : null,
-        ].filter(Boolean).join(" · ")}
+<BaseLayout title={`${name} — ${t(lang, "maps.seoTitle")}`} breadcrumbName={name} description={description} canonicalPath={`/maps/${slug}`}>
+  <PageHead title={name} lead={entry && t(lang, `mapType.${entry.data.type}`)} scene={mapScene(slug, entry?.data.type)} titleEn={name}>
+    <dl class="figures">
+      {figures.map(({ label, row }) => row && (
+        <div>
+          <dt>{label}</dt>
+          <dd>
+            <img src={crest(row.civ, 64)} alt="" width="36" height="36" />
+            <a class="hover:underline" href={localizedPath(`/civs/${row.civ}`, lang)}>{civNames.get(row.civ)}</a> {percent(row.winRate)}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </PageHead>
+
+  <article class="stack mx-auto max-w-6xl px-4 pt-8">
+    <div class="max-w-prose">
+      <p class="text-lg">{summary}</p>
+      <p class="mt-2 text-sm text-quiet">
+        {periodText(meta.period, lang)}.{solo.length > 0 && ` ${t(lang, "map.games").replace("{games}", gamesText(meta.games["1v1"] / 2, lang))}`} {t(lang, "data.source")} <a class="text-link" href="https://aoestats.io">aoestats.io</a>
       </p>
-    </header>
+    </div>
 
-    <MapCivRankings mapSlug={slug} lang={lang} />
+    {body && <section class="prose" set:html={body} />}
 
-    {!hasRankings && (
-      <p class="mb-6 rounded border border-stone-700/20 bg-parchment/60 px-4 py-3 text-sm italic text-stone-700">
-        {t(lang, "ui.noRankedData")}
-      </p>
-    )}
+    <MapCivRankings metaKey={metaKey} lang={lang} />
 
-    {entry && entry.data.recommendedCivs.length > 0 && (
-      <section class="mb-6">
-        <h2 class="mb-3 font-display text-lg text-ink">{t(lang, "maps.recommendedCivs")}</h2>
-        <ul class="flex flex-wrap gap-2">
-          {entry.data.recommendedCivs.map((civ) => (
-            <li>
-              <a
-                href={`/${lang}/civs/${civ}/`}
-                class="flex items-center gap-2 rounded border border-stone-700/30 bg-parchment px-3 py-1.5 text-sm text-ink transition-colors hover:border-gold-500 hover:text-gold-500"
-              >
-                {civIcons[civ] && <img src={civIcons[civ]} alt="" class="h-5 w-5 object-contain" loading="lazy" />}
-                {displayName(civ)}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )}
-
-    {entry && entry.data.teamComps && (
-      <section class="mb-6">
-        <h2 class="mb-2 font-display text-lg text-ink">{t(lang, "maps.teamComps")}</h2>
-        {(["2v2", "4v4"] as const).map((format) => {
-          const comp = entry.data.teamComps?.[format];
-          if (!comp) return null;
-          const slots = [
-            { label: t(lang, "maps.flank"), data: comp.flank },
-            { label: t(lang, "maps.pocket"), data: comp.pocket },
-          ];
-          return (
-            <div class="mb-4">
-              <h3 class="mb-2 text-lg font-semibold text-ink">{format}</h3>
-              <div class="grid gap-4 sm:grid-cols-2">
-                {slots.map(({ label, data }) =>
-                  data ? (
-                    <div class="rounded border border-stone-700/20 bg-parchment p-3">
-                      <p class="mb-2 text-xs font-bold uppercase tracking-widest text-stone-700">{label}</p>
-                      <ul class="mb-3 flex flex-wrap gap-2">
-                        {data.civs.map((civ) => (
-                          <li>
-                            <a
-                              href={`/${lang}/civs/${civ}/`}
-                              class="flex items-center gap-1.5 rounded border border-stone-700/20 bg-parchment px-2 py-1 text-xs text-ink transition-colors hover:border-gold-500 hover:text-gold-500"
-                            >
-                              {civIcons[civ] && <img src={civIcons[civ]} alt="" class="h-4 w-4 object-contain" loading="lazy" />}
-                              {displayName(civ)}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                      <p class="text-sm leading-relaxed text-stone-700">{data.strategy[lang]}</p>
-                    </div>
-                  ) : null,
+    {byRating.length > 1 && (
+      <section>
+        <h2 class="section-title">{t(lang, "map.byRating")}</h2>
+        <p class="section-note">{t(lang, "map.byRatingNote")}</p>
+        <table class="data-table mt-3 max-w-3xl">
+          <thead>
+            <tr>
+              <th scope="col">{t(lang, "stats.rating")}</th>
+              <th scope="col">{t(lang, "map.civ")}</th>
+              <th scope="col" class="num">{t(lang, "map.rate")}</th>
+              <th scope="col" class="num">{t(lang, "map.gamesHead")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {byRating.map(({ bucket, top }) => (
+              <tr>
+                <th scope="row">{bucket}</th>
+                {top ? (
+                  <>
+                    <td>
+                      <span class="unit-cell">
+                        <img src={crest(top.civ, 64)} alt="" width="28" height="28" loading="lazy" />
+                        <a href={localizedPath(`/civs/${top.civ}`, lang)}>{civNames.get(top.civ)}</a>
+                      </span>
+                    </td>
+                    <td class="num">{percent(top.winRate)}</td>
+                    <td class="num">{new Intl.NumberFormat(numberLocale(lang)).format(top.games)}</td>
+                  </>
+                ) : (
+                  <td colspan="3" class="text-quiet">{t(lang, "map.noLeaderShort")}</td>
                 )}
-              </div>
-            </div>
-          );
-        })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </section>
     )}
 
-    {bodyHtml && (
-      <section class="prose prose-stone max-w-none" set:html={bodyHtml} />
-    )}
+    {entry?.data.teamComps && (["2v2", "4v4"] as const).map((format) => {
+      const comp = entry.data.teamComps?.[format];
+      return comp && (
+        <section>
+          <h2 class="section-title">{`${t(lang, "maps.teamComps")}: ${format}`}</h2>
+          <div class="two-columns mt-3">
+            {([["maps.flank", comp.flank], ["maps.pocket", comp.pocket]] as const).map(([label, slot]) => slot && (
+              <div>
+                <h3 class="font-bold">{t(lang, label)}</h3>
+                <p class="mt-1 max-w-prose">{slot.strategy[lang]}</p>
+                <ul class="chips">
+                  {slot.civs.map((civ) => (
+                    <li>
+                      <a class="chip" href={localizedPath(`/civs/${civ}`, lang)}>
+                        <img src={crest(civ, 64)} alt="" width="28" height="28" loading="lazy" />{civNames.get(civ)}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+      );
+    })}
   </article>
 </BaseLayout>

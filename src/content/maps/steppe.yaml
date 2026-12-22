@@ -3,12 +3,6 @@ name:
   en: Steppe
   tr: Steppe
 type: open
-recommendedCivs:
-  - mongols
-  - cumans
-  - huns
-  - tatars
-  - berbers
 teamComps:
   2v2:
     flank:
@@ -19,24 +13,25 @@ teamComps:
         - berbers
       strategy:
         en: >-
-          Pure cavalry flank — there is no walling on Steppe, so flood Scouts then Knights and raid relentlessly from
-          any angle. Huns skip houses for earlier military.
+          Cavalry flank that makes Scouts and then Knights and raids from any side. Mongol Scout Cavalry gets more HP in
+          Castle and Imperial Age, Cuman mounted units move faster, Huns need no houses and Berber Stable units are
+          cheaper.
         tr: >-
-          Tam süvari flank — Steppe'de duvar kurmak mümkün değil; Scout ardından Knight yığ ve her açıdan aralıksız
-          baskın yap. Huns'lar daha erken asker için ev inşa etmeyi atlar.
+          Scout, ardından Knight yapıp her yandan akın eden süvari flank'ı. Mongols Scout Cavalry'si Kale ve
+          İmparatorluk Çağı'nda ek can alır, Cumans atlı birimleri daha hızlıdır, Huns eve ihtiyaç duymaz ve Berbers
+          Stable birimleri daha ucuzdur.
     pocket:
       civs:
         - cumans
-        - tatars
         - mongols
         - magyars
       strategy:
         en: >-
-          Cavalry pocket booms with Cuman 2TC or Tatar food bonus, then converts the lead into Knights and Cavalry
-          Archers that the open terrain heavily favors.
+          Pocket booms and turns the lead into Knights and Cavalry Archers. Cumans can build a second Town Center in
+          Feudal Age, Mongol hunters work 40% faster and Magyars get free melee attack upgrades.
         tr: >-
-          Süvari pocket, Cuman 2TC veya Tatar Yiyecek bonusunun sağladığı avantajla boom yapar; ardından öndeki
-          üstünlüğü açık arazinin güçlü biçimde desteklediği Knight'lara ve Cavalry Archer'lara çevirir.
+          Pocket boom yapar ve üstünlüğü Knight ve Cavalry Archer'a çevirir. Cumans Feodal Çağ'da ikinci bir Town Center
+          kurabilir, Mongols avcıları %40 daha hızlı çalışır ve Magyars yakın dövüş saldırı yükseltmelerini bedava alır.
   4v4:
     flank:
       civs:
@@ -46,91 +41,78 @@ teamComps:
         - berbers
       strategy:
         en: >-
-          Flanks ride out immediately to contest the open map and the scattered relics. Speed bonuses (Berbers, Cumans)
-          let them cover ground the enemy can't.
+          Flanks ride out early to control the map and the way to the relics. Cuman mounted units move faster, Mongol
+          Scout Cavalry gets more HP later, Huns need no houses and Berber Stable units are cheaper.
         tr: >-
-          Flank'lar açık haritayı ve dağınık emanetleri ele geçirmek için hemen süvar eder. Hız bonusları (Berbers,
-          Cumans) rakibin ulaşamadığı mesafeleri kapsamalarını sağlar.
+          Flank'lar haritayı ve relic yollarını kontrol etmek için erken çıkar. Cumans atlı birimleri daha hızlıdır,
+          Mongols Scout Cavalry'si ileride ek can alır, Huns eve ihtiyaç duymaz ve Berbers Stable birimleri daha
+          ucuzdur.
     pocket:
       civs:
         - cumans
-        - tatars
         - magyars
         - mongols
       strategy:
         en: >-
-          Pockets boom hard and mass Knights or Mangudai. With no chokepoints, the team with more mobile units wins
-          every engagement.
+          Pockets boom hard and mass Knights or Mangudai. Cumans add a second Town Center early, Magyars get free melee
+          attack upgrades and Mongol hunters feed the economy faster.
         tr: >-
-          Pocket'lar yoğun boom yapar ve Knight veya Mangudai yığar. Dar geçit olmadığından daha mobil birliklere sahip
-          takım her çarpışmayı kazanır.
+          Pocket'lar yoğun boom yapar ve Knight veya Mangudai yığar. Cumans erkenden ikinci bir Town Center ekler,
+          Magyars yakın dövüş saldırı yükseltmelerini bedava alır ve Mongols avcıları ekonomiyi daha hızlı besler.
 body:
   en: >-
-    Steppe is a fully open map with almost no trees near starting positions. Resources are spread with minimal cover;
-    walling is slow and expensive. Cavalry civs dominate completely — the open terrain lets Scouts and Knights raid from
-    any angle without terrain obstruction. Civs that rely on walling or terrain defense are severely disadvantaged.
+    Steppe is a land map with a nomadic start: you begin without a Town Center. Your first job is to choose a spot and
+    build it. The open ground favours fast raids.
 
 
     ## Opening
 
 
-    The 18-pop Scout Rush is the standard opener. Virtually any fast Feudal works since walling is impractical — many
-    players skip walls entirely and invest directly in military production. Civs with inherent speed bonuses (Cumans,
-    Mongols, Berbers, Huns) cover the full map rapidly before the opponent can react.
+    As on Nomad, the map adds the cost of a Town Center to your starting resources. Build it near wood and food. A
+    treaty stops fighting until all players have a Town Center, for at most 5 minutes. After that, Feudal Age Scouts can
+    raid an enemy who has not walled.
 
 
     ## Mid game
 
 
-    Castle Age is a constant cavalry raid war. Relics scattered across the map are heavily contested; mounted Monks and
-    fast cavalry fight for relic positions throughout Castle Age. Siege is difficult to defend since cavalry can
-    circumvent it from any direction. Camel civs are notably disadvantaged — their primary counter unit doesn't
-    translate to the cavalry-centric meta.
+    Castle Age is full of cavalry raids. Fight for the relics with Monks and protect them with fast cavalry. Cavalry can
+    go around your siege, so your siege needs an escort.
 
 
     ## Watch out for
 
 
-    - **Exposed economy** — assume your economy will be raided. Garrison sheep under TC early; prioritize Bloodlines and
-    Scout production even in non-cavalry civs.
+    - **An exposed economy** — expect raids and wall or guard your villagers.
 
-    - **Relic neglect** — with 5 relics available and cavalry to grab them, neglecting relics loses the economic game
-    rapidly.
+    - **Ignoring relics** — they give steady gold.
 
-    - **Siege positioning** — Scorpions and Mangonels die instantly to 4+ cavalry; they need heavy escort or will not
-    survive.
+    - **Unguarded siege** — Scorpions and Mangonels fall quickly to cavalry that reaches them.
   tr: >-
-    Steppe, başlangıç konumlarının yakınında neredeyse hiç ağaç bulunmayan tamamen açık bir haritadır. Kaynaklar minimum
-    örtüyle dağılmıştır; duvar kurmak yavaş ve pahalıdır. Süvari medeniyetleri haritaya tamamen hâkimdir — açık arazi,
-    Scout'ların ve Knight'ların arazi engeli olmaksızın her açıdan baskın yapmasına olanak tanır. Duvar veya arazi
-    savunmasına dayanan medeniyetler ciddi dezavantajdadır.
+    Steppe, göçebe başlangıçlı bir kara haritasıdır: Town Center olmadan başlarsın. İlk işin bir yer seçip onu
+    kurmaktır. Açık arazi hızlı akınları kolaylaştırır.
 
 
     ## Açılış
 
 
-    18 nüfuslu Scout Rush standart açılıştır. Duvar kurmak pratik olmadığından neredeyse her hızlı Feodal Çağ stratejisi
-    işe yarar — pek çok oyuncu duvarı tamamen atlar ve doğrudan asker üretimine yatırım yapar. Doğal hız bonusuna sahip
-    medeniyetler (Cumans, Mongols, Berbers, Huns) tüm haritayı rakip tepki vermeden önce hızla kapsar.
+    Nomad'daki gibi harita, başlangıç kaynaklarına bir Town Center'ın maliyetini ekler. Onu odun ve yiyeceğe yakın kur.
+    Bir ateşkes, tüm oyuncular Town Center kurana kadar, en fazla 5 dakika boyunca savaşı engeller. Ardından Feodal Çağ
+    Scout'ları duvar örmemiş düşmana akın edebilir.
 
 
     ## Orta Oyun
 
 
-    Kale Çağı, sürekli bir süvari baskın savaşına dönüşür. Haritaya dağılmış emanetler yoğun biçimde çekişilir; binekli
-    Monk'lar ve hızlı süvariler tüm Kale Çağı boyunca emanet konumları için savaşır. Süvari her yönden çevresini
-    sardığından kuşatma makinelerini savunmak güçtür. Camel medeniyetleri belirgin biçimde dezavantajlıdır — başlıca
-    counter birimleri, süvari odaklı meta'ya uyum sağlayamaz.
+    Kale Çağı süvari akınlarıyla doludur. Relic'ler için Monk'larla savaş ve onları hızlı süvariyle koru. Süvari
+    kuşatmanın çevresinden dolaşabilir; bu yüzden kuşatman eskort ister.
 
 
     ## Dikkat Edilmesi Gerekenler
 
 
-    - **Açıkta kalan ekonomi** — ekonominin baskına uğrayacağını varsay. Koyunları erken TC altına garnizon et; süvari
-    olmayan medeniyetlerde bile Bloodlines ve Scout üretimine öncelik ver.
+    - **Açıkta kalan ekonomi** — akın bekle, köylülerini duvarla veya koru.
 
-    - **Emanet ihmalı** — 5 emanet mevcutken ve süvari kapma olanağı varken, emanetleri göz ardı etmek ekonomik oyunu
-    hızla kaybettirir.
+    - **Relic'leri boş vermek** — sürekli altın verirler.
 
-    - **Kuşatma konumlandırması** — Scorpion'lar ve Mangonel'ler 4 veya daha fazla süvariye karşı anında yok olur; ağır
-    eskort olmadan hayatta kalamazlar.
+    - **Korumasız kuşatma** — Scorpion ve Mangonel'ler onlara ulaşan süvariye karşı hızla düşer.

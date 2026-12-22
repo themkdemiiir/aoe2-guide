@@ -11,10 +11,10 @@ Age of Empires II has four resources: **Food, Wood, Gold, and Stone**. Villagers
 
 | Resource | Sources | Used for |
 |---|---|---|
-| 🍖 Food | Sheep, boar, deer, berries, farms, fish | Villagers, infantry, cavalry, age-up |
-| 🪵 Wood | Trees, straggler trees | Buildings, ships, archers, farms |
-| 🪙 Gold | Gold mines, trade, market sales, relics | Castle Age units, Knights, gunpowder, age-up |
-| 🪨 Stone | Stone mines | Town Centers, walls, castles, towers |
+| Food | Sheep, boar, deer, berries, farms, fish | Villagers, infantry, cavalry, age-up |
+| Wood | Trees, straggler trees | Buildings, ships, archers, farms |
+| Gold | Gold mines, trade, market sales, relics | Castle Age units, Knights, gunpowder, age-up |
+| Stone | Stone mines | Town Centers, walls, castles, towers |
 
 ## Villagers — the foundation
 

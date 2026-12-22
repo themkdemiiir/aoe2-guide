@@ -36,9 +36,6 @@ uniqueTechs:
       tr: Bombardıman Kulelerinin, Bombardıman Toplarının ve Toplu Kalyonların menzili +2 artar
 strategy:
   en: >-
-    Turks are a Gunpowder civilization from the Middle East.
-
-
     ## How to Play Turks
 
 
@@ -47,7 +44,7 @@ strategy:
     Cavalry follow-up. Either path keeps you mobile while your gunpowder economy comes online.
 
 
-    **Ideal late-game composition:** Mass Heavy Cavalry Archers buffed by Zepaji's bonus HP, back them with the free
+    **Ideal late-game composition:** Mass Heavy Cavalry Archers with +20 HP from Sipahi, back them with the free
     upgraded Hussars (extra pierce armor) as your trash line, and add Bombard Cannons whose Artillery range bonus lets
     your siege out-position the enemy.
 
@@ -58,9 +55,6 @@ strategy:
 
     **Recommended build:** [28 Pop Turks Fast Imp](/en/builds/28pop-turks-fast-imp/)
   tr: >-
-    Turks, Orta Doğu'dan bir Barut uygarlığıdır.
-
-
     ## Turks Nasıl Oynanır
 
 
@@ -70,8 +64,8 @@ strategy:
     hareketli tutar.
 
 
-    **İdeal geç oyun kompozisyonu:** Zepaji'nin bonus can avantajıyla güçlendirilmiş kalabalık Heavy Cavalry Archer'ları
-    öne çıkar; ücretsiz yükseltilmiş Hussar'ları (ekstra delici zırh) trash line'ın olarak arkalarına ekle ve Artillery
+    **İdeal geç oyun kompozisyonu:** Sipahi'nin +20 canıyla güçlendirilmiş kalabalık Heavy Cavalry Archer'ları öne
+    çıkar; ücretsiz yükseltilmiş Hussar'ları (ekstra delici zırh) trash line'ın olarak arkalarına ekle ve Artillery
     menzil bonusu sayesinde düşmanı pozisyon olarak geçen Bombard Cannon'lar ile desteği tamamla.
 
 
@@ -79,4 +73,4 @@ strategy:
     desteklenen Heavy Cavalry Archer'larla ilerle — statik savunmaları ezen dayanıklı, çok hasarlı bir top.
 
 
-    **Önerilen build:** [28 Pop Turks Fast Imp](/en/builds/28pop-turks-fast-imp/)
+    **Önerilen build:** [28 Pop Turks Fast Imp](/tr/builds/28pop-turks-fast-imp/)

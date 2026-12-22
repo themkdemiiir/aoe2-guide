@@ -1,10 +1,11 @@
 slug: 18pop-scouts
 name:
   en: 1-Stable Scouts
-  tr: Tek Ahırlı Atlı Keşifçiler
+  tr: Tek Ahırlı Scout Cavalry
 difficulty: intermediate
 targetAge: feudal
 durationMin: 9
+checkedPatch: "188329"
 civsRecommended:
   - franks
   - huns
@@ -87,7 +88,7 @@ steps:
   - villagers: 18
     assign:
       en: Build a stable with 2 vils; train Scout Cavalry as soon as it finishes
-      tr: 2 köylüyle ahır kur; biter bitmez Atlı Keşifçi üret
+      tr: 2 köylüyle ahır kur; biter bitmez Scout Cavalry üret
     icons:
       - stable
       - scout-cavalry
@@ -105,10 +106,10 @@ steps:
       - scout-cavalry
   - assign:
       en: Add 1–4 Spearmen if the opponent also opens with scouts
-      tr: Rakip de keşifçiyle açarsa 1–4 Mızraklı ekle
+      tr: Rakip de keşifçiyle açarsa 1–4 Spearman ekle
     note:
       en: Skip the spears versus archers
-      tr: Okçulara karşı mızraklıları atla
+      tr: Archer'a karşı Spearman üretme
     icons:
       - spearman
 intro:
@@ -116,7 +117,7 @@ intro:
     Land in Feudal at 18 pop around 8:50 with a single stable, then pump Scout Cavalry to harass enemy villagers while
     your economy snowballs.
   tr: >-
-    8:50 civarında 18 nüfusla ve tek bir ahırla Feudal'a geç, sonra ekonomin büyürken Atlı Keşifçiler basarak rakibin
+    8:50 civarında 18 nüfusla ve tek bir ahırla Feudal'a geç, sonra ekonomin büyürken Scout Cavalry basarak rakibin
     köylülerini taciz et.
 strategy:
   en:

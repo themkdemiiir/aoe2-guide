@@ -1,0 +1,17 @@
+---
+// Cost: the resources that a unit costs, each with its icon.
+import type { Locale } from "@/i18n/locales";
+import { t } from "@/i18n/utils";
+import { RESOURCES, type UnitNumbers } from "@/lib/unit-data";
+
+interface Props {
+  cost: UnitNumbers["cost"];
+  lang: Locale;
+}
+const { cost, lang } = Astro.props;
+---
+<span class="cost">
+  {RESOURCES.filter((r) => cost[r]).map((r) => (
+    <span><img src={`/images/aoe2/${r}.png`} alt={t(lang, `res.${r}`)} width="20" height="20" loading="lazy" />{cost[r]}</span>
+  ))}
+</span>

@@ -22,7 +22,7 @@ export type SliceResult = { games: number; wins: number; wr: number | null };
 export type BreakdownRow = { key: string; label: string; games: number; wr: number };
 
 /** Predicate over an elo-bucket index for a selection value. */
-function eloMatcher(cube: Cube, elo: string | undefined): (eloIdx: number) => boolean {
+export function eloMatcher(cube: Cube, elo: string | undefined): (eloIdx: number) => boolean {
   if (!elo) return () => true;
   if (elo.startsWith("cum:")) {
     const cut = +elo.slice(4);

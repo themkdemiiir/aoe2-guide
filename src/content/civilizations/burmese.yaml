@@ -36,15 +36,12 @@ uniqueTechs:
       tr: Savaş Filleri +1 yakın dövüş/+1 delici zırh kazanır
 strategy:
   en: >-
-    Burmese are a Monk and Elephant civilization from Southeast Asia.
-
-
     ## How to Play Burmese
 
 
-    **Ideal opening (Dark → Castle):** Lean on the infantry attack bonus right away with a two-militia drush in the Dark
-    Age — the extra attack per age makes those early aggressors bite harder than a generic drush. From there, transition
-    into a Range or Stable as you push toward Castle Age to keep the pressure rolling.
+    **Ideal opening (Dark → Castle):** Open with a two-militia drush; the infantry attack bonus starts in the Feudal
+    Age, so those Militia bite harder once you arrive. From there, transition into a Range or Stable as you push toward
+    Castle Age to keep the pressure rolling.
 
 
     **Ideal late-game composition:** Build around a clean trash-plus-gold-plus-siege core: Halberdiers carry the trash
@@ -59,15 +56,12 @@ strategy:
 
     **Recommended build:** [18 Pop Feudal Drush](/en/builds/18pop-feudal-drush/)
   tr: >-
-    Burmese, Güneydoğu Asya kökenli bir Rahip ve Fil uygarlığıdır.
-
-
     ## Burmese Nasıl Oynanır
 
 
-    **İdeal açılış (Karanlık → Kale):** Piyade saldırı bonusunu hemen kullanmak için Karanlık Çağ'da iki-militia drush
-    ile aç — çağ başına gelen ekstra saldırı, bu erken agresörleri sıradan bir drush'tan çok daha etkili kılar. Ardından
-    Kale Çağı'na ilerlerken baskıyı sürdürmek için Okçu Talimhanesi veya Stable'a geç.
+    **İdeal açılış (Karanlık → Kale):** İki Militia'lık bir drush ile aç; piyade saldırı bonusu Feodal Çağ'da başlar,
+    yani oraya vardığında bu Militia'lar daha sert vurur. Ardından Kale Çağı'na ilerlerken baskıyı sürdürmek için Okçu
+    Talimhanesi veya Stable'a geç.
 
 
     **İdeal geç oyun kompozisyonu:** Temiz bir trash-plus-altın-plus-kuşatma çekirdeği kur: Halberdier'lar trash slotunu

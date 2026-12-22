@@ -1,0 +1,24 @@
+slug: jomsviking
+name:
+  en: Jomsviking
+  tr: Jomsviking
+role:
+  en: unique unit
+  tr: özgün birim
+civ: danes
+line: jomsviking-line
+lineRank: 1
+description:
+  en: >-
+    Danish unique Infantry that throws torches when attacking buildings and ships. Exceptionally strong vs. Cavalry and
+    buildings. Weak vs. Ranged Soldiers.
+  tr: >-
+    Binalara ve gemilere saldırırken meşale fırlatan, Danimarkalılara özgü Piyade. Süvarilere ve binalara karşı son
+    derece güçlüdür. Menzilli Askerlere karşı zayıftır.
+upgrades:
+  en: >-
+    attack, armor (Blacksmith); speed (Barracks); creation speed, to Elite Jomsviking (Castle); more resistant to Monks
+    (Monastery).
+  tr: >-
+    saldırı, zırh (Demirci); hız (Kışla); oluşturma hızı, Elit Jomsvikinge yükseltme (Kale); Keşişlere karşı daha fazla
+    direnç (Manastır).

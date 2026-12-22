@@ -1,0 +1,24 @@
+slug: jarl
+name:
+  en: Jarl
+  tr: Jarl
+role:
+  en: unique unit
+  tr: özgün birim
+civ: varangians
+line: jarl-line
+lineRank: 1
+description:
+  en: >-
+    Varangian unique Cavalry with ranged melee attack. Exceptionally strong vs. Infantry. Weak vs. Camel Riders and
+    Monks.
+  tr: >-
+    Menzilli yakın dövüş saldırısı yapabilen, Vareglere özgü Süvari. Piyadelere karşı son derece güçlüdür. Deve
+    Binicilerine ve Keşişlere karşı zayıftır.
+upgrades:
+  en: >-
+    attack, armor (Blacksmith); speed, HP (Stable); creation speed, to Elite Jarl (Castle); more resistant to Monks
+    (Monastery).
+  tr: >-
+    saldırı, zırh (Demirci); hız, DP (Ahır); oluşturma hızı, Elit Jarla yükseltme (Kale); Keşişlere karşı daha fazla
+    direnç (Manastır).

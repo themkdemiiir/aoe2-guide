@@ -1,10 +1,11 @@
 slug: mongol-scouts-ca
 name:
   en: Scouts into Cavalry Archers
-  tr: Süvarilerden Atlı Okçulara
+  tr: Scout Cavalry'den Cavalry Archer'a
 difficulty: intermediate
 targetAge: castle
 durationMin: 18
+checkedPatch: "188329"
 civsRecommended:
   - mongols
   - huns
@@ -35,7 +36,7 @@ steps:
   - villagers: 10
     assign:
       en: +1 → build a House, then a Mill on berries; use the Scout to push deer toward the Town Center
-      tr: +1 → bir Ev, ardından meyvelerin yanına Değirmen kur; Süvariyle geyikleri Şehir Merkezi'ne doğru sür
+      tr: +1 → bir Ev, ardından meyvelerin yanına Değirmen kur; Scout Cavalry ile geyikleri Şehir Merkezi'ne doğru sür
     note:
       en: Free deer food without losing villager time
       tr: Köylü iş gücünden kaybetmeden bedava geyik yiyeceği
@@ -74,8 +75,8 @@ steps:
     assign:
       en: 2 villagers build a Stable; pump Scout Cavalry and harass; research Double-Bit Axe (Horse Collar on closed maps); add 1–4 Spearmen vs. enemy scouts
       tr: >-
-        2 köylü Ahır kurar; sürekli Süvari üret ve taciz et; Double-Bit Axe araştır (kapalı haritalarda Horse Collar);
-        düşman süvarisine karşı 1–4 Mızrakçı ekle
+        2 köylü Ahır kurar; sürekli Scout Cavalry üret ve taciz et; Double-Bit Axe araştır (kapalı haritalarda Horse Collar);
+        düşman Scout Cavalry'sine karşı 1–4 Spearman ekle
     note:
       en: Wall the base with the two Stable builders once it is up; seed Farms as wood frees up
       tr: Ahır bitince o iki köylüyle üssü duvarla; odun arttıkça Tarla kur
@@ -94,16 +95,16 @@ steps:
   - phase: castle
     assign:
       en: "Click Castle Age behind a sealed wall, then build 2 Archery Ranges; research Gold Mining, Bloodlines + Fletching; start Cavalry Archers"
-      tr: "Kapalı duvarın arkasında Castle çağa tıkla, ardından 2 Okçu Menzili kur; Gold Mining, Bloodlines + Fletching araştır; Atlı Okçu üretmeye başla"
+      tr: "Kapalı duvarın arkasında Castle çağa tıkla, ardından 2 Okçu Menzili kur; Gold Mining, Bloodlines + Fletching araştır; Cavalry Archer üretmeye başla"
     note:
       en: Bank gold and keep Scouts alive for the transition
-      tr: Altın biriktir ve geçiş için Süvarileri hayatta tut
+      tr: Altın biriktir ve geçiş için Scout Cavalry birimlerini hayatta tut
     icons:
       - archery-range
       - bloodlines
   - assign:
-      en: Research Bow Saw, Bodkin Arrow, Husbandry; upgrade to Mangudai at the Castle
-      tr: Bow Saw, Bodkin Arrow, Husbandry araştır; Kale'de Mangudai'ye yükselt
+      en: Research Bow Saw, Bodkin Arrow, Husbandry; Mongols also train Mangudai at the Castle
+      tr: Bow Saw, Bodkin Arrow, Husbandry araştır; Moğollar ayrıca Kale'de Mangudai üretir
     icons:
       - bow-saw
       - bodkin-arrow
@@ -111,10 +112,9 @@ steps:
 intro:
   en: >-
     Open with Scout Cavalry to grab map control in Feudal, wall up safely, then snowball into massed Cavalry Archers —
-    and the Mangudai upgrade for Mongols — in Castle Age.
+    and Mangudai for Mongols — in Castle Age.
   tr: >-
-    Feudal çağda Süvarilerle harita kontrolünü ele geçir, üssünü güvenle duvarla ve ardından Castle çağda yığınla Atlı
-    Okçuya — Moğollar için Mangudai yükseltmesine — geçiş yap.
+    Feudal çağda Scout Cavalry ile harita kontrolünü ele geçir, üssünü güvenle duvarla ve ardından Castle çağda yığınla Cavalry Archer'a — Moğollar için Mangudai'ye — geçiş yap.
 strategy:
   en:
     - >-
@@ -131,7 +131,7 @@ strategy:
       Cavalry Archer mass into a top-tier composition.
     - >-
       Hard counters to respect: Skirmishers and Camels both shred the archer line, so keep moving, kite carefully, and
-      add Hussars or Halberdiers as a melee screen for the late game.
+      add Hussars or Halberdiers (whichever your civ has) as a melee screen for the late game.
     - >-
       If you cannot wall in time, abandon the Cavalry Archer plan, keep producing Bloodlines Scouts, and lean on the eco
       lead instead.
@@ -151,7 +151,7 @@ strategy:
     - >-
       Dikkat etmen gereken sert karşı birimler var: hem Okçu Avcıları (Skirmisher) hem de Develer atlı okçu hattını
       biçer; bu yüzden sürekli hareket halinde kal, dikkatlice kite et (vur-kaç) ve geç oyun için yakın dövüş perdesi
-      olarak Hussar veya Halberdier ekle.
+      olarak Hussar veya Halberdier (uygarlığında hangisi varsa) ekle.
     - >-
       Zamanında duvarlayamazsan Atlı Okçu planından vazgeç, Bloodlines'lı Süvari üretmeye devam et ve bunun yerine
       ekonomi avantajına yaslan.

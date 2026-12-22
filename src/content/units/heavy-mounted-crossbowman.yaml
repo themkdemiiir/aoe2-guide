@@ -1,0 +1,23 @@
+slug: heavy-mounted-crossbowman
+name:
+  en: Heavy Mounted Crossbowman
+  tr: Heavy Mounted Crossbowman
+role:
+  en: mounted archer
+  tr: atlı okçu
+line: mounted-crossbowman-line
+lineRank: 2
+description:
+  en: >-
+    Mounted Archer with powerful but slow attack. Strong vs. slow units at long range. Weak vs. Skirmishers, Scorpions
+    and units at close range.
+  tr: >-
+    Yıkıcı ancak yavaş saldırıya sahip Atlı Okçu. Uzak mesafedeki yavaş birimlere karşı güçlüdür. Avcı Erleri, Akrepler
+    ve yakındaki birimlere karşı zayıftır.
+upgrades:
+  en: >-
+    speed, HP (Stable); attack, range, armor (Blacksmith); attack, accuracy (University); accuracy (Archery Range);
+    creation speed (Castle); more resistant to Monks (Monastery).
+  tr: >-
+    hız, DP (Ahır); saldırı, menzil, zırh (Demirci); saldırı, isabet (Üniversite); isabet (Okçuluk Binası); oluşturma
+    hızı (Kale); Keşişlere karşı daha fazla direnç (Manastır).

@@ -33,3 +33,19 @@
 /de   /en/        301
 /es/* /en/:splat  301
 /de/* /en/:splat  301
+
+# --- Longboat renamed to Longship (game build 185872) ---
+/en/units/longboat/  /en/units/longship/  301
+/en/units/elite-longboat/  /en/units/elite-longship/  301
+/tr/units/longboat/  /tr/units/longship/  301
+/tr/units/elite-longboat/  /tr/units/elite-longship/  301
+/en/units/longboat  /en/units/longship/  301
+/en/units/elite-longboat  /en/units/elite-longship/  301
+/tr/units/longboat  /tr/units/longship/  301
+/tr/units/elite-longboat  /tr/units/elite-longship/  301
+
+# Map addresses that Google still asks for.
+/en/maps/megarandom/   /en/maps/mega-random/   301
+/tr/maps/megarandom/   /tr/maps/mega-random/   301
+/en/maps/megarandom    /en/maps/mega-random/   301
+/tr/maps/megarandom    /tr/maps/mega-random/   301

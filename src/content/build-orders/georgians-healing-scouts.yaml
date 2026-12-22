@@ -5,6 +5,7 @@ name:
 difficulty: advanced
 targetAge: feudal
 durationMin: 8
+checkedPatch: "188329"
 civsRecommended:
   - georgians
 steps:
@@ -99,17 +100,17 @@ steps:
       - blacksmith
 intro:
   en: >-
-    Land in Feudal at 16 pop around 8:00 and abuse the Georgian self-healing cavalry — roughly 10 HP per minute near
-    home — to harass relentlessly without ever paying for repairs.
+    Land in Feudal at 16 pop around 8:00 and abuse the Georgian self-healing cavalry — 2 HP per minute in Feudal, 8 in
+    Castle — to harass relentlessly without ever paying for repairs.
   tr: >-
-    Yaklaşık 8:00'de 16 nüfusla Feudal'e geç ve Georgians'ın kendini iyileştiren süvarisini — üs yakınında dakikada
-    yaklaşık 10 HP — kullanarak hiç tamir maliyeti ödemeden durmak bilmeyen bir taciz uygula.
+    Yaklaşık 8:00'de 16 nüfusla Feudal'e geç ve Georgians'ın kendini iyileştiren süvarisini — Feudal'da dakikada 2,
+    Castle'da 8 HP — kullanarak hiç tamir maliyeti ödemeden durmak bilmeyen bir taciz uygula.
 strategy:
   en:
     - >-
-      The healing bonus rewards constant hit-and-run: dive a villager line, retreat your scouts toward your own
-      territory to top them off, then dive again. Wounded scouts that would die in any other rush survive here, so you
-      can press far more aggressively.
+      The healing bonus rewards constant hit-and-run: dive a villager line, pull your scouts out of danger to let them
+      recover, then dive again. Wounded scouts that would die in any other rush survive here, so you can press far more
+      aggressively.
     - >-
       The Mule Cart is your tempo trick. It lets you drop "lumber camps" anywhere and relocate gathering points
       instantly, so move it with your villagers when you shift from hunt to wood, then again when you open gold.
@@ -124,9 +125,9 @@ strategy:
       second TC — the healing cavalry keeps the map contested the whole time.
   tr:
     - >-
-      İyileştirme bonusu sürekli vur-kaç taktiğini ödüllendirir: köylü hattına dal, scout'larını kendi bölgene çekip
-      canlarını doldur, sonra tekrar dal. Başka her rush'ta ölecek yaralı scout'lar burada hayatta kalır, böylece çok
-      daha agresif baskı yapabilirsin.
+      İyileştirme bonusu sürekli vur-kaç taktiğini ödüllendirir: köylü hattına dal, scout'larını tehlikeden çekip
+      canlarının dolmasını bekle, sonra tekrar dal. Başka her rush'ta ölecek yaralı scout'lar burada hayatta kalır,
+      böylece çok daha agresif baskı yapabilirsin.
     - >-
       Mule Cart senin tempo hilen. İstediğin yere "odun kampı" bırakmanı ve toplama noktalarını anında taşımanı sağlar;
       bu yüzden avdan oduna geçerken köylülerinle birlikte taşı, altına açarken bir kez daha taşı.

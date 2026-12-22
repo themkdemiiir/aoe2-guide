@@ -34,9 +34,6 @@ uniqueTechs:
       tr: Kuşatma Atölyesi Birimlerinin patlama yarıçapı artar
 strategy:
   en: >-
-    Ethiopians are an Archer civilization from East Africa.
-
-
     ## How to Play Ethiopians
 
 
@@ -46,8 +43,9 @@ strategy:
     shots or pick off enemy siege.
 
 
-    **Ideal late-game composition:** A practical Imperial army is Arbalest for damage, Halberdier as your free trash
-    meatshield against cavalry, and Bombard Cannons supercharged by Torsion Engines to clear buildings and enemy siege.
+    **Ideal late-game composition:** A practical Imperial army is Arbalest for damage, Halberdier as your trash
+    meatshield against cavalry (the Pikeman upgrade is free), and Bombard Cannons supercharged by Torsion Engines to
+    clear buildings and enemy siege.
 
 
     **Deathball composition (closed maps / team games):** Center the ball on Torsion Engine Bombard Cannons backed by
@@ -56,9 +54,6 @@ strategy:
 
     **Recommended build:** [Ethiopian 2-Range Archers](/en/builds/ethiopian-2range-archers/)
   tr: >-
-    Ethiopians, Doğu Afrika'dan bir Archer uygarlığıdır.
-
-
     ## Ethiopians Nasıl Oynanır
 
 
@@ -69,8 +64,8 @@ strategy:
 
 
     **İdeal geç oyun kompozisyonu:** Pratik bir İmparatorluk Çağı ordusu şunlardan oluşur: hasar için Arbalest, süvariye
-    karşı ücretsiz trash olarak Halberdier ve Torsion Engines ile güçlendirilmiş Bombard Cannon — bina ve düşman
-    siege'ini temizlemek için idealdir.
+    karşı trash olarak Halberdier (Pikeman yükseltmesi ücretsiz) ve Torsion Engines ile güçlendirilmiş Bombard Cannon —
+    bina ve düşman siege'ini temizlemek için idealdir.
 
 
     **Deathball kompozisyonu (kapalı haritalar / takım maçları):** Topunu Torsion Engines'li Bombard Cannon'lar
@@ -78,4 +73,4 @@ strategy:
     Arbalest karıştır.
 
 
-    **Önerilen build:** [Ethiopian 2-Range Archers](/en/builds/ethiopian-2range-archers/)
+    **Önerilen build:** [Ethiopian 2-Range Archers](/tr/builds/ethiopian-2range-archers/)

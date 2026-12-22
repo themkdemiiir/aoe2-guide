@@ -5,6 +5,7 @@ name:
 difficulty: advanced
 targetAge: feudal
 durationMin: 8
+checkedPatch: "188329"
 civsRecommended:
   - chinese
 steps:

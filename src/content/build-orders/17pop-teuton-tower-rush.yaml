@@ -5,6 +5,7 @@ name:
 difficulty: advanced
 targetAge: feudal
 durationMin: 9
+checkedPatch: "188329"
 civsRecommended:
   - teutons
 steps:
@@ -108,19 +109,19 @@ steps:
     resources: { food: 2, wood: 3, gold: 0, stone: 2, builder: 10 }
 intro:
   en: >-
-    Reach Feudal at 17 pop, march ten villagers forward, and choke the enemy economy under a chain of cheap,
-    garrison-stuffed Teuton towers.
+    Reach Feudal at 17 pop, march ten villagers forward, and choke the enemy economy under a chain of garrison-stuffed
+    Teuton towers.
   tr: >-
-    17 köylüde Feudal'e geç, on köylüyü ileri yürüt ve rakibin ekonomisini ucuz, içi köylü dolu Teuton kulelerinden
-    oluşan bir zincirle boğ.
+    17 köylüde Feudal'e geç, on köylüyü ileri yürüt ve rakibin ekonomisini içi köylü dolu Teuton kulelerinden oluşan bir
+    zincirle boğ.
 strategy:
   en:
     - >-
       This is a committal opening, so scouting comes before the click-up: locate the enemy first so your ten forward
       villagers land on their resources instead of marching into walls or open map.
     - >-
-      Teutons are the definitive tower civilization — their towers are cheaper, garrison up to ten villagers, and fire
-      back hard, so a Teuton tower reliably wins any tower-versus-tower exchange and is painful to dislodge.
+      Teutons are the definitive tower civilization — their towers garrison up to ten villagers and fire back hard, so a
+      Teuton tower reliably wins any tower-versus-tower exchange and is painful to dislodge.
     - >-
       Hold every eco upgrade (Double-Bit Axe, Horse Collar) until the first tower is up; standing stone and bodies on
       the front line matter far more than economy polish this early.
@@ -138,8 +139,8 @@ strategy:
       Bu, tam bağlılık gerektiren bir açılış olduğundan scout etmek tıklamadan önce gelir: önce rakibi bul ki on ileri
       köylün duvara ya da boş haritaya değil, doğrudan kaynaklarının üzerine insin.
     - >-
-      Teutonlar tartışmasız kule medeniyetidir — kuleleri daha ucuzdur, on köylüye kadar içeri alır ve sert karşılık
-      verir; bu yüzden bir Teuton kulesi kuleye karşı kule savaşını güvenle kazanır ve sökülmesi son derece zordur.
+      Teutonlar tartışmasız kule medeniyetidir — kuleleri on köylüye kadar içeri alır ve sert karşılık verir; bu yüzden
+      bir Teuton kulesi kuleye karşı kule savaşını güvenle kazanır ve sökülmesi son derece zordur.
     - >-
       İlk kule dikilene kadar tüm eko geliştirmelerini (Double-Bit Axe, Horse Collar) beklet; bu erken aşamada cephedeki
       taş ve köylüler, ekonomi cilasından çok daha önemlidir.

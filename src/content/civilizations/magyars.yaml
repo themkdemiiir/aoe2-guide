@@ -34,9 +34,6 @@ uniqueTechs:
       tr: Binekli Okçular +1 saldırı ve +1 menzil kazanır
 strategy:
   en: >-
-    Magyars are a Cavalry and Infantry civilization from Eastern Europe.
-
-
     ## How to Play Magyars
 
 
@@ -46,7 +43,8 @@ strategy:
 
 
     **Ideal late-game composition:** Pair Heavy Cavalry Archers (boosted by the Recurve Bow unique tech) with your
-    trash-tier Magyar Hussar, and back them with Trebuchets to crack down buildings and defensive structures.
+    Magyar Huszar (no gold cost after Corvinian Army), and back them with Trebuchets to crack down buildings and
+    defensive structures.
 
 
     **Deathball composition (closed maps / team games):** Combine Paladins for the heavy front line with Heavy Cavalry
@@ -56,9 +54,6 @@ strategy:
 
     **Recommended build:** [Scout Rush](/en/builds/18pop-scouts/)
   tr: >-
-    Magyars, Doğu Avrupa'dan bir Süvari ve Piyade uygarlığıdır.
-
-
     ## Magyars Nasıl Oynanır
 
 
@@ -67,12 +62,13 @@ strategy:
     menzil istiyorsan Cavalry Archer'a dön.
 
 
-    **İdeal geç oyun kompozisyonu:** Heavy Cavalry Archer'ları (Recurve Bow özgün teknolojiyle güçlendirilmiş)
-    trash-tier Magyar Hussar ile eşleştir; binalara ve savunma yapılarına karşı Trebuchet'lerle destekle.
+    **İdeal geç oyun kompozisyonu:** Heavy Cavalry Archer'ları (Recurve Bow özgün teknolojiyle güçlendirilmiş) Magyar
+    Huszar (Corvinian Army sonrası altın istemez) ile eşleştir; binalara ve savunma yapılarına karşı Trebuchet'lerle
+    destekle.
 
 
     **Deathball kompozisyonu (kapalı haritalar / takım oyunları):** Ağır ön hat için Paladin, menzilli güç için Heavy
     Cavalry Archer ve Trebuchet'ler — düşman tahkimatlarını kuşatırken hızla yeniden konuşlanan mobil bir karma top.
 
 
-    **Önerilen build:** [Scout Rush](/en/builds/18pop-scouts/)
+    **Önerilen build:** [Scout Rush](/tr/builds/18pop-scouts/)

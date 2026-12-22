@@ -1,0 +1,66 @@
+slug: saxons
+name:
+  en: Saxons
+  tr: Saxons
+tagline:
+  en: Saxons — an Infantry and Defensive civilization from Northern Europe.
+  tr: Saxons, Kuzey Avrupa'dan bir Piyade ve Savunma uygarlığıdır.
+bonuses:
+  en:
+    - Mills, Lumber- and Mining Camps provide +35 food and +10 stone when built
+    - Foot Soldiers cost -5% per Town Center or Castle controlled (maximum -20%)
+    - Towers and Castles fire +100% base arrows starting in Castle Age
+    - Longships and Catapult Galleons +20% HP
+  tr:
+    - Değirmenler, Kereste ve Maden Kampları inşa edildiğinde +50 yemek ve +10 taş sağlar
+    - Piyadelerin maliyeti, kontrol edilen Şehir Merkezi veya Kale başına %5 azalır (en fazla %20)
+    - Kuleler ve Kaleler, Kale Çağı'ndan itibaren %100 daha fazla temel ok fırlatır
+    - Uzun Yelkenliler ve Mancınıklı Kalyonlar +%20 DP kazanır
+teamBonus:
+  en: Repairers work +25% faster
+  tr: Tamirciler %25 daha hızlı çalışır
+uniqueTechs:
+  castle:
+    name:
+      en: Clerical Recruitment
+      tr: Clerical Recruitment
+    effect:
+      en: Monks +1 conversion range; train +33% faster
+      tr: Keşişlerin dönüştürme menzili 1 artar; %33 daha hızlı eğitilirler
+  imperial:
+    name:
+      en: Shield Wall
+      tr: Shield Wall
+    effect:
+      en: Infantry gain additional armor when massed
+      tr: Piyadeler toplu hâldeyken ek zırh kazanır
+strategy:
+  en: >
+    ## How to Play Saxons
+
+
+    **Ideal opening (Dark → Castle):** Every Mill, Lumber Camp and Mining Camp you build gives +35 food and +10 stone.
+    Open with Man-at-Arms and Archers; Foot Soldiers cost 5% less for each Town Center or Castle you control, up to 20%.
+
+
+    **Ideal late-game composition:** Use Hearth Troops against ranged soldiers and Halberdiers against cavalry, which
+    Hearth Troops are weak to, and add Trebuchets. Shield Wall gives massed infantry extra armor, and Towers and Castles
+    fire twice the base arrows from the Castle Age. Saxons have no Paladin or Siege Onager.
+
+
+    **Recommended build:** [18 Pop Generic Man-at-Arms Rush](/en/builds/maa-archers/)
+  tr: >
+    ## Saxons Nasıl Oynanır
+
+
+    **İdeal açılış (Karanlık → Kale):** Kurduğun her değirmen, kereste kampı ve maden kampı +35 yiyecek ve +10 taş
+    verir. Man-at-Arms ve Archer ile aç; yaya askerler sahip olduğun her Town Center veya Castle için %5, en fazla %20
+    ucuzlar.
+
+
+    **İdeal geç oyun kompozisyonu:** Menzilli askerlere karşı Hearth Troop, onların zayıf olduğu süvariye karşı
+    Halberdier kullan ve Trebuchet ekle. Shield Wall toplu piyadeye ekstra zırh verir; Tower ve Castle'lar Kale
+    Çağı'ndan itibaren iki kat temel ok atar. Saxons'ta Paladin ve Siege Onager yoktur.
+
+
+    **Önerilen build:** [18 Pop Generic Man-at-Arms Rush](/tr/builds/maa-archers/)

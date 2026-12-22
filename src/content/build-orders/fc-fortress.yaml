@@ -5,6 +5,7 @@ name:
 difficulty: intermediate
 targetAge: castle
 durationMin: 11
+checkedPatch: "188329"
 civsRecommended: []
 steps:
   - villagers: 4

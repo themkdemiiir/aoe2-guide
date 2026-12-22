@@ -36,16 +36,13 @@ uniqueTechs:
       tr: Mızraklı Asker türleri ve Akıncılar +2 delici zırh kazanır
 strategy:
   en: >-
-    Lithuanians are a Cavalry and Monk civilization from Eastern Europe.
-
-
     ## How to Play Lithuanians
 
 
     **Ideal opening (Dark → Castle):** Open with Scouts or a Spearman-Skirmisher build — or go forward to apply early
-    pressure — while making relic collection your top priority, since each garrisoned relic powers up your Cavalry and
-    Monks. Hold on one Town Center to stay aggressive, then transition into a second TC and expand once you have a
-    foothold and the relics in hand.
+    pressure — while making relic collection your top priority, since each garrisoned relic adds attack to your
+    Knight-line and Leitis (up to +4). Hold on one Town Center to stay aggressive, then transition into a second TC and
+    expand once you have a foothold and the relics in hand.
 
 
     **Ideal late-game composition:** Anchor your army on Leitis, your gold-line cavalry that grow stronger with every
@@ -60,16 +57,13 @@ strategy:
 
     **Recommended build:** [Spearman + Skirmisher](/en/builds/korean-spear-skirm/)
   tr: >-
-    Lithuanians, Doğu Avrupa'dan bir Süvari ve Keşiş uygarlığıdır.
-
-
     ## Lithuanians Nasıl Oynanır
 
 
     **İdeal açılış (Karanlık → Kale):** Scout'larla ya da Spearman-Skirmisher build'iyle aç — ya da erken baskı
-    uygulamak için öne git — ve Relic toplamayı en yüksek önceliğin yap; çünkü garnizona alınan her Relic, Süvarilerin
-    ve Keşişlerini güçlendirir. Agresif kalmak için tek Town Center'da tut, ardından bir dayanak noktası ve elindeki
-    Relic'lerle ikinci bir Town Center'a geç ve genişle.
+    uygulamak için öne git — ve Relic toplamayı en yüksek önceliğin yap; çünkü garnizona alınan her Relic, Knight
+    hattına ve Leitis'e saldırı ekler (en fazla +4). Agresif kalmak için tek Town Center'da tut, ardından bir dayanak
+    noktası ve elindeki Relic'lerle ikinci bir Town Center'a geç ve genişle.
 
 
     **İdeal geç oyun kompozisyonu:** Orduyu, kontrol ettiğin her Relic'le güçlenen altın hattı süvarisi Leitis'e
@@ -83,4 +77,4 @@ strategy:
     için Bombard Cannon kullan.
 
 
-    **Önerilen build:** [Spearman + Skirmisher](/en/builds/korean-spear-skirm/)
+    **Önerilen build:** [Spearman + Skirmisher](/tr/builds/korean-spear-skirm/)

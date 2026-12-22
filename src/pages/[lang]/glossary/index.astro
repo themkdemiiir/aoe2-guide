@@ -1,166 +1,132 @@
 ---
 import BaseLayout from "@/components/layout/BaseLayout.astro";
+import PageHead from "@/components/layout/PageHead.astro";
 import JsonLd from "@/components/ui/JsonLd.astro";
-import { getCollection, type CollectionEntry } from "astro:content";
+import { getCollection } from "astro:content";
 import { locales, type Locale } from "@/i18n/locales";
-import { t as tt } from "@/i18n/utils";
+import { t } from "@/i18n/utils";
 import { marked } from "marked";
 
 export function getStaticPaths() {
   return locales.map((lang) => ({ params: { lang } }));
 }
 const lang = Astro.params.lang as Locale;
+const entries = (await getCollection("glossary"))
+  .map(({ data }) => ({ id: `gt-${data.slug}`, name: data.term[lang], definition: data.definition[lang] }))
+  .sort((a, b) => a.name.localeCompare(b.name, lang));
 
-const allTerms: CollectionEntry<"glossary">[] = await getCollection("glossary");
-const terms = allTerms.sort((a, b) => a.data.term[lang].localeCompare(b.data.term[lang]));
-
-// Turn the "Related terms:" list in each definition into anchor links to the
-// terms that actually exist in the glossary (others stay plain text). Multi-key
-// lookup handles "Fast Castle (FC)" being cited as "Fast Castle" or "FC".
-const norm = (s: string) => s.toLowerCase().trim();
-const nameToId: Record<string, string> = {};
-for (const term of terms) {
-  const nm = term.data.term[lang];
-  const id = `gt-${term.data.slug}`;
-  nameToId[norm(nm)] = id;
-  const noParen = nm.replace(/\s*\([^)]*\)/, "").trim();
-  if (noParen) nameToId[norm(noParen)] = id;
-  const abbr = nm.match(/\(([^)]+)\)/);
-  if (abbr) nameToId[norm(abbr[1])] = id;
-}
-const RELATED_RE = /(<strong>(?:Related terms?|İl(?:gili|işkili) terimler):<\/strong>)([^<]*)/i;
-const linkifyRelated = (html: string) =>
-  html.replace(RELATED_RE, (_m, label, rest) =>
-    label +
-    rest.replace(/[^,.;]+/g, (seg: string) => {
-      const name = seg.trim();
-      const id = nameToId[norm(name)] ?? nameToId[norm(name.replace(/\s*\([^)]*\)/, ""))];
-      if (!name || !id) return seg;
-      const lead = seg.match(/^\s*/)?.[0] ?? "";
-      return `${lead}<a href="#${id}" class="text-gold-700 hover:underline">${name}</a>`;
+// "Fast Castle (FC)" is found as itself, as "Fast Castle" and as "FC".
+const key = (name: string) => name.toLowerCase().trim();
+const withoutBrackets = (name: string) => name.replace(/\s*\([^)]*\)/, "");
+const idByName = new Map(
+  entries.flatMap(({ id, name }) => [name, withoutBrackets(name), name.match(/\(([^)]+)\)/)?.[1] ?? name].map((n) => [key(n), id] as const)),
+);
+/** The list of related terms gets a link for each term that has an entry. */
+const linkRelated = (html: string) =>
+  html.replace(/(<strong>(?:Related terms?|İl(?:gili|işkili) terimler):<\/strong>)([^<]*)/i, (_, label, list) =>
+    label + list.replace(/[^,.;]+/g, (part: string) => {
+      const name = part.trim();
+      const id = idByName.get(key(name)) ?? idByName.get(key(withoutBrackets(name)));
+      return name && id ? part.replace(name, `<a href="#${id}">${name}</a>`) : part;
     }),
   );
 
-interface RenderedTerm {
-  data: CollectionEntry<"glossary">["data"];
-  html: string;
-}
-
-const rendered: RenderedTerm[] = terms.map((term) => ({
-  data: term.data,
-  html: linkifyRelated(marked.parse(term.data.definition[lang]) as string),
-}));
-
-const grouped = new Map<string, RenderedTerm[]>();
-for (const term of rendered) {
-  const list = grouped.get(term.data.letter) ?? [];
-  list.push(term);
-  grouped.set(term.data.letter, list);
-}
-const letters = [...grouped.keys()].sort();
-
-// DefinedTermSet: a controlled vocabulary of AoE2 jargon. Definitions are markdown;
-// render inline, strip tags, decode entities, and take the first paragraph so each
-// DefinedTerm gets a clean, concise plain-text description (not the full essay).
-const decodeEntities = (s: string) =>
-  s
-    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&amp;/g, "&");
-const plainText = (md: string) =>
-  decodeEntities((marked.parseInline(md) as string).replace(/<[^>]+>/g, ""))
+const ENTITIES: Record<string, string> = { "&quot;": '"', "&#39;": "'", "&lt;": "<", "&gt;": ">", "&amp;": "&" };
+const plainText = (markdown: string) =>
+  (marked.parseInline(markdown) as string)
+    .replace(/<[^>]+>/g, "")
+    .replace(/&(?:quot|#39|lt|gt|amp);/g, (entity) => ENTITIES[entity])
     .replace(/\s+/g, " ")
     .trim();
 const glossaryLd = {
   "@context": "https://schema.org",
   "@type": "DefinedTermSet",
-  name: tt(lang, "nav.glossary"),
+  name: t(lang, "nav.glossary"),
   inLanguage: lang,
-  hasDefinedTerm: terms.map((term) => ({
+  hasDefinedTerm: entries.map(({ name, definition }) => ({
     "@type": "DefinedTerm",
-    name: term.data.term[lang],
-    description: plainText(term.data.definition[lang].split(/\n\n+/)[0]),
+    name,
+    description: plainText(definition.split(/\n\n+/)[0]),
   })),
 };
 ---
-<BaseLayout title={tt(lang, "nav.glossary")} description={tt(lang, "meta.glossary")} canonicalPath="/glossary">
+<BaseLayout title={t(lang, "glossary.title")} description={t(lang, "meta.glossary")} canonicalPath="/glossary">
   <JsonLd slot="head" data={glossaryLd} />
-  <section class="mx-auto max-w-prose px-4 py-12">
-    <h1 class="font-display text-4xl text-ink">{tt(lang, "nav.glossary")}</h1>
-
-    {rendered.length === 0 ? (
-      <p class="mt-6 text-stone-700">{tt(lang, "ui.emptyComingSoon")}</p>
-    ) : (
-      <>
-        <div class="sticky top-14 z-30 -mx-4 mt-4 border-b border-stone-700/20 bg-parchment/95 px-4 py-3 backdrop-blur">
-          <input
-            data-glossary-search
-            type="search"
-            aria-label={tt(lang, "glossary.filter")}
-            placeholder={tt(lang, "glossary.filter")}
-            class="w-full rounded border border-stone-700/40 bg-parchment px-3 py-2 text-sm text-ink placeholder:text-stone-700/60 focus:border-gold-500 focus:outline-none"
-          />
-          <nav class="mt-2 flex flex-wrap gap-1.5 text-sm">
-            {letters.map((l) => (
-              <a href={`#${l}`} data-letter-link={l} class="rounded border border-stone-700/30 px-2 py-1 font-mono transition-colors hover:border-gold-500 hover:text-gold-700">{l}</a>
-            ))}
-          </nav>
+  <PageHead title={t(lang, "glossary.title")} lead={t(lang, "glossary.intro")} scene="mountains" />
+  <div class="glossary mx-auto max-w-6xl px-4 pt-8">
+    <nav aria-label={t(lang, "toc.title")}>
+      <ul>
+        {entries.map(({ id, name }) => <li><a href={`#${id}`}>{name}</a></li>)}
+      </ul>
+    </nav>
+    <dl>
+      {entries.map(({ id, name, definition }) => (
+        <div id={id}>
+          <dt>{name}</dt>
+          <dd class="prose" set:html={linkRelated(marked.parse(definition) as string)} />
         </div>
-
-        <p data-glossary-empty hidden class="mt-8 text-sm italic text-stone-700">{tt(lang, "glossary.noMatch")}</p>
-
-        {letters.map((l) => (
-          <section id={l} data-letter-section={l} class="mt-10 scroll-mt-44">
-            <h2 class="flex items-baseline gap-3 border-b border-gold-500/25 pb-1 font-display text-4xl text-gold-700">
-              {l}
-              <span class="font-mono text-[11px] uppercase tracking-widest text-stone-700/60">{grouped.get(l)!.length}</span>
-            </h2>
-            <dl class="mt-3 space-y-3">
-              {grouped.get(l)!.map((term) => (
-                <div id={`gt-${term.data.slug}`} data-term={term.data.term[lang].toLowerCase()} class="scroll-mt-44">
-                  <dt class="font-display text-lg text-ink">{term.data.term[lang]}</dt>
-                  <dd class="prose prose-stone max-w-none" set:html={term.html} />
-                </div>
-              ))}
-            </dl>
-          </section>
-        ))}
-      </>
-    )}
-  </section>
-  <script>
-    // Type-to-filter: hide non-matching terms, collapse empty letter sections, and
-    // dim A–Z chips with no matches. Wrapped for ClientRouter re-init.
-    function initGlossaryFilter() {
-      const search = document.querySelector<HTMLInputElement>("[data-glossary-search]");
-      if (!search) return;
-      const terms = [...document.querySelectorAll<HTMLElement>("[data-term]")];
-      const sections = [...document.querySelectorAll<HTMLElement>("[data-letter-section]")];
-      const links = [...document.querySelectorAll<HTMLElement>("[data-letter-link]")];
-      const empty = document.querySelector<HTMLElement>("[data-glossary-empty]");
-      search.addEventListener("input", () => {
-        const q = search.value.trim().toLowerCase();
-        const active = new Set<string>();
-        for (const el of terms) {
-          const match = !q || (el.dataset.term ?? "").includes(q);
-          el.hidden = !match;
-          if (match) {
-            const sec = el.closest<HTMLElement>("[data-letter-section]")?.dataset.letterSection;
-            if (sec) active.add(sec);
-          }
-        }
-        for (const s of sections) s.hidden = !!q && !active.has(s.dataset.letterSection ?? "");
-        for (const a of links) {
-          const has = !q || active.has(a.dataset.letterLink ?? "");
-          a.classList.toggle("opacity-30", !has);
-          a.classList.toggle("pointer-events-none", !has);
-        }
-        if (empty) empty.hidden = !q || active.size > 0;
-      });
-    }
-    document.addEventListener("astro:page-load", initGlossaryFilter);
-  </script>
+      ))}
+    </dl>
+  </div>
 </BaseLayout>
+
+<style>
+  .glossary nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+  }
+  .glossary nav a {
+    display: block;
+    padding-block: 0.5rem;
+    font-weight: 500;
+  }
+  .glossary nav a:hover {
+    color: var(--color-lapis);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .glossary dl > div {
+    padding-block: 1.75rem;
+    border-top: 1px solid var(--color-line);
+    scroll-margin-top: 4.5rem;
+  }
+  .glossary dl > div:target dt {
+    color: var(--color-lapis);
+  }
+  .glossary dt {
+    margin-bottom: 0.5rem;
+    font-size: 1.375rem;
+    font-weight: 700;
+  }
+  .glossary dl {
+    margin-top: 1rem;
+  }
+  @media (width >= 60rem) {
+    .glossary {
+      display: grid;
+      grid-template-columns: 14rem minmax(0, 1fr);
+      gap: 4rem;
+    }
+    .glossary nav {
+      position: sticky;
+      top: 5.5rem;
+      align-self: start;
+      max-height: calc(100vh - 7rem);
+      overflow-y: auto;
+    }
+    .glossary nav ul {
+      display: block;
+    }
+    .glossary nav a {
+      padding-block: 0.3125rem;
+    }
+    .glossary dl {
+      margin-top: 0;
+    }
+    .glossary dl > div:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+  }
+</style>

@@ -36,8 +36,4 @@ Not all walls do the same job. Match the wall to your situation:
 - **Small walls** — common in team games. You don't wall the whole map, just enough to keep your **gold and key gatherers out of enemy archer range**. Quick to build, low villager cost.
 - **Big walls** — fully enclosing your base or claiming map control with a long wall. This trades your early aggression for safety: you give up poking the enemy in order to boom behind a hard shell. Strong on closed maps and when you want a greedy economy.
 
-## Next chapter
-
-Coming soon: **Scouting** — how to explore, what to look for, and how to read your opponent's plan early.
-
 _Adapted from ptee's Noob Guide for AoE2._

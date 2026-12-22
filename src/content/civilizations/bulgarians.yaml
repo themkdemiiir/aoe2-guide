@@ -36,9 +36,6 @@ uniqueTechs:
       tr: Milis türleri +5 yakın dövüş zırhı kazanır
 strategy:
   en: >-
-    Bulgarians are a Cavalry and Siege civilization from Eastern Europe.
-
-
     ## How to Play Bulgarians
 
 
@@ -51,16 +48,12 @@ strategy:
     Rams, and round it out with Halberdiers to cover against enemy cavalry.
 
 
-    **Deathball composition (closed maps / team games):** Mass Konniks as the core, screen them with skirmisher-style
-    Genitours and Halberdiers for trash protection, and add Trebuchets to crack down fortifications and grind out the
-    push.
+    **Deathball composition (closed maps / team games):** Mass Konniks as the core, screen them with Skirmishers and
+    Halberdiers for trash protection, and add Trebuchets to crack down fortifications and grind out the push.
 
 
     **Recommended build:** [Men-at-Arms into Archers](/en/builds/maa-archers/)
   tr: >-
-    Bulgarians, Doğu Avrupa'dan bir Süvari ve Kuşatma uygarlığıdır.
-
-
     ## Bulgarians Nasıl Oynanır
 
 
@@ -74,8 +67,8 @@ strategy:
 
 
     **Deathball kompozisyonu (kapalı haritalar / takım maçları):** Çekirdek olarak Konnik kalabalığı oluştur; trash
-    koruması için Skirmisher tarzı Genitour'lar ve Halberdier'lerle ekrana al; tahkimatları kırmak ve ilerleyişi
-    sürdürmek için Trebuchet ekle.
+    koruması için Skirmisher'lar ve Halberdier'lerle ekrana al; tahkimatları kırmak ve ilerleyişi sürdürmek için
+    Trebuchet ekle.
 
 
-    **Önerilen build:** [Men-at-Arms into Archers](/en/builds/maa-archers/)
+    **Önerilen build:** [Men-at-Arms into Archers](/tr/builds/maa-archers/)

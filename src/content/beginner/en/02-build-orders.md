@@ -46,7 +46,3 @@ Once you have these three internalized, every other build is a variation: drush 
 ## Practice tip
 
 Run the build order three times solo (vs AI on Easy) before using it in a real game. Record yourself or just check the clock — if your Feudal Age click time is off by more than 30 seconds, restart and identify which step you missed.
-
-## Next chapter
-
-Coming soon: **Civilizations** — how to choose a civ and what their unique bonuses mean for your gameplan.

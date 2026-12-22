@@ -1,0 +1,408 @@
+/* The page that sets two civs or two units against each other: blue on the left, red on the right. */
+
+/* A registered number can move, so the seam slides to its new place. */
+@property --split {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+
+.versus {
+  scroll-margin-top: 4rem;
+  transition: --split 300ms ease-out;
+  /* The seam leans to the winner, but it never runs through the picture or the name of a side. */
+  --seam-at: clamp(44%, var(--split), 56%);
+  --seam: linear-gradient(90deg, var(--color-side-a) var(--seam-at), var(--color-side-b) var(--seam-at));
+}
+.versus-title {
+  background: var(--color-keep);
+}
+.versus-field {
+  position: relative;
+  background: var(--seam);
+}
+.versus-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 4.5rem;
+  padding-block: 1.75rem;
+}
+.versus-side {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  min-width: 0;
+}
+.versus-side[data-side="b"] {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+.versus-shield {
+  flex: none;
+  width: 8rem;
+  height: 8rem;
+  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.35));
+}
+.versus-unit {
+  flex: none;
+  width: 6rem;
+  height: 6rem;
+  border: 2px solid rgb(255 255 255 / 0.7);
+  border-radius: var(--radius);
+}
+.versus-select {
+  display: block;
+  width: 100%;
+  max-width: 19rem;
+  min-height: 2.75rem;
+  margin-top: 0.125rem;
+  padding: 0.125rem 2rem 0.125rem 0;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: inherit;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  border: 0;
+  border-bottom: 2px solid rgb(255 255 255 / 0.55);
+  appearance: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 0.25rem center;
+}
+.versus-select:hover {
+  border-bottom-color: var(--color-on-side);
+}
+.versus-select option {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-ink);
+  background: var(--color-surface);
+}
+.versus-side[data-side="b"] .versus-select {
+  margin-left: auto;
+  text-align-last: right;
+}
+.versus-rate {
+  margin-top: 0.75rem;
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.versus-rate small {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+/* The button sits on the seam. */
+.versus-swap {
+  position: absolute;
+  inset-block: 0;
+  left: var(--seam-at);
+  translate: -50%;
+  margin-block: auto;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  color: var(--color-on-side);
+  background: var(--color-keep);
+  border: 2px solid rgb(255 255 255 / 0.7);
+  cursor: pointer;
+}
+.versus-swap:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+}
+
+.compare-body > section,
+.chart-pair {
+  margin-top: 3rem;
+}
+.compare-body > :first-child {
+  margin-top: 0;
+}
+.chart-pair {
+  display: grid;
+  gap: 2.5rem 4rem;
+}
+.side-name {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.625rem;
+  font-weight: 700;
+}
+.only-pair {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+.only-pair .side {
+  padding: 1.125rem 1.25rem 1.375rem;
+  background: var(--color-surface);
+  border-top: 4px solid var(--color-lapis);
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+.only-pair .side[data-side="b"] {
+  border-top-color: var(--color-gules);
+}
+.only-pair .side-name {
+  font-size: 1.125rem;
+}
+
+.facts-head {
+  display: none;
+}
+.fact {
+  display: grid;
+  gap: 1rem;
+  padding-block: 1.375rem;
+  border-bottom: 1px solid var(--color-line);
+}
+.fact-head h3 {
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+.fact-head p {
+  margin-top: 0.125rem;
+  font-size: var(--text-xs);
+  color: var(--color-quiet);
+  text-wrap: pretty;
+}
+.fact .side {
+  padding-left: 0.875rem;
+  border-left: 3px solid var(--color-lapis);
+}
+.fact .side[data-side="b"] {
+  border-left-color: var(--color-gules);
+}
+.side a {
+  text-decoration: underline;
+  text-decoration-color: var(--color-line);
+  text-underline-offset: 3px;
+}
+.side a:hover {
+  color: var(--color-lapis);
+  text-decoration-color: currentcolor;
+}
+.only-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: 0.625rem 1rem;
+}
+.only-list li,
+.unit-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 0;
+  line-height: 1.25;
+}
+.only-list img,
+.unit-list img {
+  flex: none;
+  border-radius: var(--radius-sm);
+}
+.unit-list {
+  display: grid;
+  gap: 0.75rem;
+}
+.unit-list small {
+  display: block;
+  margin-top: 0.125rem;
+  font-size: 0.875rem;
+  color: var(--color-quiet);
+}
+.plain-list {
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+.plain-list ::marker {
+  color: var(--color-quiet);
+}
+.now {
+  display: flex;
+  gap: 2.5rem;
+}
+.now dt {
+  font-size: 0.875rem;
+  color: var(--color-quiet);
+}
+.now dd {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-top: 0.25rem;
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.now .tier {
+  font-size: 1rem;
+}
+.share-list li {
+  display: grid;
+  grid-template-columns: 8rem 1fr 3.75rem;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2rem;
+  font-variant-numeric: tabular-nums;
+}
+.share-list b {
+  text-align: right;
+}
+.share-track {
+  height: 0.5rem;
+  background: var(--color-sunken);
+}
+.share-track span {
+  display: block;
+  height: 100%;
+  background: var(--color-lapis);
+}
+.side[data-side="b"] .share-track span {
+  background: var(--color-gules);
+}
+
+@media (width >= 48rem) {
+  .only-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+  .facts-head,
+  .fact {
+    grid-template-columns: 11rem 1fr 1fr;
+    gap: 2.5rem;
+  }
+  .facts-head {
+    display: grid;
+    margin-top: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--color-ink);
+  }
+  .facts-head p {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+  .facts-head p:first-child {
+    grid-column: 2;
+  }
+  .fact .side {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .fact .side-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (width >= 64rem) {
+  .chart-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (width < 75rem) {
+  .versus {
+    --seam-at: 50%;
+  }
+}
+@media (width < 48rem) {
+  .versus-grid {
+    gap: 1rem 1.5rem;
+    padding-block: 1.25rem;
+  }
+  .versus-side,
+  .versus-side[data-side="b"] {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .versus-side[data-side="b"] {
+    align-items: flex-end;
+  }
+  .versus-side > div {
+    width: 100%;
+  }
+  .versus-shield {
+    width: 5rem;
+    height: 5rem;
+  }
+  .versus-unit {
+    width: 4rem;
+    height: 4rem;
+  }
+  .versus-rate small {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+  }
+  .versus-select {
+    font-size: 1.1875rem;
+  }
+  .versus-rate {
+    font-size: 2.25rem;
+  }
+  .versus-swap {
+    inset-block: 2.25rem auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .versus {
+    transition: none;
+  }
+}
+
+.duel-table {
+  max-width: 52rem;
+  table-layout: fixed;
+}
+.duel-table thead th[data-side] {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--color-lapis);
+}
+.duel-table thead th[data-side="b"] {
+  color: var(--color-gules);
+}
+.duel-table tbody th {
+  font-weight: 400;
+  color: var(--color-quiet);
+}
+.duel-table td {
+  vertical-align: top;
+}
+.duel-table td[data-better] {
+  font-weight: 700;
+  color: var(--color-lapis);
+}
+.duel-table td[data-better="b"] {
+  color: var(--color-gules);
+}
+.duel-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.duel-link {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  height: 100%;
+  padding: 0.75rem 1rem;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+}
+.duel-link:hover b {
+  color: var(--color-lapis);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

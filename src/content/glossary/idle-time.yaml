@@ -5,15 +5,21 @@ term:
 letter: I
 definition:
   en: >-
-    Time a Town Center or production building spends not producing anything. Idle TC time — gaps where no villager is
-    queued — is one of the biggest beginner mistakes, since every idle second is a villager you never get.
+    Time in which a Town Center trains nobody, or a villager stands around. A villager takes 25 seconds to train, so
+    every 25 idle seconds of a Town Center cost one villager.
+
+
+    Low idle time is the cheapest improvement for a new player. Queue the next villager before the current one is
+    done.
 
 
     **Related terms:** Uptime, Macro, Boom.
   tr: >-
-    Bir Şehir Merkezi'nin (Town Center) ya da üretim binasının hiçbir şey üretmeden geçirdiği boş süre. Hiç köylü sıraya
-    alınmadan geçen anlar, yani idle TC süresi, yeni başlayanların en büyük hatalarından biridir; çünkü her boş saniye,
-    hiç sahip olamadığın bir köylü demektir.
+    Bir Town Center'ın kimseyi üretmediği ya da bir köylünün boş durduğu süre. Bir köylü 25 saniyede üretilir, yani
+    boş geçen her 25 saniye bir köylüye mal olur.
+
+
+    Boş süreyi azaltmak yeni bir oyuncu için en ucuz gelişmedir. Üretilen köylü bitmeden sıradakini ekle.
 
 
     **İlgili terimler:** Uptime, Macro, Boom.

@@ -36,16 +36,12 @@ uniqueTechs:
       tr: Tüm mevcut Köylüler Flaman Milislerine dönüştürülür
 strategy:
   en: >-
-    Burgundians are a Cavalry civilization from Western Europe.
-
-
     ## How to Play Burgundians
 
 
     **Ideal opening (Dark → Castle):** Burgundians have no real Feudal aggression, so play a quiet, defensive Feudal Age
     — wall up, take the cheap Bow Saw and Heavy Plow economy upgrades, and grow your economy rather than commit to a
-    rush. Push to Castle Age and transition into Light Cavalry or Cavaliers, while using Monks to fight for Relics (your
-    Knights can carry them).
+    rush. Push to Castle Age and transition into Light Cavalry or Cavaliers, while using Monks to fight for Relics.
 
 
     **Ideal late-game composition:** Lean into the civilization's double-gold economy from Burgundian Vineyards and
@@ -57,18 +53,15 @@ strategy:
     support — a gold-heavy ball that grinds through fortified positions on closed maps and in team games.
 
 
-    **Recommended build:** [Fast Castle 2-Stable Knights (Pocket)](/en/builds/fc-knights-pocket/)
+    **Recommended build:** [Fast Castle into Boom](/en/builds/fast-castle-boom/)
   tr: >-
-    Burgundians, Batı Avrupa'dan bir Süvari uygarlığıdır.
-
-
     ## Burgundians Nasıl Oynanır
 
 
     **İdeal açılış (Karanlık Çağ → Kale Çağı):** Burgundians'ın Feodal Çağ'da gerçek bir saldırı gücü yoktur; bu yüzden
     sessiz ve savunmacı bir Feodal Çağ oyna — duvarlarını kur, ucuz Bow Saw ve Heavy Plow ekonomi yükseltmelerini
     araştır ve rush'a girişmek yerine ekonomini büyüt. Kale Çağı'na geç ve Light Cavalry ya da Cavalier'lara yönel;
-    Relic'ler için Monk'larını kullan (Knight'ların onları taşıyabilir).
+    Relic'ler için Monk'larını kullan.
 
 
     **İdeal geç oyun kompozisyonu:** Burgundian Vineyards'ın çift Altın ekonomisinden yararlan ve Coustillier'ları Hand
@@ -81,4 +74,4 @@ strategy:
     ağırlıklı bir top.
 
 
-    **Önerilen build order:** [Fast Castle 2-Stable Knights (Pocket)](/en/builds/fc-knights-pocket/)
+    **Önerilen build order:** [Fast Castle ile Boom](/tr/builds/fast-castle-boom/)

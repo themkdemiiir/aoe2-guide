@@ -5,6 +5,7 @@ name:
 difficulty: intermediate
 targetAge: feudal
 durationMin: 9
+checkedPatch: "188329"
 civsRecommended: []
 steps:
   - villagers: 5
@@ -94,7 +95,7 @@ steps:
     resources: { food: 14, wood: 4, gold: 0, stone: 0, builder: 0 }
   - assign:
       en: Pick your feudal opening based on what your scout sees — scouts, archers, or man-at-arms all work from here
-      tr: Feudal açılışını scout'unun gördüğüne göre seç — scout, okçu veya man-at-arms hepsi buradan çalışır
+      tr: Feudal açılışını scout'unun gördüğüne göre seç — Scout Cavalry, Archer veya Man-at-Arms hepsi buradan çalışır
     icons:
       - scout-cavalry
       - archer
@@ -132,7 +133,7 @@ strategy:
       Tüm mesele tempo: tavukların üzerine erken kurulan değirmen, TC'den birkaç kare ötede yoğun yiyecek verir, böylece
       köylüler daha az yürür ve TC asla boş kalmaz. Yukarı tıklayana kadar durmadan köylü üret.
     - >-
-      Bu bağlayıcı bir plan değil, açık bir şablondur. 4 odun / 14 yiyecek geçişi sana scout, okçu veya man-at-arms
+      Bu bağlayıcı bir plan değil, açık bir şablondur. 4 odun / 14 yiyecek geçişi sana Scout Cavalry, Archer veya Man-at-Arms
       baskısına dönme imkânı verir — bina dikmeden önce kararı scout'unun bilgisi versin.
     - >-
       Man-at-arms veya drush istiyorsan, odun kampını kurarken bir köylüyü daha oduna kaydır (5 odun) ve bir köylü geç,

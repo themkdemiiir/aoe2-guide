@@ -38,9 +38,6 @@ uniqueTechs:
       tr: Köylüler +40 DP, +6 saldırı, +2 yakın dövüş/+2 delici zırh kazanır
 strategy:
   en: >-
-    Spanish are a Gunpowder and Monk civilization from Southern Europe.
-
-
     ## How to Play Spanish
 
 
@@ -50,7 +47,7 @@ strategy:
 
 
     **Ideal late-game composition:** Transition into a Supremacy-style army of buffed villagers backing up Bombard
-    Towers for defense, with Halberdiers to stop cavalry and Hussars to clean up skirmishers and raid. The free
+    Towers for defense, with Halberdiers to stop cavalry and Hussars to clean up skirmishers and raid. The gold-free
     Blacksmith upgrades keep this trash-heavy mix surprisingly resilient.
 
 
@@ -61,9 +58,6 @@ strategy:
 
     **Recommended build:** [Scout Rush](/en/builds/18pop-scouts/)
   tr: >-
-    Spanish, Güney Avrupa'dan bir Barut ve Keşiş uygarlığıdır.
-
-
     ## Spanish Nasıl Oynanır
 
 
@@ -73,8 +67,8 @@ strategy:
 
 
     **İdeal geç oyun kompozisyonu:** Supremacy ile güçlendirilmiş köylüleri savunma için Bombard Tower'larla destekleyen
-    bir orduya geç; süvariye karşı Halberdier, Skirmisher'ları temizleyip baskı yapmak için Hussar kullan. Ücretsiz
-    Blacksmith yükseltmeleri bu trash ağırlıklı karışımı şaşırtıcı biçimde dayanıklı kılar.
+    bir orduya geç; süvariye karşı Halberdier, Skirmisher'ları temizleyip baskı yapmak için Hussar kullan. Altın
+    istemeyen Blacksmith yükseltmeleri bu trash ağırlıklı karışımı şaşırtıcı biçimde dayanıklı kılar.
 
 
     **Deathball kompozisyonu (kapalı haritalar / takım maçları):** Conquistador ve Paladin'i çekirdek olarak öne sür;
@@ -82,4 +76,4 @@ strategy:
     Trebuchet ile Bombard Cannon kullan.
 
 
-    **Önerilen build:** [Scout Rush](/en/builds/18pop-scouts/)
+    **Önerilen build:** [Scout Rush](/tr/builds/18pop-scouts/)

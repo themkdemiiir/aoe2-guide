@@ -3,135 +3,116 @@ name:
   en: Rivers
   tr: Rivers
 type: hybrid
-recommendedCivs:
-  - franks
-  - magyars
-  - lithuanians
-  - celts
-  - malians
 teamComps:
   2v2:
     flank:
       civs:
-        - britons
-        - mayans
-        - ethiopians
-        - celts
+        - italians
+        - japanese
+        - mongols
       strategy:
         en: >-
-          Archer civs garrison behind bridge palisades for a devastating chokepoint defense, then push across with
-          Crossbow + Mangonel once the bridge is secured.
+          Ranged flank holds a crossing with units and towers, then pushes over. Italian Foot Archers have extra armor,
+          Japanese Watch Towers fire extra arrows with Yasama and Mongol Cavalry Archers attack 25% faster.
         tr: >-
-          Archer medeniyetleri, köprü palisade'larının arkasında garnizon kurarak ezici bir boğaz savunması oluşturur;
-          ardından köprüyü ele geçirdikten sonra Crossbow + Mangonel ile karşıya geçer.
+          Menzilli flank bir geçidi birimler ve tower'larla tutar, sonra karşıya geçer. Italians Foot Archer'ları ek
+          zırha sahiptir, Japanese Watch Tower'ları Yasama ile ek ok atar ve Mongols Cavalry Archer'ları %25 daha hızlı
+          saldırır.
     pocket:
       civs:
         - franks
-        - magyars
-        - lithuanians
-        - berbers
+        - huns
+        - persians
       strategy:
         en: >-
-          Cavalry pocket exploits multiple crossings — fast Knights raid around the flanks while the team holds the main
-          bridge.
+          Cavalry pocket uses several crossings and raids from the side while the team holds the others. Frank mounted
+          units have +20% HP, the Huns team bonus speeds up Stables and Persian Knights get +2 attack against ranged
+          soldiers.
         tr: >-
-          Süvari pocket, birden fazla geçidi kullanır — hızlı Knight'lar flanklardan baskın yaparken takım ana köprüyü
-          tutar.
+          Süvari pocket'ı birkaç geçidi kullanır ve takım diğerlerini tutarken yandan akın eder. Franks atlı birimleri
+          +%20 cana sahiptir, Huns takım bonusu Stable'ları hızlandırır ve Persians Knight'ları menzilli askerlere karşı
+          +2 saldırı alır.
   4v4:
     flank:
       civs:
-        - britons
-        - mayans
-        - ethiopians
-        - koreans
+        - italians
+        - japanese
+        - mongols
       strategy:
         en: >-
-          Flanks lock down bridges with massed archers and towers; Koreans' cheaper towers make chokepoint walls
-          trivial.
+          Flanks lock their crossings with ranged units and towers. Italian Foot Archers have extra armor, Japanese
+          towers fire extra arrows with Yasama and Mongol Cavalry Archers attack faster.
         tr: >-
-          Flanklar, kitlesel archer'lar ve kulelerle köprüleri kilitler; Koreans'ın daha ucuz kuleleri boğaz duvarlarını
-          kolaylaştırır.
+          Flank'lar geçitlerini menzilli birimler ve tower'larla kilitler. Italians Foot Archer'ları ek zırha sahiptir,
+          Japanese tower'ları Yasama ile ek ok atar ve Mongols Cavalry Archer'ları daha hızlı saldırır.
     pocket:
       civs:
         - franks
-        - lithuanians
-        - magyars
-        - cumans
+        - huns
+        - persians
       strategy:
         en: >-
-          Pockets boom and flood Knights across the least-defended crossing. Cumans' Feudal 2TC boom outpaces the enemy
-          economy before the bridge fights even start.
+          Pockets boom and send Knights across the least defended crossing. Frank mounted units have +20% HP, the Huns
+          team bonus speeds up Stables and Persian Knights are stronger against ranged soldiers.
         tr: >-
-          Pocket'lar boom yapar ve en az savunulan geçitten Knight'larla karşıya geçer. Cumans'ın Feodal 2TC boom'u,
-          köprü savaşları başlamadan önce düşman ekonomisini geride bırakır.
+          Pocket'lar boom yapar ve Knight'ları en az savunulan geçitten karşıya yollar. Franks atlı birimleri +%20 cana
+          sahiptir, Huns takım bonusu Stable'ları hızlandırır ve Persians Knight'ları menzilli askerlere karşı daha
+          güçlüdür.
 body:
   en: >-
-    Rivers is a competitive map bisected by one or more river channels. Players start on one side and must cross via
-    bridge chokepoints to engage the enemy. Some variants include shallow fords usable by cavalry. The map rewards
-    cavalry civs that can rapidly cross and raid, and penalizes siege-heavy builds that struggle through chokepoints.
+    Rivers separates the players with narrow rivers. Land units cross at the shallows, so those crossings must be
+    guarded.
 
 
     ## Opening
 
 
-    Standard opener is an aggressive Feudal push: fast Feudal (18–21 pop) with Scouts or Men-at-Arms to threaten bridge
-    control. Building palisades at bridges to funnel enemy units through a single chokepoint buys critical time. Archery
-    civs can garrison Archers behind bridge palisades for devastating chokepoint defense.
+    Scout the rivers in Dark Age and note every shallow crossing. An aggressive Feudal Age with Scouts or Men-at-Arms
+    fights for the crossings early. Walls near a crossing buy time, and Archers behind them make it costly to pass.
 
 
     ## Mid game
 
 
-    Castle Age is decided by who controls the bridges. A large Knight force crossing a bridge is extremely dangerous —
-    there is minimal room to maneuver on the opposite side, and Mangonels at bridge exits are devastating. Siege Rams
-    are essential for pushing through defended bridges. High-mobility cavalry can exploit multiple crossing points
-    simultaneously.
+    Castle Age is about the crossings. An army that walks through a narrow crossing has little room on the other side,
+    and Mangonels there do a lot of damage. Rams help against defences at a crossing. Fast cavalry can use a second
+    crossing while the enemy watches the first.
 
 
     ## Watch out for
 
 
-    - **Undefended bridge crossing** — crossing a defended bridge with unsupported cavalry is nearly always fatal. Send
-    Rams or Trebs first.
+    - **A defended crossing** — do not send cavalry alone into walls and siege.
 
-    - **Ford scouting** — some Rivers variants have shallow crossings invisible on the minimap. Scout thoroughly in Dark
-    Age.
+    - **A crossing you did not scout** — the enemy will use it.
 
-    - **River flank attack** — while armies fight at bridges, light cavalry or a fishing boat can push around the edge
-    and attack the economy from behind.
+    - **A side attack** — while the armies fight, light cavalry can cross elsewhere and hit your economy.
   tr: >-
-    Rivers, bir veya birden fazla nehir kanalıyla ikiye bölünmüş rekabetçi bir haritadır. Oyuncular bir tarafta başlar
-    ve düşmanla karşılaşmak için köprü boğazlarından geçmek zorunda kalır. Bazı varyantlarda süvarinin kullanabileceği
-    sığ geçitler de bulunur. Harita, hızlıca karşıya geçip baskın yapabilen süvari medeniyetlerini ödüllendirir;
-    boğazlarda zorlanan ağır kuşatma odaklı build'leri ise dezavantajlı bırakır.
+    Rivers, oyuncuları dar nehirlerle ayırır. Kara birimleri sığ geçitlerden karşıya geçer; bu yüzden geçitler
+    korunmalıdır.
 
 
     ## Açılış
 
 
-    Standart açılış, agresif bir Feodal Çağ baskısıdır: köprü kontrolünü tehdit etmek için Scout'lar ya da Men-at-Arms
-    ile hızlı Feodal Çağ (18–21 nüfus). Köprülere palisade dikerek düşman birimlerini tek bir boğazdan geçmeye zorlamak
-    kritik zaman kazandırır. Archer medeniyetleri, ezici bir boğaz savunması için Archer'larını köprü palisade'larının
-    arkasında garnizon yapabilir.
+    Karanlık Çağ'da nehirleri keşfet ve her sığ geçidi not et. Scout veya Men-at-Arms ile saldırgan bir Feodal Çağ,
+    geçitler için erkenden savaşır. Geçidin yanındaki duvarlar zaman kazandırır, arkalarındaki Archer'lar geçişi pahalı
+    hale getirir.
 
 
     ## Orta Oyun
 
 
-    Kale Çağı, köprüleri kimin kontrol ettiğiyle belirlenir. Köprüden geçen büyük bir Knight kuvveti son derece
-    tehlikelidir — karşı tarafta manevra alanı çok kısıtlıdır ve köprü çıkışlarındaki Mangonel'ler yıkıcı olur.
-    Savunulan köprülerden geçmek için Siege Ram'ler şarttır. Yüksek hareketlilikli süvari, birden fazla geçit noktasını
-    aynı anda sömürebilir.
+    Kale Çağı geçitler üzerinedir. Dar bir geçitten geçen ordunun karşı tarafta az yeri olur ve oradaki Mangonel'ler çok
+    hasar verir. Ram'ler geçitteki savunmalara karşı yardımcı olur. Hızlı süvari, düşman birinci geçidi izlerken
+    ikincisini kullanabilir.
 
 
     ## Dikkat Edilecekler
 
 
-    - **Savunmasız köprü geçişi** — desteksiz süvariyle savunulan bir köprüden geçmek neredeyse her zaman ölümcüldür.
-    Önce Ram ya da Treb gönder.
+    - **Savunulan geçit** — süvariyi tek başına duvar ve kuşatmanın üstüne yollama.
 
-    - **Geçit keşfi** — bazı Rivers varyantlarında minimapte görünmeyen sığ geçitler bulunur. Karanlık Çağ'da iyice
-    keşfet.
+    - **Keşfetmediğin geçit** — düşman onu kullanır.
 
-    - **Nehir flank saldırısı** — ordular köprülerde çarpışırken, hafif süvari veya bir balıkçı teknesi kenarda dolaşıp
-    ekonomiye arkadan saldırabilir.
+    - **Yandan saldırı** — ordular savaşırken hafif süvari başka yerden geçip ekonomine vurabilir.

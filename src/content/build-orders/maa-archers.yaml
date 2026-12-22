@@ -5,6 +5,7 @@ name:
 difficulty: intermediate
 targetAge: feudal
 durationMin: 9
+checkedPatch: "188329"
 civsRecommended: []
 steps:
   - villagers: 6
@@ -60,7 +61,7 @@ steps:
   - villagers: 18
     assign:
       en: 2 from the hunt → gold, drop a Mining Camp (now 8 wood, 7 food, 2 gold); pump 3 Militia out and research Man-at-Arms
-      tr: Avdan 2 köylü → altın, bir Maden Kampı kur (artık 8 odun, 7 yiyecek, 2 altın); 3 Milis bas ve Man-at-Arms araştır
+      tr: Avdan 2 köylü → altın, bir Maden Kampı kur (artık 8 odun, 7 yiyecek, 2 altın); 3 Militia bas ve Man-at-Arms araştır
     icons:
       - gold
       - mining-camp
@@ -88,7 +89,7 @@ steps:
       - gold
   - assign:
       en: Wall up while adding Archers, Spearmen, or a tower as needed; add a Blacksmith and research Fletching, then send Archers in to attack
-      tr: Gerektiğinde Okçu, Mızrakçı veya kule ekleyerek duvar ör; bir Demirci ekle ve Fletching araştır, sonra Okçuları saldırıya gönder
+      tr: Gerektiğinde Archer, Spearman veya kule ekleyerek duvar ör; bir Demirci ekle ve Fletching araştır, sonra Archer'ları saldırıya gönder
     icons:
       - archer
       - blacksmith
@@ -98,8 +99,8 @@ intro:
     Hit Feudal Age around 8:50 on any civilization and open with 3 Militia upgraded into Man-at-Arms, then snowball the
     pressure into a wave of Archers.
   tr: >-
-    Herhangi bir uygarlıkla yaklaşık 8:50'de Feudal Çağ'a çık; 3 Milis'i Man-at-Arms'a yükselterek aç, ardından baskıyı
-    bir Okçu dalgasıyla büyüt.
+    Herhangi bir uygarlıkla yaklaşık 8:50'de Feudal Çağ'a çık; 3 Militia'yı Man-at-Arms'a yükselterek aç, ardından baskıyı
+    bir Archer dalgasıyla büyüt.
 strategy:
   en:
     - >-
@@ -128,7 +129,7 @@ strategy:
       Geyik çekme bu açılışın motorudur: Feudal'a zamanında tıklamanı sağlayan ve hâlâ hem Man-at-Arms yükseltmesine hem
       de erken Milis'e gücün yetmesini sağlayan fazladan yiyeceği biriktirir.
     - >-
-      Feudal'a ulaşır ulaşmaz 3 Milis'i dışarı gönder ve Man-at-Arms'a yükselt; görevleri köylüleri köşeye sıkıştırmak
+      Feudal'a ulaşır ulaşmaz 3 Militia'yı dışarı gönder ve Man-at-Arms'a yükselt; görevleri köylüleri köşeye sıkıştırmak
       ve ekonomin duvarın arkasında toparlanırken rakibi Mızrakçı yapmaya zorlamaktır.
     - >-
       Okçu Menzili, Double-Bit Axe ve altın akmaya başladığında devreye girer — Fletching'li Okçular asıl hasar

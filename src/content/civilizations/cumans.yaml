@@ -8,12 +8,12 @@ tagline:
 bonuses:
   en:
     - One additional Town Center can be built in Feudal Age
-    - Mounted Units move +5/10/15% faster in Feudal/
+    - Mounted Units move +5/10/15% faster in Feudal/Castle/Imperial Age
     - Archery Ranges and Stables cost -75 wood
     - Siege Workshop and Battering Ram available in Feudal Age; Capped Ram available in Castle Age
   tr:
     - Feodal Çağ'da bir Şehir Merkezi daha inşa edilebilir
-    - Binekli Birimler Feodal Çağ'da %5,
+    - Binekli Birimler Feodal Çağ'da %5, Kale Çağı'nda %10, İmparatorluk Çağı'nda %15 daha hızlı hareket eder
     - Okçuluk Binalarının ve Ahırların odun bedeli 75 azalır
     - Kuşatma Atölyesi ve Koçbaşı, Feodal Çağ'da açılır; Metal Kafalı Koçbaşı Kale Çağı'nda açılır
 teamBonus:
@@ -36,9 +36,6 @@ uniqueTechs:
       tr: Tüm takım üyeleri Kale başına 5 ücretsiz Elit Kıpçak eğitebilir
 strategy:
   en: >-
-    Cumans are a Cavalry civilization from Central Asia.
-
-
     ## How to Play Cumans
 
 
@@ -48,7 +45,7 @@ strategy:
 
 
     **Ideal late-game composition:** Mass Elite Kipchaks as your gold-based ranged threat, screen them with cheap trash
-    Hussars for raiding and to absorb hits, and add Bombard Cannons to break formations and crack down on siege.
+    Hussars for raiding and to absorb hits, and add Siege Onagers to break formations.
 
 
     **Deathball composition (closed maps / team games):** Combine Kipchaks with Paladins for raw mobility and punch, and
@@ -57,9 +54,6 @@ strategy:
 
     **Recommended build:** [18 Pop Cumans 2 TC Boom](/en/builds/18pop-cumans-2tc-boom/)
   tr: >-
-    Cumans, Orta Asya kökenli bir Süvari uygarlığıdır.
-
-
     ## Cumans Nasıl Oynanır
 
 
@@ -69,8 +63,7 @@ strategy:
 
 
     **İdeal geç oyun kompozisyonu:** Altın bazlı menzilli tehdidin için toplu Elite Kipchak yap, baskın ve hasar emici
-    olarak ucuz trash Hussar'larla destekle, formasyonları dağıtmak ve kuşatma araçlarını temizlemek için Bombard Cannon
-    ekle.
+    olarak ucuz trash Hussar'larla destekle, formasyonları dağıtmak için Siege Onager ekle.
 
 
     **Deathball kompozisyonu (kapalı haritalar / takım maçları):** Ham hız ve güç için Kipchakları Paladin'lerle

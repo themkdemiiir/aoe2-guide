@@ -5,6 +5,7 @@ name:
 difficulty: intermediate
 targetAge: feudal
 durationMin: 11
+checkedPatch: "188329"
 civsRecommended:
   - vikings
   - italians
@@ -117,7 +118,7 @@ intro:
     (cheaper, higher-food Fish Traps; faster Age-ups), Japanese (faster-working, double-HP Fishing Ships), Byzantines
     (free Town Watch, faster-firing Fire Ships)
   tr: >-
-    **Hedef:** Savunma surları arkasında güçlü bir balıkçı ekonomisi kur, 21 köylüde Feodal Çağ'a geç ve iki Dock'tan
+    **Hedef:** Savunma surları arkasında güçlü bir balık ekonomisi kur, 21 köylüde Feodal Çağ'a geç ve iki Dock'tan
     Fire Galley'lerle suya hâkim ol; balıkla boomla. **Önerilen uygarlıklar:** Vikings (daha ucuz savaş gemileri,
     ücretsiz Wheelbarrow), Italians (daha ucuz Dock teknolojileri ve Fishing Ship'ler), Portuguese (gemiler daha yavaş
     ölür, altın indirimi), Malay (daha ucuz, daha yüksek yiyecekli Fish Trap'ler; daha hızlı çağ atlama), Japanese (daha

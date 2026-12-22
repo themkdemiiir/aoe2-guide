@@ -38,15 +38,12 @@ uniqueTechs:
       tr: Köylüler ve Keşişler %10 daha az nüfus alanı kaplar
 strategy:
   en: >-
-    Bengalis are an Elephant and Naval civilization from South Asia.
-
-
     ## How to Play Bengalis
 
 
-    **Ideal opening (Dark → Castle):** Lean on the two free starting villagers to reach Feudal with a stronger economy,
-    then pressure with either Scouts or Archers — skip infantry entirely. Carry that aggression into Castle Age, where
-    Monks become a major part of your plan.
+    **Ideal opening (Dark → Castle):** Lean on the two villagers that spawn on each age-up to reach Feudal with a
+    stronger economy, then pressure with either Scouts or Archers — skip infantry entirely. Carry that aggression into
+    Castle Age, where Monks become a major part of your plan.
 
 
     **Ideal late-game composition:** Mass Ratha as your core gold unit, screen them with Skirmishers or Light Cavalry as
@@ -59,14 +56,11 @@ strategy:
 
     **Recommended build:** [18 Pop Scouts into Archers](/en/builds/18pop-scouts-into-archers/)
   tr: >-
-    Bengalis, Güney Asya'dan bir Fil ve Denizcilik uygarlığıdır.
-
-
     ## Bengalis Nasıl Oynanır
 
 
-    **İdeal açılış (Karanlık → Kale):** Ücretsiz gelen iki köylünün avantajıyla daha güçlü bir ekonomiyle Feodal Çağ'a
-    geç; ardından Scout ya da Archer baskısı uygula — piyadeyi tamamen atla. Bu baskıyı Kale Çağı'na taşı; orada
+    **İdeal açılış (Karanlık → Kale):** Her çağ atlamada gelen iki köylünün avantajıyla daha güçlü bir ekonomiyle Feodal
+    Çağ'a geç; ardından Scout ya da Archer baskısı uygula — piyadeyi tamamen atla. Bu baskıyı Kale Çağı'na taşı; orada
     Monk'lar planının büyük bir parçası olur.
 
 

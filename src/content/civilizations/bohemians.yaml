@@ -14,9 +14,9 @@ bonuses:
     - Chemistry and Hand Cannoneer available in Castle Age
   tr:
     - Maden Kampı teknolojileri ücretsizdir
-    - Demircilerin ve Üniversitelerin odun bedeli 100 azalır
-    - Mızraklı Asker türleri %25 daha fazla hasar verir
-    - Tutku ve Kutsallık, Köylüleri etkiler
+    - Demircilerin ve Üniversitelerin odun bedeli -100 azalır
+    - Mızraklı Asker %25 daha fazla hasar verir
+    - Tutku ve Kutsallık, köylüleri etkiler
     - Kimya ve Tüfekçi, Kale Çağı'nda açılır
 teamBonus:
   en: Markets work +80% faster
@@ -27,8 +27,8 @@ uniqueTechs:
       en: Wagenburg Tactics
       tr: Wagenburg Tactics
     effect:
-      en: Gunpowder Units move +15% faster
-      tr: Tüfekli Birimler %15 daha hızlı hareket eder
+      en: Gunpowder Units move +10% faster
+      tr: Barutlu Birimler %10 daha hızlı hareket eder
   imperial:
     name:
       en: Hussite Reforms
@@ -38,16 +38,13 @@ uniqueTechs:
       tr: Keşişlerin ve Manastır teknolojilerinin altın bedeli yerine yiyecek bedeli getirilir
 strategy:
   en: >-
-    Bohemians are a Gunpowder and Monk civilization from Eastern Europe.
-
-
     ## How to Play Bohemians
 
 
     **Ideal opening (Dark → Castle):** Open with Archers backed by Spearmen and play a passive Feudal Age rather than
     committing to early aggression. Wall up, defend, and push for a fast Castle Age, where you transition into your
-    gunpowder identity — Hand Cannoneers (boosted by your +25% accuracy) or Chemistry-enabled Crossbows to start
-    grinding down opponents.
+    gunpowder identity — Hand Cannoneers (available in the Castle Age) or Chemistry-enabled Crossbows to start grinding
+    down opponents.
 
 
     **Ideal late-game composition:** Halberdiers as your trash line, Houfnice (your unique upgraded Bombard Cannon) for
@@ -56,22 +53,18 @@ strategy:
 
 
     **Deathball composition (closed maps / team games):** Stack Houfnice and Hand Cannoneers for overwhelming gunpowder
-    firepower, support with Halberdiers to screen against cavalry, and add Monks — which generate gold through Hussite
-    Reforms — to convert and sustain the push.
+    firepower, support with Halberdiers to screen against cavalry, and add Monks — which cost food instead of gold after
+    Hussite Reforms — to convert and sustain the push.
 
 
     **Recommended build:** [19 Pop 1-Range Archers](/en/builds/19pop-archers/)
   tr: >-
-    Bohemians, Doğu Avrupa'dan bir Barut ve Keşiş uygarlığıdır.
-
-
     ## Bohemians Nasıl Oynanır
 
 
     **İdeal açılış (Karanlık → Kale):** Spearman'larla desteklenmiş Archer'larla aç ve erken saldırıya girişmek yerine
     pasif bir Feodal Çağ oyna. Duvar kur, savun ve hızlı Kale Çağı'na atla; burada barut kimliğine geç — Hand
-    Cannoneer'lar (+%25 doğruluk bonusunla güçlendirilmiş) ya da Chemistry destekli Crossbow'larla rakibi yıpratmaya
-    başla.
+    Cannoneer'lar (Kale Çağı'nda açılır) ya da Chemistry destekli Crossbow'larla rakibi yıpratmaya başla.
 
 
     **İdeal geç oyun kompozisyonu:** trash hattın için Halberdier, kuşatma için Houfnice (özgün yükseltilmiş Bombard
@@ -80,8 +73,8 @@ strategy:
 
 
     **Deathball kompozisyonu (kapalı haritalar / takım maçları):** Ezici barut ateş gücü için Houfnice ve Hand Cannoneer
-    yığ, süvariye karşı perde olması için Halberdier ekle; Hussite Reforms sayesinde altın üreten Monk'ları da koy —
-    bunlar dönüştürme yaparak atılımı sürdürür.
+    yığ, süvariye karşı perde olması için Halberdier ekle; Hussite Reforms ile altın yerine yiyeceğe mal olan Monk'ları
+    da koy — bunlar dönüştürme yaparak atılımı sürdürür.
 
 
     **Önerilen build:** [19 Pop 1-Range Archers](/tr/builds/19pop-archers/)

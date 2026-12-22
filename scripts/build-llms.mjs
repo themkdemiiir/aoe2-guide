@@ -12,6 +12,10 @@ import path from "node:path";
 import yaml from "js-yaml";
 
 const CONTENT = "src/content";
+const SITE = "https://aoe2guide.com";
+
+/** Absolute URL with the trailing slash. The form without it redirects. */
+const url = (page) => `${SITE}/en/${page}/`;
 
 /** Fail loud on a missing required field — never emit a fabricated/placeholder value. */
 function req(val, what) {
@@ -89,6 +93,12 @@ const byName = (a, b) =>
 const lines = [];
 const push = (s = "") => lines.push(s);
 
+const { period } = JSON.parse(readFileSync(path.resolve("src/data/civ-meta.json"), "utf8"));
+const update = req(period?.patch, "period.patch in civ-meta.json");
+const from = req(period.from, "period.from in civ-meta.json");
+const to = req(period.to, "period.to in civ-meta.json");
+const withStrategy = civs.filter((c) => c.data.strategy?.en).length;
+
 // --- Header ---------------------------------------------------------------
 push("# AOE2 Guide");
 push();
@@ -97,23 +107,33 @@ push(
 );
 push();
 push(
-  "AOE2 Guide provides step-by-step build orders with villager timings, per-civilization strategy, map guides, unit counters, and a WebAssembly replay coach that runs entirely client-side. Every page is available in English (`/en/…`) and Turkish (`/tr/…`); the URLs below show the English path.",
+  `Current game update: ${update}. Head-line civilization win rates come from ranked matches of ${from} to ${to}.`,
+);
+push();
+push(
+  "AOE2 Guide provides step-by-step build orders with villager counts, civilization strategy, map guides, unit counters, and a WebAssembly replay coach that runs entirely client-side. Every page is available in English (`/en/…`) and Turkish (`/tr/…`); the URLs below show the English path.",
 );
 push();
 
 // --- Tools (flagship, front-loaded) --------------------------------------
 push("## Tools");
 push(
-  "- [Replay Analyzer](/en/analyzer) — Upload an AoE2 `.aoe2record` replay for instant coaching: build-order timing, eco-upgrade and first-military timings measured against winner benchmarks by Elo bracket. Runs 100% in-browser via WebAssembly — no replay is ever uploaded to a server.",
+  `- [Replay Analyzer](${url("analyzer")}) — Upload an AoE2 \`.aoe2record\` replay for instant coaching: build-order timing, eco-upgrade and first-military timings measured against winner benchmarks by Elo bracket. Runs 100% in-browser via WebAssembly — no replay is ever uploaded to a server.`,
 );
 push(
-  "- [Data Explorer](/en/explorer) — Build custom civilization win-rate queries (by civ, map, Elo bracket, and patch) over ranked 1v1 ladder data, charted client-side.",
+  `- [Data Explorer](${url("explorer")}) — Build custom civilization win-rate queries (by civ, map, Elo bracket, and patch) over ranked 1v1 ladder data, charted client-side.`,
+);
+push(
+  `- [Unit vs unit](${url("units/compare")}) — Pick two units and see hits to kill and time to kill, from the base stats of the game.`,
+);
+push(
+  `- [Civilization comparison](${url("matchups")}) — Head-to-head win rates of two civilizations, with sample sizes.`,
 );
 push();
 
 // --- Build orders (flagship) ---------------------------------------------
 push("## Build Orders");
-push("Step-by-step villager-assignment guides with population counts and in-game timings.");
+push("Step-by-step villager-assignment guides with population counts.");
 for (const b of [...builds].sort(
   (a, b) => DIFF_RANK[a.data.difficulty] - DIFF_RANK[b.data.difficulty] || byName(a, b),
 )) {
@@ -122,19 +142,19 @@ for (const b of [...builds].sort(
   const age = req(b.data.targetAge, `targetAge for ${b.slug}`);
   const dur = req(b.data.durationMin, `durationMin for ${b.slug}`);
   const gist = b.data.intro?.en ? ` ${oneline(b.data.intro.en)}` : "";
-  push(`- [${name}](/en/builds/${b.slug}) — ${diff}, ${age} ~${dur}min.${gist}`);
+  push(`- [${name}](${url(`builds/${b.slug}`)}) — ${diff}, ${age} ~${dur}min.${gist}`);
 }
 push();
 
 // --- Civilizations --------------------------------------------------------
 push("## Civilizations");
 push(
-  `All ${civs.length} AoE2 DE civilizations — bonuses, team bonus, unique units and techs, and strategy.`,
+  `All ${civs.length} AoE2 DE civilizations — bonuses, team bonus, unique units and techs. ${withStrategy} of them also have a strategy section.`,
 );
 for (const c of [...civs].sort(byName)) {
   const name = req(c.data.name?.en, `civ name for ${c.slug}`);
   const tagline = stripNamePrefix(req(c.data.tagline?.en, `tagline for ${c.slug}`));
-  push(`- [${name}](/en/civs/${c.slug}) — ${cap(tagline)}`);
+  push(`- [${name}](${url(`civs/${c.slug}`)}) — ${cap(tagline)}`);
 }
 push();
 
@@ -144,17 +164,17 @@ for (const m of [...maps].sort(byName)) {
   const name = req(m.data.name?.en, `map name for ${m.slug}`);
   const type = req(m.data.type, `type for ${m.slug}`);
   const gist = m.data.body?.en ? ` ${oneline(m.data.body.en)}` : "";
-  push(`- [${name}](/en/maps/${m.slug}) — ${cap(type)} map.${gist}`);
+  push(`- [${name}](${url(`maps/${m.slug}`)}) — ${cap(type)} map.${gist}`);
 }
 push();
 
 // --- Units ----------------------------------------------------------------
 push("## Units");
-push("Stats, costs, and role for every standard and unique unit.");
+push(`Stats, costs, and role of ${units.length} standard and unique units.`);
 for (const u of [...units].sort(byName)) {
   const name = req(u.data.name?.en, `unit name for ${u.slug}`);
   const role = req(u.data.role?.en, `role for ${u.slug}`);
-  push(`- [${name}](/en/units/${u.slug}) — ${role}`);
+  push(`- [${name}](${url(`units/${u.slug}`)}) — ${role}`);
 }
 push();
 
@@ -164,7 +184,7 @@ if (learn.length) {
   for (const c of learn) {
     const title = req(c.data.title, `title for beginner/${c.slug}`);
     const desc = c.data.description ? ` ${oneline(c.data.description)}` : "";
-    push(`- [${title}](/en/learn/${c.slug}) —${desc}`);
+    push(`- [${title}](${url(`learn/${c.slug}`)}) —${desc}`);
   }
   push();
 }
@@ -175,18 +195,18 @@ if (blog.length) {
   for (const a of blog) {
     const title = req(a.data.title, `title for articles/${a.slug}`);
     const desc = a.data.description ? ` ${oneline(a.data.description)}` : "";
-    push(`- [${title}](/en/blog/${a.slug}) —${desc}`);
+    push(`- [${title}](${url(`blog/${a.slug}`)}) —${desc}`);
   }
   push();
 }
 
 // --- Counters + Glossary --------------------------------------------------
 push("## Counters");
-push("- [Unit counter chart](/en/counters) — What beats what, by age.");
+push(`- [Unit counter chart](${url("counters")}) — What beats what, by age.`);
 push();
 
 push("## Glossary");
-push(`- [Full glossary](/en/glossary) — ${glossary.length} AoE2 terms defined.`);
+push(`- [Full glossary](${url("glossary")}) — ${glossary.length} AoE2 terms defined.`);
 for (const g of [...glossary].sort((a, b) =>
   req(a.data.term?.en, `term for ${a.slug}`).localeCompare(b.data.term.en),
 )) {

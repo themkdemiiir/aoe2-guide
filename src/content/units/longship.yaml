@@ -1,0 +1,23 @@
+slug: longship
+name:
+  en: Longship
+  tr: Longship
+role:
+  en: naval
+  tr: deniz birimi
+line: longship-line
+lineRank: 1
+description:
+  en: >-
+    Fast moving Warship that fires multiple arrows. Strong vs. Fire Galleys, land units and buildings. Weak vs.
+    Galley-line.
+  tr: >-
+    Çoklu ok fırlatan, hızlı hareket eden Savaş Gemisi. Alevatar Gemilere, kara birimlerine ve binalara karşı güçlüdür.
+    Kadırga türlerine karşı zayıftır.
+upgrades:
+  en: >-
+    armor, speed, cost, creation speed, to Elite Longship (Dock); attack, range (Blacksmith); attack, accuracy
+    (University); more resistant to Monks (Monastery).
+  tr: >-
+    zırh, hız, maliyet, üretim hızı, Elit Uzun Yelkenliye yükseltme (Rıhtım); saldırı, menzil (Demirci); saldırı, isabet
+    (Üniversite); Keşişlere karşı daha fazla direnç (Manastır).

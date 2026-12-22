@@ -94,7 +94,6 @@ slug: arabia
 name: Arabia                                     # localized
 type: open | closed | hybrid | water | nomad
 size: tiny | small | medium | large              # optional
-recommendedCivs: [mongols, mayans, franks]
 ---
 
 Playstyle, opening, mid-game, late-game, watch-out-for...

@@ -36,15 +36,12 @@ uniqueTechs:
       tr: Balistalı Filler ve Akrepler fazladan bir cisim fırlatır
 strategy:
   en: >-
-    Khmer are a Siege and Elephant civilization from Southeast Asia.
-
-
     ## How to Play Khmer
 
 
     **Ideal opening (Dark → Castle):** Lean on the building-prerequisite bonus to skip the barracks and fully wall your
-    base early, while fast-farming farms keep your food count high. Open with Scouts behind that wall, then flow into
-    Scouts, Knights, or Light Cavalry as you push into Castle Age.
+    base early, while farms that need no drop-off building keep your food count high. Open with Scouts behind that wall,
+    then flow into Scouts, Knights, or Light Cavalry as you push into Castle Age.
 
 
     **Ideal late-game composition:** Spam Hussar as your trash backbone, add a gold core of Heavy Scorpions or Ballista
@@ -57,15 +54,12 @@ strategy:
 
     **Recommended build:** [Khmer Fast Castle into Knights + Scorpions](/en/builds/khmer-fc-knights-scorpions/)
   tr: >-
-    Khmer, Güneydoğu Asya'dan bir Kuşatma ve Fil uygarlığıdır.
-
-
     ## Khmer Nasıl Oynanır
 
 
     **İdeal açılış (Karanlık → Kale):** Ön bina gerektirmeyen bonus sayesinde kışlayı atlayıp üssünü erken çitle; aynı
-    zamanda hızlı çiftçilik ile yiyecek sayını yüksek tut. Scout'larla başla, ardından Kale Çağı'na girerken Scout,
-    Knight veya Light Cavalry'ye geç.
+    zamanda bırakma binası gerektirmeyen çiftliklerle yiyecek sayını yüksek tut. Scout'larla başla, ardından Kale
+    Çağı'na girerken Scout, Knight veya Light Cavalry'ye geç.
 
 
     **İdeal geç oyun kompozisyonu:** Trash omurgası olarak Hussar'ları yığ; altın için Heavy Scorpion veya Ballista
@@ -76,4 +70,4 @@ strategy:
     yavaş ama yıkıcı bir ilerleme için Trebuchet ile destekle.
 
 
-    **Önerilen build:** [Khmer Fast Castle into Knights + Scorpions](/en/builds/khmer-fc-knights-scorpions/)
+    **Önerilen build:** [Khmer Fast Castle into Knights + Scorpions](/tr/builds/khmer-fc-knights-scorpions/)

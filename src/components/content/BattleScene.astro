@@ -1,0 +1,130 @@
+---
+// BattleScene: the art of the home page. A blue castle and a red castle face each other at night.
+// Every shape comes from the few helpers below, so there is no picture file to load.
+const GROUND = 380;
+
+/** The teeth along the top of a wall. */
+const teeth = (x: number, y: number, w: number, count: number, h = 9) => {
+  const step = w / (count * 2 - 1);
+  return Array.from({ length: count }, (_, i) => `M${x + i * step * 2} ${y}v${-h}h${step}v${h}z`).join("");
+};
+
+interface Tower { x: number; w: number; top: number; teeth?: number; roof?: number; windows: [number, number][] }
+// Drawn for the left castle. The right one is the mirror image with its own colours.
+const towers: Tower[] = [
+  { x: 128, w: 92, top: 128, teeth: 5, windows: [[160, 170], [182, 170], [171, 214]] },
+  { x: 40, w: 52, top: 214, roof: 58, windows: [[66, 246]] },
+  { x: 262, w: 50, top: 198, roof: 62, windows: [[287, 232], [287, 268]] },
+  { x: 352, w: 44, top: 254, teeth: 3, windows: [[374, 286]] },
+];
+const walls = [
+  { x: 84, w: 190, top: 272, teeth: 10 },
+  { x: 306, w: 52, top: 296, teeth: 3 },
+];
+const flags = [{ x: 174, y: 119, h: 58, s: 1 }, { x: 66, y: 158, h: 26, s: 0.62 }, { x: 287, y: 138, h: 28, s: 0.66 }];
+
+const pine = (x: number, h: number) => {
+  const w = h * 0.42;
+  return `M${x} ${GROUND - 26 - h}l${w * 0.34} ${h * 0.36}h${-w * 0.12}l${w * 0.24} ${h * 0.32}h${-w * 0.12}l${w * 0.22} ${h * 0.32}h${-w * 1.12}l${w * 0.22} ${-h * 0.32}h${-w * 0.12}l${w * 0.24} ${-h * 0.32}h${-w * 0.12}z`;
+};
+const pines = Array.from({ length: 46 }, (_, i) => pine(424 + i * 13, 34 + ((i * 37) % 29) - Math.abs(i - 22) * 0.5)).join("");
+const stars = Array.from({ length: 54 }, (_, i) => ({ x: (i * 263) % 1440, y: (i * 97) % 190, r: i % 5 === 0 ? 1.5 : 0.9 }));
+---
+<svg viewBox="0 0 1440 380" class="battle-scene" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="bs-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" class="bs-sky-top" />
+      <stop offset="1" class="bs-sky-low" />
+    </linearGradient>
+    <radialGradient id="bs-halo"><stop offset="0" class="bs-halo-in" /><stop offset="1" class="bs-halo-out" /></radialGradient>
+    <g id="bs-castle">
+      {towers.map(({ x, w, top, roof, teeth: n }) => (
+        <>
+          <rect x={x} y={top} width={w} height={GROUND - top} class="bs-stone" />
+          <rect x={x + w * 0.62} y={top} width={w * 0.38} height={GROUND - top} class="bs-shade" />
+          <rect x={x - 5} y={top - 2} width={w + 10} height="14" class="bs-stone" />
+          <rect x={x - 5} y={top + 10} width={w + 10} height="4" class="bs-shade" />
+          {n && <path d={teeth(x - 5, top - 1, w + 10, n)} class="bs-stone" />}
+          {roof && <path d={`M${x - 9} ${top}L${x + w / 2} ${top - roof}L${x + w + 9} ${top}z`} class="bs-roof" />}
+          {roof && <path d={`M${x + w / 2} ${top - roof}L${x + w + 9} ${top}H${x + w * 0.62}z`} class="bs-roof-shade" />}
+        </>
+      ))}
+      {walls.map(({ x, w, top, teeth: n }) => (
+        <>
+          <path d={`${teeth(x, top + 1, w, n)}M${x} ${top}h${w}V${GROUND}h${-w}z`} class="bs-wall" />
+          <rect x={x} y={top + 14} width={w} height="3" class="bs-shade" />
+        </>
+      ))}
+      <path d={`M156 ${GROUND}v-44a19 19 0 0 1 38 0v44z`} class="bs-dark" />
+      <path d="M112 292h24v44l-12 -9l-12 9zM214 292h24v44l-12 -9l-12 9z" class="bs-roof" />
+      {towers.flatMap(({ windows }) => windows).map(([x, y]) => (
+        <path d={`M${x - 3.5} ${y + 14}v-10a3.5 3.5 0 0 1 7 0v10z`} class="bs-light" />
+      ))}
+      {flags.map(({ x, y, h, s }) => (
+        <>
+          <path d={`M${x} ${y}v${-h}`} class="bs-pole" />
+          <path d={`M${x + 1} ${y - h}q${16 * s} ${-7 * s} ${30 * s} 0t${28 * s} 0l${-11 * s} ${11 * s}l${11 * s} ${11 * s}q${-14 * s} ${7 * s} ${-28 * s} 0t${-30 * s} 0z`} class="bs-roof" />
+        </>
+      ))}
+    </g>
+  </defs>
+
+  <rect width="1440" height="380" fill="url(#bs-sky)" />
+  {stars.map(({ x, y, r }) => <circle cx={x} cy={y} r={r} class="bs-star" />)}
+  <circle cx="868" cy="160" r="120" fill="url(#bs-halo)" />
+  <circle cx="868" cy="160" r="27" class="bs-moon" />
+  <path d="M0 300L120 236L210 270L330 200L452 268L560 222L688 282L806 214L930 274L1040 232L1160 280L1290 206L1440 288V380H0z" class="bs-far" />
+  <path d="M0 330Q180 268 380 318T760 306T1120 314T1440 300V380H0z" class="bs-mid" />
+  <path d={pines} class="bs-wood" />
+  <use href="#bs-castle" class="bs-blue" />
+  <use href="#bs-castle" class="bs-red" transform="translate(1440 0) scale(-1 1)" />
+  <path d="M0 362Q240 344 420 358T760 352T1080 358T1440 350V380H0z" class="bs-near" />
+
+  {/* Two trebuchets, one for each side. */}
+  {[{ at: "translate(470 356)", side: "bs-blue" }, { at: "translate(970 356) scale(-1 1)", side: "bs-red" }].map(({ at, side }) => (
+    <g transform={at} class={side}>
+      <path d="M-22 0L2 -46L26 0M-12 -18H16M-28 0H34" class="bs-beam" />
+      <path d="M-24 -28L40 -74" class="bs-beam" />
+      <path d="M40 -74q12 10 4 26" class="bs-rope" />
+      <rect x="-34" y="-28" width="17" height="17" class="bs-roof" />
+      <circle cx="-18" cy="1" r="6" class="bs-wheel" /><circle cx="22" cy="1" r="6" class="bs-wheel" />
+    </g>
+  ))}
+</svg>
+<style is:global>
+  .battle-scene {
+    --stone: oklch(0.5 0.035 262);
+    --stone-shade: oklch(0.4 0.035 262);
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .bs-sky-top { stop-color: var(--color-keep); }
+  .bs-sky-low { stop-color: oklch(0.43 0.075 262); }
+  .bs-halo-in { stop-color: oklch(0.9 0.03 255); stop-opacity: 0.32; }
+  .bs-halo-out { stop-color: oklch(0.9 0.03 255); stop-opacity: 0; }
+  .bs-moon { fill: oklch(0.94 0.02 250); }
+  .bs-star { fill: oklch(0.92 0.02 255); opacity: 0.6; }
+  .bs-far { fill: oklch(0.375 0.065 262); }
+  .bs-mid { fill: oklch(0.315 0.05 262); }
+  .bs-wood { fill: oklch(0.255 0.04 240); }
+  .bs-near { fill: oklch(0.2 0.03 262); }
+  .bs-stone { fill: var(--stone); }
+  .bs-shade { fill: var(--stone-shade); }
+  .bs-wall { fill: oklch(0.45 0.035 262); }
+  .bs-dark { fill: oklch(0.2 0.03 262); }
+  .bs-light { fill: oklch(0.86 0.12 82); }
+  .bs-blue { --side: oklch(0.5 0.18 262); --side-shade: oklch(0.4 0.16 262); }
+  .bs-red { --side: oklch(0.53 0.2 26); --side-shade: oklch(0.42 0.17 26); }
+  .bs-roof { fill: var(--side); }
+  .bs-roof-shade { fill: var(--side-shade); }
+  .bs-pole { stroke: oklch(0.75 0.02 255); stroke-width: 2; }
+  .bs-beam { fill: none; stroke: oklch(0.47 0.05 60); stroke-width: 5; stroke-linecap: round; }
+  .bs-rope { fill: none; stroke: oklch(0.6 0.04 70); stroke-width: 1.5; }
+  .bs-wheel { fill: oklch(0.36 0.04 60); }
+  [data-theme="dark"] .bs-sky-low { stop-color: oklch(0.34 0.07 262); }
+  [data-theme="dark"] .bs-far { fill: oklch(0.29 0.055 262); }
+  [data-theme="dark"] .bs-mid { fill: oklch(0.24 0.04 262); }
+  [data-theme="dark"] .bs-wood { fill: oklch(0.195 0.03 240); }
+  [data-theme="dark"] .bs-near { fill: oklch(0.15 0.02 262); }
+</style>

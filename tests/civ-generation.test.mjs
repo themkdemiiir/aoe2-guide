@@ -14,8 +14,8 @@ const FABRICATED_SLUGS = [
 ];
 
 describe("civilizations.json integrity", () => {
-  it("has exactly 53 civs", () => {
-    expect(civData.civs.length).toBe(53);
+  it("has exactly 56 civs", () => {
+    expect(civData.civs.length).toBe(56);
   });
 
   it("contains no fabricated civ slugs", () => {

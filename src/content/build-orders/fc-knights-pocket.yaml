@@ -5,6 +5,7 @@ name:
 difficulty: intermediate
 targetAge: castle
 durationMin: 17
+checkedPatch: "188329"
 civsRecommended:
   - franks
   - lithuanians
@@ -72,8 +73,8 @@ steps:
     phase: castle
     time: "17:00"
     assign:
-      en: "Castle: build 2nd Stable; train Knights non-stop from both; research Bloodlines"
-      tr: "Kale: 2. Stable kur; her iki Stable'dan durmadan Knight üret; Bloodlines araştır"
+      en: "Castle: build 2nd Stable; train Knights non-stop from both; research Bloodlines (Franks lack it)"
+      tr: "Kale: 2. Stable kur; her iki Stable'dan durmadan Knight üret; Bloodlines araştır (Franks'te yoktur)"
     icons:
       - stable
       - knight
@@ -107,7 +108,7 @@ strategy:
     - Move 2 berry villagers to farms; 2 new villagers to gold; click Castle Age
     - Reach Castle Age around 17:00 with 29 villagers
     - "Castle: build a 2nd Stable; train Knights non-stop from both"
-    - Research Bloodlines (HP upgrade for Knights)
+    - Research Bloodlines (HP upgrade for Knights; Franks lack it)
     - Research Forging + Scale Barding Armor
     - Add Knights and farms as gold allows
     - Send Knights to support flanks or raid opponent pockets
@@ -126,7 +127,7 @@ strategy:
     - 2 böğürtlen köylüsünü çiftliğe al; 2 yeni köylüyü altına; Kale Çağı'na tıkla
     - 17:00 civarında 29 köylüyle Kale Çağı'na ulaş
     - "Kale: 2. Stable kur; her iki Stable'dan durmadan Knight üret"
-    - Bloodlines araştır (Knight'lar için can yükseltmesi)
+    - Bloodlines araştır (Knight'lar için can yükseltmesi; Franks'te yoktur)
     - Forging + Scale Barding Armor araştır
     - Altın yettikçe Knight ve çiftlik ekle
     - Knight'ları flank'ları desteklemeye ya da rakip pocket'ları basmaya gönder

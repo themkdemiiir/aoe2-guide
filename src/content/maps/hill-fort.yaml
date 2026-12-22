@@ -3,153 +3,119 @@ name:
   en: Hill Fort
   tr: Hill Fort
 type: hybrid
-recommendedCivs:
-  - aztecs
-  - britons
-  - teutons
-  - lithuanians
-  - bohemians
 teamComps:
   2v2:
     flank:
       civs:
-        - britons
-        - mayans
         - ethiopians
-        - celts
+        - mayans
+        - shu
       strategy:
         en: >-
-          Archer civs use the elevated terrain for bonus damage. Holding the high ground with Crossbows makes any uphill
-          assault very costly for the enemy.
+          Archer flank uses the hill. Units that fight from higher ground deal more damage. Ethiopian Foot Archers
+          attack faster, Mayan Foot Archers cost less and Shu pay less for archery upgrades.
         tr: >-
-          Okçu uygarlıkları yüksek araziyi bonus hasar için kullanır. Crossbow'larla yüksek zemini tutmak, düşmanın
-          yukarı doğru saldırısını çok maliyetli hale getirir.
+          Archer flank'ı tepeyi kullanır. Yüksek zeminden savaşan birimler daha çok hasar verir. Ethiopians Foot
+          Archer'ları daha hızlı saldırır, Mayans Foot Archer'ları daha ucuzdur ve Shu Archer yükseltmelerine daha az
+          öder.
     pocket:
       civs:
         - franks
         - lithuanians
-        - aztecs
-        - bohemians
+        - berbers
       strategy:
         en: >-
-          Pocket booms on the fortified hill and pushes with Knights or unique units. Lithuanians and Franks field the
-          strongest cavalry to exploit the safe economy.
+          Pocket booms on the hill and pushes with Knights. Frank mounted units have +20% HP, Lithuanian Knights gain
+          attack from relics and Berber Stable units are cheaper.
         tr: >-
-          Pocket, tahkimatlı tepede boom yapıp Knight'lar veya özgün birimlerle baskı kurar. Lithuanians ve Franks,
-          güvenli ekonomiyi sömürmek için en güçlü süvariyi çıkarır.
+          Pocket tepede boom yapar ve Knight'larla baskı kurar. Franks atlı birimleri +%20 cana sahiptir, Lithuanians
+          Knight'ları relic'lerden saldırı kazanır ve Berbers Stable birimleri daha ucuzdur.
   4v4:
     flank:
       civs:
-        - britons
-        - mayans
         - ethiopians
-        - koreans
+        - mayans
+        - shu
       strategy:
         en: >-
-          Flanks hold the high ground with massed archers and towers — elevation gives a permanent damage edge in every
-          fight.
+          Flanks hold the high ground with massed archers and towers. Ethiopian archers attack faster, Mayan archers
+          cost less and Shu archery upgrades are cheaper.
         tr: >-
-          Flanklar yüksek zemini yığın okçular ve kulelerle tutar — yükselti her savaşta kalıcı bir hasar avantajı
-          sağlar.
+          Flank'lar yüksek zemini toplu Archer ve tower'larla tutar. Ethiopians Archer'ları daha hızlı saldırır, Mayans
+          Archer'ları daha ucuzdur ve Shu Archer yükseltmeleri daha ucuzdur.
     pocket:
       civs:
         - franks
         - lithuanians
-        - bohemians
-        - aztecs
+        - burgundians
       strategy:
-        en: Pockets boom hard on the hill and convert the lead into Knights, unique units, or Imperial gunpowder.
+        en: >-
+          Pockets boom on the hill and turn the lead into Knights or Imperial Age gunpowder. Frank mounted units have
+          +20% HP, Lithuanian Knights gain attack from relics and Burgundian gunpowder units have +25% attack.
         tr: >-
-          Pocket'lar tepede sert boom yapar ve bu avantajı Knight'lara, özgün birimlere ya da İmparatorluk çağı barut
-          birliklerine çevirir.
+          Pocket'lar tepede boom yapar ve üstünlüğü Knight'lara veya İmparatorluk Çağı barutuna çevirir. Franks atlı
+          birimleri +%20 cana sahiptir, Lithuanians Knight'ları relic'lerden saldırı kazanır ve Burgundians barut
+          birimleri +%25 saldırıya sahiptir.
 body:
   en: >-
-    Hill Fort places each player on top of a hill enclosed by Fortified Palisade Walls — a special variant that cannot
-    be rebuilt by players once destroyed. High ground provides an attack bonus for units shooting or firing downward.
-    Two strategic arcs exist: fast Castle boom with a defensive posture exploiting high ground, or an early Feudal Age
-    archer and Men-at-Arms push designed specifically to crack the Fortified Palisade Walls before the enemy booms
-    safely. Map control below the hills becomes the contested mid-game battleground.
+    Hill Fort puts each player on a hill inside Fortified Palisade Walls. Players cannot build this wall type, so a
+    destroyed section cannot be rebuilt the same way. Units on higher ground have an attack bonus. You can boom behind
+    the wall or attack early with Archers and Men-at-Arms.
 
 
     ## Opening
 
 
-    Fortified Palisades provide a safety window similar to Hideout, enabling a Fast Castle approach. However, the
-    special walls cannot be rebuilt — this makes Feudal aggression potentially more decisive than on other closed maps.
-    An archer plus Men-at-Arms combination in Feudal Age can breach the wall, and once it is gone the opponent's hill
-    advantage is significantly mitigated. Scout to identify whether the enemy is investing in Feudal military or pure
-    economy. Relic locations and gold sources outside the hill area are key Dark Age scouting objectives.
+    The wall gives time for a Fast Castle. Early attackers can break it in Feudal Age, and the defender then has to
+    close the gap with other walls. Scout whether the enemy is making an army or only an economy. Find the relics and
+    the gold outside the hill.
 
 
     ## Mid game
 
 
-    Castle Age involves knight raids off the hill to contest lower-ground resources, combined with a Castle placed at
-    the hill's edge covering wall breach points. Civs with strong unique units benefit from high-ground positioning —
-    Teutons (cheap farms, conversion resistance), Britons (downhill crossbow range), Bohemians (monk-and-siege). In
-    Imperial Age, Trebuchets become the primary push tool, lobbing shots from the elevation bonus provided by the hill.
+    Raid the lower ground with Knights to fight for resources there. A Castle at the edge of the hill can cover a
+    breach. In Imperial Age, Trebuchets are the main tool for attacking.
 
 
     ## Watch out for
 
 
-    - **Not defending Feudal archer and MAA breaches** — the Fortified Palisade cannot be rebuilt; losing it in Feudal
-    Age means fighting from Imperial Age without your hill enclosure.
+    - **An undefended breach** — you cannot rebuild the Fortified Palisade Wall.
 
-    - **Overcommitting to a downhill rush** — attacking off your hill means sacrificing the elevation attack bonus that
-    defines your defensive strength.
+    - **Fighting downhill to uphill** — you give the enemy the high ground bonus.
 
-    - **Playing weak-wall cavalry civs (Berbers, Huns, Tatars)** — these struggle specifically because the map punishes
-    poor wall defense and rewards elevation bonuses they cannot exploit.
+    - **Losing the lowland** — an enemy there can set up Trebuchets close to you.
 
-    - **Losing map control below the hill** — an opponent settling lowland resources can siege your position from close
-    range with Trebuchets.
-
-    - **Ignoring relic pickup in the lowlands** — relics are outside the starting enclosure and require active cavalry
-    collection on Castle Age arrival.
+    - **Ignoring the relics** — they are outside your walls and need Monks.
   tr: >-
-    Hill Fort, her oyuncuyu Fortified Palisade Walls ile çevrili bir tepenin üzerine yerleştirir — bu özel duvarlar bir
-    kez yıkıldığında oyuncular tarafından yeniden inşa edilemez. Yüksek zemin, aşağıya doğru ateş eden birimlere saldırı
-    bonusu sağlar. İki stratejik yol vardır: yüksek zemini kullanan savunma ağırlıklı hızlı Castle boom'u ya da
-    Fortified Palisade Walls'ı düşman güvenle boom yapmadan kırmak için tasarlanmış erken Feodal Çağ okçu ve Man-at-Arms
-    baskısı. Tepelerin altındaki harita kontrolü, çekişmeli orta oyun savaş alanına dönüşür.
+    Hill Fort her oyuncuyu Fortified Palisade Wall'larla çevrili bir tepeye yerleştirir. Oyuncular bu duvar tipini inşa
+    edemez; yıkılan bir bölüm aynı şekilde yeniden yapılamaz. Yüksek zemindeki birimler saldırı bonusu alır. Duvarın
+    arkasında boom yapabilir ya da Archer ve Men-at-Arms ile erken saldırabilirsin.
 
 
     ## Açılış
 
 
-    Fortified Palisade'ler, Hideout'a benzer bir güvenlik penceresi sağlar ve Hızlı Castle yaklaşımına olanak tanır.
-    Ancak özel duvarlar yeniden inşa edilemez — bu durum, Feodal saldırganlığı diğer kapalı haritalara kıyasla çok daha
-    belirleyici kılar. Feodal Çağ'da okçu ile Man-at-Arms kombinasyonu duvarı delebilir; duvar düştüğünde rakibin tepe
-    avantajı önemli ölçüde azalır. Düşmanın Feodal askeri mi yoksa salt ekonomiye mi yatırım yaptığını anlamak için
-    keşif yap. Relic konumları ve tepe dışındaki altın kaynakları, Karanlık Çağ keşfinin temel hedefleridir.
+    Duvar, Fast Castle için zaman verir. Erken saldıranlar onu Feodal Çağ'da kırabilir; savunan o zaman gediği başka
+    duvarlarla kapatmak zorundadır. Düşmanın ordu mu yoksa yalnızca ekonomi mi kurduğunu keşfet. Tepenin dışındaki
+    relic'leri ve altını bul.
 
 
     ## Orta Oyun
 
 
-    Kale Çağı, düşük zemindeki kaynakları ele geçirmek için tepeden Knight akıncı baskıları ve tepenin kenarına
-    yerleştirilen bir Castle'ın duvar açık noktalarını kapatmasını içerir. Güçlü özgün birimlere sahip uygarlıklar
-    yüksek zemin konumlandırmasından yararlanır — Teutons (ucuz tarlalar, dönüştürme direnci), Britons (aşağı doğru
-    Crossbow menzili), Bohemians (rahip ve mancınık). İmparatorluk Çağı'nda Trebuchet'ler, tepenin sağladığı yükselti
-    bonusundan faydalanarak atış yapan birincil baskı aracı haline gelir.
+    Alçak arazideki kaynaklar için Knight'larla aşağıya akın yap. Tepenin kenarındaki bir Castle gediği koruyabilir.
+    İmparatorluk Çağı'nda Trebuchet'ler ana saldırı aracıdır.
 
 
     ## Dikkat Edilmesi Gerekenler
 
 
-    - **Feodal okçu ve MAA açıklarını savunmamak** — Fortified Palisade yeniden inşa edilemez; Feodal Çağ'da
-    kaybedilirse İmparatorluk Çağı'nı tepe çevresi olmadan geçirmek zorunda kalırsın.
+    - **Savunulmayan gedik** — Fortified Palisade Wall yeniden inşa edilemez.
 
-    - **Aşağı doğru rush'a aşırı kaynak ayırmak** — tependen aşağı saldırmak, savunma gücünü tanımlayan yükselti saldırı
-    bonusunu feda etmek demektir.
+    - **Aşağıdan yukarıya savaşmak** — yüksek zemin bonusunu düşmana verirsin.
 
-    - **Zayıf duvarlı süvari uygarlıkları oynamak (Berbers, Huns, Tatars)** — harita zayıf duvar savunmasını
-    cezalandırdığından ve bu uygarlıkların sömüremeyeceği yükselti bonusunu ödüllendirdiğinden bu uygarlıklar özellikle
-    zorlanır.
+    - **Alçak araziyi kaybetmek** — oradaki düşman sana yakın Trebuchet kurabilir.
 
-    - **Tepe altındaki harita kontrolünü kaybetmek** — alçak arazideki kaynakları ele geçiren bir rakip, yakın mesafeden
-    Trebuchet'lerle konumunu kuşatabilir.
-
-    - **Alçak arazideki relic'leri toplamayı ihmal etmek** — relic'ler başlangıç çevresinin dışındadır ve Kale Çağı'na
-    ulaşınca aktif süvari koleksiyonu gerektirir.
+    - **Relic'leri boş vermek** — duvarlarının dışındadırlar ve Monk gerektirir.

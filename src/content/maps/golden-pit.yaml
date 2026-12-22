@@ -3,12 +3,6 @@ name:
   en: Golden Pit
   tr: Golden Pit
 type: open
-recommendedCivs:
-  - franks
-  - lithuanians
-  - magyars
-  - cumans
-  - mongols
 teamComps:
   2v2:
     flank:
@@ -19,11 +13,12 @@ teamComps:
         - mongols
       strategy:
         en: >-
-          Archer/CA flank pressures the enemy while the team fights for the central pit. Mongol Cavalry Archers excel at
-          contesting the open center.
+          Archer flank pressures the enemy while the team fights for the pit. Mayan Foot Archers cost less, Britons get
+          more Foot Archer range, Ethiopian Foot Archers attack faster and Mongol Cavalry Archers attack 25% faster.
         tr: >-
-          Archer/CA flank düşmanı baskı altında tutarken takım merkezdeki pit için savaşır. Mongol Cavalry Archer'ları
-          açık merkezi kontrol etmede çok etkilidir.
+          Takım pit için savaşırken Archer flank'ı düşmana baskı yapar. Mayans Foot Archer'ları daha ucuzdur, Britons
+          Foot Archer menzili kazanır, Ethiopians Foot Archer'ları daha hızlı saldırır ve Mongols Cavalry Archer'ları
+          %25 daha hızlı saldırır.
     pocket:
       civs:
         - franks
@@ -32,11 +27,13 @@ teamComps:
         - cumans
       strategy:
         en: >-
-          Cavalry pocket races to the pit and drops a forward Castle on the central gold. Whoever fortifies the pit
-          first wins the economic war.
+          Cavalry pocket takes the pit and places a forward Castle near its gold. Frank mounted units have +20% HP,
+          Lithuanian Knights gain attack from relics, Magyars get free melee attack upgrades and Cuman mounted units
+          move faster.
         tr: >-
-          Cavalry pocket pit'e koşar ve merkezdeki Altın'ın üzerine ileri bir Castle kurar. Pit'i kim önce tahkim ederse
-          ekonomik savaşı o kazanır.
+          Süvari pocket'ı pit'i alır ve altının yakınına ileri bir Castle kurar. Franks atlı birimleri +%20 cana
+          sahiptir, Lithuanians Knight'ları relic'lerden saldırı kazanır, Magyars yakın dövüş saldırı yükseltmelerini
+          bedava alır ve Cumans atlı birimleri daha hızlıdır.
   4v4:
     flank:
       civs:
@@ -45,8 +42,12 @@ teamComps:
         - mongols
         - ethiopians
       strategy:
-        en: Flanks apply ranged pressure on enemy flanks so the pockets can claim the pit uncontested.
-        tr: Flank'lar düşman flank'larına menzilli baskı uygular, böylece pocket'lar pit'i çekişmesiz ele geçirebilir.
+        en: >-
+          Flanks apply ranged pressure so that the pockets can claim the pit. Mayan archers cost less, Britons have more
+          range, Mongol Cavalry Archers attack faster and Ethiopian archers attack faster.
+        tr: >-
+          Flank'lar, pocket'lar pit'i alabilsin diye menzilli baskı kurar. Mayans Archer'ları daha ucuzdur, Britons daha
+          uzun menzillidir, Mongols Cavalry Archer'ları ve Ethiopians Archer'ları daha hızlı saldırır.
     pocket:
       civs:
         - franks
@@ -55,79 +56,64 @@ teamComps:
         - magyars
       strategy:
         en: >-
-          Pockets fight for and fortify the central pit. Cuman Feudal boom or Frank Knights secure the gold that decides
-          the entire game.
+          Pockets fight for the pit and fortify it. Frank mounted units have +20% HP, Lithuanian Knights gain attack
+          from relics, Cumans can build a second Town Center in Feudal Age and Magyars get free melee attack upgrades.
         tr: >-
-          Pocket'lar merkezdeki pit için savaşır ve onu tahkim eder. Cuman Feodal Çağ boom'u veya Frank Knight'ları tüm
-          oyunu belirleyen Altın'ı güvence altına alır.
+          Pocket'lar pit için savaşır ve onu tahkim eder. Franks atlı birimleri +%20 cana sahiptir, Lithuanians
+          Knight'ları relic'lerden saldırı kazanır, Cumans Feodal Çağ'da ikinci bir Town Center kurabilir ve Magyars
+          yakın dövüş saldırı yükseltmelerini bedava alır.
 body:
   en: >-
-    Golden Pit is a competitive map with a large concentrated gold deposit in the center. Unlike Arabia where gold is
-    near each player's base, the central pit requires actively fighting for it. Players must balance mining their own
-    near-gold patches versus racing to control the pit with cavalry. The map is otherwise open — pure military
-    efficiency decides who holds the center.
+    Golden Pit has a large ravine filled with gold between the two sides. You also start with some gold of your own, but
+    the pit is the prize, so both teams have to fight for it.
 
 
     ## Opening
 
 
-    Fast Feudal with heavy scout scouting to locate the central pit. Early Knights or Scout Cavalry are used to contest
-    the gold long before either player can settle a Mining Camp there. Players often produce minimal Feudal economy
-    investment and invest heavily in early Stable units to reach the pit first.
+    Go to Feudal Age and scout the pit and the ways into it. Use early military to see what the enemy is doing and to
+    keep their villagers away from the pit.
 
 
     ## Mid game
 
 
-    Castle Age is centered entirely on controlling the pit. Both players typically arrive simultaneously with Knight or
-    Cavalry Archer forces. Whoever fortifies the pit — typically a forward Castle near the gold — wins the economic
-    battle. Siege Workshops near the pit allow Mangonel + Knight combinations to hold it against multiple attack waves.
+    Castle Age centres on the pit. Knights or Cavalry Archers fight for it. A forward Castle near the gold helps you
+    hold it. Mangonels with Knights can defend it against repeated attacks.
 
 
     ## Watch out for
 
 
-    - **Pit timing** — the player who reaches the central pit first and drops a forward Castle is in a near-winning
-    position. Every minute of delayed Castle Age costs valuable gold mining time.
+    - **A late arrival** — an enemy Castle at the pit is hard to remove.
 
-    - **Permanent cutoff** — if you cannot dislodge the opponent's forward castle near the pit, you are gold-starved for
-    the rest of the game. Prioritize stone for a counter-castle.
+    - **Losing the pit** — save stone for your own Castle and use your other gold and relics in the meantime.
 
-    - **Neglecting near-gold** — some players over-focus on the pit and neglect their own starting gold patches, which
-    are still accessible for the first 15–20 minutes.
+    - **Neglecting your own gold** — your starting gold is safer than the pit.
   tr: >-
-    Golden Pit, merkezde büyük ve yoğun bir Altın yatağı bulunan rekabetçi bir haritadır. Altın'ın her oyuncunun üssüne
-    yakın olduğu Arabia'nın aksine, merkezdeki pit için aktif biçimde savaşmak gerekir. Oyuncular kendi yakın Altın
-    kaynaklarını işletmek ile cavalry ile pit'i kontrol etmek için yarışmak arasında denge kurmak zorundadır. Harita
-    bunun dışında açıktır — merkezi kimin tutacağını yalnızca saf askeri verimlilik belirler.
+    Golden Pit'te iki taraf arasında altınla dolu büyük bir çukur vardır. Kendi başlangıç altının da bulunur, ama asıl
+    ödül pit'tir; bu yüzden iki takım da onun için savaşmak zorundadır.
 
 
     ## Açılış
 
 
-    Merkezdeki pit'i tespit etmek için yoğun Scout keşifleriyle hızlı Feodal Çağ. Herhangi bir oyuncu orada bir Mining
-    Camp kurabilmeden çok önce, Altın'ı çekişmek için erken Knight'lar veya Scout Cavalry kullanılır. Oyuncular
-    genellikle Feodal Çağ ekonomisine minimum yatırım yapar ve pit'e ilk ulaşmak için erken Stable birimlerine ağırlık
-    verir.
+    Feodal Çağ'a geç, pit'i ve oraya giden yolları keşfet. Erken askerlerini düşmanın ne yaptığını görmek ve köylülerini
+    pit'ten uzak tutmak için kullan.
 
 
     ## Orta Oyun
 
 
-    Kale Çağı tamamen pit'i kontrol etmeye odaklanır. Her iki oyuncu da genellikle Knight veya Cavalry Archer
-    kuvvetleriyle aynı anda gelir. Pit'i kim tahkim ederse — genellikle Altın'ın yanına kurulan ileri bir Castle —
-    ekonomik savaşı o kazanır. Pit yakınındaki Siege Workshop'lar, birden fazla saldırı dalgasına karşı pit'i tutmak
-    için Mangonel + Knight kombinasyonuna olanak tanır.
+    Kale Çağı pit etrafında döner. Pit için Knight veya Cavalry Archer'lar savaşır. Altının yanına kurulan ileri bir
+    Castle onu tutmana yardım eder. Mangonel ve Knight birlikte pit'i tekrarlayan saldırılara karşı savunabilir.
 
 
     ## Dikkat Edilecekler
 
 
-    - **Pit zamanlaması** — merkezdeki pit'e ilk ulaşan ve ileri bir Castle kuran oyuncu neredeyse kazanan konumdadır.
-    Her dakikalık Kale Çağı gecikmesi değerli Altın madenciliği zamanına mal olur.
+    - **Geç kalmak** — pit'teki bir düşman Castle'ını sökmek zordur.
 
-    - **Kalıcı kesim** — rakibinin pit yakınındaki ileri Castle'ını sökemediysen, oyunun geri kalanında Altın'sız
-    kalırsın. Counter-castle için Taş'a öncelik ver.
+    - **Pit'i kaybetmek** — kendi Castle'ın için taş biriktir; bu sırada diğer altınını ve relic'leri kullan.
 
-    - **Yakın Altın'ı ihmal etmek** — bazı oyuncular pit'e aşırı odaklanarak ilk 15–20 dakika boyunca erişilebilir olan
-    kendi başlangıç Altın kaynaklarını ihmal eder.
+    - **Kendi altınını ihmal etmek** — başlangıç altının pit'ten daha güvendedir.

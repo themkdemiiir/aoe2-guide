@@ -5,6 +5,7 @@ name:
 difficulty: advanced
 targetAge: feudal
 durationMin: 9
+checkedPatch: "188329"
 civsRecommended:
   - japanese
 steps:
@@ -73,7 +74,7 @@ steps:
   - villagers: 17
     assign:
       en: 2 from the hunt → gold with a Mining Camp; pump 3 Militia and send them across the map
-      tr: Avdan 2 kişi → Maden Kampı ile altına; 3 Milis bas ve haritanın karşısına yolla
+      tr: Avdan 2 kişi → Maden Kampı ile altına; 3 Militia bas ve haritanın karşısına yolla
     icons:
       - gold
       - mining-camp
@@ -82,7 +83,7 @@ steps:
   - villagers: 17
     assign:
       en: 4 off the Town Center → wood; build an Archery Range, start Archers, research Man-at-Arms
-      tr: Şehir Merkezi'nden 4 kişi → oduna; Okçu Menzili kur, Okçu bas, Man-at-Arms'ı araştır
+      tr: Şehir Merkezi'nden 4 kişi → oduna; Okçu Menzili kur, Archer bas, Man-at-Arms'ı araştır
     icons:
       - archery-range
       - archer
@@ -100,7 +101,7 @@ steps:
   - villagers: 20
     assign:
       en: +1 → berries and build a Mill; research Fletching and push Archers + Man-at-Arms together
-      tr: +1 → çileklere ve Değirmen kur; Fletching'i araştır ve Okçu + Man-at-Arms'ı birlikte ileri sür
+      tr: +1 → çileklere ve Değirmen kur; Fletching'i araştır ve Archer + Man-at-Arms'ı birlikte ileri sür
     note:
       en: Slowly move villagers to farms before the sheep run out
       tr: Koyunlar bitmeden köylüleri yavaşça tarlalara geçir
@@ -114,8 +115,7 @@ intro:
     Reach Feudal Age around 8:25 and apply the fastest possible Man-at-Arms pressure, layering in Archers right behind
     the Militia.
   tr: >-
-    Yaklaşık 8:25'te Feudal Çağ'a ulaş ve mümkün olan en hızlı Man-at-Arms baskısını uygula; Milislerin hemen arkasına
-    Okçuları da ekle.
+    Yaklaşık 8:25'te Feudal Çağ'a ulaş ve mümkün olan en hızlı Man-at-Arms baskısını uygula; Militia'ların hemen arkasına Archer'ları da ekle.
 strategy:
   en:
     - >-

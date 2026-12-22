@@ -13,20 +13,20 @@ bonuses:
     - Castles cost -15/25% in Castle/Imperial Age
   tr:
     - Toplayıcılar %15 daha hızlı çalışır
-    - Askerî teknolojiler ücretsizdir
-    - Feodal Çağ'dan itibaren Süvarilere %20 daha fazla DP
-    - Kaleler Kale Çağı'nda %15, İmparatorluk Çağı'nda %25 daha ucuzdur
+    - Değirmen teknolojileri ücretsizdir
+    - Feodal Çağ'dan itibaren Binekli Birimlere %20 daha fazla DP
+    - Kaleler, Kale Çağı'nda %15, İmparatorluk Çağı'nda %25 daha ucuzdur
 teamBonus:
   en: Knight-line +2 line of sight
   tr: Şövalye sınıflarına +2 görüş hattı
 uniqueTechs:
   castle:
     name:
-      en: Bearded Axe
-      tr: Bearded Axe
+      en: Ordonnance Companies
+      tr: Ordonnance Companies
     effect:
-      en: Throwing Axemen +2 range
-      tr: Balta Atarlara +2 menzil
+      en: Mounted Crossbowmen cost -40% gold
+      tr: Atlı Okçıların altın maliyeti %40 azalır
   imperial:
     name:
       en: Chivalry
@@ -36,9 +36,6 @@ uniqueTechs:
       tr: Ahırlar %40 daha hızlı çalışır
 strategy:
   en: >-
-    Franks are a Cavalry civilization from Western Europe.
-
-
     ## How to Play Franks
 
 
@@ -47,8 +44,8 @@ strategy:
     lead by upgrading into Paladin as the game pushes toward Imperial.
 
 
-    **Ideal late-game composition:** Lean on massed Paladin as your core; their durability lets them trade favorably
-    even into Halberdiers. Round the army out with a ranged answer (Skirmishers, Throwing Axemen, or Hand Cannoneers)
+    **Ideal late-game composition:** Lean on massed Paladin as your core. The +20% HP lets each one survive longer
+    against Halberdiers. Round the army out with a ranged answer (Skirmishers, Throwing Axemen, or Hand Cannoneers)
     plus your own Halberdiers to cover against enemy cavalry.
 
 
@@ -58,9 +55,6 @@ strategy:
 
     **Recommended build:** [Scout Rush](/en/builds/18pop-scouts/)
   tr: >-
-    Franks, Batı Avrupa'dan bir Süvari uygarlığıdır.
-
-
     ## Franks Nasıl Oynanır
 
 
@@ -69,13 +63,13 @@ strategy:
     İmparatorluk Çağı'na doğru bu avantajı kartopu gibi büyüt.
 
 
-    **İdeal geç oyun kompozisyonu:** Kalabalık Paladin'i ana gücün olarak kullan; dayanıklılıkları Halberdier'lara karşı
-    bile avantajlı çatışma sağlar. Orduyu menzilli bir cevapla (Skirmisher'lar, Throwing Axemen veya Hand Cannoneers) ve
-    düşman süvarisine karşı kendi Halberdier'larınla tamamla.
+    **İdeal geç oyun kompozisyonu:** Kalabalık Paladin'i ana gücün olarak kullan. +%20 can, her birinin
+    Halberdier'lara karşı daha uzun dayanmasını sağlar. Orduyu menzilli bir cevapla (Skirmisher'lar, Throwing Axemen
+    veya Hand Cannoneers) ve düşman süvarisine karşı kendi Halberdier'larınla tamamla.
 
 
     **Deathball kompozisyonu (kapalı haritalar / takım oyunları):** Paladin'i öne koy, Heavy Scorpion'larla toplu
     piyadeleri tarayarak arkalarında destekle; ilerlerken savunmaları yıkmak için Trebuchet (ve Bombard Cannon) ekle.
 
 
-    **Önerilen build:** [Scout Rush](/en/builds/18pop-scouts/)
+    **Önerilen build:** [Scout Rush](/tr/builds/18pop-scouts/)

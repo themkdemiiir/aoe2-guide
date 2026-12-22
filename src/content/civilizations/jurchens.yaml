@@ -38,38 +38,24 @@ uniqueTechs:
       tr: Roket Arabaları, El Bombacıları ve Lou Chuanlar yenildiğinde patlar; mermiler ise ek patlamalar yaratır
 strategy:
   en: >-
-    Jurchens are a Cavalry civilization from East Asia.
-
-
     ## How to Play Jurchens
 
 
     **Ideal opening (Dark → Castle):** Lean on the Jurchens' cavalry identity and head for a Fast Castle. Skip heavy
-    Feudal aggression, secure your economy and wall up, then reach Castle Age to flood out of your faster-working
-    Stables. With +2 cavalry armor, cheaper Blacksmith upgrades, and the Jurchen Knight on hand, you arrive in Castle
-    with a tanky mounted force that snowballs map control — transitioning naturally into the Fire Lancer once you can
-    support it.
+    Feudal aggression, secure your economy and wall up, then reach Castle Age to build a mounted army. Your mounted
+    units attack +25% faster from the Feudal Age, and Iron Pagoda gives you a heavily armored core that snowballs map
+    control — transitioning naturally into the Fire Lancer once you can support it.
 
 
     **Recommended build:** [Jurchens Fast Castle Fire Lancer](/en/builds/jurchens-fc-fire-lancer/)
-
-
-    *(Late-game and deathball compositions not yet covered for this civ.)*
   tr: >-
-    Jurchens, Doğu Asya'dan bir Süvari uygarlığıdır.
-
-
     ## Jurchens Nasıl Oynanır
 
 
     **İdeal açılış (Karanlık → Kale):** Jurchens'ın süvari kimliğine yaslan ve Fast Castle'ı hedefle. Feodal Çağ'da ağır
-    saldırıdan kaçın, ekonomini güçlendir ve duvarlarını örn; ardından Kale Çağı'na ulaşınca hızlı çalışan
-    Stable'larından Knight'ları sökül. +2 süvari zırhı, daha ucuz Blacksmith yükseltmeleri ve Jurchen Knight sayesinde
-    Kale'ye sağlam bir binekli kuvvetle girersin — bu harita kontrolünü kartopu gibi büyütür ve destekleyebildiğinde
-    doğal olarak Fire Lancer'a geçiş sağlar.
+    saldırıdan kaçın, ekonomini güçlendir ve duvarlarını örn; ardından Kale Çağı'na ulaşınca binekli bir ordu kur.
+    Binekli birimlerin Feodal Çağ'dan itibaren %25 daha hızlı saldırır; Iron Pagoda da sana ağır zırhlı bir çekirdek
+    verir — bu harita kontrolünü kartopu gibi büyütür ve destekleyebildiğinde doğal olarak Fire Lancer'a geçiş sağlar.
 
 
-    **Önerilen build:** [Jurchens Fast Castle Fire Lancer](/en/builds/jurchens-fc-fire-lancer/)
-
-
-    *(Bu uygarlık için geç oyun ve deathball kompozisyonları henüz kapsanmamıştır.)*
+    **Önerilen build:** [Jurchens Fast Castle Fire Lancer](/tr/builds/jurchens-fc-fire-lancer/)

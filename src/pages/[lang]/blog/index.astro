@@ -1,69 +1,58 @@
 ---
 import BaseLayout from "@/components/layout/BaseLayout.astro";
-import Badge from "@/components/ui/Badge.astro";
-import FilterBar from "@/components/ui/FilterBar.astro";
+import PageHead from "@/components/layout/PageHead.astro";
 import { locales, type Locale } from "@/i18n/locales";
-import { t, localizedPath } from "@/i18n/utils";
-import { getLocalizedEntries, canonicalSlug } from "@/lib/content";
+import { localizedPath, t } from "@/i18n/utils";
+import { canonicalSlug, getLocalizedEntries } from "@/lib/content";
+import { longDate } from "@/lib/dates";
 
 export function getStaticPaths() {
   return locales.map((lang) => ({ params: { lang } }));
 }
 const lang = Astro.params.lang as Locale;
-
-const CATS = ["fundamentals", "strategy", "counters", "meta", "resources"] as const;
 const articles = (await getLocalizedEntries("articles", lang))
   .filter((a) => !a.data.draft)
-  .sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title));
-
-const present = CATS.filter((c) => articles.some((a) => a.data.category === c));
-const facets = [
-  {
-    name: "category",
-    label: t(lang, "blog.category"),
-    options: present.map((c) => ({ value: c, label: t(lang, `blog.cat.${c}`) })),
-  },
-];
+  .sort((a, b) => a.data.order - b.data.order);
 ---
-<BaseLayout title={t(lang, "blog.title")} description={t(lang, "meta.blog")} canonicalPath="/blog">
-  <section class="mx-auto max-w-5xl px-4 py-12" data-filter-root>
-    <h1 class="font-display text-4xl text-ink">{t(lang, "blog.title")}</h1>
-    <p class="mt-3 max-w-prose text-stone-700">{t(lang, "blog.intro")}</p>
-    {articles.length === 0 ? (
-      <p class="mt-6 text-stone-700">{t(lang, "ui.emptyComingSoon")}</p>
-    ) : (
-      <>
-        <div class="mt-8">
-          <FilterBar
-            searchPlaceholder={`${t(lang, "filter.search")}…`}
-            facets={facets}
-            total={articles.length}
-            resultsLabel={t(lang, "filter.results")}
-            allLabel={t(lang, "filter.all")}
-            resetLabel={t(lang, "filter.reset")}
-          />
-        </div>
-        <ul class="grid auto-rows-fr gap-4 sm:grid-cols-2">
-          {articles.map((a) => (
-            <li
-              class="h-full"
-              data-filter-item
-              data-search={`${a.data.title} ${a.data.description}`.toLowerCase()}
-              data-category={a.data.category}
-            >
-              <a href={localizedPath(`/blog/${canonicalSlug(a.id)}`, lang)}
-                 class="flex h-full flex-col rounded border border-stone-700/40 bg-parchment p-5 transition hover:border-gold-500">
-                <Badge variant="outline">{t(lang, `blog.cat.${a.data.category}`)}</Badge>
-                <h2 class="mt-3 font-display text-xl text-ink">{a.data.title}</h2>
-                <p class="mt-2 text-sm text-stone-700">{a.data.description}</p>
-                <span class="mt-auto pt-4 text-sm font-medium text-gold-500">{t(lang, "blog.readMore")} →</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <p data-filter-empty hidden class="mt-8 text-center text-stone-700">{t(lang, "filter.noResults")}</p>
-      </>
-    )}
-  </section>
-  <script>import "@/scripts/list-filter.ts";</script>
+<BaseLayout title={t(lang, "blog.seoTitle")} description={t(lang, "meta.blog")} canonicalPath="/blog">
+  <PageHead title={t(lang, "blog.title")} lead={t(lang, "blog.intro")} scene="hills" />
+  <ul class="articles mx-auto max-w-6xl px-4 pt-8">
+    {articles.map(({ id, data }) => (
+      <li>
+        <h2><a href={localizedPath(`/blog/${canonicalSlug(id)}`, lang)}>{data.title}</a></h2>
+        <p>{data.description}</p>
+        <p class="articles-meta">
+          {t(lang, `blog.cat.${data.category}`)}{data.updated && ` · ${longDate(data.updated, lang)}`}
+        </p>
+      </li>
+    ))}
+  </ul>
 </BaseLayout>
+
+<style>
+  .articles li {
+    max-width: 65ch;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--color-line);
+  }
+  .articles li:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .articles h2 {
+    font-size: 1.375rem;
+    font-weight: 700;
+  }
+  .articles a:hover {
+    color: var(--color-lapis);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .articles p {
+    margin-top: 0.375rem;
+  }
+  .articles-meta {
+    font-size: 0.9375rem;
+    color: var(--color-quiet);
+  }
+</style>

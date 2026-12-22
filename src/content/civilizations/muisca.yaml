@@ -37,39 +37,25 @@ uniqueTechs:
       tr: Huaracas
     effect:
       en: Slingers +1 range; train +50% faster
-      tr: Sapancıların menzili +1 artar ve %25 daha hızlı eğitilirler
+      tr: Sapancıların menzili +1 artar ve %50 daha hızlı eğitilirler
 strategy:
-  en: >-
-    Muisca are a Gold and Infantry civilization from South America.
-
-
+  en: >
     ## How to Play Muisca
 
 
-    **Ideal opening (Dark → Castle):** Lean on the cheap, durable barracks line and the strong gold economy. Open with
-    Men-at-Arms or Eagle Warriors backed by your faster gold income, since the -10% gold cost and +5 HP make early
-    infantry trades favorable; pair them with a Range or extra Barracks pressure and transition into a Castle where
-    Zipa's Authority turns your infantry into a real threat.
+    **Ideal opening (Dark → Castle):** Open with a single Archery Range. Advancing costs 50% less gold, and Archery
+    Range units gain melee armor from the Feudal Age. Muisca have no Militia line, so your melee infantry is Spearmen
+    and Champi units.
 
 
-    **Recommended build:** [18 Pop Double Barracks Eagles](/en/builds/18pop-double-barracks-eagles/)
-
-
-    *(Late-game and deathball compositions not yet covered for this civ.)*
-  tr: >-
-    Muisca, Güney Amerika'dan bir Altın ve Piyade uygarlığıdır.
-
-
+    **Recommended build:** [19 Pop 1-Range Archers](/en/builds/19pop-archers/)
+  tr: >
     ## Muisca Nasıl Oynanır
 
 
-    **İdeal açılış (Karanlık → Kale):** Ucuz ve dayanıklı barracks hattına ve güçlü Altın ekonomisine yaslan. Daha hızlı
-    Altın gelirinle Men-at-Arms veya Eagle Warriors açılışı yap; -%10 Altın maliyeti ve +5 can, erken piyade takaslarını
-    senin lehine çevirir. Bunu bir Range ya da ekstra Barracks baskısıyla destekle ve Kale Çağı'na geç; orada Zipa's
-    Authority piyadelerini gerçek bir tehdide dönüştürür.
+    **İdeal açılış (Karanlık → Kale):** Tek bir Archery Range ile aç. Çağ atlama %50 daha az altın ister ve Archery
+    Range birimleri Feodal Çağ'dan itibaren yakın dövüş zırhı kazanır. Muisca'da Militia hattı yoktur; yakın dövüş
+    piyaden Spearman ve Champi birimleridir.
 
 
-    **Önerilen build:** [18 Pop Double Barracks Eagles](/en/builds/18pop-double-barracks-eagles/)
-
-
-    *(Bu uygarlık için geç oyun ve deathball kompozisyonları henüz eklenmedi.)*
+    **Önerilen build:** [19 Pop 1-Range Archers](/tr/builds/19pop-archers/)

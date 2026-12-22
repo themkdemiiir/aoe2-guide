@@ -1,10 +1,11 @@
 slug: ethiopian-2range-archers
 name:
   en: Ethiopian 2-Range Archers for Team Games
-  tr: Takım Oyunları için Etiyopya 2 Menzilli Okçu
+  tr: Takım Oyunları için Etiyopya 2 Menzilli Archer
 difficulty: intermediate
 targetAge: feudal
 durationMin: 9
+checkedPatch: "188329"
 civsRecommended:
   - ethiopians
 steps:
@@ -78,7 +79,7 @@ steps:
   - villagers: 18
     assign:
       en: Build 2 Archery Ranges and start Archers; 1 range vil → Blacksmith, the other → food
-      tr: 2 Okçu Menzili kur ve Okçu üret; 1 menzil köylüsü → Demirci, diğeri → yiyecek
+      tr: 2 Okçu Menzili kur ve Archer üret; 1 menzil köylüsü → Demirci, diğeri → yiyecek
     icons:
       - archery-range
       - archer
@@ -115,7 +116,7 @@ steps:
       tr: "Castle'da: Double-Bit Axe, Gold Mining, Bow Saw araştır; Crossbow + Bodkin Arrow"
     note:
       en: Drop a second lumber camp with 6 vils; keep attacking but don't lose your Archers
-      tr: 6 köylüyle ikinci bir kütük kampı kur; saldırmaya devam et ama Okçularını kaybetme
+      tr: 6 köylüyle ikinci bir kütük kampı kur; saldırmaya devam et ama Archer'larını kaybetme
     icons:
       - crossbow
       - bow-saw
@@ -125,7 +126,7 @@ intro:
     Land in Feudal at 18 pop and open two Archery Ranges at once, leaning on Ethiopia's faster Archers and free age-up
     resources to flood the flank with arrows.
   tr: >-
-    18 nüfusta Feudal'a geç ve aynı anda iki Okçu Menzili aç; Etiyopya'nın hızlı Okçuları ve bedava çağ atlama
+    18 nüfusta Feudal'a geç ve aynı anda iki Okçu Menzili aç; Etiyopya'nın hızlı Archer'ları ve bedava çağ atlama
     kaynaklarına yaslanarak kanadı ok yağmuruna tut.
 strategy:
   en:
@@ -151,7 +152,7 @@ strategy:
   tr:
     - >-
       Bu, takım oyunları için bir kanat build'idir: amaç hemen mümkün olduğunca çok Okçu çıkarmaktır. Baştan iki menzil,
-      iki kat Okçu üretimi demektir ve Etiyopya'nın hızlı Okçuları Skirmisher'ları kitelemek ve Scout'lardan kaçmak için
+      iki kat Okçu üretimi demektir ve Etiyopya'nın hızlı Archer'ları Skirmisher'ları kitelemek ve Scout'lardan kaçmak için
       normal bir menzilli açılıştan daha iyidir. En kolayı Etiyopya iledir — yavaş uygarlıklar genelde 20 nüfusta çıkar.
     - >-
       Karanlık Çağ av ağırlıklıdır — bir yaban domuzu, bir geyik çekme, sonra ikinci yaban domuzu — bu yüzden Feudal'a
@@ -167,5 +168,5 @@ strategy:
       büyük bir üstünlük kurmaktır. Yiyecek sıkıntısı çekersen, ihtiyacın olan kaynağa köylü eklemeye devam et.
     - >-
       Castle Çağı'nda doğrudan Crossbow ve Bodkin Arrow'a git, odunu akıtmak için Bow Saw'ı da al; altı köylüyle ikinci
-      bir kütük kampı kitleyi besler. Saldırmaya devam et ama Okçularını kaybetme ve cep müttefikinin Scout'larının
+      bir kütük kampı kitleyi besler. Saldırmaya devam et ama Archer'larını kaybetme ve cep müttefikinin Scout'larının
       Skirmisher zaafını kapatmasına izin ver.

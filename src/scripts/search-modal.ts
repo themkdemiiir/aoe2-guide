@@ -46,6 +46,13 @@ function bindKeys() {
       openDialog(dialog);
     }
   });
+  // Escape closes the open mobile nav menu and gives the focus back to its button.
+  document.addEventListener("keydown", (e) => {
+    const menu = document.querySelector("details[data-mobile-menu][open]");
+    if (e.key !== "Escape" || !menu) return;
+    menu.removeAttribute("open");
+    menu.querySelector("summary")?.focus();
+  });
   // Close the open mobile nav menu when clicking outside it.
   document.addEventListener("click", (e) => {
     const menu = document.querySelector("details[data-mobile-menu][open]");

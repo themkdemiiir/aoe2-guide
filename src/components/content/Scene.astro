@@ -1,0 +1,132 @@
+---
+// Scene: a small landscape for a map card or a title band. It has no colour of its own: every shape
+// is a lighter or a darker layer over the ground of its parent, so one drawing fits each theme.
+export type SceneName =
+  | "hills" | "walls" | "forest" | "castle" | "palisade" | "lake" | "islands" | "camp" | "mountains" | "village";
+interface Props {
+  name: SceneName;
+}
+const { name } = Astro.props;
+
+const pine = (x: number, base: number, h: number) => {
+  const w = h * 0.44;
+  return `M${x} ${base - h}l${w * 0.34} ${h * 0.36}h${-w * 0.12}l${w * 0.24} ${h * 0.32}h${-w * 0.12}l${w * 0.22} ${h * 0.32}h${-w * 1.12}l${w * 0.22} ${-h * 0.32}h${-w * 0.12}l${w * 0.24} ${-h * 0.32}h${-w * 0.12}z`;
+};
+/** A row of pines whose heights repeat no pattern that the eye finds. */
+const pines = (from: number, to: number, gap: number, base: number, h: number) =>
+  Array.from({ length: Math.floor((to - from) / gap) + 1 }, (_, i) => pine(from + i * gap, base, h * (0.78 + ((i * 37) % 23) / 60))).join("");
+/** The teeth along the top of a wall. */
+const teeth = (x: number, y: number, w: number, count: number, h = 5) => {
+  const step = w / (count * 2 - 1);
+  return Array.from({ length: count }, (_, i) => `M${x + i * step * 2} ${y}v${-h}h${step}v${h}z`).join("");
+};
+const tower = (x: number, y: number, w: number, base: number) => `M${x} ${y}h${w}V${base}h${-w}z${teeth(x - 2, y, w + 4, 4)}`;
+const tent = (x: number, base: number, w: number) => `M${x - w / 2} ${base}L${x} ${base - w * 0.72}L${x + w / 2} ${base}z`;
+const house = (x: number, base: number, w: number) => `M${x} ${base}v${-w * 0.5}h${w}v${w * 0.5}zM${x - w * 0.12} ${base - w * 0.48}L${x + w / 2} ${base - w}L${x + w * 1.12} ${base - w * 0.48}z`;
+const palm = (x: number, base: number, h: number) =>
+  `M${x} ${base}q-2 ${-h / 2} 2 ${-h}h2q-3 ${h / 2} 0 ${h}zM${x + 3} ${base - h}q-9 -8 -17 1q9 -4 17 1q-7 1 -10 10q6 -7 11 -8q5 2 9 9q-1 -9 -8 -11q8 -4 15 1q-6 -10 -17 -3z`;
+
+const FAR = "M0 98Q52 62 112 88T222 78T320 92V150H0z";
+const MID = "M0 114Q70 88 142 110T320 102V150H0z";
+const NEAR = "M0 132Q92 116 182 128T320 122V150H0z";
+const SEA = "M0 92H320V150H0z";
+---
+<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMax slice" class="scene" aria-hidden="true" focusable="false">
+  {name !== "forest" && <circle cx="222" cy="32" r="12" class="sc-lit sc-moon" />}
+  {name === "hills" && (
+    <>
+      <path d={FAR} class="sc-far" />
+      <path d={MID} class="sc-mid" />
+      <path d={`${pines(34, 70, 14, 104, 26)}${pines(262, 298, 13, 106, 30)}`} class="sc-near" />
+      <path d={NEAR} class="sc-near" />
+      <path d="M176 124l7 -11l8 5l6 -9l10 15z" class="sc-gold" />
+    </>
+  )}
+  {name === "walls" && (
+    <>
+      <path d={pines(6, 316, 13, 96, 46)} class="sc-mid" />
+      <path d={`M0 84H320V126H0z${teeth(0, 84, 320, 23)}`} class="sc-stone" />
+      <path d={`${tower(58, 62, 30, 128)}${tower(232, 62, 30, 128)}`} class="sc-stone" />
+      <path d="M146 128v-18a14 14 0 0 1 28 0v18zM70 78h5v11h-5zM244 78h5v11h-5z" class="sc-near" />
+      <path d={NEAR} class="sc-near" />
+    </>
+  )}
+  {name === "forest" && (
+    <>
+      <path d={pines(4, 318, 15, 104, 74)} class="sc-far" />
+      <path d={`${pines(-4, 128, 14, 122, 70)}${pines(188, 324, 14, 122, 74)}`} class="sc-mid" />
+      <path d={`${pines(2, 104, 17, 142, 62)}${pines(216, 320, 17, 142, 66)}`} class="sc-near" />
+      <path d="M148 104q-4 22 -34 46h84q-30 -24 -30 -46z" class="sc-stone" />
+      <path d="M0 138H112L102 150H0zM206 138H320V150H214z" class="sc-near" />
+    </>
+  )}
+  {name === "castle" && (
+    <>
+      <path d={FAR} class="sc-far" />
+      <path d="M96 128Q190 96 300 126V150H96z" class="sc-mid" />
+      <path d={`${tower(150, 40, 34, 116)}${tower(196, 58, 24, 116)}${tower(116, 66, 22, 118)}M138 84h62v32h-62z${teeth(138, 84, 62, 7)}M218 88h36v30h-36z${teeth(218, 88, 36, 5)}`} class="sc-stone" />
+      <path d="M160 118v-14a8 8 0 0 1 16 0v14zM163 56h6v10h-6zM205 72h5v9h-5zM124 80h5v9h-5z" class="sc-near" />
+      <path d="M166 35v-22h1.6v2l18 4l-18 6v10z" class="sc-gold" />
+      <path d={NEAR} class="sc-near" />
+    </>
+  )}
+  {name === "palisade" && (
+    <>
+      <path d={FAR} class="sc-far" />
+      <path d={pines(8, 316, 19, 100, 52)} class="sc-mid" />
+      <path d={Array.from({ length: 33 }, (_, i) => `M${i * 10} 128V${88 - ((i * 7) % 5)}l4.2 -8l4.2 8V128z`).join("")} class="sc-stone" />
+      <path d="M0 98H320v3H0zM0 114H320v3H0z" class="sc-near" />
+      <path d={NEAR} class="sc-near" />
+    </>
+  )}
+  {name === "lake" && (
+    <>
+      <path d={FAR} class="sc-far" />
+      <path d={`${pines(14, 66, 13, 106, 38)}${pines(268, 316, 12, 106, 42)}`} class="sc-near" />
+      <path d={MID} class="sc-mid" />
+      <path d="M70 124Q160 98 262 122Q210 146 128 142Q82 138 70 124z" class="sc-water" />
+      <path d="M190 130h42M160 136h30" class="sc-line" />
+      <path d="M190 116h26l-5 7h-17zM201 114v-20l13 18z" class="sc-lit" />
+    </>
+  )}
+  {name === "islands" && (
+    <>
+      <path d={SEA} class="sc-water" />
+      <path d="M14 96Q50 70 94 96zM236 94Q272 74 312 94z" class="sc-near" />
+      <path d={`${palm(48, 84, 26)}${palm(62, 84, 20)}${palm(276, 84, 24)}`} class="sc-near" />
+      <path d="M174 104h46l-9 12h-29zM194 102v-40q22 16 2 40zM190 102v-32q-16 16 0 32z" class="sc-lit" />
+      <path d="M230 112h34M150 124h44M206 132h52M268 124h40" class="sc-line" />
+    </>
+  )}
+  {name === "camp" && (
+    <>
+      <path d={FAR} class="sc-far" />
+      <path d={MID} class="sc-mid" />
+      <path d={`${tent(120, 118, 46)}${tent(166, 114, 34)}${tent(236, 118, 52)}`} class="sc-stone" />
+      <path d={`${tent(120, 118, 13)}${tent(166, 114, 10)}${tent(236, 118, 15)}`} class="sc-near" />
+      <path d="M236 81v-17h1.6v1l14 4l-14 5v7z" class="sc-gold" />
+      <path d={NEAR} class="sc-near" />
+      <path d="M194 112q-5 -8 2 -14q0 5 4 6q4 4 0 8z" class="sc-gold" />
+    </>
+  )}
+  {name === "mountains" && (
+    <>
+      <path d="M0 108L58 52L92 84L146 34L204 92L240 66L320 118V150H0z" class="sc-far" />
+      <path d="M146 34L164 52L153 57L146 50L137 56L130 49zM58 52L71 64L61 66L48 62z" class="sc-snow" />
+      <path d={MID} class="sc-mid" />
+      <path d={`${pines(22, 74, 13, 112, 28)}${pines(250, 302, 13, 110, 32)}`} class="sc-near" />
+      <path d={NEAR} class="sc-near" />
+    </>
+  )}
+  {name === "village" && (
+    <>
+      <path d={FAR} class="sc-far" />
+      <path d={`${pines(20, 72, 13, 106, 34)}${pines(282, 316, 12, 106, 36)}`} class="sc-near" />
+      <path d={MID} class="sc-mid" />
+      <path d={`${house(104, 116, 34)}${house(150, 112, 50)}${house(218, 117, 32)}`} class="sc-stone" />
+      <path d="M170 112v-14h10v14zM116 110h5v-6h-5zM230 111h5v-6h-5z" class="sc-gold" />
+      <path d={NEAR} class="sc-near" />
+      <path d="M206 132l58 -6M210 138l66 -7M214 144l74 -8" class="sc-line" />
+    </>
+  )}
+</svg>

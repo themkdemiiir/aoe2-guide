@@ -8,8 +8,10 @@ role:
 line: fishing-ship-line
 lineRank: 1
 description:
-  en: Gathers food from fish and Fish Traps. Builds Fish Traps.
-  tr: Balıklardan ve Balık Kapanlarından yiyecek toplar. Balık Kapanları inşa eder.
+  en: Gathers food from fish and Fish Traps. Gathers gold from whales and oysters. Builds Fish Traps.
+  tr: >-
+    Balıklardan ve Balık Kapanlarından yiyecek toplar. Balinalardan ve istiridyelerden altın toplar. Balık Kapanları
+    inşa eder.
 upgrades:
   en: efficiency (Dock); armor, speed, efficiency, cost, creation speed (University); more resistant to Monks (Monastery).
   tr: >-

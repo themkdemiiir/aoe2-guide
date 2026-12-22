@@ -33,33 +33,21 @@ uniqueTechs:
       en: Mounted Units +4 melee armor
       tr: Binekli Okçular +4 yakın dövüş zırhı kazanır
 strategy:
-  en: >-
-    Wei are a Cavalry civilization from East Asia.
-
-
+  en: >
     ## How to Play Wei
 
 
-    **Ideal opening (Dark → Castle):** As a cavalry-bonus civ (Wei Formation gives cavalry +1 armour), open with a Scout
-    Rush and play toward Knights and your Heavy Cavalry in Castle Age.
+    **Ideal opening (Dark → Castle):** Open with a Scout Rush. Each economic upgrade you research gives a free Villager.
+    In the Castle Age move to Hei Guang Cavalry, which get +20% HP (+30% in Imperial). Wei have no Knights.
 
 
     **Recommended build:** [18 Pop Scout Rush](/en/builds/18pop-scouts/)
-
-
-    *Opening synthesized from this Three Kingdoms civ's bonuses; a fuller guide is coming.*
-  tr: >-
-    Wei, Doğu Asya'dan gelen bir Süvari uygarlığıdır.
-
-
+  tr: >
     ## Wei Nasıl Oynanır
 
 
-    **İdeal açılış (Karanlık → Kale):** Süvari bonuslu bir uygarlık olarak (Wei Formation süvarilerine +1 zırh verir),
-    Scout Rush ile açılış yap ve Kale Çağı'nda Knight'lara ve Ağır Süvari birimlerine geç.
+    **İdeal açılış (Karanlık → Kale):** Scout Rush ile aç. Araştırdığın her ekonomi yükseltmesi ücretsiz bir köylü
+    verir. Kale Çağı'nda Hei Guang Cavalry'ye geç; %20 (İmparatorluk'ta %30) ekstra can alırlar. Wei'de Knight yoktur.
 
 
-    **Önerilen build:** [18 Pop Scout Rush](/en/builds/18pop-scouts/)
-
-
-    *Açılış, bu Üç Krallık uygarlığının bonuslarından sentezlenmiştir; daha kapsamlı bir rehber yakında.*
+    **Önerilen build:** [18 Pop Scout Rush](/tr/builds/18pop-scouts/)

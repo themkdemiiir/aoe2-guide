@@ -1,94 +1,100 @@
 ---
 import BaseLayout from "@/components/layout/BaseLayout.astro";
+import Scene from "@/components/content/Scene.astro";
+import PageHead from "@/components/layout/PageHead.astro";
 import FilterBar from "@/components/ui/FilterBar.astro";
-import { getCollection, type CollectionEntry } from "astro:content";
+import { getCollection } from "astro:content";
 import { locales, type Locale } from "@/i18n/locales";
 import { t, localizedPath } from "@/i18n/utils";
-import { canon, dedupedMetaMaps } from "@/lib/data-maps";
-import { displayName } from "@/lib/display";
+import { dedupedMetaMaps, leaders, mapData } from "@/lib/data-maps";
+import { numberLocale } from "@/lib/dates";
+import { crest } from "@/lib/icons";
+import { canon, mapName } from "@/lib/map-names";
+import { mapScene } from "@/lib/map-scenes";
+import { percentFormat } from "@/lib/rates";
+import { PERIOD, periodText } from "@/lib/site-stats";
 
 export function getStaticPaths() {
   return locales.map((lang) => ({ params: { lang } }));
 }
 const lang = Astro.params.lang as Locale;
-const tr = lang === "tr";
-const maps: CollectionEntry<"maps">[] = await getCollection("maps");
-const curatedCanon = new Set(maps.map((m) => canon(m.id)));
-const numFmt = new Intl.NumberFormat(tr ? "tr-TR" : "en-US");
-// maps with archive rankings but no curated page → a compact data-page list
-const dataMaps = dedupedMetaMaps().filter((m) => !curatedCanon.has(canon(m.slug)));
+const TYPES = ["open", "closed", "hybrid", "water", "nomad"] as const;
 
-const mapTypes = ["open", "closed", "hybrid", "water", "nomad"] as const;
+const civNames = new Map((await getCollection("civilizations")).map((c) => [c.id, c.data.name[lang]]));
+const percent = percentFormat(numberLocale(lang));
+
+// The best civ of the 1v1 ladder, or of the team ladder for a map that few people play alone.
+function bestOn(key: string) {
+  const { "1v1": solo, team } = mapData(key);
+  const [top] = leaders((solo ?? team)?.all);
+  return top && { civ: top.civ, text: `${solo ? "" : `${t(lang, "maps.team")} `}${civNames.get(top.civ)} ${percent(top.winRate)}` };
+}
+
+const guides = new Map((await getCollection("maps")).map((m) => [canon(m.id), m]));
+const ranked = dedupedMetaMaps().map(({ key, slug, period }) => {
+  const guide = guides.get(canon(slug));
+  return {
+    slug: guide?.id ?? slug,
+    name: guide?.data.name[lang] ?? mapName(slug),
+    type: guide?.data.type,
+    best: bestOn(key),
+    now: period !== null,
+  };
+});
+const unranked = [...guides.values()]
+  .filter((g) => !ranked.some((m) => m.slug === g.id))
+  .map((g) => ({ slug: g.id, name: g.data.name[lang], type: g.data.type, best: undefined, now: false }));
+const maps = [...ranked, ...unranked];
+
+const groups = [
+  { title: t(lang, "maps.now"), note: periodText(PERIOD, lang), maps: maps.filter((m) => m.now) },
+  { title: t(lang, "maps.guides"), note: periodText(null, lang), maps: maps.filter((m) => !m.now && m.type) },
+];
+const archive = maps.filter((m) => !m.now && !m.type).sort((a, b) => a.name.localeCompare(b.name, lang));
 const facets = [
-  {
-    name: "type",
-    label: t(lang, "filter.type"),
-    options: mapTypes.map((v) => ({ value: v, label: t(lang, `mapType.${v}`) })),
-  },
+  { name: "type", label: t(lang, "filter.type"), options: TYPES.map((v) => ({ value: v, label: t(lang, `mapType.${v}`) })) },
 ];
 ---
 <BaseLayout title={t(lang, "title.maps")} description={t(lang, "meta.maps")} canonicalPath="/maps">
-  <section class="mx-auto max-w-7xl px-4 py-12" data-filter-root>
-    <h1 class="mb-6 font-display text-4xl text-ink">{t(lang, "nav.maps")}</h1>
-    {maps.length === 0 ? (
-      <p class="mt-6 text-stone-700">{t(lang, "ui.emptyComingSoon")}</p>
-    ) : (
-      <>
-        <FilterBar
-          searchPlaceholder={`${t(lang, "filter.search")}…`}
-          facets={facets}
-          total={maps.length}
-          resultsLabel={t(lang, "filter.results")}
-          allLabel={t(lang, "filter.all")}
-          resetLabel={t(lang, "filter.reset")}
-        />
-        <ul class="grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {maps.map((m) => (
-            <li
-              class="h-full"
-              data-filter-item
-              data-search={m.data.name[lang].toLowerCase()}
-              data-type={m.data.type}
-            >
-              <a href={localizedPath(`/maps/${m.id}`, lang)}
-                 class="flex h-full flex-col rounded border border-stone-700/40 bg-parchment p-4 hover:border-gold-500">
-                <h3 class="font-display text-xl text-ink">{m.data.name[lang]}</h3>
-                <p class="mt-auto pt-2 text-xs capitalize text-stone-700">
-                  {t(lang, `mapType.${m.data.type}`)}{m.data.size ? ` · ${m.data.size}` : ""}
-                </p>
+  <PageHead title={t(lang, "maps.h1")} lead={t(lang, "maps.lead")} scene="mountains" />
+  <div class="mx-auto max-w-6xl px-4 pt-8" data-filter-root>
+    <FilterBar lang={lang} facets={facets} total={maps.length} />
+    {groups.map((g) => (
+      <section class="filter-group mt-8">
+        <h2 class="section-title">{g.title}</h2>
+        <p class="section-note">{t(lang, "maps.bestNote").replace("{period}", g.note)}</p>
+        <ul class="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+          {g.maps.map((m) => (
+            <li data-filter-item data-search={m.name.toLowerCase()} data-type={m.type}>
+              <a href={localizedPath(`/maps/${m.slug}`, lang)} class="map-card" data-type={m.type ?? "none"}>
+                <Scene name={mapScene(m.slug, m.type)} />
+                <span>
+                  <b>{m.name}</b>
+                  {m.best?.text}
+                </span>
+                {m.best && <img src={crest(m.best.civ, 108)} alt="" width="44" height="44" loading="lazy" />}
               </a>
             </li>
           ))}
         </ul>
-        <p data-filter-empty hidden class="mt-8 text-center text-stone-700">{t(lang, "filter.noResults")}</p>
-      </>
-    )}
-  </section>
-
-  {dataMaps.length > 0 && (
-    <section class="mx-auto max-w-7xl px-4 pb-16">
-      <div class="border-t border-stone-700/20 pt-8">
-        <h2 class="font-display text-2xl text-ink">{tr ? "Tüm ranked haritalar" : "All ranked maps"}</h2>
-        <p class="mt-1 mb-5 text-sm text-stone-700">
-          {tr
-            ? "Arşiv verisinden civ sıralamalı (küratörlü rehber henüz yok)."
-            : "With archive civ rankings (no curated guide yet)."}
-        </p>
-        <ul class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-          {dataMaps.map((m) => (
-            <li>
-              <a
-                href={localizedPath(`/maps/${m.slug}`, lang)}
-                class="flex items-center justify-between gap-3 rounded border border-stone-700/25 bg-parchment px-3 py-2.5 transition-colors hover:border-gold-500"
-              >
-                <span class="truncate font-display text-ink">{displayName(m.slug)}</span>
-                <span class="flex-none font-mono text-[11px] text-stone-700/60">{numFmt.format(m.games)}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
+      </section>
+    ))}
+    <section class="filter-group mt-8">
+      <h2 class="section-title">{t(lang, "maps.archive")}</h2>
+      <p class="section-note">{t(lang, "maps.bestNote").replace("{period}", periodText(null, lang))}</p>
+      <ul class="map-list">
+        {archive.map((m) => (
+          <li data-filter-item data-search={m.name.toLowerCase()}>
+            <a href={localizedPath(`/maps/${m.slug}`, lang)}>
+              <b>{m.name}</b>
+              <span>{m.best?.text}</span>
+              {m.best && <img src={crest(m.best.civ, 64)} alt="" width="26" height="26" loading="lazy" />}
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
-  )}
+    <p data-filter-empty hidden class="mt-8 text-quiet">{t(lang, "filter.noResults")}</p>
+  </div>
   <script>import "@/scripts/list-filter.ts";</script>
 </BaseLayout>

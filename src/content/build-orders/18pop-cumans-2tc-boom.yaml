@@ -5,6 +5,7 @@ name:
 difficulty: intermediate
 targetAge: castle
 durationMin: 20
+checkedPatch: "188329"
 civsRecommended:
   - cumans
 steps:

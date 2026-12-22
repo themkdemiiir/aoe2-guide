@@ -1,0 +1,1286 @@
+{
+  "/": {
+    "hash": "e8bae9209c5d0c85",
+    "date": "2026-12-22"
+  },
+  "/builds/": {
+    "hash": "ef787938dd5624e0",
+    "date": "2026-12-22"
+  },
+  "/builds/17pop-japanese-maa-rush/": {
+    "hash": "0dc2b5ec70a567e7",
+    "date": "2026-12-22"
+  },
+  "/builds/17pop-teuton-tower-rush/": {
+    "hash": "530dd2908a58fead",
+    "date": "2026-12-22"
+  },
+  "/builds/18pop-cumans-2tc-boom/": {
+    "hash": "728b2c92000a1e0a",
+    "date": "2026-12-22"
+  },
+  "/builds/18pop-double-barracks-eagles/": {
+    "hash": "75cb1afa306d45d6",
+    "date": "2026-12-22"
+  },
+  "/builds/18pop-feudal-drush/": {
+    "hash": "fd50fe7146c108f8",
+    "date": "2026-12-22"
+  },
+  "/builds/18pop-scouts-into-archers/": {
+    "hash": "9d968362cef14b30",
+    "date": "2026-12-22"
+  },
+  "/builds/18pop-scouts-into-cavalry-archers/": {
+    "hash": "5fc69691f5add362",
+    "date": "2026-12-22"
+  },
+  "/builds/18pop-scouts/": {
+    "hash": "059fcc419d966a71",
+    "date": "2026-12-22"
+  },
+  "/builds/19pop-archers/": {
+    "hash": "ad519dbd6c5ef114",
+    "date": "2026-12-22"
+  },
+  "/builds/23pop-fast-castle-boom-arena/": {
+    "hash": "48f6d59484ab3866",
+    "date": "2026-12-22"
+  },
+  "/builds/25pop-fast-castle-unique-unit/": {
+    "hash": "ee0f8e303d00a51f",
+    "date": "2026-12-22"
+  },
+  "/builds/25pop-knight-rush/": {
+    "hash": "e413ad1ea3213d80",
+    "date": "2026-12-22"
+  },
+  "/builds/28pop-turks-fast-imp/": {
+    "hash": "c0bce02477b15c30",
+    "date": "2026-12-22"
+  },
+  "/builds/30pop-fast-imp-generic/": {
+    "hash": "19c6524fdae13609",
+    "date": "2026-12-22"
+  },
+  "/builds/anti-lame-dark-age/": {
+    "hash": "a2e3c18e44edd97e",
+    "date": "2026-12-22"
+  },
+  "/builds/armenian-spear-fc-relic/": {
+    "hash": "f68894ef5c5152fa",
+    "date": "2026-12-22"
+  },
+  "/builds/chinese-fast-feudal/": {
+    "hash": "5f22b68c6bc7107a",
+    "date": "2026-12-22"
+  },
+  "/builds/double-stable-scouts/": {
+    "hash": "753bb7f4e157d2f1",
+    "date": "2026-12-22"
+  },
+  "/builds/drush-fc/": {
+    "hash": "3f9ebbdc4af50a49",
+    "date": "2026-12-22"
+  },
+  "/builds/eagle-range-feudal/": {
+    "hash": "ffcd7446df31c1e8",
+    "date": "2026-12-22"
+  },
+  "/builds/ethiopian-2range-archers/": {
+    "hash": "383b3eae3cc8e258",
+    "date": "2026-12-22"
+  },
+  "/builds/fast-castle-boom/": {
+    "hash": "7a2f41322765f0a8",
+    "date": "2026-12-22"
+  },
+  "/builds/fast-chickens-dark-age/": {
+    "hash": "8c8c75fac59e920a",
+    "date": "2026-12-22"
+  },
+  "/builds/fc-fortress/": {
+    "hash": "4f58b701e1577b04",
+    "date": "2026-12-22"
+  },
+  "/builds/fc-knights-pocket/": {
+    "hash": "61ed4b69e963e4ee",
+    "date": "2026-12-22"
+  },
+  "/builds/fc-light-cav-relic/": {
+    "hash": "0042f37fbd49267d",
+    "date": "2026-12-22"
+  },
+  "/builds/fire-galleys-and-archers/": {
+    "hash": "bf227c9bbf3f19ca",
+    "date": "2026-12-22"
+  },
+  "/builds/fishing-ship-build/": {
+    "hash": "1c722518f23f9e3e",
+    "date": "2026-12-22"
+  },
+  "/builds/galley-rush/": {
+    "hash": "8f6f6316244b1099",
+    "date": "2026-12-22"
+  },
+  "/builds/georgians-healing-scouts/": {
+    "hash": "de1d67afa3c086be",
+    "date": "2026-12-22"
+  },
+  "/builds/jurchens-fc-fire-lancer/": {
+    "hash": "b85b2a80e82d1c25",
+    "date": "2026-12-22"
+  },
+  "/builds/khmer-fast-scouts/": {
+    "hash": "945dfff3bd43b7cf",
+    "date": "2026-12-22"
+  },
+  "/builds/khmer-fc-knights-scorpions/": {
+    "hash": "dc2a236ba7a1a40a",
+    "date": "2026-12-22"
+  },
+  "/builds/korean-spear-skirm/": {
+    "hash": "ee926d1fa12588dc",
+    "date": "2026-12-22"
+  },
+  "/builds/maa-archers/": {
+    "hash": "d7a039f1f4c2e129",
+    "date": "2026-12-22"
+  },
+  "/builds/maa-into-skirms/": {
+    "hash": "2cc211273cf78fdd",
+    "date": "2026-12-22"
+  },
+  "/builds/malay-flexible-opening/": {
+    "hash": "76638c4ec0e6c58d",
+    "date": "2026-12-22"
+  },
+  "/builds/men-at-arms-towers/": {
+    "hash": "7cab99d32f4cec44",
+    "date": "2026-12-22"
+  },
+  "/builds/mongol-scouts-ca/": {
+    "hash": "0d5a67839d0432b7",
+    "date": "2026-12-22"
+  },
+  "/builds/portuguese-monk-rush/": {
+    "hash": "4db1c40649b8a8c8",
+    "date": "2026-12-22"
+  },
+  "/builds/romans-5-maa/": {
+    "hash": "e654e56b64bd182e",
+    "date": "2026-12-22"
+  },
+  "/builds/scouts-into-skirms/": {
+    "hash": "0d76849ca7692e29",
+    "date": "2026-12-22"
+  },
+  "/builds/win-water/": {
+    "hash": "c2dc0a3334b7b1e7",
+    "date": "2026-12-22"
+  },
+  "/civs/": {
+    "hash": "9bae7cf091b0d366",
+    "date": "2026-12-22"
+  },
+  "/civs/armenians/": {
+    "hash": "27f2b83f54d82962",
+    "date": "2026-12-22"
+  },
+  "/civs/aztecs/": {
+    "hash": "8f1fc3dc2d04e899",
+    "date": "2026-12-22"
+  },
+  "/civs/bengalis/": {
+    "hash": "d2cb59894ac7c294",
+    "date": "2026-12-22"
+  },
+  "/civs/berbers/": {
+    "hash": "342dbf486753eab9",
+    "date": "2026-12-22"
+  },
+  "/civs/bohemians/": {
+    "hash": "12b7344beebfcb2f",
+    "date": "2026-12-22"
+  },
+  "/civs/britons/": {
+    "hash": "4e282189a408e374",
+    "date": "2026-12-22"
+  },
+  "/civs/bulgarians/": {
+    "hash": "3a0d44b219f2e982",
+    "date": "2026-12-22"
+  },
+  "/civs/burgundians/": {
+    "hash": "3db655985197ac71",
+    "date": "2026-12-22"
+  },
+  "/civs/burmese/": {
+    "hash": "8ff8dc1e7155df61",
+    "date": "2026-12-22"
+  },
+  "/civs/byzantines/": {
+    "hash": "536f4cd22845b4cc",
+    "date": "2026-12-22"
+  },
+  "/civs/celts/": {
+    "hash": "ddb14049564dead5",
+    "date": "2026-12-22"
+  },
+  "/civs/chinese/": {
+    "hash": "b3a57bc299067ba2",
+    "date": "2026-12-22"
+  },
+  "/civs/cumans/": {
+    "hash": "f7db13301ea6758a",
+    "date": "2026-12-22"
+  },
+  "/civs/danes/": {
+    "hash": "2b5faf6dd35e5e0e",
+    "date": "2026-12-22"
+  },
+  "/civs/dravidians/": {
+    "hash": "b53db93470aff516",
+    "date": "2026-12-22"
+  },
+  "/civs/ethiopians/": {
+    "hash": "74b2d54df845e55a",
+    "date": "2026-12-22"
+  },
+  "/civs/franks/": {
+    "hash": "42a9759ce72cce8e",
+    "date": "2026-12-22"
+  },
+  "/civs/georgians/": {
+    "hash": "4c7f33b3d5e1773a",
+    "date": "2026-12-22"
+  },
+  "/civs/goths/": {
+    "hash": "c0c67ec42ef1dca6",
+    "date": "2026-12-22"
+  },
+  "/civs/gurjaras/": {
+    "hash": "6039fa075501f9c7",
+    "date": "2026-12-22"
+  },
+  "/civs/hindustanis/": {
+    "hash": "4a74e2f0dbec9e25",
+    "date": "2026-12-22"
+  },
+  "/civs/huns/": {
+    "hash": "5b960ec5044afe58",
+    "date": "2026-12-22"
+  },
+  "/civs/incas/": {
+    "hash": "3cd47dfdb0fc20d6",
+    "date": "2026-12-22"
+  },
+  "/civs/italians/": {
+    "hash": "267ba431c9d45897",
+    "date": "2026-12-22"
+  },
+  "/civs/japanese/": {
+    "hash": "627b19edd4c15eb5",
+    "date": "2026-12-22"
+  },
+  "/civs/jurchens/": {
+    "hash": "f118105ca77c079b",
+    "date": "2026-12-22"
+  },
+  "/civs/khitans/": {
+    "hash": "4e2f5d52e8b788c8",
+    "date": "2026-12-22"
+  },
+  "/civs/khmer/": {
+    "hash": "9efaea602eb77117",
+    "date": "2026-12-22"
+  },
+  "/civs/koreans/": {
+    "hash": "502ccb3ceef582f1",
+    "date": "2026-12-22"
+  },
+  "/civs/lithuanians/": {
+    "hash": "1a149a3c6e762af2",
+    "date": "2026-12-22"
+  },
+  "/civs/magyars/": {
+    "hash": "828492ac7b7b288b",
+    "date": "2026-12-22"
+  },
+  "/civs/malay/": {
+    "hash": "7e8adfd9b7603778",
+    "date": "2026-12-22"
+  },
+  "/civs/malians/": {
+    "hash": "ae4b947bad07349f",
+    "date": "2026-12-22"
+  },
+  "/civs/mapuche/": {
+    "hash": "c0202a10e48a1408",
+    "date": "2026-12-22"
+  },
+  "/civs/mayans/": {
+    "hash": "e41c4e06c955a6e8",
+    "date": "2026-12-22"
+  },
+  "/civs/mongols/": {
+    "hash": "22447a3a175e3637",
+    "date": "2026-12-22"
+  },
+  "/civs/muisca/": {
+    "hash": "01cef4c9287ab7ef",
+    "date": "2026-12-22"
+  },
+  "/civs/persians/": {
+    "hash": "48c006296000d5d8",
+    "date": "2026-12-22"
+  },
+  "/civs/poles/": {
+    "hash": "3e9bf5ce486bd413",
+    "date": "2026-12-22"
+  },
+  "/civs/portuguese/": {
+    "hash": "ab77af7f224efd84",
+    "date": "2026-12-22"
+  },
+  "/civs/romans/": {
+    "hash": "024ebae603f8ffb2",
+    "date": "2026-12-22"
+  },
+  "/civs/saracens/": {
+    "hash": "c6d1b170e9f52d66",
+    "date": "2026-12-22"
+  },
+  "/civs/saxons/": {
+    "hash": "38e8a9be81c50bb0",
+    "date": "2026-12-22"
+  },
+  "/civs/shu/": {
+    "hash": "bf3ee1a94fa54dda",
+    "date": "2026-12-22"
+  },
+  "/civs/sicilians/": {
+    "hash": "c8ec04e51369cc41",
+    "date": "2026-12-22"
+  },
+  "/civs/slavs/": {
+    "hash": "82d48af951516c1f",
+    "date": "2026-12-22"
+  },
+  "/civs/spanish/": {
+    "hash": "b52fe87fd0122a30",
+    "date": "2026-12-22"
+  },
+  "/civs/tatars/": {
+    "hash": "807e67dcd2ba68b7",
+    "date": "2026-12-22"
+  },
+  "/civs/teutons/": {
+    "hash": "59fd3040c8b48b08",
+    "date": "2026-12-22"
+  },
+  "/civs/tupi/": {
+    "hash": "9380810a48eea3f6",
+    "date": "2026-12-22"
+  },
+  "/civs/turks/": {
+    "hash": "30c6386be45d369f",
+    "date": "2026-12-22"
+  },
+  "/civs/varangians/": {
+    "hash": "89b4dd19f2516a3d",
+    "date": "2026-12-22"
+  },
+  "/civs/vietnamese/": {
+    "hash": "5d430a6bd15347c2",
+    "date": "2026-12-22"
+  },
+  "/civs/vikings/": {
+    "hash": "0d584c4b7211ab31",
+    "date": "2026-12-22"
+  },
+  "/civs/wei/": {
+    "hash": "a9b77433fa074077",
+    "date": "2026-12-22"
+  },
+  "/civs/wu/": {
+    "hash": "1e03055cf2c41a91",
+    "date": "2026-12-22"
+  },
+  "/counters/": {
+    "hash": "5a492396ea30e43e",
+    "date": "2026-12-22"
+  },
+  "/en/blog/": {
+    "hash": "ab9a6f0f5f37608d",
+    "date": "2026-12-22"
+  },
+  "/en/blog/best-aoe2-learning-resources/": {
+    "hash": "87806db0c98bfd58",
+    "date": "2026-12-22"
+  },
+  "/en/blog/unit-counters-explained/": {
+    "hash": "46585566fb2ecfc2",
+    "date": "2026-12-22"
+  },
+  "/en/learn/": {
+    "hash": "0ac45a62ef67d68a",
+    "date": "2026-12-22"
+  },
+  "/en/learn/01-resources/": {
+    "hash": "711ecd1fedf17300",
+    "date": "2026-12-22"
+  },
+  "/en/learn/02-build-orders/": {
+    "hash": "07d41b79f78ede7c",
+    "date": "2026-12-22"
+  },
+  "/en/learn/03-scouting/": {
+    "hash": "11b2c8c43d02293a",
+    "date": "2026-07-04"
+  },
+  "/en/learn/04-economy-upgrades/": {
+    "hash": "f313d4e6e7868bed",
+    "date": "2026-07-04"
+  },
+  "/en/learn/05-walling-and-placement/": {
+    "hash": "6685424d882075d0",
+    "date": "2026-12-22"
+  },
+  "/en/learn/06-continuous-production/": {
+    "hash": "acf7874d78df2b05",
+    "date": "2026-07-04"
+  },
+  "/en/learn/07-using-your-army/": {
+    "hash": "b1994181a41ac426",
+    "date": "2026-07-04"
+  },
+  "/en/learn/08-uptimes-and-timings/": {
+    "hash": "371ff5fdcb599e53",
+    "date": "2026-12-22"
+  },
+  "/explorer/": {
+    "hash": "5ebac6ce4c613a04",
+    "date": "2026-12-22"
+  },
+  "/glossary/": {
+    "hash": "61b36a431a0c7d1a",
+    "date": "2026-12-22"
+  },
+  "/maps/": {
+    "hash": "ef816c14a0e16409",
+    "date": "2026-12-22"
+  },
+  "/maps/acclivity/": {
+    "hash": "71e9a9e5dc6959f7",
+    "date": "2026-12-22"
+  },
+  "/maps/acropolis/": {
+    "hash": "fdfe13196ed0e654",
+    "date": "2026-12-22"
+  },
+  "/maps/african-clearing/": {
+    "hash": "7cdd721a73c12994",
+    "date": "2026-12-22"
+  },
+  "/maps/aftermath/": {
+    "hash": "fd0e400264419470",
+    "date": "2026-12-22"
+  },
+  "/maps/amazon-tunnel/": {
+    "hash": "1e7c26d9f9469e33",
+    "date": "2026-12-22"
+  },
+  "/maps/arabia/": {
+    "hash": "3d28ff2438d5932e",
+    "date": "2026-12-22"
+  },
+  "/maps/arabian-desert/": {
+    "hash": "b98fcea492265140",
+    "date": "2026-12-22"
+  },
+  "/maps/archipelago/": {
+    "hash": "236a2df3376cbaed",
+    "date": "2026-12-22"
+  },
+  "/maps/arena/": {
+    "hash": "7a91a2aed9175aa0",
+    "date": "2026-12-22"
+  },
+  "/maps/atacama/": {
+    "hash": "467887261b383b72",
+    "date": "2026-12-22"
+  },
+  "/maps/baltic/": {
+    "hash": "06d7073aaaf6846d",
+    "date": "2026-12-22"
+  },
+  "/maps/black-forest/": {
+    "hash": "2a27ebd2c7f2b000",
+    "date": "2026-12-22"
+  },
+  "/maps/bog-islands/": {
+    "hash": "b9d203e0c70e63fd",
+    "date": "2026-12-22"
+  },
+  "/maps/bogland/": {
+    "hash": "5519e2c5f5cebe83",
+    "date": "2026-12-22"
+  },
+  "/maps/budapest/": {
+    "hash": "c02a34715e86ec4c",
+    "date": "2026-12-22"
+  },
+  "/maps/canals/": {
+    "hash": "275666ed92334ea5",
+    "date": "2026-12-22"
+  },
+  "/maps/capricious/": {
+    "hash": "e5aa3e2380c24b39",
+    "date": "2026-12-22"
+  },
+  "/maps/cenotes/": {
+    "hash": "fc42044f26d30a20",
+    "date": "2026-12-22"
+  },
+  "/maps/coastal-forest/": {
+    "hash": "f87c6d5ec6fea60f",
+    "date": "2026-12-22"
+  },
+  "/maps/coastal/": {
+    "hash": "d19fd12ba2a6fda4",
+    "date": "2026-12-22"
+  },
+  "/maps/continental/": {
+    "hash": "cc0d5a227a5b6a13",
+    "date": "2026-12-22"
+  },
+  "/maps/crater-lake/": {
+    "hash": "8e4a23cba8280c13",
+    "date": "2026-12-22"
+  },
+  "/maps/crossroads/": {
+    "hash": "fdc109c3ef3a44fe",
+    "date": "2026-12-22"
+  },
+  "/maps/dingos/": {
+    "hash": "80f2cda356abd342",
+    "date": "2026-12-22"
+  },
+  "/maps/enclosed/": {
+    "hash": "fabc965ce5b5693b",
+    "date": "2026-12-22"
+  },
+  "/maps/eruption/": {
+    "hash": "33c0e4706c83ba74",
+    "date": "2026-12-22"
+  },
+  "/maps/fortified-clearing/": {
+    "hash": "597985a5e2f89451",
+    "date": "2026-12-22"
+  },
+  "/maps/fortress/": {
+    "hash": "63a2a7340ff0d7c8",
+    "date": "2026-12-22"
+  },
+  "/maps/four-lakes/": {
+    "hash": "29a8f94fa908e62b",
+    "date": "2026-12-22"
+  },
+  "/maps/frigid-lake/": {
+    "hash": "08f0493dddd9ab7b",
+    "date": "2026-12-22"
+  },
+  "/maps/ghost-lake/": {
+    "hash": "bc848a6e24a9d5c3",
+    "date": "2026-12-22"
+  },
+  "/maps/glade/": {
+    "hash": "ac31125e2876c96d",
+    "date": "2026-12-22"
+  },
+  "/maps/gold-rush/": {
+    "hash": "ecb9c800e0f078be",
+    "date": "2026-12-22"
+  },
+  "/maps/golden-pit/": {
+    "hash": "6258b2162c78c00d",
+    "date": "2026-12-22"
+  },
+  "/maps/golden-swamp/": {
+    "hash": "bc9135fe18170cc2",
+    "date": "2026-12-22"
+  },
+  "/maps/graveyards/": {
+    "hash": "270579137e6cc144",
+    "date": "2026-12-22"
+  },
+  "/maps/greenland/": {
+    "hash": "29b62ee59d52a3bf",
+    "date": "2026-12-22"
+  },
+  "/maps/haboob/": {
+    "hash": "03d7d45859a8a347",
+    "date": "2026-12-22"
+  },
+  "/maps/hamburger/": {
+    "hash": "790880db65e9e0fe",
+    "date": "2026-12-22"
+  },
+  "/maps/hideout/": {
+    "hash": "8cddbb2650903304",
+    "date": "2026-12-22"
+  },
+  "/maps/highland/": {
+    "hash": "3261c8e1e378437a",
+    "date": "2026-12-22"
+  },
+  "/maps/hill-fort/": {
+    "hash": "b038a84bd96a921b",
+    "date": "2026-12-22"
+  },
+  "/maps/islands/": {
+    "hash": "6460c8f9eaf13af4",
+    "date": "2026-12-22"
+  },
+  "/maps/kawasan/": {
+    "hash": "db5272e9e7b49d7f",
+    "date": "2026-12-22"
+  },
+  "/maps/kilimanjaro/": {
+    "hash": "3b50980f600f982b",
+    "date": "2026-12-22"
+  },
+  "/maps/land-madness/": {
+    "hash": "93dd507760e86903",
+    "date": "2026-12-22"
+  },
+  "/maps/land-nomad/": {
+    "hash": "5365150c2f04be6b",
+    "date": "2026-12-22"
+  },
+  "/maps/lombardia/": {
+    "hash": "db5ba2cdacc0d935",
+    "date": "2026-12-22"
+  },
+  "/maps/lowland/": {
+    "hash": "27ff0db100b02def",
+    "date": "2026-12-22"
+  },
+  "/maps/marketplace/": {
+    "hash": "74b2bc1ace41a4d9",
+    "date": "2026-12-22"
+  },
+  "/maps/mediterranean/": {
+    "hash": "d8e6b8a6d1d0e3aa",
+    "date": "2026-12-22"
+  },
+  "/maps/mega-random/": {
+    "hash": "b7d09da148834ea9",
+    "date": "2026-12-22"
+  },
+  "/maps/michi/": {
+    "hash": "ad18e48729264e91",
+    "date": "2026-12-22"
+  },
+  "/maps/migration/": {
+    "hash": "91104773e6b8a031",
+    "date": "2026-12-22"
+  },
+  "/maps/moats/": {
+    "hash": "b7e857a859c6d3af",
+    "date": "2026-12-22"
+  },
+  "/maps/mongolia/": {
+    "hash": "836967e1657476e4",
+    "date": "2026-12-22"
+  },
+  "/maps/morass/": {
+    "hash": "1c6bc3b7612443fa",
+    "date": "2026-12-22"
+  },
+  "/maps/mountain-pass/": {
+    "hash": "5a210040ada9c9b2",
+    "date": "2026-12-22"
+  },
+  "/maps/mountain-range/": {
+    "hash": "a17f4c0e25e35f08",
+    "date": "2026-12-22"
+  },
+  "/maps/nile-delta/": {
+    "hash": "6949d7838aab66d2",
+    "date": "2026-12-22"
+  },
+  "/maps/nomad/": {
+    "hash": "9c27f88482cc55c6",
+    "date": "2026-12-22"
+  },
+  "/maps/northern-isles/": {
+    "hash": "f3d43e88d99a50fc",
+    "date": "2026-12-22"
+  },
+  "/maps/oasis/": {
+    "hash": "3134e3e1b45c3e72",
+    "date": "2026-12-22"
+  },
+  "/maps/pacific-islands/": {
+    "hash": "8177d1048dc93e41",
+    "date": "2026-12-22"
+  },
+  "/maps/paradise-island/": {
+    "hash": "c76f61c613085e5e",
+    "date": "2026-12-22"
+  },
+  "/maps/passage/": {
+    "hash": "dd6a5a2a659ec963",
+    "date": "2026-12-22"
+  },
+  "/maps/pilgrims/": {
+    "hash": "715fdf2865854565",
+    "date": "2026-12-22"
+  },
+  "/maps/prairie/": {
+    "hash": "283c60234a78b0bc",
+    "date": "2026-12-22"
+  },
+  "/maps/ring-fortress/": {
+    "hash": "241bc565012572ec",
+    "date": "2026-12-22"
+  },
+  "/maps/rivers/": {
+    "hash": "212990dc4e6135a7",
+    "date": "2026-12-22"
+  },
+  "/maps/runestones/": {
+    "hash": "0005a256727e162a",
+    "date": "2026-12-22"
+  },
+  "/maps/sacred-springs/": {
+    "hash": "2f14fa89cb412509",
+    "date": "2026-12-22"
+  },
+  "/maps/salt-marsh/": {
+    "hash": "7298fb3dbf32a6c7",
+    "date": "2026-12-22"
+  },
+  "/maps/sandbank/": {
+    "hash": "0ae40249dfd78f79",
+    "date": "2026-12-22"
+  },
+  "/maps/scandinavia/": {
+    "hash": "cdeaa1b3a88c12c7",
+    "date": "2026-12-22"
+  },
+  "/maps/seasons/": {
+    "hash": "e4e207182fd5c8f5",
+    "date": "2026-12-22"
+  },
+  "/maps/seize-the-mountain/": {
+    "hash": "9c83aea329687211",
+    "date": "2026-12-22"
+  },
+  "/maps/serengeti/": {
+    "hash": "739581d88cf5ebd5",
+    "date": "2026-12-22"
+  },
+  "/maps/sherwood-forest/": {
+    "hash": "c72f10971267452c",
+    "date": "2026-12-22"
+  },
+  "/maps/shoals/": {
+    "hash": "c06ebb6394dc53c2",
+    "date": "2026-12-22"
+  },
+  "/maps/shrubland/": {
+    "hash": "02064122cfb0bb9f",
+    "date": "2026-12-22"
+  },
+  "/maps/socotra/": {
+    "hash": "c9fb86806f63ac4b",
+    "date": "2026-12-22"
+  },
+  "/maps/steppe/": {
+    "hash": "7c4ef7dcc0207e73",
+    "date": "2026-12-22"
+  },
+  "/maps/team-glaciers/": {
+    "hash": "7aa9881ceab9a09a",
+    "date": "2026-12-22"
+  },
+  "/maps/team-islands/": {
+    "hash": "1495420ee89220a0",
+    "date": "2026-12-22"
+  },
+  "/maps/valley/": {
+    "hash": "90851a4af96de53b",
+    "date": "2026-12-22"
+  },
+  "/maps/wade/": {
+    "hash": "020d1134aa61dce3",
+    "date": "2026-12-22"
+  },
+  "/maps/yucatan/": {
+    "hash": "9110f1b79cc53422",
+    "date": "2026-12-22"
+  },
+  "/matchups/": {
+    "hash": "e436cf6d21508929",
+    "date": "2026-12-22"
+  },
+  "/tr/blog/": {
+    "hash": "94fbb3b4e46cd00d",
+    "date": "2026-12-22"
+  },
+  "/tr/blog/best-aoe2-learning-resources/": {
+    "hash": "0cc9a9a4fa9e8ba0",
+    "date": "2026-12-22"
+  },
+  "/tr/blog/unit-counters-explained/": {
+    "hash": "a5e244874cc44336",
+    "date": "2026-12-22"
+  },
+  "/tr/learn/": {
+    "hash": "329ef8cca9da8b88",
+    "date": "2026-12-22"
+  },
+  "/tr/learn/01-resources/": {
+    "hash": "1be12d7c28153314",
+    "date": "2026-12-22"
+  },
+  "/tr/learn/02-build-orders/": {
+    "hash": "da4903b13a4521fa",
+    "date": "2026-12-22"
+  },
+  "/tr/learn/03-scouting/": {
+    "hash": "93860272e31cccff",
+    "date": "2026-07-04"
+  },
+  "/tr/learn/04-economy-upgrades/": {
+    "hash": "efa38d253fcfe6cc",
+    "date": "2026-07-04"
+  },
+  "/tr/learn/05-walling-and-placement/": {
+    "hash": "9e0bec5b45a1ffc5",
+    "date": "2026-12-22"
+  },
+  "/tr/learn/06-continuous-production/": {
+    "hash": "8e3d56b426fead76",
+    "date": "2026-07-04"
+  },
+  "/tr/learn/07-using-your-army/": {
+    "hash": "319e80c1ab68de90",
+    "date": "2026-07-04"
+  },
+  "/tr/learn/08-uptimes-and-timings/": {
+    "hash": "0fac3ccc3dedd051",
+    "date": "2026-12-22"
+  },
+  "/units/": {
+    "hash": "7f6b70c6cbc9ee15",
+    "date": "2026-12-22"
+  },
+  "/units/arbalester/": {
+    "hash": "ceeb9d89d01b35c9",
+    "date": "2026-12-22"
+  },
+  "/units/archer/": {
+    "hash": "1e74c30855fb076b",
+    "date": "2026-12-22"
+  },
+  "/units/battering-ram/": {
+    "hash": "eebf230aba2201b2",
+    "date": "2026-12-22"
+  },
+  "/units/berserk/": {
+    "hash": "91fbe2855b404f07",
+    "date": "2026-12-22"
+  },
+  "/units/bombard-cannon/": {
+    "hash": "d1ff1c9fa50bd60f",
+    "date": "2026-12-22"
+  },
+  "/units/camel-rider/": {
+    "hash": "b85ecc9ff30e44bd",
+    "date": "2026-12-22"
+  },
+  "/units/cannon-galleon/": {
+    "hash": "a975c63521ea01d9",
+    "date": "2026-12-22"
+  },
+  "/units/capped-ram/": {
+    "hash": "3a5126947fca68a7",
+    "date": "2026-12-22"
+  },
+  "/units/cataphract/": {
+    "hash": "9299aef6b5454841",
+    "date": "2026-12-22"
+  },
+  "/units/cavalier/": {
+    "hash": "53fde4e7a8e8a1fa",
+    "date": "2026-12-22"
+  },
+  "/units/cavalry-archer/": {
+    "hash": "8ebe717038485c45",
+    "date": "2026-12-22"
+  },
+  "/units/champion/": {
+    "hash": "c3a136a70fb20f58",
+    "date": "2026-12-22"
+  },
+  "/units/chu-ko-nu/": {
+    "hash": "9e2c55397235f38e",
+    "date": "2026-12-22"
+  },
+  "/units/compare/": {
+    "hash": "38898b21412d03b4",
+    "date": "2026-12-22"
+  },
+  "/units/conquistador/": {
+    "hash": "481581a5de50d7a4",
+    "date": "2026-12-22"
+  },
+  "/units/crossbowman/": {
+    "hash": "8f1ef7d1b77bbeec",
+    "date": "2026-12-22"
+  },
+  "/units/demolition-ship/": {
+    "hash": "c4cbf5afdb6c1515",
+    "date": "2026-12-22"
+  },
+  "/units/eagle-warrior/": {
+    "hash": "9e6fa40ea6532716",
+    "date": "2026-12-22"
+  },
+  "/units/elite-berserk/": {
+    "hash": "721f833ac4071cfe",
+    "date": "2026-12-22"
+  },
+  "/units/elite-cannon-galleon/": {
+    "hash": "619af7330390a78e",
+    "date": "2026-12-22"
+  },
+  "/units/elite-cataphract/": {
+    "hash": "a857b01dd77fd649",
+    "date": "2026-12-22"
+  },
+  "/units/elite-chu-ko-nu/": {
+    "hash": "60dc4d4b6a9b3593",
+    "date": "2026-12-22"
+  },
+  "/units/elite-conquistador/": {
+    "hash": "74e3f847f1daba37",
+    "date": "2026-12-22"
+  },
+  "/units/elite-eagle-warrior/": {
+    "hash": "adb6232ea3c4844a",
+    "date": "2026-12-22"
+  },
+  "/units/elite-hearth-troop/": {
+    "hash": "ceeaf1cb13c38552",
+    "date": "2026-12-22"
+  },
+  "/units/elite-huskarl/": {
+    "hash": "de684fd250159894",
+    "date": "2026-12-22"
+  },
+  "/units/elite-jaguar-warrior/": {
+    "hash": "659bf1bccceebf0f",
+    "date": "2026-12-22"
+  },
+  "/units/elite-janissary/": {
+    "hash": "0f1c3e7f5de785d3",
+    "date": "2026-12-22"
+  },
+  "/units/elite-jarl/": {
+    "hash": "ac8136f7f2992d20",
+    "date": "2026-12-22"
+  },
+  "/units/elite-jomsviking/": {
+    "hash": "c23fb17e5ffe57bd",
+    "date": "2026-12-22"
+  },
+  "/units/elite-karambit-warrior/": {
+    "hash": "2bfeb3c493ced4ae",
+    "date": "2026-12-22"
+  },
+  "/units/elite-longbowman/": {
+    "hash": "5e216f80a34dae33",
+    "date": "2026-12-22"
+  },
+  "/units/elite-longship/": {
+    "hash": "ca2fa3086e7e8b48",
+    "date": "2026-12-22"
+  },
+  "/units/elite-mameluke/": {
+    "hash": "36ccbcdf179834ba",
+    "date": "2026-12-22"
+  },
+  "/units/elite-mangudai/": {
+    "hash": "2cd9dffd91439495",
+    "date": "2026-12-22"
+  },
+  "/units/elite-plumed-archer/": {
+    "hash": "115ba65423481358",
+    "date": "2026-12-22"
+  },
+  "/units/elite-samurai/": {
+    "hash": "b6913fe801e1b7c7",
+    "date": "2026-12-22"
+  },
+  "/units/elite-skirmisher/": {
+    "hash": "cc02ebe7d993c213",
+    "date": "2026-12-22"
+  },
+  "/units/elite-tarkan/": {
+    "hash": "fd41951a45dca9c2",
+    "date": "2026-12-22"
+  },
+  "/units/elite-teutonic-knight/": {
+    "hash": "f49cf18d22e960e2",
+    "date": "2026-12-22"
+  },
+  "/units/elite-throwing-axeman/": {
+    "hash": "b480bfd2dfd48d96",
+    "date": "2026-12-22"
+  },
+  "/units/elite-turtle-ship/": {
+    "hash": "f54bf1f627117beb",
+    "date": "2026-12-22"
+  },
+  "/units/elite-varangian-guard/": {
+    "hash": "37499aac4f904b4d",
+    "date": "2026-12-22"
+  },
+  "/units/elite-war-elephant/": {
+    "hash": "47af77f20d579dc9",
+    "date": "2026-12-22"
+  },
+  "/units/elite-war-wagon/": {
+    "hash": "5f7469d56e6f869b",
+    "date": "2026-12-22"
+  },
+  "/units/elite-woad-raider/": {
+    "hash": "680bcb96e7f1494c",
+    "date": "2026-12-22"
+  },
+  "/units/fast-fire-ship/": {
+    "hash": "bbfe6f0c831e3a85",
+    "date": "2026-12-22"
+  },
+  "/units/fire-ship/": {
+    "hash": "11eac2632d54b6f0",
+    "date": "2026-12-22"
+  },
+  "/units/fishing-ship/": {
+    "hash": "971a83aeb7031dfb",
+    "date": "2026-12-22"
+  },
+  "/units/galleon/": {
+    "hash": "e54cbc162ccf69d5",
+    "date": "2026-12-22"
+  },
+  "/units/galley/": {
+    "hash": "9230c67a671c7b79",
+    "date": "2026-12-22"
+  },
+  "/units/halberdier/": {
+    "hash": "549fc641c348f218",
+    "date": "2026-12-22"
+  },
+  "/units/hand-cannoneer/": {
+    "hash": "1c433725caef9725",
+    "date": "2026-12-22"
+  },
+  "/units/hearth-troop/": {
+    "hash": "f081af2c37d0464f",
+    "date": "2026-12-22"
+  },
+  "/units/heavy-camel-rider/": {
+    "hash": "99cd0c1edb3d6c32",
+    "date": "2026-12-22"
+  },
+  "/units/heavy-cavalry-archer/": {
+    "hash": "9f6117fbc89c022c",
+    "date": "2026-12-22"
+  },
+  "/units/heavy-demolition-ship/": {
+    "hash": "225ef02db40e0d71",
+    "date": "2026-12-22"
+  },
+  "/units/heavy-mounted-crossbowman/": {
+    "hash": "3987512ff1821d93",
+    "date": "2026-12-22"
+  },
+  "/units/heavy-scorpion/": {
+    "hash": "53fd7547d3813513",
+    "date": "2026-12-22"
+  },
+  "/units/huskarl/": {
+    "hash": "26ede2b8451e144e",
+    "date": "2026-12-22"
+  },
+  "/units/hussar/": {
+    "hash": "54009cc4723acc06",
+    "date": "2026-12-22"
+  },
+  "/units/jaguar-warrior/": {
+    "hash": "45bf837028212971",
+    "date": "2026-12-22"
+  },
+  "/units/janissary/": {
+    "hash": "5fe0f3dd7befefd3",
+    "date": "2026-12-22"
+  },
+  "/units/jarl/": {
+    "hash": "b8107d34bc4c4e08",
+    "date": "2026-12-22"
+  },
+  "/units/jomsviking/": {
+    "hash": "e55d8208a1c73d90",
+    "date": "2026-12-22"
+  },
+  "/units/karambit-warrior/": {
+    "hash": "8d94a54a46bf9525",
+    "date": "2026-12-22"
+  },
+  "/units/knight/": {
+    "hash": "3309a5c0fc38d6a6",
+    "date": "2026-12-22"
+  },
+  "/units/light-cavalry/": {
+    "hash": "1e19ca29a7abc0b7",
+    "date": "2026-12-22"
+  },
+  "/units/long-swordsman/": {
+    "hash": "c687a0bb407165c4",
+    "date": "2026-12-22"
+  },
+  "/units/longbowman/": {
+    "hash": "929db9f3a12879cb",
+    "date": "2026-12-22"
+  },
+  "/units/longship/": {
+    "hash": "cfa2b9dc582c4f8a",
+    "date": "2026-12-22"
+  },
+  "/units/mameluke/": {
+    "hash": "0164b5e1e79f2bc8",
+    "date": "2026-12-22"
+  },
+  "/units/man-at-arms/": {
+    "hash": "baad0f5c1e1246e8",
+    "date": "2026-12-22"
+  },
+  "/units/mangonel/": {
+    "hash": "7bb8bb9a3e4a0b16",
+    "date": "2026-12-22"
+  },
+  "/units/mangudai/": {
+    "hash": "c7a071df71f0d3df",
+    "date": "2026-12-22"
+  },
+  "/units/militia/": {
+    "hash": "9ae4d72d27f6c122",
+    "date": "2026-12-22"
+  },
+  "/units/monk/": {
+    "hash": "e438b6bca393c0ea",
+    "date": "2026-12-22"
+  },
+  "/units/mounted-crossbowman/": {
+    "hash": "a88f41fa8929e10c",
+    "date": "2026-12-22"
+  },
+  "/units/onager/": {
+    "hash": "0e59881fc240d56c",
+    "date": "2026-12-22"
+  },
+  "/units/paladin/": {
+    "hash": "35841bd210c3a912",
+    "date": "2026-12-22"
+  },
+  "/units/pikeman/": {
+    "hash": "a84cbab18edd6b6b",
+    "date": "2026-12-22"
+  },
+  "/units/plumed-archer/": {
+    "hash": "a4edd00053f27192",
+    "date": "2026-12-22"
+  },
+  "/units/samurai/": {
+    "hash": "d06bf5e020d73758",
+    "date": "2026-12-22"
+  },
+  "/units/scorpion/": {
+    "hash": "d8fdbdca49f1619b",
+    "date": "2026-12-22"
+  },
+  "/units/scout-cavalry/": {
+    "hash": "b36ada2edbfc25ff",
+    "date": "2026-12-22"
+  },
+  "/units/siege-onager/": {
+    "hash": "6ca38ef102bb1369",
+    "date": "2026-12-22"
+  },
+  "/units/siege-ram/": {
+    "hash": "12c2c26913bb3be6",
+    "date": "2026-12-22"
+  },
+  "/units/skirmisher/": {
+    "hash": "3b5ed34da3d64693",
+    "date": "2026-12-22"
+  },
+  "/units/spearman/": {
+    "hash": "e74c6b04c36283b5",
+    "date": "2026-12-22"
+  },
+  "/units/tarkan/": {
+    "hash": "122518f9acf1fbab",
+    "date": "2026-12-22"
+  },
+  "/units/teutonic-knight/": {
+    "hash": "0711b93bb4595eaf",
+    "date": "2026-12-22"
+  },
+  "/units/throwing-axeman/": {
+    "hash": "dc225e6875276253",
+    "date": "2026-12-22"
+  },
+  "/units/transport-ship/": {
+    "hash": "e0bc0b49e3ddaa4c",
+    "date": "2026-12-22"
+  },
+  "/units/trebuchet/": {
+    "hash": "d35ef824c2932711",
+    "date": "2026-12-22"
+  },
+  "/units/turtle-ship/": {
+    "hash": "e8bc3da37414e116",
+    "date": "2026-12-22"
+  },
+  "/units/two-handed-swordsman/": {
+    "hash": "b8e9c704def9757a",
+    "date": "2026-12-22"
+  },
+  "/units/varangian-guard/": {
+    "hash": "ad45f8e93a70dec2",
+    "date": "2026-12-22"
+  },
+  "/units/war-elephant/": {
+    "hash": "7b5e0be05a1f05b2",
+    "date": "2026-12-22"
+  },
+  "/units/war-galley/": {
+    "hash": "5fbb9869971817c6",
+    "date": "2026-12-22"
+  },
+  "/units/war-wagon/": {
+    "hash": "69476a5dc29cdf31",
+    "date": "2026-12-22"
+  },
+  "/units/woad-raider/": {
+    "hash": "56555a466470c277",
+    "date": "2026-12-22"
+  }
+}

@@ -6,7 +6,7 @@
 //     <p>Are you sure?</p>
 //     <form method="dialog" class="mt-4 flex justify-end gap-2">
 //       <button value="cancel">Cancel</button>
-//       <button value="confirm" class="bg-gold-500 text-parchment px-3 py-1 rounded">Confirm</button>
+//       <button value="confirm" class="bg-lapis text-surface px-3 py-1 rounded">Confirm</button>
 //     </form>
 //   </Dialog>
 //
@@ -24,7 +24,7 @@ const { id, class: className = "" } = Astro.props;
 <dialog
   id={id}
   class:list={[
-    "rounded border border-stone-700/40 bg-parchment p-6 text-ink backdrop:bg-ink/40",
+    "rounded border border-line bg-surface p-6 text-ink backdrop:bg-ink/40",
     "open:flex open:flex-col max-w-md w-full",
     className,
   ]}

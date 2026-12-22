@@ -5,6 +5,7 @@ name:
 difficulty: intermediate
 targetAge: feudal
 durationMin: 9
+checkedPatch: "188329"
 civsRecommended:
   - malay
 steps:

@@ -33,6 +33,7 @@ function initTrainer(root: HTMLElement): void {
   const applyDone = () => {
     steps.forEach((s, i) => {
       s.classList.toggle("is-done", done.has(i));
+      s.setAttribute("aria-checked", String(done.has(i)));
     });
   };
   const toggleDone = (i: number) => {
@@ -44,26 +45,39 @@ function initTrainer(root: HTMLElement): void {
   };
 
   // ---- current step (keyboard nav + focus mode) ----
-  let current = 0;
+  let current = Math.max(
+    0,
+    steps.findIndex((_, i) => !done.has(i)),
+  );
+  const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
   const applyCurrent = (scroll = false) => {
     steps.forEach((s, i) => {
       s.classList.toggle("is-current", i === current);
     });
-    if (scroll) steps[current]?.scrollIntoView({ block: "center", behavior: "smooth" });
+    if (scroll) steps[current]?.scrollIntoView({ block: "nearest", behavior });
   };
-  const move = (delta: number) => {
-    current = Math.max(0, Math.min(steps.length - 1, current + delta));
+  /** The keyboard focus follows the current step, but it never leaves a button. */
+  const go = (index: number) => {
+    const onStep = steps.some((s) => s === document.activeElement);
+    current = Math.max(0, Math.min(steps.length - 1, index));
     applyCurrent(true);
+    if (onStep) steps[current].focus({ preventScroll: true });
   };
+  /** Ticks a step and goes on to the next open one. A second tick takes it back. */
+  const tickStep = (i: number) => {
+    toggleDone(i);
+    const next = steps.findIndex((_, n) => n > i && !done.has(n));
+    go(done.has(i) && next !== -1 ? next : i);
+  };
+  const move = (delta: number) => go(current + delta);
 
   steps.forEach((s, i) => {
-    s.addEventListener("click", () => {
-      current = i;
-      toggleDone(i);
-      applyCurrent();
-    });
+    s.addEventListener("click", () => tickStep(i));
   });
   root.addEventListener("keydown", (e) => {
+    const target = e.target as HTMLElement;
+    // The buttons and the speed list keep their own keys.
+    if (target.closest("button, select, a")) return;
     if (e.key === "j" || e.key === "ArrowDown") {
       e.preventDefault();
       move(1);
@@ -72,7 +86,8 @@ function initTrainer(root: HTMLElement): void {
       move(-1);
     } else if (e.key === " " || e.key === "Enter") {
       e.preventDefault();
-      toggleDone(current);
+      const focused = steps.indexOf(target);
+      tickStep(focused === -1 ? current : focused);
     }
   });
 
@@ -82,11 +97,16 @@ function initTrainer(root: HTMLElement): void {
     save();
     applyDone();
     renderProgress();
+    go(0);
   });
-  $("[data-action=focus]")?.addEventListener("click", () => {
-    root.classList.toggle("focus-mode");
+  const focusBtn = $("[data-action=focus]");
+  focusBtn?.addEventListener("click", () => {
+    const on = root.classList.toggle("focus-mode");
+    focusBtn.setAttribute("aria-pressed", String(on));
     applyCurrent(true);
   });
+  $("[data-action=back]")?.addEventListener("click", () => move(-1));
+  $("[data-action=next]")?.addEventListener("click", () => move(1));
   $("[data-action=print]")?.addEventListener("click", () => window.print());
 
   const copyBtn = $("[data-action=copy]");

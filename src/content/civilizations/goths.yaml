@@ -9,14 +9,14 @@ bonuses:
   en:
     - Loom is researched instantly
     - Hunters carry +15; hunted animals last +20% longer
-    - Infantry costs -15/20/25/30% in Dark/Feudal/Castle/
-    - Infantry +1/+2/+3 attack vs. buildings in Feudal/
+    - Infantry costs -15/20/25/30% in Dark/Feudal/Castle/Imperial Age
+    - Infantry +1/+2/+3 attack vs. buildings in Feudal/Castle/Imperial Age
     - +10 population space in Imperial Age
   tr:
     - Dokuma Tezgâhı anında araştırılır
     - Avcılar +15 daha fazla et taşır; avlanan hayvanlar %20 daha uzun dayanır
-    - Piyadeler Karanlık Çağ'da %15, Feodal Çağ'da %20, Kale Çağı'nda %25,
-    - Piyadeler binalara karşı Feodal Çağ'da 1,
+    - Piyadeler Karanlık Çağ'da %15, Feodal Çağ'da %20, Kale Çağı'nda %25, İmparatorluk Çağı'nda %30 daha ucuz olur
+    - Piyadeler binalara karşı Feodal Çağ'da 1, Kale Çağı'nda 2, İmparatorluk Çağında 3 saldırı kazanır
     - Nüfus alanı İmparatorluk Çağı'nda +10 artar
 teamBonus:
   en: Barracks work +20% faster
@@ -38,9 +38,6 @@ uniqueTechs:
       tr: Kışlalar %100 daha hızlı çalışır
 strategy:
   en: >-
-    Goths are an Infantry civilization from Northern Europe.
-
-
     ## How to Play Goths
 
 
@@ -59,9 +56,6 @@ strategy:
 
     **Recommended build:** [18 Pop Feudal Drush](/en/builds/18pop-feudal-drush/)
   tr: >-
-    Goths, Kuzey Avrupa kökenli bir Piyade uygarlığıdır.
-
-
     ## Goths Nasıl Oynanır
 
 

@@ -1,392 +1,233 @@
 ---
 import BaseLayout from "@/components/layout/BaseLayout.astro";
-import Card from "@/components/ui/Card.astro";
-import Icon from "@/components/ui/Icon.astro";
+import BattleScene from "@/components/content/BattleScene.astro";
+import Scene from "@/components/content/Scene.astro";
 import BuildCard from "@/components/content/BuildCard.astro";
-import { Icon as UIIcon } from "astro-icon/components";
-import { getCollection, type CollectionEntry } from "astro:content";
+import { getCollection } from "astro:content";
 import civMeta from "@data/civ-meta.json";
+import iconMap from "@data/icon-map.json";
 import { locales, type Locale } from "@/i18n/locales";
 import { t, localizedPath } from "@/i18n/utils";
+import { numberLocale } from "@/lib/dates";
+import { dedupedMetaMaps } from "@/lib/data-maps";
+import { canon } from "@/lib/map-names";
+import type { Rate } from "@/lib/rates";
+import { GAMES_1V1, gamesText, PERIOD, periodText } from "@/lib/site-stats";
+import { englishWords } from "@/lib/english-words";
+import { mapScene } from "@/lib/map-scenes";
+import { tierListHtml } from "@/lib/tier-list";
 
 export function getStaticPaths() {
   return locales.map((lang) => ({ params: { lang } }));
 }
 const lang = Astro.params.lang as Locale;
+const crests = iconMap.civs as Record<string, string>;
+const units = iconMap.units as Record<string, string>;
 
-// --- Collections drive the live counts, the spotlight join, and the featured
-// rows. Counts come from collection lengths (the source of truth), never
-// hardcoded. ---
-const civs = await getCollection("civilizations");
-const builds: CollectionEntry<"build-orders">[] = await getCollection("build-orders");
-const maps: CollectionEntry<"maps">[] = await getCollection("maps");
-const civCount = civs.length;
-const buildCount = builds.length;
-const mapCount = maps.length;
+const civs = (await getCollection("civilizations")).sort((a, b) => a.data.name[lang].localeCompare(b.data.name[lang], lang));
+const builds = await getCollection("build-orders");
+const maps = await getCollection("maps");
 
-// --- Spotlight join: civ-meta carries the live win rate + tier but no localized
-// text; the `civilizations` collection carries the text but no meta; `civ-data`
-// carries the one-word specialty. Join all three, keep only slugs present in the
-// civ collection (so a crest never renders without a name), rank by live 1v1 win
-// rate, take the top 3. This is the page's signature — the current top of the
-// meta, sourced from src/data/civ-meta.json. ---
-const civBySlug = new Map(civs.map((c) => [c.id, c]));
-const civData = await getCollection("civ-data");
-const specialtyBySlug = new Map(civData.map((c) => [c.data.slug, c.data.specialty]));
+const meta = civMeta.civs as unknown as Record<string, { "1v1": { winRate: number; games: number } | null }>;
+const tiers = tierListHtml(
+  civs.map(({ id, data }) => {
+    const solo = meta[id]["1v1"];
+    return {
+      name: data.name[lang],
+      href: localizedPath(`/civs/${id}`, lang),
+      crest: crests[id].replace(".png", "-108.webp"),
+      rate: solo ? ([solo.winRate, solo.games] as Rate) : null,
+    };
+  }),
+  {
+    locale: numberLocale(lang),
+    tiers: Object.fromEntries((["S", "A", "B", "C", "D"] as const).map((l) => [l, t(lang, `tier.${l}`)])),
+    few: t(lang, "tier.few"),
+  },
+  true,
+);
 
-// Tier accent colors for the meta cards + distribution bar. Data-driven, so applied
-// via inline style (the sanctioned exception to "classes only"). Canonical
-// parchment-readable palette from src/lib/tiers.ts (the cover is parchment now, not
-// a dark band, so no brightened variant is needed).
-const TIER_COLOR: Record<string, string> = { S: "#8a2d22", A: "#9a6a1e", B: "#6b5b41", C: "#7a6a4a", D: "#8a7a5a" };
-const oneBySlug = civMeta.civs as Record<string, { "1v1": { winRate: number; tier: string } | null }>;
+// One build for each of the first plans that a new player meets: economy, knights, scouts.
+const firstBuilds = ["fast-castle-boom", "25pop-knight-rush", "18pop-scouts"].map((slug) => {
+  const build = builds.find((b) => b.id === slug);
+  if (!build) throw new Error(`home: no build order "${slug}"`);
+  return build;
+});
 
-const spotlight = Object.keys(oneBySlug)
-  .map((slug) => ({ slug, one: oneBySlug[slug]?.["1v1"] }))
-  .filter((x) => x.one && civBySlug.has(x.slug))
-  .sort((a, b) => (b.one as { winRate: number }).winRate - (a.one as { winRate: number }).winRate)
-  .slice(0, 3)
-  .map((x) => ({
-    entry: civBySlug.get(x.slug)!,
-    slug: x.slug,
-    tier: (x.one as { tier: string }).tier,
-    winRate: (x.one as { winRate: number }).winRate,
-    spec: specialtyBySlug.get(x.slug) ?? "",
-  }));
+// The guides of the maps that people play most.
+const guideByCanon = new Map(maps.map((m) => [canon(m.id), m]));
+const popularMaps = dedupedMetaMaps().flatMap((m) => guideByCanon.get(canon(m.slug)) ?? []).slice(0, 8);
 
-// --- Tier distribution across every civ with a 1v1 tier: the "shape" of the
-// meta, which makes the bare count of civs mean something. ---
-const TIER_ORDER = ["S", "A", "B", "C", "D"] as const;
-const tierCounts = TIER_ORDER.map((tier) => ({
-  tier,
-  count: Object.values(oneBySlug).filter((c) => c["1v1"]?.tier === tier).length,
-})).filter((t) => t.count > 0);
-const tieredTotal = tierCounts.reduce((n, t) => n + t.count, 0);
-
-// --- Provenance: matches analyzed = 1v1 civ-appearances ÷ 2, floored to the
-// nearest 10K. Read from the data file so a crawl refresh updates the home with
-// no code change (source-derived, no hardcoded number). ---
-const matchesK = Math.floor((civMeta.appearances?.["1v1"] ?? 0) / 2 / 10000) * 10;
-
-// --- Localized month-year from civMeta.generated ("YYYY-MM-DD"). ---
-const MONTHS: Record<Locale, string[]> = {
-  en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-  tr: ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"],
-};
-const [genY, genM] = (civMeta.generated ?? "").split("-");
-const updatedMonth = genY && genM ? `${MONTHS[lang][Number(genM) - 1]} ${genY}` : "";
-// Real patch id (source-derived) for the provenance line — not a generic phrase.
-const latestPatchId = (civMeta.patches?.[0] as { patch?: string } | undefined)?.patch ?? "";
-
-// --- Featured build orders: beginner-first so the easiest leads, capped at 3. ---
-const featuredBuilds = [...builds]
-  .sort((a, b) => {
-    const rank = (d: string) => (d === "beginner" ? 0 : d === "intermediate" ? 1 : 2);
-    return rank(a.data.difficulty) - rank(b.data.difficulty);
-  })
-  .slice(0, 3);
-
-// --- Featured maps: a quick taste of the library, capped at 4. ---
-const featuredMaps = maps.slice(0, 4);
-
-// --- Chapters: the four primary journeys. Parallel destinations (NOT a numbered
-// sequence), so they read as cards, not steps. Matchups has no collection, so it
-// shows a sub-label instead of a count. ---
-const chapters = [
-  { href: "/civs", icon: "lucide:castle", title: "home.action.civs.title", desc: "home.civs.desc", count: civCount, countLabel: "home.count.civs" },
-  { href: "/builds", icon: "lucide:list-ordered", title: "home.action.builds.title", desc: "home.builds.desc", count: buildCount, countLabel: "home.count.builds" },
-  { href: "/maps", icon: "lucide:map", title: "home.action.maps.title", desc: "home.maps.desc", count: mapCount, countLabel: "home.count.maps" },
-  { href: "/matchups", icon: "lucide:scale", title: "home.action.matchups.title", desc: "home.matchups.desc", count: null, countLabel: "home.action.matchups.sub" },
+const tools = [
+  { path: "/units/compare", icon: units.knight, title: "home.tool.units", text: "home.tool.unitsText" },
+  { path: "/counters", icon: units.halberdier, title: "home.tool.counters", text: "home.tool.countersText" },
+  { path: "/analyzer", icon: units.trebuchet, title: "home.tool.analyzer", text: "home.tool.analyzerText" },
+  { path: "/learn", icon: units.villager ?? units.militia, title: "home.tool.learn", text: "home.tool.learnText" },
 ] as const;
-
-// --- Appendix: every remaining section, one click away. ---
-const more = [
-  { href: "/units", key: "nav.units", icon: "lucide:swords" },
-  { href: "/counters", key: "nav.counters", icon: "lucide:shield" },
-  { href: "/learn", key: "nav.learn", icon: "lucide:graduation-cap" },
-  { href: "/blog", key: "nav.blog", icon: "lucide:newspaper" },
-  { href: "/glossary", key: "nav.glossary", icon: "lucide:book-open" },
-] as const;
+const sides = [
+  { name: "a", label: t(lang, "compare.pickA"), chosen: "britons" },
+  { name: "b", label: t(lang, "compare.pickB"), chosen: "franks" },
+];
 ---
-<BaseLayout title={lang === "tr" ? "AOE2 Guide — Age of Empires II Build Order, Uygarlık ve Strateji Rehberi" : "AOE2 Guide — Age of Empires II Build Orders, Civilizations & Strategy"} description={t(lang, "meta.home")} canonicalPath="/">
-  {/* ========================================================================
-       ACT I — THE COVER
-       Masthead + State of the Meta on the same parchment as the rest of the page
-       (uniform, not a dark band). Theme tokens throughout — text-ink / text-stone-700
-       / text-gold-700 — so it follows light/dark like the interior. The maroon "A"
-       gilt tile keeps light gold (it's a dark box). A faint paper layer adds grain.
-     ======================================================================== */}
-  <section class="relative isolate overflow-hidden">
-    <div
-      class="pointer-events-none absolute inset-0 -z-10 opacity-[0.06]"
-      style="background-image:url(/images/aoe2/Backgrounds/bg_aoe2_hd_paper.jpg);background-size:520px;"
-      aria-hidden="true"
-    ></div>
-    <div class="mx-auto max-w-6xl px-4 py-14 sm:py-20">
-      {/* --- Masthead: type-led, left-aligned like a manuscript opening. The
-           illuminated initial leads the wordmark; the lead + provenance set the
-           page's thesis (the live meta) before any navigation. --- */}
-      <div class="max-w-3xl">
-        <p class="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.28em] text-gold-700">
-          <span class="h-px w-6 bg-gold-500/60" aria-hidden="true"></span>
-          {t(lang, "home.eyebrow")}
-        </p>
-        {/* Illuminated initial: the "A" is the same cap-height as the wordmark
-            (so it reads as the first glyph of one word, not a small floating
-            letter), framed in a maroon gilt box and sharing the baseline. */}
-        <h1 class="mt-4 font-display text-4xl leading-none text-gold-700 sm:text-6xl">
-          <span class="sr-only">AOE2 Guide</span>
-          <span
-            class="mr-1 inline-block rounded border border-gold-500/50 bg-logo-tile px-2.5 py-0.5 align-baseline text-gold-400 shadow-md"
-            aria-hidden="true"
-          >A</span><span aria-hidden="true">OE2&nbsp;Guide</span>
-        </h1>
-        <p class="mt-5 max-w-xl text-lg text-stone-700/90 sm:text-xl">{t(lang, "home.codex.lead")}</p>
-        <p class="mt-3 font-mono text-xs tracking-wide text-stone-700/70 sm:text-[13px]">
-          <span class="font-bold text-gold-700 tabular-nums">{matchesK}K+</span>
-          {" "}{t(lang, "home.codex.matches")}
-          {latestPatchId && (
-            <>
-              <span class="mx-1.5 text-stone-700/40" aria-hidden="true">·</span>
-              {t(lang, "home.codex.currentPatch")}{" "}
-              <span class="font-bold text-gold-700 tabular-nums">{latestPatchId}</span>
-            </>
-          )}
-          {updatedMonth && (
-            <>
-              <span class="mx-1.5 text-stone-700/40" aria-hidden="true">·</span>
-              {`${t(lang, "home.codex.updated")} ${updatedMonth}`}
-            </>
-          )}
-        </p>
-        <div class="mt-7 flex flex-wrap items-center gap-3">
-          <a
-            href={localizedPath("/civs", lang)}
-            class="inline-flex items-center gap-2 rounded border border-gold-500 bg-gold-500/15 px-6 py-3 font-medium text-gold-700 transition-colors hover:bg-gold-500/25"
-          >
-            <UIIcon name="lucide:castle" class="h-5 w-5" />
-            {t(lang, "home.ctaPrimary")}
-          </a>
-          <a
-            href={localizedPath("/builds", lang)}
-            class="inline-flex items-center gap-2 rounded border border-gold-500/40 px-6 py-3 font-medium text-stone-700 transition-colors hover:border-gold-500 hover:text-gold-700"
-          >
-            <UIIcon name="lucide:list-ordered" class="h-5 w-5" />
-            {t(lang, "home.ctaSecondary")}
-          </a>
-        </div>
-      </div>
-
-      {/* --- Act divider: gold hairline + diamond flourish. --- */}
-      <div class="my-10 flex items-center gap-4 sm:my-12" aria-hidden="true">
-        <span class="h-px flex-1 bg-gradient-to-r from-transparent to-gold-500/40"></span>
-        <UIIcon name="lucide:diamond" class="h-3 w-3 text-gold-500" />
-        <span class="h-px flex-1 bg-gradient-to-l from-transparent to-gold-500/40"></span>
-      </div>
-
-      {/* --- State of the Meta: the signature. Three gilded crest cards = the
-           live top of the meta, ranked by 1v1 win rate. --- */}
-      {spotlight.length > 0 && (
-        <div>
-          <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <h2 class="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-gold-700">
-                <span class="h-px w-6 bg-gold-500/60" aria-hidden="true"></span>
-                {t(lang, "home.stateOfMeta.title")}
-              </h2>
-              <p class="mt-2 text-sm text-stone-700/75">{t(lang, "home.stateOfMeta.subtitle")}</p>
-            </div>
-            <a
-              href={localizedPath("/civs", lang)}
-              class="inline-flex items-center gap-1 font-display text-xs uppercase tracking-wide text-gold-700 transition-colors hover:text-gold-500"
-            >
-              {t(lang, "home.tierList")}
-              <UIIcon name="lucide:arrow-right" class="h-4 w-4" />
-            </a>
-          </div>
-
-          <ul class="grid gap-4 sm:grid-cols-3">
-            {spotlight.map((c) => (
-              <li>
-                <a
-                  href={localizedPath(`/civs/${c.slug}`, lang)}
-                  class="group flex h-full items-center gap-4 rounded border border-gold-500/25 bg-gold-500/[0.06] p-4 transition-colors hover:border-gold-500/60 hover:bg-gold-500/10 sm:flex-col sm:items-start sm:gap-3 sm:p-5"
-                >
-                  <span class="flex h-16 w-16 flex-none items-center justify-center rounded-full border border-gold-500/40 bg-gold-500/10 sm:h-20 sm:w-20">
-                    <Icon slug={c.slug} kind="civ" size={56} framed={false} alt={c.entry.data.name[lang]} />
-                  </span>
-                  <span class="min-w-0 flex-1">
-                    <span class="block truncate font-display text-lg font-bold text-gold-700 sm:text-xl">{c.entry.data.name[lang]}</span>
-                    {c.spec && (
-                      <span class="mt-0.5 block truncate font-mono text-[10px] uppercase tracking-wide text-stone-700/70">{c.spec}</span>
-                    )}
-                    <span class="mt-2.5 flex items-baseline gap-2">
-                      <span class="font-display text-2xl font-extrabold leading-none" style={`color:${TIER_COLOR[c.tier] ?? "#8f7f60"}`}>{c.tier}</span>
-                      <span class="font-mono text-sm text-stone-700/85">{c.winRate.toFixed(1)}%</span>
-                      <span class="font-mono text-[11px] text-stone-700/55">{c.winRate >= 50 ? "+" : ""}{(c.winRate - 50).toFixed(1)} {t(lang, "home.vsAvg")}</span>
-                    </span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          {/* --- Tier distribution bar: the shape of the meta across all civs. --- */}
-          {tieredTotal > 0 && (
-            <div class="mt-7">
-              <div class="mb-2 flex items-baseline justify-between font-mono text-[11px] uppercase tracking-wide text-stone-700/70">
-                <span><span class="font-bold text-gold-700">{civCount}</span> {t(lang, "nav.civs")}</span>
-                <span>{t(lang, "home.tierBar.label")}</span>
-              </div>
-              <div
-                class="flex h-2.5 gap-px overflow-hidden rounded-sm ring-1 ring-gold-500/20"
-                role="img"
-                aria-label={`${civCount} ${t(lang, "nav.civs")} — ${tierCounts.map((tt) => `${tt.tier} ${tt.count}`).join(", ")}`}
-              >
-                {tierCounts.map((tt) => (
-                  <span style={`width:${(tt.count / tieredTotal) * 100}%;background:${TIER_COLOR[tt.tier]}`}></span>
-                ))}
-              </div>
-              <ul class="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] text-stone-700/70">
-                {tierCounts.map((tt) => (
-                  <li class="flex items-center gap-1.5">
-                    <span class="font-bold" style={`color:${TIER_COLOR[tt.tier]}`}>{tt.tier}</span>
-                    <span>{tt.count}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
-      )}
+<BaseLayout title={t(lang, "home.title")} description={t(lang, "meta.home")} canonicalPath="/">
+  <div class="keep home-hero">
+    <div class="home-hero-text">
+      <h1 class="font-display text-4xl leading-tight sm:text-5xl">{englishWords(t(lang, "home.h1"), t("en", "home.h1")).map(({ text, english }) => (english ? <span lang="en">{text}</span> : text))}</h1>
+      <p class="keep-lead mx-auto mt-3">{t(lang, "home.lead").replace("{patch}", PERIOD.patch)}</p>
+      <form action={localizedPath("/matchups", lang)} method="get" class="home-versus">
+        {sides.map(({ name, label, chosen }) => (
+          <label data-side={name}>
+            <span>{label}</span>
+            <select name={name}>
+              {civs.map((c) => <option value={c.id} selected={c.id === chosen}>{c.data.name[lang]}</option>)}
+            </select>
+          </label>
+        ))}
+        <button type="submit">{t(lang, "home.compare")}</button>
+      </form>
     </div>
-  </section>
+    <BattleScene />
+  </div>
 
-  {/* ========================================================================
-       ACT II — THE PARCHMENT INTERIOR
-       Quiet and disciplined; the boldness was spent on the cover. Parchment
-       tokens (text-ink / text-stone-700 / text-gold-700) so it follows the theme.
-     ======================================================================== */}
-
-  {/* --- Chapters: the four primary journeys. --- */}
-  <section class="mx-auto max-w-6xl px-4 pt-12 sm:pt-14">
-    <h2 class="font-display text-2xl text-ink">{t(lang, "home.heading")}</h2>
-    <ul class="mt-6 grid gap-4 sm:grid-cols-2">
-      {chapters.map((a) => (
-        <li class="h-full">
-          <a
-            href={localizedPath(a.href, lang)}
-            class="group flex h-full items-start gap-4 rounded border border-stone-700/40 bg-parchment p-5 transition-colors hover:border-gold-500"
-          >
-            <span class="shrink-0 rounded bg-gold-500/15 p-3 text-gold-500">
-              <UIIcon name={a.icon} class="h-7 w-7" />
-            </span>
-            <span class="flex-1">
-              <span class="flex items-center justify-between gap-2">
-                <span class="font-display text-xl text-ink group-hover:text-gold-500">{t(lang, a.title)}</span>
-                <UIIcon
-                  name="lucide:arrow-right"
-                  class="h-5 w-5 shrink-0 text-stone-700 transition-transform group-hover:translate-x-0.5 group-hover:text-gold-500"
-                />
-              </span>
-              <span class="mt-1 block text-sm text-stone-700">{t(lang, a.desc)}</span>
-              <span class="mt-3 block text-sm font-medium text-stone-700">
-                {a.count !== null ? (
-                  <>
-                    <span class="font-mono text-gold-700">{a.count}</span> {t(lang, a.countLabel)}
-                  </>
-                ) : (
-                  t(lang, a.countLabel)
-                )}
-              </span>
-            </span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  {/* --- Featured build orders: easiest content leads. --- */}
-  {featuredBuilds.length > 0 && (
-    <section class="mx-auto max-w-6xl px-4 pt-12 sm:pt-14">
-      <div class="flex flex-wrap items-end justify-between gap-3 border-b border-gold-500/30 pb-3">
+  <div class="mx-auto max-w-6xl px-4">
+    <section class="pt-10">
+      <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
         <div>
-          <h2 class="font-display text-2xl text-ink">{t(lang, "home.featuredBuilds.title")}</h2>
-          <p class="mt-1 text-sm text-stone-700">{t(lang, "home.featuredBuilds.subtitle")}</p>
+          <h2 class="section-title">{t(lang, "home.tiers")}</h2>
+          <p class="section-note">{periodText(PERIOD, lang)}. {gamesText(GAMES_1V1, lang)}.</p>
         </div>
-        <a
-          href={localizedPath("/builds", lang)}
-          class="inline-flex items-center gap-1 text-sm font-medium text-gold-700 hover:underline"
-        >
-          {t(lang, "home.viewAll")}
-          <UIIcon name="lucide:arrow-right" class="h-4 w-4" />
-        </a>
+        <a class="text-link" href={localizedPath("/civs", lang)}>{t(lang, "home.tiersAll")}</a>
       </div>
-      <ul class="mt-6 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {featuredBuilds.map((b) => (
-          <li class="h-full">
-            <BuildCard build={b} lang={lang} />
+      <div class="mt-4" set:html={tiers} />
+    </section>
+
+    <section class="pt-14">
+      <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+        <h2 class="section-title">{t(lang, "home.builds")}</h2>
+        <a class="text-link" href={localizedPath("/builds", lang)}>{t(lang, "home.buildsAll").replace("{n}", String(builds.length))}</a>
+      </div>
+      <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {firstBuilds.map((b) => <li><BuildCard build={b} lang={lang} /></li>)}
+      </ul>
+    </section>
+
+    <section class="pt-14">
+      <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+        <h2 class="section-title">{t(lang, "home.maps")}</h2>
+        <a class="text-link" href={localizedPath("/maps", lang)}>{t(lang, "home.mapsAll")}</a>
+      </div>
+      <ul class="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {popularMaps.map((m) => (
+          <li>
+            <a href={localizedPath(`/maps/${m.id}`, lang)} class="map-card" data-type={m.data.type}>
+              <Scene name={mapScene(m.id, m.data.type)} />
+              <span><b>{m.data.name[lang]}</b>{t(lang, `mapType.${m.data.type}`)}</span>
+            </a>
           </li>
         ))}
       </ul>
     </section>
-  )}
 
-  {/* --- Maps to master. --- */}
-  {featuredMaps.length > 0 && (
-    <section class="mx-auto max-w-6xl px-4 pt-12 sm:pt-14">
-      <div class="flex flex-wrap items-end justify-between gap-3 border-b border-gold-500/30 pb-3">
-        <div>
-          <h2 class="font-display text-2xl text-ink">{t(lang, "home.maps.title")}</h2>
-          <p class="mt-1 text-sm text-stone-700">{t(lang, "home.maps.subtitle")}</p>
-        </div>
-        <a
-          href={localizedPath("/maps", lang)}
-          class="inline-flex items-center gap-1 text-sm font-medium text-gold-700 hover:underline"
-        >
-          {t(lang, "home.viewAll")}
-          <UIIcon name="lucide:arrow-right" class="h-4 w-4" />
-        </a>
-      </div>
-      <ul class="mt-6 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {featuredMaps.map((m) => (
-          <li class="h-full">
-            <Card href={localizedPath(`/maps/${m.id}`, lang)} interactive class="group">
-              <div class="flex items-center gap-3">
-                <span class="rounded bg-gold-500/15 p-2 text-gold-500">
-                  <UIIcon name="lucide:map" class="h-6 w-6" />
-                </span>
-                <div>
-                  <h3 class="font-display text-lg text-ink group-hover:text-gold-500">{m.data.name[lang]}</h3>
-                  <p class="mt-0.5 text-sm text-stone-700">{t(lang, `mapType.${m.data.type}`)}</p>
-                </div>
-              </div>
-            </Card>
+    <section class="pt-14">
+      <h2 class="section-title">{t(lang, "home.tools")}</h2>
+      <ul class="mt-4 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+        {tools.map(({ path, icon, title, text }) => (
+          <li>
+            <a href={localizedPath(path, lang)} class="group flex items-start gap-4">
+              <img src={icon} alt="" width="48" height="48" loading="lazy" class="rounded-sm" />
+              <span>
+                <b class="text-lg group-hover:text-lapis group-hover:underline group-hover:underline-offset-4">{t(lang, title)}</b>
+                <span class="block text-quiet">{t(lang, text)}</span>
+              </span>
+            </a>
           </li>
         ))}
       </ul>
     </section>
-  )}
-
-  {/* --- Appendix: every remaining section, one click away. --- */}
-  <section class="mx-auto max-w-5xl px-4 pb-14 pt-12 sm:pt-14">
-    <h2 class="mb-4 flex items-center gap-3 font-display text-sm uppercase tracking-wide text-stone-700">
-      <span class="h-px flex-1 bg-stone-700/30" aria-hidden="true"></span>
-      {t(lang, "home.more")}
-      <span class="h-px flex-1 bg-stone-700/30" aria-hidden="true"></span>
-    </h2>
-    <ul class="flex flex-wrap justify-center gap-3">
-      {more.map((m) => (
-        <li>
-          <a
-            href={localizedPath(m.href, lang)}
-            class="group inline-flex items-center gap-2 rounded border border-stone-700/40 bg-parchment px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-gold-500 hover:text-gold-500"
-          >
-            <UIIcon name={m.icon} class="h-4 w-4 text-stone-700 group-hover:text-gold-500" />
-            {t(lang, m.key)}
-          </a>
-        </li>
-      ))}
-    </ul>
-  </section>
+  </div>
 </BaseLayout>
+
+<style is:global>
+  .home-hero {
+    padding-bottom: 0;
+  }
+  .home-hero-text {
+    position: relative;
+    z-index: 1;
+    max-width: 46rem;
+    margin-inline: auto;
+    padding: 3.5rem 1rem 0;
+    text-align: center;
+  }
+  .home-versus {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    margin-top: 1.75rem;
+    border-radius: var(--radius);
+    overflow: hidden;
+    text-align: left;
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
+  }
+  .home-versus label {
+    display: grid;
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    color: var(--color-on-side-quiet);
+    background: var(--color-side-a);
+  }
+  .home-versus label[data-side="b"] {
+    background: var(--color-side-b);
+  }
+  .home-versus label:focus-within {
+    box-shadow: inset 0 0 0 3px var(--color-gold);
+  }
+  .home-versus select {
+    min-height: 2rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-on-side);
+    background: transparent;
+    outline: none;
+    cursor: pointer;
+  }
+  .home-versus option {
+    font-size: 1rem;
+    color: var(--color-ink);
+    background: var(--color-surface);
+  }
+  .home-versus button {
+    padding-inline: 1.75rem;
+    font-weight: 700;
+    color: oklch(0.24 0.03 262);
+    background: oklch(0.985 0.003 255);
+    cursor: pointer;
+  }
+  .home-versus button:hover {
+    background: oklch(0.9 0.02 255);
+  }
+  .home-hero .battle-scene {
+    margin-top: -5.5rem;
+  }
+  @media (width < 64rem) {
+    .home-hero .battle-scene {
+      width: 150%;
+      margin: -1rem 0 0 -25%;
+    }
+  }
+  @media (width < 40rem) {
+    .home-hero-text {
+      padding-top: 2rem;
+    }
+    .home-versus {
+      grid-template-columns: 1fr 1fr;
+    }
+    .home-versus select {
+      width: 100%;
+      font-size: 1.0625rem;
+    }
+    .home-versus button {
+      grid-column: 1 / 3;
+      min-height: 3rem;
+    }
+  }
+</style>

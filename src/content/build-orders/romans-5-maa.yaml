@@ -5,6 +5,7 @@ name:
 difficulty: intermediate
 targetAge: feudal
 durationMin: 9
+checkedPatch: "188329"
 civsRecommended:
   - romans
 steps:
@@ -73,7 +74,7 @@ steps:
       - wood
   - assign:
       en: Pump Militia up to 5 and walk them at the opponent
-      tr: Milisi 5'e kadar bas ve rakibe doğru yürüt
+      tr: Militia sayısını 5'e çıkar ve rakibe doğru yürüt
     note:
       en: These 5 are the core of the push — keep them alive; as the hunt runs out, send those Villagers to the straggler trees and seed 5 farms
       tr: Bu 5 birim baskının çekirdeği — onları hayatta tut; av tükenince o Köylüleri sapan ağaçlara gönder ve 5 tarla ek
@@ -106,7 +107,7 @@ intro:
     Reach Feudal Age around 9:15 with five Militia ready, then convert them to Man-at-Arms and lean on the Roman
     infantry armor bonus to grind down the opponent.
   tr: >-
-    Yaklaşık 9:15'te Feudal Çağ'a ulaş, beş Milis hazır olsun; ardından onları Man-at-Arms'a dönüştür ve Roma piyade
+    Yaklaşık 9:15'te Feudal Çağ'a ulaş, beş Militia hazır olsun; ardından onları Man-at-Arms'a dönüştür ve Roma piyade
     zırhı bonusuna yaslanarak rakibi aşındır.
 strategy:
   en:

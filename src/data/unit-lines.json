@@ -29,7 +29,7 @@
   "jaguar-warrior-line": ["jaguar-warrior", "elite-jaguar-warrior"],
   "janissary-line": ["janissary", "elite-janissary"],
   "karambit-warrior-line": ["karambit-warrior", "elite-karambit-warrior"],
-  "longboat-line": ["longboat", "elite-longboat"],
+  "longship-line": ["longship", "elite-longship"],
   "longbowman-line": ["longbowman", "elite-longbowman"],
   "mameluke-line": ["mameluke", "elite-mameluke"],
   "mangudai-line": ["mangudai", "elite-mangudai"],
@@ -41,5 +41,10 @@
   "turtle-ship-line": ["turtle-ship", "elite-turtle-ship"],
   "war-elephant-line": ["war-elephant", "elite-war-elephant"],
   "war-wagon-line": ["war-wagon", "elite-war-wagon"],
-  "woad-raider-line": ["woad-raider", "elite-woad-raider"]
+  "woad-raider-line": ["woad-raider", "elite-woad-raider"],
+  "mounted-crossbowman-line": ["mounted-crossbowman", "heavy-mounted-crossbowman"],
+  "varangian-guard-line": ["varangian-guard", "elite-varangian-guard"],
+  "hearth-troop-line": ["hearth-troop", "elite-hearth-troop"],
+  "jarl-line": ["jarl", "elite-jarl"],
+  "jomsviking-line": ["jomsviking", "elite-jomsviking"]
 }

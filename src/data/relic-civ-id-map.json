@@ -4,7 +4,8 @@
     "derivedFrom": [
       "corpus join: 734,280 player rows / 194,202 matches — replay-parsed civ_id (game space) x crawl civilization_id (API space) joined on (match_id, profile_id), 2026-06-07..2026-06-17; every id below is the dominant pair with >=4.5k confirming rows and <=4 contradicting rows",
       "Relic API getAvailableLeaderboards?title=age2 'races' table fetched 2026-07-02 — publishes id->name directly; agrees with the corpus join on all 53 ranked ids",
-      "aoestats historical join (2.34M rows, 2022-08..2026-02) — validates stability inside the current era and dates the earlier id-space shifts"
+      "aoestats historical join (2.34M rows, 2022-08..2026-02) — validates stability inside the current era and dates the earlier id-space shifts",
+      "aoestats weekly dump 2026-12-13..2026-12-19 (players.parquet, civ_key 'age2-2025-05-06:<id>' next to civ) — one key per civ, the 53 earlier ranked ids agree with this table; source of 61=saxons, 62=varangians, 63=danes"
     ],
     "validFrom": "2025-09-01",
     "eraNotes": "The API id space RE-SHUFFLES at some patch/DLC boundaries. Confirmed shifts: pre-2023-10 ids are alphabetical over fewer civs (do NOT map with this table); 2025-05..2025-08 had jurchens=53, khitans=54 before an Aug-2025 patch compacted them to 51/52; 58-60 (muisca/mapuche/tupi) appended 2026-02. Matches completed before validFrom MUST NOT be mapped with this table.",
@@ -70,6 +71,9 @@
     "57": "puru",
     "58": "muisca",
     "59": "mapuche",
-    "60": "tupi"
+    "60": "tupi",
+    "61": "saxons",
+    "62": "varangians",
+    "63": "danes"
   }
 }

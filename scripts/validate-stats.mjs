@@ -10,7 +10,8 @@
 // (e.g. matchups-by-elo's [winRate, games]) are not range-checked individually —
 // the gate targets gross regressions, not exhaustive per-cell validation.
 
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { civSlugsIn, currentMatchupIssues, eloMatchupIssues } from "./lib/stats-checks.mjs";
 
 const FILES = [
   "src/data/civ-meta.json",
@@ -19,7 +20,18 @@ const FILES = [
   "src/data/civ-matchups-by-map.json",
   "src/data/civ-matchups-by-elo.json",
   "src/data/civ-matchups-team.json",
+  "src/data/civ-matchups-current.json",
 ];
+const PAIR_KEYED = new Set([
+  "src/data/civ-matchups-by-elo.json",
+  "src/data/civ-matchups-current.json",
+]);
+const unknownCivs = (file, doc, options) => {
+  for (const slug of civSlugsIn(doc, options)) {
+    if (!existsSync(`src/content/civilizations/${slug}.yaml`))
+      fail(file, `civ '${slug}' has no src/content/civilizations/${slug}.yaml`);
+  }
+};
 const TIERS = new Set(["S", "A", "B", "C", "D"]);
 const issues = [];
 const fail = (file, msg) => issues.push(`  ✗ ${file}: ${msg}`);
@@ -68,6 +80,13 @@ for (const file of FILES) {
   // scale guard: a 0-1 fraction slipped in where 0-100 percent is expected.
   if (rates.length && rates.every((r) => r <= 1))
     fail(file, "winRate looks like a 0-1 fraction, expected 0-100 percent");
+  unknownCivs(file, o, { pairKeys: PAIR_KEYED.has(file) });
+  const pairIssues = file.endsWith("-current.json")
+    ? currentMatchupIssues(o)
+    : file.endsWith("-by-elo.json")
+      ? eloMatchupIssues(o)
+      : [];
+  for (const issue of pairIssues) fail(file, issue);
 }
 
 // public/civ-cube.json — packed integer tuples [civ,elo,map,month,games,wins].
@@ -80,6 +99,7 @@ for (const file of FILES) {
     fail(file, `unreadable/invalid JSON: ${e.message}`);
   }
   if (o) {
+    unknownCivs(file, o);
     if (typeof o.source !== "string" || !o.source) fail(file, "missing/empty 'source'");
     const lens = ["civs", "elos", "maps", "months"].map((d) => {
       if (!Array.isArray(o[d]) || o[d].length === 0) {

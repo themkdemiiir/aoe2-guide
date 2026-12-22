@@ -1,4 +1,5 @@
 ---
+import { existsSync } from "node:fs";
 import "@/styles/globals.css";
 import { ClientRouter } from "astro:transitions";
 import { SEO } from "astro-seo";
@@ -7,6 +8,7 @@ import Footer from "./Footer.astro";
 import { localeMeta } from "@/i18n/locales";
 import { getLocaleFromUrl, allLocalePaths, t } from "@/i18n/utils";
 import type { UIKey } from "@/i18n/ui";
+import { ORGANIZATION } from "@/lib/structured-data";
 
 interface Props {
   title: string;
@@ -29,29 +31,21 @@ const alternates = allLocalePaths(canonicalPath);
 // CF Pages — canonicals must not point at redirects).
 const withSlash = (p: string) => (p.endsWith("/") ? p : `${p}/`);
 const canonical = withSlash(`${site}/${locale}${canonicalPath}`);
-// Per-page Open Graph card from scripts/build-og.mjs (/og/<seg>/<slug>.png);
-// non-detail pages fall back to the default card. Language-agnostic (English title).
-const ogMatch = canonicalPath.match(/^\/(civs|builds|units|maps)\/([^/]+)\/?$/);
-const ogImage = `${site}/og${ogMatch ? `/${ogMatch[1]}/${ogMatch[2]}` : "/default"}.png`;
+// The Open Graph card of the page, from scripts/build-og.mjs. A page without one shows the default.
+const ownCard = `/og${canonicalPath.replace(/\/$/, "")}.png`;
+const ogImage = `${site}${existsSync(`public${ownCard}`) ? ownCard : "/og/default.png"}`;
 
 // Append brand suffix unless the title already identifies the site.
 const fullTitle = title.includes("AOE2") ? title : `${title} | AOE2 Guide`;
 
-// JSON-LD structured data — WebSite schema for rich results.
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": `${site}/#website`,
   name: "AOE2 Guide",
-  url: site,
-  description,
-  inLanguage: locale,
-  publisher: {
-    "@type": "Organization",
-    name: "AOE2 Guide",
-    url: site,
-    // 180×180 — favicon.png (32×32) is below Google's 112px logo floor.
-    logo: { "@type": "ImageObject", url: `${site}/apple-touch-icon.png`, width: 180, height: 180 },
-  },
+  url: `${site}/`,
+  inLanguage: ["en", "tr"],
+  publisher: ORGANIZATION,
 };
 
 // BreadcrumbList + visible trail — computed from canonicalPath; skipped on homepage.
@@ -151,27 +145,30 @@ const crumbs: { label: string; href?: string }[] | null =
     {!noindex && <link rel="alternate" hreflang="x-default" href={withSlash(`${site}/en${canonicalPath}`)} />}
     <ClientRouter />
     <script is:inline>
-      // Set theme before paint to avoid FOUC
+      // Set the theme before the first paint, and again when the router swaps in the next page.
       (() => {
-        const stored = localStorage.getItem("theme");
-        const sys = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        const t = stored === "dark" || stored === "light" ? stored : sys;
-        document.documentElement.setAttribute("data-theme", t);
+        const setTheme = () => {
+          const stored = localStorage.getItem("theme");
+          const system = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          document.documentElement.setAttribute("data-theme", stored === "dark" || stored === "light" ? stored : system);
+        };
+        setTheme();
+        document.addEventListener("astro:after-swap", setTheme);
       })();
     </script>
   </head>
   <body class="flex min-h-dvh flex-col">
     <Header />
     {crumbs && (
-      <nav aria-label="Breadcrumb" class="mx-auto w-full max-w-7xl px-4 pt-3">
-        <ol class="flex flex-wrap items-center gap-1.5 font-mono text-[11px] uppercase tracking-wide text-stone-700/80">
+      <nav aria-label="Breadcrumb" class="bg-keep text-on-side-quiet">
+        <ol class="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-1.5 px-4 pt-4 text-sm">
           {crumbs.map((c, i) => (
             <li class="flex items-center gap-1.5">
               {i > 0 && <span aria-hidden="true">›</span>}
               {c.href ? (
-                <a href={c.href} class="transition-colors hover:text-gold-500">{c.label}</a>
+                <a href={c.href} class="underline-offset-4 hover:text-on-side hover:underline">{c.label}</a>
               ) : (
-                <span class="text-ink/80">{c.label}</span>
+                <span aria-current="page">{c.label}</span>
               )}
             </li>
           ))}

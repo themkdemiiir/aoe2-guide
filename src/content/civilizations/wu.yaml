@@ -7,15 +7,15 @@ tagline:
   tr: Wu, Doğu Asya'dan bir Piyade ve Donanma uygarlığıdır.
 bonuses:
   en:
-    - Military production buildings and Docks provide +55 food
+    - Military production buildings and Docks provide +55 food when built
     - Infantry regenerates 10/15/30 HP per minute in Feudal/Castle/Imperial Age
     - Jian Swordsmen and Hei Guang Cavalry +2 attack in Imperial Age
     - Careening, Dry Dock free
   tr:
-    - Askerî üretim binaları ve Rıhtımlar fazladan +55 yiyecek verir
+    - Askerî üretim binaları ve Rıhtımlar inşa edildiklerinde +55 yiyecek verir
     - Piyadeler dakika başına Feodal Çağ'da 10, Kale Çağı'nda 15, İmparatorluk Çağı'nda 30 DP yeniler
     - Jian Kılıç Ustaları ve Hei Guang Süvarileri, İmparatorluk Çağı'nda +2 saldırı kazanır
-    - Karinalama, Kuru Havuz ücretsiz
+    - Karinalama ve Kuru Havuz ücretsizdir
 teamBonus:
   en: Houses built +100% faster
   tr: Evler %100 daha hızlı inşa edilir
@@ -35,38 +35,23 @@ uniqueTechs:
       en: Traction Trebuchets and Lou Chuan trebuchet weapons fire additional projectiles
       tr: Mancınıklar ve Lou Chuan katapult silahları ek cisimler fırlatır
 strategy:
-  en: >-
-    Wu are a Naval civilization from East Asia.
-
-
+  en: >
     ## How to Play Wu
 
 
-    **Ideal opening (Dark → Castle):** Lean on the water from the start. Wu's cheaper ships and faster Docks let you
-    out-fish and out-build any opponent on a hybrid or water map — open with an early Dock, secure deep fish, then
-    contest the lake with Fire Ships (which hit harder thanks to the +2 attack bonus) backed by Galleys. On land, keep a
-    light Archer presence to defend while your naval economy and fleet snowball into Castle Age.
+    **Ideal opening (Dark → Castle):** On water and hybrid maps, open with an early Dock. Docks and military production
+    buildings give +55 food when built, and Careening and Dry Dock are free. On land, Wu infantry regenerate HP from the
+    Feudal Age.
 
 
     **Recommended build:** [Fire Galleys and Archers](/en/builds/fire-galleys-and-archers/)
-
-
-    *(Late-game and deathball compositions not yet covered for this civ.)*
-  tr: >-
-    Wu, Doğu Asya'dan bir Denizci uygarlığıdır.
-
-
+  tr: >
     ## Wu Nasıl Oynanır
 
 
-    **İdeal açılış (Karanlık → Kale):** Başından itibaren suya yaslan. Wu'nun daha ucuz gemileri ve daha hızlı
-    Dock'ları, hibrit veya su haritasındaki her rakibi balık avında ve inşaatta geride bırakmanı sağlar — erken bir Dock
-    aç, derin balıkları ele geçir, ardından gölü +2 saldırı bonusundan güç alan Fire Ship'ler ve Galley'lerle kontrol
-    altına al. Karada, deniz ekonomin ve filonun Kale Çağı'na kartopu gibi büyürken savunmayı korumak için hafif bir
-    Archer varlığı sürdür.
+    **İdeal açılış (Karanlık → Kale):** Su ve hibrit haritalarda erken bir Dock ile aç. Dock'lar ve askeri üretim
+    binaları kurulduğunda +55 yiyecek verir; Careening ve Dry Dock ücretsizdir. Karada Wu piyadesi Feodal Çağ'dan
+    itibaren can yeniler.
 
 
-    **Önerilen build:** [Fire Galleys and Archers](/en/builds/fire-galleys-and-archers/)
-
-
-    *(Geç oyun ve deathball kompozisyonları bu uygarlık için henüz kapsanmamıştır.)*
+    **Önerilen build:** [Fire Galleys and Archers](/tr/builds/fire-galleys-and-archers/)

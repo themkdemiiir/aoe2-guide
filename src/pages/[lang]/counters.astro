@@ -1,136 +1,195 @@
 ---
-import { getCollection } from "astro:content";
 import BaseLayout from "@/components/layout/BaseLayout.astro";
+import PageHead from "@/components/layout/PageHead.astro";
 import FilterBar from "@/components/ui/FilterBar.astro";
-import Icon from "@/components/ui/Icon.astro";
 import counters from "@data/counters.json";
+import { getCollection } from "astro:content";
 import { locales, type Locale } from "@/i18n/locales";
-import { t } from "@/i18n/utils";
+import { localizedPath, t } from "@/i18n/utils";
+import { duel } from "@/lib/combat";
 import { displayName } from "@/lib/display";
+import { unitIcon } from "@/lib/icons";
+import { canDuel, COMBAT } from "@/lib/unit-data";
 
 export function getStaticPaths() {
   return locales.map((lang) => ({ params: { lang } }));
 }
 const lang = Astro.params.lang as Locale;
 
-type Localized = string | { en: string; tr: string };
-type Relation = { winner: string; loser: string; why: Localized };
-type UnitInfo = { strongVs: string[]; weakVs: string[]; note: Localized };
-const ages = counters.ages as Record<string, { intro: Localized; relations: Relation[] }>;
-const units = counters.units as Record<string, UnitInfo>;
+// counters.json also names units without a page of their own, such as the Eagle Scout.
+const names = new Map((await getCollection("units")).map((u) => [u.id, u.data.name[lang]]));
+const nameOf = (slug: string) => names.get(slug) ?? displayName(slug);
+const hrefOf = (slug: string) => (names.has(slug) ? localizedPath(`/units/${slug}`, lang) : undefined);
+const fill = (text: string, values: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, key) => String(values[key]));
 
-// counters.json prose is migrating from EN-only strings to { en, tr }; accept both.
-const loc = (v: Localized): string => (typeof v === "string" ? v : (v[lang] ?? v.en));
-
-const unitEntries = Object.entries(units).sort((a, b) => displayName(a[0]).localeCompare(displayName(b[0])));
-
-// Link unit names to their detail pages — but only slugs that HAVE a page
-// (counters.json also names units without one, e.g. eagle-scout).
-const unitPages = new Set((await getCollection("units")).map((u) => u.id));
-const unitHref = (s: string): string | null => (unitPages.has(s) ? `/${lang}/units/${s}/` : null);
+function hits(winner: string, loser: string): string | undefined {
+  if (!canDuel(winner) || !canDuel(loser)) return;
+  const { onA, onB } = duel(COMBAT[winner], COMBAT[loser]);
+  return fill(t(lang, "counters.hits"), { winner: nameOf(winner), loser: nameOf(loser), a: onB?.hits ?? "–", b: onA?.hits ?? "–" });
+}
+const units = Object.entries(counters.units).sort(([a], [b]) => nameOf(a).localeCompare(nameOf(b)));
 ---
 <BaseLayout title={t(lang, "counters.title")} description={t(lang, "meta.counters")} canonicalPath="/counters">
-  <section class="mx-auto max-w-5xl px-4 py-12">
-    <h1 class="font-display text-4xl text-ink">{t(lang, "counters.title")}</h1>
-    <p class="mt-3 max-w-prose text-stone-700">{t(lang, "counters.intro")}</p>
-
-    {(["feudal", "castle"] as const).map((ageKey) => {
-      const age = ages[ageKey];
-      if (!age) return null;
-      return (
-        <section class="mt-10">
-          <h2 class="font-display text-2xl text-ink">{t(lang, `counters.${ageKey}`)}</h2>
-          <p class="mt-1 max-w-prose text-sm text-stone-700">{loc(age.intro)}</p>
-          <div class="mt-4 overflow-x-auto rounded border border-stone-700/20">
-            <table class="w-full min-w-136 text-sm">
-              <thead>
-                <tr class="border-b border-stone-700/25 bg-stone-700/5 text-left font-mono text-[10px] uppercase tracking-wide text-stone-700">
-                  <th class="px-3 py-2">{t(lang, "counters.counter")}</th>
-                  <th class="px-3 py-2">{t(lang, "counters.beats")}</th>
-                  <th class="px-3 py-2">{t(lang, "counters.why")}</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-stone-700/15">
-                {age.relations.map((r) => {
-                  const WinnerEl = unitHref(r.winner) ? "a" : "span";
-                  const LoserEl = unitHref(r.loser) ? "a" : "span";
-                  return (
-                    <tr class="align-top odd:bg-parchment even:bg-parchment/60">
-                      <td class="whitespace-nowrap px-3 py-2">
-                        <WinnerEl href={unitHref(r.winner) ?? undefined} class={`inline-flex items-center gap-1.5 font-medium text-ink${unitHref(r.winner) ? " transition-colors hover:text-gold-500" : ""}`}><Icon slug={r.winner} kind="unit" size={22} /> {displayName(r.winner)}</WinnerEl>
-                      </td>
-                      <td class="whitespace-nowrap px-3 py-2">
-                        <LoserEl href={unitHref(r.loser) ?? undefined} class={`inline-flex items-center gap-1.5 text-stone-700${unitHref(r.loser) ? " transition-colors hover:text-gold-500" : ""}`}><Icon slug={r.loser} kind="unit" size={22} /> {displayName(r.loser)}</LoserEl>
-                      </td>
-                      <td class="px-3 py-2 text-stone-700">{loc(r.why)}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      );
-    })}
-
-    <section class="mt-12" data-filter-root>
-      <h2 class="mb-4 font-display text-2xl text-ink">{t(lang, "counters.allUnits")}</h2>
-      <FilterBar
-        searchPlaceholder={`${t(lang, "filter.search")}…`}
-        total={unitEntries.length}
-        resultsLabel={t(lang, "filter.results")}
-        allLabel={t(lang, "filter.all")}
-        resetLabel={t(lang, "filter.reset")}
-      />
-      <ul class="grid auto-rows-fr gap-4 sm:grid-cols-2">
-        {unitEntries.map(([slug, info]) => (
-          <li class="h-full" data-filter-item data-search={displayName(slug).toLowerCase()}>
-            <div class="flex h-full flex-col rounded border border-stone-700/40 bg-parchment p-4">
-              <div class="flex items-center gap-3">
-                <Icon slug={slug} kind="unit" size={40} />
-                <h3 class="font-display text-lg text-ink">
-                  {unitHref(slug) ? (
-                    <a href={unitHref(slug)} class="transition-colors hover:text-gold-500">{displayName(slug)}</a>
-                  ) : (
-                    displayName(slug)
-                  )}
-                </h3>
-              </div>
-              <div class="mt-3 space-y-2">
-                <div>
-                  <span class="text-xs font-bold uppercase tracking-wide text-forest">{t(lang, "counters.strongVs")}</span>
-                  <div class="mt-1 flex flex-wrap gap-1.5">
-                    {info.strongVs.map((u) => {
-                      const ChipEl = unitHref(u) ? "a" : "span";
-                      return (
-                        <ChipEl href={unitHref(u) ?? undefined} class={`inline-flex items-center gap-1 rounded bg-forest/10 px-1.5 py-0.5 text-xs text-ink${unitHref(u) ? " transition-colors hover:text-gold-500" : ""}`}>
-                          <Icon slug={u} kind="unit" size={16} framed={false} /> {displayName(u)}
-                        </ChipEl>
-                      );
-                    })}
-                  </div>
+  <PageHead title={t(lang, "counters.title")} lead={t(lang, "counters.intro")} scene="camp">
+    <a class="button button-on-keep mt-6" href={localizedPath("/units/compare", lang)}>{t(lang, "counters.compare")}</a>
+  </PageHead>
+  <div class="stack mx-auto max-w-6xl px-4 pt-8">
+    {(["feudal", "castle"] as const).map((age) => (
+      <section>
+        <h2 class="section-title">{t(lang, `counters.${age}`)}</h2>
+        <p class="section-note">{counters.ages[age].intro[lang]}</p>
+        <ul class="counter-list">
+          {counters.ages[age].relations.map(({ winner, loser, why }) => {
+            const needed = hits(winner, loser);
+            const pair = fill(t(lang, "counters.pair"), { winner: nameOf(winner), loser: nameOf(loser) });
+            return (
+              <li>
+                <span class="counter-pair">
+                  <img src={unitIcon(winner)} alt="" width="48" height="48" loading="lazy" />
+                  <img src={unitIcon(loser)} alt="" width="48" height="48" loading="lazy" />
+                </span>
+                <div class="min-w-0">
+                  <h3>
+                    {needed ? <a href={`${localizedPath("/units/compare", lang)}#${winner}-vs-${loser}`}>{pair}</a> : pair}
+                  </h3>
+                  <p>{why[lang]}</p>
+                  {needed && <p class="counter-hits">{needed}</p>}
                 </div>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+
+    <section data-filter-root>
+      <h2 class="section-title mb-3">{t(lang, "counters.allUnits")}</h2>
+      <FilterBar lang={lang} total={units.length} />
+      <ul class="counter-units">
+        {units.map(([slug, unit]) => (
+          <li data-filter-item data-search={nameOf(slug).toLowerCase()}>
+            <h3>
+              <img src={unitIcon(slug)} alt="" width="48" height="48" loading="lazy" />
+              <a href={hrefOf(slug)}>{nameOf(slug)}</a>
+            </h3>
+            <p>{unit.note[lang]}</p>
+            <dl>
+              {([["counters.strongVs", unit.strongVs, "a"], ["counters.weakVs", unit.weakVs, "b"]] as const).map(([label, slugs, side]) => (
                 <div>
-                  <span class="text-xs font-bold uppercase tracking-wide text-royal">{t(lang, "counters.weakVs")}</span>
-                  <div class="mt-1 flex flex-wrap gap-1.5">
-                    {info.weakVs.map((u) => {
-                      const ChipEl = unitHref(u) ? "a" : "span";
-                      return (
-                        <ChipEl href={unitHref(u) ?? undefined} class={`inline-flex items-center gap-1 rounded bg-royal/10 px-1.5 py-0.5 text-xs text-ink${unitHref(u) ? " transition-colors hover:text-gold-500" : ""}`}>
-                          <Icon slug={u} kind="unit" size={16} framed={false} /> {displayName(u)}
-                        </ChipEl>
-                      );
-                    })}
-                  </div>
+                  <dt data-side={side}>{t(lang, label)}</dt>
+                  <dd>
+                    {slugs.map((other) => (
+                      <a href={hrefOf(other)}>
+                        <img src={unitIcon(other)} alt="" width="24" height="24" loading="lazy" />{nameOf(other)}
+                      </a>
+                    ))}
+                  </dd>
                 </div>
-              </div>
-              <p class="mt-auto pt-3 text-sm text-stone-700">{loc(info.note)}</p>
-            </div>
+              ))}
+            </dl>
           </li>
         ))}
       </ul>
-      <p data-filter-empty hidden class="mt-8 text-center text-stone-700">{t(lang, "filter.noResults")}</p>
+      <p data-filter-empty hidden class="mt-8 text-quiet">{t(lang, "filter.noResults")}</p>
     </section>
-  </section>
+  </div>
   <script>import "@/scripts/list-filter.ts";</script>
 </BaseLayout>
+
+<style>
+  .counter-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 30rem), 1fr));
+    gap: 1.5rem 3rem;
+    margin-top: 1.25rem;
+  }
+  .counter-list li {
+    display: flex;
+    gap: 1rem;
+  }
+  .counter-pair {
+    display: flex;
+    flex: none;
+    align-self: start;
+    isolation: isolate;
+    padding: 3px;
+  }
+  .counter-pair img {
+    width: 48px;
+    height: 48px;
+    box-shadow: 0 0 0 3px var(--color-side-a);
+    border-radius: 2px;
+  }
+  .counter-pair img + img {
+    margin: 14px 0 0 -6px;
+    box-shadow: 0 0 0 3px var(--color-side-b);
+    z-index: -1;
+  }
+  h3 {
+    font-weight: 700;
+  }
+  h3 a[href]:hover,
+  dd a[href]:hover {
+    color: var(--color-lapis);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .counter-hits {
+    margin-top: 0.25rem;
+    font-size: 0.9375rem;
+    color: var(--color-quiet);
+    font-variant-numeric: tabular-nums;
+  }
+  .counter-units {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  .counter-units > li {
+    padding: 1rem;
+    background: var(--color-surface);
+    border-radius: var(--radius);
+  }
+  .counter-units > li[hidden] {
+    display: none;
+  }
+  .counter-units h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+    font-size: 1.125rem;
+  }
+  .counter-units h3 img {
+    border-radius: var(--radius-sm);
+  }
+  .counter-units dl {
+    margin-top: 0.75rem;
+  }
+  .counter-units dl > div {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+  }
+  dt {
+    line-height: 2.25rem;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--color-lapis);
+  }
+  dt[data-side="b"] {
+    color: var(--color-gules);
+  }
+  dd {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.875rem;
+  }
+  dd a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.25rem;
+    font-size: 0.9375rem;
+  }
+</style>

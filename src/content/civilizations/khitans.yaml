@@ -35,7 +35,33 @@ uniqueTechs:
       en: Cavalry regenerates HP in combat
       tr: Süvari savaşta DP yeniler
 strategy:
-  en: >-
-    *(Strategy not yet written — bonuses and unique unit data need verification against current patch before prose can
-    be added.)*
-  tr: '*(Strateji henüz yazılmadı — güncel yama ile doğrulanması gerekiyor.)*'
+  en: >
+    ## How to Play Khitans
+
+
+    **Ideal opening (Dark → Castle):** Open with Scouts: the Scout Cavalry, Spearman and Skirmisher lines train and
+    upgrade 15% faster. Melee attack upgrades have double effect, and Pastures replace your Farms.
+
+
+    **Ideal late-game composition:** Use Liao Dao against cavalry and infantry, backed by Heavy Cavalry Archers, whose
+    upgrade comes in the Castle Age at half cost, or by Hussars. Mounted Trebuchets answer siege and tight groups.
+    Lamellar Armor reflects melee damage and Ordo Cavalry lets cavalry regenerate. Khitans have no Knights or
+    Halberdiers.
+
+
+    **Recommended build:** [Jurchens Fast Castle Fire Lancer Rush](/en/builds/jurchens-fc-fire-lancer/)
+  tr: >
+    ## Khitans Nasıl Oynanır
+
+
+    **İdeal açılış (Karanlık → Kale):** Scout'larla aç: Scout Cavalry, Spearman ve Skirmisher hatları %15 daha hızlı
+    üretilir ve yükseltilir. Yakın dövüş saldırı yükseltmeleri iki kat etki eder; tarlaların yerini Pasture alır.
+
+
+    **İdeal geç oyun kompozisyonu:** Süvariye ve piyadeye karşı Liao Dao kullan; yükseltmesi Kale Çağı'nda yarı fiyata
+    açılan Heavy Cavalry Archer ya da Hussar ile destekle. Mounted Trebuchet, kuşatma silahlarına ve sıkışık gruplara
+    karşılık verir. Lamellar Armor yakın dövüş hasarını yansıtır, Ordo Cavalry süvarine can yeniletir. Khitans'ta Knight
+    ve Halberdier yoktur.
+
+
+    **Önerilen build:** [Jurchens Fast Castle Fire Lancer Rush](/tr/builds/jurchens-fc-fire-lancer/)

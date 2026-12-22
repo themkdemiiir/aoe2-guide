@@ -8,22 +8,20 @@ Inspired by shadcn/ui aesthetic; built from this project's design tokens
 
 | Component | Use case | JS? |
 |---|---|---|
-| `Card.astro` | Generic content container, optional header/footer slots, optional `href` | none |
-| `Badge.astro` | Small inline label, variants: default/secondary/outline/destructive/success | none |
-| `Stat.astro` | Label + value pair (HP, attack, cost, etc.) | none |
-| `Alert.astro` | Info/warning/error/success callout banner | none |
+| `Cost.astro` | Resource icons with amounts | none |
+| `FilterBar.astro` | Search box and filters above a list | tiny |
+| `JsonLd.astro` | One JSON-LD script tag | none |
 | `Separator.astro` | Horizontal or vertical divider | none |
 | `Skeleton.astro` | Animated loading placeholder | none |
 | `Tooltip.astro` | CSS-only :hover/:focus tooltip; for complex positioning use floating-ui island | none |
 | `Dialog.astro` | Wraps native `<dialog>`; backdrop styling included | none |
 | `Tabs.astro` | Radio-based tab pattern, minimal JS for panel swap | tiny |
-| `Icon.astro` | Domain icon (units/civs/techs/buildings) via `src/data/icon-map.json` | none |
 
 ## Design rules
 
 - Props typed inline via `interface Props { ... }` per `src/components/CLAUDE.md`.
-- Use Tailwind utilities mapped to theme tokens — `bg-parchment`, `text-ink`,
-  `border-stone-700/40`, `text-gold-500`, `font-display`, `font-body`.
+- Use Tailwind utilities mapped to theme tokens — `bg-surface`, `text-ink`,
+  `border-line`, `text-lapis`, `font-display`, `font-body`.
   No raw hex values.
 - Dark mode handled by token swap on `[data-theme="dark"]` — do NOT write
   `dark:` prefixes.
@@ -42,8 +40,7 @@ import { Icon as UIIcon } from "astro-icon/components";
 <UIIcon name="heroicons:moon" class="h-4 w-4" />
 ```
 
-This is separate from the domain `Icon.astro` (units/civs/techs/buildings).
-Different namespaces; no collision.
+Unit, civ and tech pictures come from `src/lib/icons.ts`, not from this package.
 
 ## Browser support
 

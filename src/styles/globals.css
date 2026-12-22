@@ -2,8 +2,6 @@
    BaseLayout; the rest stay on @fontsource. */
 @import "@fontsource/inter/500.css";
 @import "@fontsource/inter/700.css";
-@import "@fontsource/jetbrains-mono/400.css";
-@import "@fontsource/jetbrains-mono/700.css";
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
@@ -53,64 +51,70 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/* The palette: limestone ground, and the two player colours of the game. Lapis is player one: the
+   subject of the page, links and actions. Gules is the opponent: anything behind or below 50%.
+   Gold marks first place and nothing else. `keep` is the dark stone of the header. */
 @theme {
-  --color-parchment: oklch(0.93 0.04 80);
-  --color-ink: oklch(0.22 0.02 60);
-  --color-stone-700: oklch(0.34 0.02 50);
-  --color-gold-500: oklch(0.73 0.13 80);
-  --color-gold-400: oklch(0.80 0.12 80);
-  /* Dark gold for text on light (parchment) backgrounds — passes WCAG AA 4.5:1. */
-  --color-gold-700: oklch(0.44 0.13 75);
-  --color-royal: oklch(0.42 0.18 25);
-  --color-forest: oklch(0.50 0.10 145);
-  --color-steel: oklch(0.50 0.05 240);
-  --color-ember: oklch(0.86 0.12 75);
-  --color-stone-bg: oklch(0.17 0.02 50);
-  /* Illuminated-initial tile fill — a deep gilt-framed maroon that must stay
-     deep in dark mode (royal auto-lightens to salmon and breaks the gilt look). */
-  --color-logo-tile: oklch(0.42 0.18 25);
+  --color-ground: oklch(0.955 0.006 255);
+  --color-surface: oklch(0.993 0.002 255);
+  --color-sunken: oklch(0.915 0.01 255);
+  --color-line: oklch(0.84 0.014 255);
+  --color-ink: oklch(0.24 0.03 262);
+  --color-quiet: oklch(0.44 0.028 258);
+  --color-lapis: oklch(0.44 0.15 262);
+  --color-gules: oklch(0.48 0.17 25);
+  --color-gold: oklch(0.78 0.13 85);
+  --color-gold-ink: oklch(0.47 0.1 75);
+  --color-keep: oklch(0.27 0.035 262);
 
-  --color-res-food: oklch(0.62 0.18 25);
-  --color-res-wood: oklch(0.50 0.05 50);
-  --color-res-gold: oklch(0.78 0.14 85);
-  --color-res-stone: oklch(0.62 0 0);
+  /* The two halves of the compare banner. They hold white text in both themes. */
+  --color-side-a: oklch(0.4 0.14 262);
+  --color-side-b: oklch(0.42 0.15 25);
+  --color-on-side: oklch(0.985 0.003 255);
+  --color-on-side-quiet: oklch(0.88 0.02 255);
 
-  /* Win-rate / stat semantics used by charts and inline styles across the site
-     (CivStats, MapCivRankings, CivMatchups, matchups). Tuned for AA on parchment;
-     the [data-theme=dark] block lightens them so they don't vanish on the dark bg. */
-  --color-wr-good: oklch(0.52 0.10 75);
-  --color-wr-bad: oklch(0.44 0.15 25);
-  --color-fav: oklch(0.50 0.10 145);
+  /* Tier grounds, for white letters in both themes. */
+  --color-tier-s: oklch(0.36 0.15 262);
+  --color-tier-a: oklch(0.51 0.13 258);
+  --color-tier-b: oklch(0.49 0.015 255);
+  --color-tier-c: oklch(0.53 0.12 30);
+  --color-tier-d: oklch(0.42 0.15 25);
+
+  --color-res-food: oklch(0.5 0.17 25);
+  --color-res-wood: oklch(0.46 0.07 55);
+  --color-res-gold: oklch(0.49 0.1 80);
+  --color-res-stone: oklch(0.47 0.01 255);
 
   --font-display: "Cinzel", serif;
   --font-body: "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-  --radius: 4px;
-  --radius-sm: 2px;
+  /* Nothing on the site is smaller than this. */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.4;
+
+  --radius: 6px;
+  --radius-sm: 3px;
 }
 
 [data-theme="dark"] {
-  --color-parchment: oklch(0.17 0.02 50);
-  /* Body text is a neutral warm-light, NOT gold — gold stays on links/accents only. */
-  --color-ink: oklch(0.92 0.012 85);
-  --color-stone-700: oklch(0.72 0.03 60);
-  /* Burnished dark gold: slightly lower L / higher C than a naive auto-lighten so
-     it reads as gilt metal on the dark ground rather than a flat pale yellow. */
-  --color-gold-500: oklch(0.77 0.135 82);
-  /* These were dark-on-dark before: royal/forest/steel and the AA-on-parchment
-     gold-700 all sat near-invisible on the dark bg. Lighten for dark legibility. */
-  --color-gold-700: oklch(0.80 0.12 78);
-  --color-royal: oklch(0.70 0.16 25);
-  --color-forest: oklch(0.74 0.10 145);
-  --color-steel: oklch(0.72 0.05 240);
-  --color-wr-good: oklch(0.80 0.12 82);
-  /* Muted oxblood, not the loud salmon it auto-lightened to — keeps "below
-     average" bars legible without shouting on the dark charts. */
-  --color-wr-bad: oklch(0.60 0.135 25);
-  --color-fav: oklch(0.74 0.12 145);
-  /* Tile stays a deep maroon in dark (do not inherit royal's dark lighten). */
-  --color-logo-tile: oklch(0.40 0.17 25);
+  --color-ground: oklch(0.195 0.018 262);
+  --color-surface: oklch(0.245 0.022 262);
+  --color-sunken: oklch(0.3 0.024 262);
+  --color-line: oklch(0.38 0.028 262);
+  --color-ink: oklch(0.93 0.01 255);
+  --color-quiet: oklch(0.75 0.022 255);
+  --color-lapis: oklch(0.74 0.11 258);
+  --color-gules: oklch(0.73 0.13 25);
+  --color-gold: oklch(0.8 0.12 85);
+  --color-gold-ink: oklch(0.82 0.11 85);
+  --color-keep: oklch(0.155 0.02 262);
+  --color-side-a: oklch(0.37 0.12 262);
+  --color-side-b: oklch(0.38 0.13 25);
+  --color-res-food: oklch(0.74 0.13 25);
+  --color-res-wood: oklch(0.74 0.07 60);
+  --color-res-gold: oklch(0.82 0.11 85);
+  --color-res-stone: oklch(0.78 0.01 255);
 }
 
 html {
@@ -124,50 +128,47 @@ html[data-theme="dark"] {
 }
 
 body {
-  background-color: var(--color-parchment);
+  background-color: var(--color-ground);
   color: var(--color-ink);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   min-height: 100dvh;
 }
 
-/* On-brand, consistent keyboard focus for every interactive element. The faint
-   UA default ring reads weakly on the dark gilded cover (bg-stone-bg); a gold
-   outline keeps focus obvious site-wide. Gold-500 swaps with the theme. */
-a:focus-visible,
-button:focus-visible,
-select:focus-visible,
-summary:focus-visible,
-[tabindex]:focus-visible {
-  outline: 2px solid var(--color-gold-500);
-  outline-offset: 2px;
+@layer base {
+  a:focus-visible,
+  button:focus-visible,
+  select:focus-visible,
+  summary:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--color-lapis);
+    outline-offset: 2px;
+  }
 }
 
-/* Themed <select> — parchment fill, hairline border, custom gilded chevron, 44px
-   tap target, mono text. Replaces the native OS control that broke the codex
-   identity everywhere. Focus ring comes from the global select:focus-visible rule.
-   The chevron is a fixed gilt tone that reads on both the light and dark fill. */
+/* A native select with the site's own frame and a 44px target. */
 .select-field {
+  text-overflow: ellipsis;
   appearance: none;
   -webkit-appearance: none;
-  background-color: var(--color-parchment);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%23c79a3c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E");
+  background-color: var(--color-surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%236b7a94' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.6rem center;
   background-size: 0.72rem;
-  border: 1px solid color-mix(in oklch, var(--color-stone-700) 32%, transparent);
+  border: 1px solid var(--color-quiet);
   border-radius: var(--radius);
   padding: 0 2rem 0 0.7rem;
   min-height: 2.75rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  line-height: 1.2;
   color: var(--color-ink);
   cursor: pointer;
   transition: border-color 150ms;
 }
 .select-field:hover {
-  border-color: color-mix(in oklch, var(--color-gold-500) 60%, transparent);
+  border-color: color-mix(in oklch, var(--color-lapis) 60%, transparent);
 }
 
 /* Themed prose — maps @tailwindcss/typography to our medieval tokens.
@@ -176,26 +177,34 @@ summary:focus-visible,
 .prose {
   --tw-prose-body: var(--color-ink);
   --tw-prose-headings: var(--color-ink);
-  --tw-prose-lead: var(--color-stone-700);
-  --tw-prose-links: var(--color-gold-700);
+  --tw-prose-lead: var(--color-quiet);
+  --tw-prose-links: var(--color-lapis);
   --tw-prose-bold: var(--color-ink);
-  --tw-prose-counters: var(--color-stone-700);
-  --tw-prose-bullets: var(--color-gold-500);
-  --tw-prose-hr: color-mix(in oklch, var(--color-stone-700) 30%, transparent);
-  --tw-prose-quotes: var(--color-stone-700);
-  --tw-prose-quote-borders: var(--color-gold-500);
-  --tw-prose-captions: var(--color-stone-700);
+  --tw-prose-counters: var(--color-quiet);
+  --tw-prose-bullets: var(--color-lapis);
+  --tw-prose-hr: color-mix(in oklch, var(--color-quiet) 30%, transparent);
+  --tw-prose-quotes: var(--color-quiet);
+  --tw-prose-quote-borders: var(--color-lapis);
+  --tw-prose-captions: var(--color-quiet);
   --tw-prose-code: var(--color-ink);
   --tw-prose-pre-code: var(--color-ink);
   --tw-prose-pre-bg: color-mix(in oklch, var(--color-ink) 8%, transparent);
-  --tw-prose-th-borders: color-mix(in oklch, var(--color-stone-700) 45%, transparent);
-  --tw-prose-td-borders: color-mix(in oklch, var(--color-stone-700) 20%, transparent);
+  --tw-prose-th-borders: color-mix(in oklch, var(--color-quiet) 45%, transparent);
+  --tw-prose-td-borders: color-mix(in oklch, var(--color-quiet) 20%, transparent);
 }
-/* Cinzel (display) only on the big headings; h3/h4 stay on Inter for readability. */
-.prose :is(h1, h2) {
-  font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: 0.01em;
+/* Headings of a text look like the other section titles of the page. */
+.prose :is(h2, h3) {
+  font-family: var(--font-body);
+  font-weight: 700;
+  line-height: 1.3;
+}
+.prose h2 {
+  margin-block: 2.25rem 0.75rem;
+  font-size: 1.375rem;
+}
+/* A text that opens with a heading starts at the top of its column. */
+.prose.prose > :first-child {
+  margin-top: 0;
 }
 .prose :is(code, kbd, pre, samp) {
   font-family: var(--font-mono);
@@ -206,39 +215,1069 @@ summary:focus-visible,
   content: none;
 }
 
+@layer components {
+  /* --- The dark band at the top of every page. Its lower edge is the top of a castle wall. --- */
+  .keep {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--color-keep);
+    color: var(--color-on-side);
+    padding-bottom: 12px;
+  }
+  .keep::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 13px;
+    background: var(--color-ground);
+    mask: repeating-linear-gradient(90deg, #000 0 22px, transparent 22px 36px);
+  }
+  .keep a:focus-visible,
+  .keep button:focus-visible,
+  .keep select:focus-visible {
+    outline-color: var(--color-gold);
+  }
+  .keep-lead {
+    max-width: 44rem;
+    font-size: 1.125rem;
+    line-height: 1.55;
+    color: var(--color-on-side-quiet);
+    text-wrap: pretty;
+  }
+  /* --- Landscapes (src/components/content/Scene.astro) --- */
+  .sc-far {
+    fill: rgb(255 255 255 / 0.09);
+  }
+  .sc-mid {
+    fill: rgb(0 0 0 / 0.16);
+  }
+  .sc-near {
+    fill: rgb(0 0 0 / 0.32);
+  }
+  .sc-stone {
+    fill: rgb(255 255 255 / 0.24);
+  }
+  .sc-water {
+    fill: rgb(140 200 255 / 0.3);
+  }
+  .sc-lit {
+    fill: rgb(255 255 255 / 0.82);
+  }
+  .sc-snow {
+    fill: rgb(255 255 255 / 0.55);
+  }
+  .sc-gold {
+    fill: var(--color-gold);
+  }
+  .sc-line {
+    fill: none;
+    stroke: rgb(255 255 255 / 0.4);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+  .keep-scene {
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 auto;
+    aspect-ratio: 320 / 150;
+    mask: linear-gradient(90deg, transparent, #000 60%);
+  }
+  .keep-scene .scene {
+    width: 100%;
+    height: 100%;
+  }
+  @media (width < 64rem) {
+    .keep-scene {
+      inset: auto 0 0;
+      opacity: 0.35;
+    }
+    /* The moon stands behind the title there. */
+    .keep-scene .sc-moon {
+      display: none;
+    }
+  }
+  .keep-lead::first-letter,
+  .first-capital::first-letter {
+    text-transform: uppercase;
+  }
+
+  .head-crest {
+    flex: none;
+    width: 5.5rem;
+    height: 5.5rem;
+    filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.4));
+  }
+  .head-unit {
+    flex: none;
+    width: 4.5rem;
+    height: 4.5rem;
+    border: 2px solid var(--color-gold);
+    border-radius: var(--radius);
+  }
+  @media (width < 40rem) {
+    .head-crest {
+      width: 4rem;
+      height: 4rem;
+    }
+    .head-unit {
+      width: 3.5rem;
+      height: 3.5rem;
+    }
+  }
+  .head-age {
+    flex: none;
+    width: 4rem;
+    height: 5rem;
+    filter: drop-shadow(0 4px 8px rgb(0 0 0 / 0.4));
+  }
+  /* Key numbers in the band. */
+  .figures {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 2.5rem;
+    margin-top: 1.5rem;
+  }
+  .figures dt {
+    font-size: 0.875rem;
+    color: var(--color-on-side-quiet);
+  }
+  .figures dd {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin-top: 0.125rem;
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+  .figures .tier {
+    font-size: 1rem;
+  }
+  .figures .cost {
+    font-size: 1.25rem;
+  }
+
+  .keep-control {
+    display: inline-flex;
+    align-items: center;
+    height: 2.75rem;
+    border: 1px solid rgb(255 255 255 / 0.35);
+    border-radius: var(--radius);
+    color: var(--color-on-side);
+    cursor: pointer;
+  }
+  .keep-control:hover {
+    border-color: var(--color-gold);
+  }
+  .site-header :is(a, button, summary):focus-visible {
+    outline-color: var(--color-gold);
+  }
+  .nav-link {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.5rem;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+    color: var(--color-on-side-quiet);
+  }
+  .nav-link:hover {
+    color: var(--color-on-side);
+  }
+  .nav-link[aria-current] {
+    color: var(--color-on-side);
+    box-shadow: inset 0 -3px var(--color-gold);
+  }
+
+  /* --- Tier list (src/lib/tier-list.ts) --- */
+  .tier-list {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .tier-row {
+    --tier: var(--color-quiet);
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    background: var(--color-surface);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .tier-row[data-tier="S"] {
+    --tier: var(--color-tier-s);
+  }
+  .tier-row[data-tier="A"] {
+    --tier: var(--color-tier-a);
+  }
+  .tier-row[data-tier="B"] {
+    --tier: var(--color-tier-b);
+  }
+  .tier-row[data-tier="C"] {
+    --tier: var(--color-tier-c);
+  }
+  .tier-row[data-tier="D"] {
+    --tier: var(--color-tier-d);
+  }
+  .tier-row[data-tier="?"] {
+    --tier: var(--color-keep);
+  }
+  .tier-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    padding: 0.75rem 0.5rem;
+    font-size: var(--text-xs);
+    text-align: center;
+    color: var(--color-on-side);
+    background: var(--tier);
+  }
+  .tier-head b {
+    font-size: 2.25rem;
+    line-height: 1;
+  }
+  .tier-civs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10.75rem, 1fr));
+    gap: 0.25rem;
+    padding: 0.625rem;
+  }
+  .tier-civs a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.375rem;
+    border-radius: var(--radius);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-quiet);
+  }
+  .tier-civs a:hover {
+    background: var(--color-sunken);
+  }
+  .tier-civs b {
+    display: block;
+    line-height: 1.25;
+    color: var(--color-ink);
+  }
+  .tier-list[data-compact] .tier-row {
+    grid-template-columns: 4.5rem 1fr;
+  }
+  .tier-list[data-compact] .tier-head span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .tier-list[data-compact] .tier-civs {
+    grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+    padding-inline: 0.25rem;
+  }
+  .tier-list[data-compact] .tier-civs a {
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-inline: 0;
+    font-size: var(--text-xs);
+    text-align: center;
+  }
+  @media (width < 40rem) {
+    .tier-row {
+      grid-template-columns: 1fr;
+    }
+    .tier-head {
+      flex-direction: row;
+      justify-content: flex-start;
+      gap: 0.75rem;
+      padding: 0.375rem 0.75rem;
+      font-size: 0.9375rem;
+    }
+    .tier-head b {
+      font-size: 1.5rem;
+    }
+    .tier-civs {
+      grid-template-columns: 1fr 1fr;
+    }
+    .tier-list[data-compact] .tier-row {
+      grid-template-columns: 3rem 1fr;
+    }
+    .tier-list[data-compact] .tier-head {
+      justify-content: center;
+    }
+    /* A phone shows the best civs. The page of all civs is one tap away. */
+    .tier-list[data-compact] .tier-row:nth-child(n + 3) {
+      display: none;
+    }
+  }
+
+  .build-card {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 1rem;
+    height: 100%;
+    padding: 1rem;
+    background: var(--color-surface);
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+  }
+  .build-card:hover {
+    border-color: var(--color-lapis);
+  }
+
+  /* A map card shows the ground of its map type: grass, walls and forest, both, or water. */
+  .map-card {
+    --ground: oklch(0.42 0.07 140);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 0.5rem;
+    height: 100%;
+    min-height: 9rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius);
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-on-side);
+    background: linear-gradient(160deg, color-mix(in oklch, var(--ground) 72%, white 10%), var(--ground) 70%);
+  }
+  .map-card .scene {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .map-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 45% 0 0;
+    background: linear-gradient(transparent, rgb(0 0 0 / 0.55) 70%);
+  }
+  .map-card span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .map-card b {
+    display: block;
+    font-size: 1.125rem;
+    line-height: 1.2;
+  }
+  .map-card img {
+    filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.4));
+  }
+  .map-card:hover b {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .map-card[data-type="closed"] {
+    --ground: oklch(0.35 0.05 165);
+  }
+  .map-card[data-type="hybrid"] {
+    --ground: oklch(0.42 0.065 200);
+  }
+  .map-card[data-type="water"] {
+    --ground: oklch(0.4 0.1 245);
+  }
+  .map-card[data-type="nomad"] {
+    --ground: oklch(0.43 0.06 75);
+  }
+  .map-card[data-type="none"] {
+    --ground: oklch(0.42 0.025 258);
+  }
+
+  .map-list {
+    margin-top: 0.75rem;
+    columns: 21rem;
+    column-gap: 2.5rem;
+  }
+  .map-list li {
+    break-inside: avoid;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .map-list a {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-quiet);
+  }
+  .map-list b {
+    flex: 1;
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+  .map-list a:hover b {
+    color: var(--color-lapis);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* --- Lists with a filter (src/components/ui/FilterBar.astro) --- */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.75rem;
+  }
+  .filter-bar .field {
+    flex: 0 1 12rem;
+  }
+  .filter-bar .field.grow {
+    flex: 1 1 12rem;
+  }
+  .filter-count {
+    margin-left: auto;
+    line-height: 2.75rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-quiet);
+  }
+  .text-field {
+    width: 100%;
+    min-height: 2.75rem;
+    padding-inline: 0.75rem;
+    font-size: 1rem;
+    color: var(--color-ink);
+    background: var(--color-surface);
+    border: 1px solid var(--color-quiet);
+    border-radius: var(--radius);
+  }
+  .text-field:focus-visible {
+    outline: 2px solid var(--color-lapis);
+    outline-offset: 1px;
+  }
+  .filter-group:not(:has([data-filter-item]:not([hidden]))) {
+    display: none;
+  }
+
+  .unit-line {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 0.75rem;
+    background: var(--color-surface);
+    border-radius: var(--radius);
+  }
+  .unit-line[hidden] {
+    display: none;
+  }
+  .unit-line-role {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.875rem;
+    line-height: 1.3;
+    color: var(--color-quiet);
+  }
+  .unit-line-role::first-letter {
+    text-transform: uppercase;
+  }
+  .unit-line ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+  .unit-line a {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 0.25rem;
+    width: 4.95rem;
+    height: 100%;
+    padding: 0.375rem 0.125rem;
+    border-radius: var(--radius);
+    font-size: var(--text-xs);
+    line-height: 1.25;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .unit-line a:hover {
+    color: var(--color-lapis);
+    background: var(--color-sunken);
+  }
+  .unit-line a img {
+    border-radius: var(--radius-sm);
+  }
+  @media (width < 40rem) {
+    .unit-line {
+      grid-template-columns: 1fr;
+      gap: 0.375rem;
+    }
+  }
+
+  .panel {
+    padding: 1.25rem;
+    background: var(--color-surface);
+    border-radius: var(--radius);
+  }
+  .field {
+    display: grid;
+    /* A long option must not make its select wider than the field. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-quiet);
+  }
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+  .filter-row .field {
+    flex: 1 1 11rem;
+    max-width: 18rem;
+  }
+  .filter-row .field[hidden] {
+    display: none;
+  }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding-inline: 1.25rem;
+    border-radius: var(--radius);
+    font-weight: 700;
+    color: var(--color-surface);
+    background: var(--color-lapis);
+    cursor: pointer;
+  }
+  .button:hover {
+    background: color-mix(in oklch, var(--color-lapis) 85%, var(--color-ink));
+  }
+  .button-quiet {
+    color: var(--color-ink);
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--color-quiet);
+  }
+  .button-quiet:hover {
+    color: var(--color-lapis);
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--color-lapis);
+  }
+  .button-on-keep {
+    color: var(--color-keep);
+    background: var(--color-on-side);
+  }
+  .button-on-keep:hover {
+    background: oklch(0.9 0.02 255);
+  }
+  .text-link {
+    font-weight: 500;
+    color: var(--color-lapis);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklch, var(--color-lapis) 40%, transparent);
+    text-underline-offset: 3px;
+  }
+  .text-link:hover {
+    text-decoration-color: currentcolor;
+  }
+
+  /* Sections of a detail page, one below the other. */
+  .stack > * + * {
+    margin-top: 3rem;
+  }
+  .two-columns,
+  .rate-columns {
+    display: grid;
+    gap: 2rem 4rem;
+  }
+  .rate-columns {
+    margin-top: 1rem;
+  }
+  @media (width >= 60rem) {
+    .two-columns,
+    .rate-columns {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .text-and-facts {
+    display: grid;
+    gap: 2.5rem 4rem;
+    align-items: start;
+  }
+  .text-and-facts > .prose {
+    max-width: 65ch;
+  }
+  .stack-tight > * + * {
+    margin-top: 2.25rem;
+  }
+  @media (width >= 64rem) {
+    .text-and-facts {
+      grid-template-columns: minmax(0, 65ch) minmax(20rem, 1fr);
+    }
+  }
+  .bonus-list {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+  .bonus-list li {
+    padding-left: 1.125rem;
+    background: linear-gradient(var(--color-gold), var(--color-gold)) no-repeat 0 0.5rem / 0.5rem 0.5rem;
+  }
+  .unique-units {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+  .unique-units li {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--color-surface);
+    border-radius: var(--radius);
+  }
+  .unique-units img[width="56"] {
+    flex: none;
+    height: 56px;
+  }
+  .cost {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .cost > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  .data-table :is(th, td) {
+    padding: 0.625rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .data-table :is(th, td):first-child {
+    padding-left: 0;
+  }
+  .data-table thead th {
+    font-size: 0.875rem;
+    font-weight: 500;
+    vertical-align: bottom;
+    color: var(--color-quiet);
+    border-bottom-width: 2px;
+  }
+  .data-table tbody th {
+    font-weight: 600;
+  }
+  .data-table .num {
+    text-align: right;
+  }
+  .data-table tr[data-current] {
+    background: var(--color-surface);
+    box-shadow: inset 4px 0 0 var(--color-lapis);
+  }
+  .data-table tr[data-current] th {
+    padding-left: 0.875rem;
+  }
+  .unit-cell {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .unit-cell img {
+    flex: none;
+    border-radius: var(--radius-sm);
+  }
+  .unit-cell a:hover {
+    color: var(--color-lapis);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .result {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--color-line);
+    text-underline-offset: 3px;
+  }
+  .result:hover {
+    text-decoration-color: currentcolor;
+  }
+  .result-note {
+    display: block;
+    font-size: var(--text-xs);
+    line-height: 1.3;
+    color: var(--color-quiet);
+  }
+  .result[data-side="a"] {
+    color: var(--color-lapis);
+  }
+  .result[data-side="b"] {
+    color: var(--color-gules);
+  }
+  @media (width < 48rem) {
+    .wide-only {
+      display: none;
+    }
+    .data-table {
+      font-size: 0.9375rem;
+    }
+    .data-table :is(th, td) {
+      padding-inline: 0.1875rem;
+    }
+    .data-table thead th {
+      font-size: 0.8125rem;
+    }
+    .unit-cell {
+      gap: 0.5rem;
+    }
+    .unit-cell img {
+      width: 1.75rem;
+      height: 1.75rem;
+    }
+  }
+  .bonus-damage {
+    margin-top: 0.75rem;
+  }
+  .bonus-damage > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.5rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .bonus-damage dd {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.25rem 0.875rem;
+    font-size: 0.9375rem;
+    background: var(--color-surface);
+    border-radius: var(--radius);
+  }
+  .chip:has(img) {
+    padding-left: 0.5rem;
+  }
+  a.chip:hover {
+    color: var(--color-lapis);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .section-title {
+    font-size: 1.375rem;
+    line-height: 1.25;
+    font-weight: 700;
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+  .section-note {
+    margin-top: 0.25rem;
+    max-width: 65ch;
+    font-size: 0.9375rem;
+    color: var(--color-quiet);
+  }
+
+  .tier {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.75rem;
+    height: 1.75rem;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-on-side);
+    background: var(--color-tier-b);
+  }
+  .tier[data-tier="S"] {
+    background: var(--color-tier-s);
+  }
+  .tier[data-tier="A"] {
+    background: var(--color-tier-a);
+  }
+  .tier[data-tier="C"] {
+    background: var(--color-tier-c);
+  }
+  .tier[data-tier="D"] {
+    background: var(--color-tier-d);
+  }
+
+  /* --- Win-rate bars from a centre line at 50% (src/lib/rates.ts) --- */
+  .rate-list {
+    margin-top: 0.75rem;
+  }
+  @media (width >= 60rem) {
+    .map-ranking {
+      columns: 2;
+      column-gap: 4rem;
+    }
+    .map-ranking .rate-row {
+      break-inside: avoid;
+    }
+  }
+  .rate-row {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.375rem;
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .rate-row + .rate-row {
+    border-top: 1px solid color-mix(in oklch, var(--color-line) 55%, transparent);
+  }
+  .rate-row img {
+    flex: none;
+  }
+  @media (width < 40rem) {
+    .rate-row {
+      gap: 0.5rem;
+    }
+    .rate-row .rate-rank ~ .rate-track {
+      min-width: 2.5rem;
+    }
+  }
+  .rate-rank {
+    flex: none;
+    width: 1.5rem;
+    text-align: right;
+    color: var(--color-quiet);
+  }
+  .rate-name {
+    flex: 0 1 9rem;
+    min-width: 6.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--color-ink);
+  }
+  a.rate-name {
+    padding-block: 0.4rem;
+    font-weight: 500;
+  }
+  a.rate-name:hover {
+    color: var(--color-lapis);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .rate-track {
+    position: relative;
+    flex: 1 1 5rem;
+    min-width: 4rem;
+    height: 0.875rem;
+    background: var(--color-sunken);
+    border-radius: 2px;
+  }
+  .rate-track::after {
+    content: "";
+    position: absolute;
+    inset: -4px auto -4px calc(50% - 1px);
+    width: 2px;
+    background: var(--color-quiet);
+  }
+  .rate-fill {
+    position: absolute;
+    inset-block: 0;
+    min-width: 2px;
+    background: var(--color-lapis);
+  }
+  .rate-fill[data-side="b"] {
+    background: var(--color-gules);
+  }
+  .rate-fill[data-even] {
+    min-width: 7px;
+    background: var(--color-ground);
+    box-shadow: inset 0 0 0 1.5px var(--color-lapis);
+  }
+  .rate-fill[data-even][data-side="b"] {
+    box-shadow: inset 0 0 0 1.5px var(--color-gules);
+  }
+  .rate-value {
+    flex: none;
+    width: 3.75rem;
+    font-weight: 700;
+    text-align: right;
+  }
+  .rate-value[data-behind] {
+    font-weight: 400;
+    color: var(--color-quiet);
+  }
+  .rate-games {
+    flex: none;
+    width: 6.5rem;
+    text-align: right;
+    font-size: var(--text-xs);
+    color: var(--color-quiet);
+  }
+  .rate-legend {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.75rem;
+    font-size: var(--text-xs);
+    font-weight: 500;
+  }
+  .rate-legend [data-side="a"] {
+    color: var(--color-lapis);
+  }
+  .rate-legend [data-side="b"] {
+    color: var(--color-gules);
+  }
+  .rate-row[data-versus] {
+    display: grid;
+    grid-template-columns: 7rem 3.25rem 1fr 3.25rem 6.25rem;
+  }
+  .rate-row[data-versus] .rate-name {
+    min-width: 0;
+  }
+  .rate-row[data-versus] .rate-value {
+    width: auto;
+  }
+  .rate-row[data-versus] .rate-track + .rate-value {
+    text-align: left;
+  }
+  .rate-row[data-versus] .rate-games {
+    width: auto;
+  }
+  @media (width < 40rem) {
+    .rate-word {
+      display: none;
+    }
+    .rate-games {
+      width: 3.75rem;
+    }
+    .rate-row[data-versus] {
+      grid-template-columns: 6rem 3.25rem 1fr 3.25rem;
+      column-gap: 0.5rem;
+      padding-block: 0.375rem;
+    }
+    .rate-row[data-versus] > :not(.rate-name, .rate-games) {
+      grid-row: 1 / 3;
+    }
+    .rate-row[data-versus] .rate-name {
+      grid-area: 1 / 1;
+    }
+    .rate-row[data-versus] .rate-games {
+      grid-area: 2 / 1;
+      text-align: left;
+    }
+    .rate-row[data-versus] .rate-word {
+      display: inline;
+    }
+  }
+  /* The narrowest phones: numbers without the bar, and tables that break words before they overflow. */
+  @media (width < 22.5rem) {
+    .rate-row:not([data-versus]) .rate-track {
+      display: none;
+    }
+    .rate-row:not([data-versus]) .rate-name {
+      flex: 1;
+      min-width: 0;
+    }
+    :is(.data-table, .prose table) :is(th, td) {
+      padding-inline: 0.25rem;
+      font-size: 0.8125rem;
+      overflow-wrap: anywhere;
+      hyphens: auto;
+    }
+  }
+}
+
+/* --- Search (Pagefind), in the look of the site in both themes --- */
+html:root {
+  --pf-font: var(--font-body);
+  --pf-text: var(--color-ink);
+  --pf-text-secondary: var(--color-quiet);
+  --pf-text-muted: var(--color-quiet);
+  --pf-background: var(--color-surface);
+  --pf-hover: var(--color-sunken);
+  --pf-border: var(--color-line);
+  --pf-border-focus: var(--color-lapis);
+  --pf-outline-focus: var(--color-lapis);
+  --pf-mark: var(--color-lapis);
+  --pf-skeleton: var(--color-sunken);
+  --pf-skeleton-shine: var(--color-line);
+  --pf-input-height: 3rem;
+  --pf-input-font-size: 1.0625rem;
+  --pf-summary-font-size: 0.9375rem;
+  --pf-result-title-font-size: 1.0625rem;
+  --pf-result-excerpt-font-size: 0.9375rem;
+}
+
+/* A link in a line of text gets a taller target without a taller line. */
+:is(.unit-cell, .only-list, .unit-list, .share-list) a {
+  display: inline-block;
+  padding-block: 0.5rem;
+  margin-block: -0.5rem;
+}
+/* No negative margin here: it would give the two columns of a map ranking a third one. */
+.rate-row a.rate-name {
+  padding-block: 0.375rem;
+}
+
+/* Windows contrast themes drop backgrounds, and these carry the meaning. */
+@media (forced-colors: active) {
+  .rate-track,
+  .rate-fill,
+  .share-track,
+  .share-track span,
+  .tier,
+  .tier-head {
+    forced-color-adjust: none;
+  }
+  .site-header [aria-current] {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
 /* --- Build-order trainer (progress / current / timer-due / focus / print) --- */
 .trainer [data-step] {
   transition: opacity 150ms, background-color 150ms;
 }
-.trainer [data-step].is-done {
+.trainer [data-step].is-done:not(.is-current) {
   opacity: 0.5;
 }
 .trainer [data-step].is-current {
-  box-shadow: inset 4px 0 0 var(--color-gold-500);
+  box-shadow: inset 4px 0 0 var(--color-lapis);
 }
 .trainer [data-step].is-due:not(.is-done) {
-  background-color: color-mix(in oklch, var(--color-ember) 22%, transparent);
+  background-color: color-mix(in oklch, var(--color-lapis) 22%, transparent);
 }
 .trainer [data-step]:focus-visible {
-  outline: 2px solid var(--color-gold-500);
+  outline: 2px solid var(--color-lapis);
   outline-offset: -2px;
 }
-/* Focus mode: only the current step, large; hide the rest + section chrome. */
+/* Focus mode: only the current step, in large type, below the head of its age. */
 .trainer.focus-mode [data-step]:not(.is-current) {
-  display: none;
-}
-.trainer.focus-mode section > header {
   display: none;
 }
 .trainer.focus-mode section:not(:has(.is-current)) {
   display: none;
 }
 .trainer.focus-mode [data-step].is-current {
-  padding: 2.5rem;
+  padding-block: 2rem;
 }
-.trainer.focus-mode [data-step].is-current p {
-  font-size: 1.5rem;
-  line-height: 1.5;
+.trainer.focus-mode [data-step].is-current .step-text {
+  font-size: clamp(1.25rem, 5vw, 1.625rem);
+  line-height: 1.4;
 }
 @media print {
   header,

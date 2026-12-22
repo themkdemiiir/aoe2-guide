@@ -1,8 +1,9 @@
 ---
 import BaseLayout from "@/components/layout/BaseLayout.astro";
+import PageHead from "@/components/layout/PageHead.astro";
 import BuildCard from "@/components/content/BuildCard.astro";
 import FilterBar from "@/components/ui/FilterBar.astro";
-import { getCollection, type CollectionEntry } from "astro:content";
+import { getCollection } from "astro:content";
 import { locales, type Locale } from "@/i18n/locales";
 import { t } from "@/i18n/utils";
 
@@ -10,61 +11,46 @@ export function getStaticPaths() {
   return locales.map((lang) => ({ params: { lang } }));
 }
 const lang = Astro.params.lang as Locale;
-const builds: CollectionEntry<"build-orders">[] = await getCollection("build-orders");
+const DIFFICULTIES = ["beginner", "intermediate", "advanced"] as const;
+const AGES = ["feudal", "castle", "imperial"] as const;
 
+const civNames = new Map((await getCollection("civilizations")).map((c) => [c.id, c.data.name[lang]]));
+const builds = (await getCollection("build-orders")).sort(
+  (a, b) =>
+    AGES.indexOf(a.data.targetAge as (typeof AGES)[number]) - AGES.indexOf(b.data.targetAge as (typeof AGES)[number]) ||
+    DIFFICULTIES.indexOf(a.data.difficulty) - DIFFICULTIES.indexOf(b.data.difficulty) ||
+    a.data.durationMin - b.data.durationMin,
+);
 const facets = [
   {
     name: "difficulty",
     label: t(lang, "filter.difficulty"),
-    options: ["beginner", "intermediate", "advanced"].map((v) => ({
-      value: v,
-      label: t(lang, `difficulty.${v as "beginner" | "intermediate" | "advanced"}`),
-    })),
+    options: DIFFICULTIES.map((v) => ({ value: v, label: t(lang, `difficulty.${v}`) })),
   },
   {
     name: "age",
     label: t(lang, "filter.age"),
-    options: ["feudal", "castle", "imperial"].map((v) => ({
-      value: v,
-      label: t(lang, `age.${v as "feudal" | "castle" | "imperial"}`),
-    })),
+    options: AGES.map((v) => ({ value: v, label: t(lang, `age.${v}`) })),
   },
 ];
 ---
 <BaseLayout title={t(lang, "title.builds")} description={t(lang, "meta.builds")} canonicalPath="/builds">
-  <section class="mx-auto max-w-7xl px-4 py-12" data-filter-root>
-    <h1 class="mb-3 font-display text-4xl text-ink">{t(lang, "nav.builds")}</h1>
-    <p class="mb-6 max-w-prose text-stone-700">
-      {t(lang, "builds.intro").replace("{count}", String(builds.length))}
-    </p>
-    {builds.length === 0 ? (
-      <p class="mt-6 text-stone-700">{t(lang, "ui.emptyComingSoon")}</p>
-    ) : (
-      <>
-        <FilterBar
-          searchPlaceholder={`${t(lang, "filter.search")}…`}
-          facets={facets}
-          total={builds.length}
-          resultsLabel={t(lang, "filter.results")}
-          allLabel={t(lang, "filter.all")}
-          resetLabel={t(lang, "filter.reset")}
-        />
-        <ul class="grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {builds.map((b) => (
-            <li
-              class="h-full"
-              data-filter-item
-              data-search={`${b.data.name[lang]} ${b.data.civsRecommended.join(" ")}`.toLowerCase()}
-              data-difficulty={b.data.difficulty}
-              data-age={b.data.targetAge}
-            >
-              <BuildCard build={b} lang={lang} />
-            </li>
-          ))}
-        </ul>
-        <p data-filter-empty hidden class="mt-8 text-center text-stone-700">{t(lang, "filter.noResults")}</p>
-      </>
-    )}
-  </section>
+  <PageHead title={t(lang, "nav.builds")} lead={t(lang, "builds.intro").replace("{count}", String(builds.length))} scene="village" />
+  <div class="mx-auto max-w-6xl px-4 pt-8" data-filter-root>
+    <FilterBar lang={lang} facets={facets} total={builds.length} />
+    <ul class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {builds.map((b) => (
+        <li
+          data-filter-item
+          data-search={[b.data.name[lang], ...b.data.civsRecommended.map((c) => civNames.get(c))].join(" ").toLowerCase()}
+          data-difficulty={b.data.difficulty}
+          data-age={b.data.targetAge}
+        >
+          <BuildCard build={b} lang={lang} />
+        </li>
+      ))}
+    </ul>
+    <p data-filter-empty hidden class="mt-8 text-quiet">{t(lang, "filter.noResults")}</p>
+  </div>
   <script>import "@/scripts/list-filter.ts";</script>
 </BaseLayout>

@@ -11,10 +11,10 @@ Age of Empires II'de dört kaynak vardır: **Yemek, Odun, Altın ve Taş**. Köy
 
 | Kaynak | Nereden | Ne için kullanılır |
 |---|---|---|
-| 🍖 Yemek | Koyun, yaban domuzu, geyik, çalı, tarla, balık | Köylüler, piyade, süvari, çağ atlama |
-| 🪵 Odun | Ağaçlar, dağınık ağaçlar | Binalar, gemiler, okçular, tarlalar |
-| 🪙 Altın | Altın madenleri, ticaret, market satışı, kalıntılar | Kale Çağı birimleri, Şövalyeler, barut, çağ atlama |
-| 🪨 Taş | Taş madenleri | Şehir Merkezleri, duvarlar, kaleler, kuleler |
+| Yemek | Koyun, yaban domuzu, geyik, çalı, tarla, balık | Köylüler, piyade, süvari, çağ atlama |
+| Odun | Ağaçlar, dağınık ağaçlar | Binalar, gemiler, okçular, tarlalar |
+| Altın | Altın madenleri, ticaret, market satışı, kalıntılar | Kale Çağı birimleri, Şövalyeler, barut, çağ atlama |
+| Taş | Taş madenleri | Şehir Merkezleri, duvarlar, kaleler, kuleler |
 
 ## Köylüler — temel taşı
 

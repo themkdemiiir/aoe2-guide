@@ -1,44 +1,47 @@
 ---
 slug: unit-counters-explained
-title: "Birim Karşıtları: Feudal ve Kale Çağı"
-description: "AoE2'de counter'lar gerçekte nasıl çalışır — delici zırh, bonus hasar ve hız — ve her oyuncunun bilmesi gereken Feudal counter döngüsü."
+title: "Birim Karşıtları: Feodal ve Kale Çağı"
+description: "Age of Empires II'de karşıt birimler nasıl çalışır: bonus hasar, delici zırh, hız ve maliyet, Feodal ve Kale Çağı birimlerinin sayılarıyla."
 category: counters
 order: 1
 published: "2026-06-08"
-updated: "2026-06-08"
-heroIcon: "lucide:swords"
+updated: "2026-12-23"
 sources:
-  - { label: "r/aoe2 wiki — Unit Counters", url: "https://www.reddit.com/r/aoe2/wiki/index/" }
-  - { label: "Spirit of the Law (YouTube)", url: "https://www.youtube.com/@SpiritOfTheLaw" }
-  - { label: "aoe2techtree.net — gizli birim statları", url: "https://aoe2techtree.net" }
+  - { label: "aoe2techtree.net: birim sayıları ve saldırı bonusları", url: "https://aoe2techtree.net" }
 ---
 
-Age of Empires II'de zayıflığı olmayan birim yoktur. Rakibi "counter'lamak" bir tabloyu ezberlemek değil, bir birimin diğerini *neden* yendiğini anlamaktır. Tam etkileşimli matris için [Counter sayfasına](/tr/counters/) bakın; bu yazı onun ardındaki mantığı açıklar.
+Karşıt birim, yok ettiğinden daha az kaynak harcayarak dövüşü kazanan birimdir. Bunu dört şey belirler: bonus hasar, zırh, hız ve maliyet. Eşleşmelerin listesi [Karşıtlar sayfasında](/tr/counters/), istediğin iki birimin hesabı [Birim karşılaştırma](/tr/units/compare/) sayfasında.
 
-## Bir counter'ı counter yapan nedir
+## Bir birimi karşıt yapan nedir?
 
-Bir birim, hedefini ancak şu dördünü aynı anda sağlarsa counter'lar:
+1. **Bonus hasar.** Birçok birim bir birim sınıfına çok daha sert vurur. Spearman çoğu birime 3, Scout Cavalry'ye ise 18 hasar verir.
+2. **Zırh.** Yakın dövüş zırhı kılıç ve mızrağa, delici zırh oklara karşı çalışır. Skirmisher'ın 3 delici zırhı vardır, bu yüzden 4 saldırılı bir Archer ona 1 hasar verir.
+3. **Hız.** Karşıt birim hedefine ulaşabilmelidir. Spearman, Scout Cavalry'yi yener ama uzaklaşan birini asla yakalayamaz.
+4. **Maliyet.** Tek bir Knight tek bir Pikeman'ı yener. Ancak Knight 135, Pikeman 60 kaynağa mal olur. Bu takastan yine de Pikeman'ların sahibi kârlı çıkar.
 
-1. **Hedefi gerçekten öldürebilmeli.** Pahalı bir birimin ucuz birini yenmesi tek başına counter sayılmaz.
-2. **Bonus hasar.** Çoğu counter, bir birim sınıfına karşı gizli saldırı bonusu taşır (kesin sayılar için [aoe2techtree.net](https://aoe2techtree.net)).
-3. **Zırh ve delici zırh.** Menzilli birimleri counter'lamak için yüksek *delici* zırh gerekir — Skirmisher'ların okları savuşturmasını sağlayan budur.
-4. **Hız.** Hedef daha hızlı kaçabiliyorsa, sert bir counter bile işe yaramaz.
+## Feodal Çağ
 
-## Feudal Çağ counter döngüsü
+Dört birim bir döngü oluşturur:
 
-Feudal Çağ'da bir ana döngü, artı Man-at-Arms ve kuleler vardır:
+| Birim | Yendiği birim | Gereken vuruş | Dayandığı vuruş |
+|---|---|---|---|
+| Skirmisher | Archer | 6 | 30 |
+| Archer | Spearman | 7 | 10 |
+| Spearman | Scout Cavalry | 3 | 15 |
+| Scout Cavalry | Skirmisher | 10 | 45 |
 
-- **Skirmisher, Archer'ı yener** — bonus hasar artı 3 delici zırh, okçunun vuruşunu 1'e düşürür.
-- **Scout Cavalry, Skirmisher'ı yener** — 2 delici zırh skirm'in yalnızca 1 vurmasını sağlar; scout kaçanı kovalayacak kadar hızlıdır.
-- **Spearman, Scout Cavalry'yi yener** — büyük süvari karşıtı bonus. Mızraklar Feudal'ın en sert counter'ıdır ama yavaştır ve başka her şeye erir.
-- **Archer, Spearman'ı yener** — mızraklar düşük delici zırha sahiptir ve menzilli ateşe yanıtı yoktur.
+Man-at-Arms bu döngünün dışındadır. Yakın dövüşte Spearman, Skirmisher ve Eagle Scout'u yener, ateş edip uzaklaşan Archer'lara ise kaybeder.
 
-İki birim döngünün dışındadır. **Man-at-Arms** çoğu Feudal birimini doğrudan yener ve bir kulenin altında tamamen güvenlidir; yalnızca vur-kaç okçular onları zorlar. **Eagle Scout** (mesoamerikan uygarlıklar) Feudal'da net bir counter'a sahip değildir.
+## Kale Çağı
 
-## Kale Çağı: kompozisyonlar, tek birimler değil
+Tempoyu 100 canı, 10 saldırısı ve yüksek hızıyla Knight belirler. Ona karşı üç çözüm vardır:
 
-Kale Çağı'nda bir counter ayrıca *zamanında* gelmeli ve *micro*'ya dayanmalıdır. **Knight** baskın birimdir — yüksek can, saldırı, zırh ve hız — kendinden öncekilerin kabaca iki katı maliyetle. Kale Çağı'na önce ulaşırsanız, bir avuç Knight hazırlıksız bir Feudal orduyu siler; bu yüzden çağda gerideyseniz önceliğiniz hızla çıkmaktır.
+- **Pikeman** altın istemez ve bir Knight'ı 5 vuruşta öldürür. Daha yavaştır, bu yüzden bir noktayı korumak için kullan.
+- **Camel Rider** süvari kadar hızlıdır ve teke tekte kazanır, ama 60 altına mal olur.
+- **Monk** bir Knight'ı uzaktan dönüştürür. 30 canı vardır, bu yüzden korunması gerekir.
 
-En yaygın yanıt **Crossbowman**'dır — Feudal okçularınızdan ucuz bir yükseltme. Xbow + Bodkin güç sıçraması hiçbir Feudal birimce durdurulamaz; okçu oynamanın bu kadar popüler olmasının nedeni tam da budur. Knight'lara karşı ise **Pikeman** (ucuz süvari karşıtı, ama sayı ve destek ister) ya da **Camel Rider** (hareketli ve süvariye bonus — en temiz hareketli Knight karşıtı) istersiniz. Yığın okçular da tek bir **Mangonel**'e katlanır — sahibi onları micro ile dağıtmazsa.
+Diğer yaygın ordu Crossbowman'dır. Kalabalık bir grup, Pikeman'ları daha yaklaşmadan vurur. Mangonel atışı isabet ettiği her Crossbowman'ı öldürür. Elite Skirmisher ise her oktan yalnızca 1 hasar alır.
 
-Ders şu: counter'lamak, "doğru" birimi seçmek kadar, geçiş yaparken ekonominizi verimli tutmakla da ilgilidir.
+## Oyunda nasıl kullanılır?
+
+Önce keşfet. Rakibinin binalarına bak: Stable süvari, Archery Range okçu demektir. Karşıt birimi düşman ordusu henüz küçükken üret ve bunu yaparken köylü üretimini kesme. Çok daha kalabalık bir ordu, hiçbir şeyin karşıtı olmasa da kazanabilir.

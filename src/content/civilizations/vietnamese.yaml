@@ -9,13 +9,13 @@ bonuses:
   en:
     - Enemy Town Centers are revealed at the start of the game
     - Economic upgrades cost no wood and research +100% faster
-    - Archery Range units and Fire Lancers +20% HP
+    - Foot Archers and Skirmishers +20% HP
     - Conscription free
   tr:
     - Oyun başlangıcında düşman Şehir Merkezleri görünür olur
     - Ekonomik yükseltmeler odun gerektirmez ve araştırmalar %100 daha hızlı olur
-    - Okçuluk Binası birimlerinin ve Alev Mızraklı Süvarilerin %20 daha fazla DP'si olur
-    - Zorunlu askerlik ücretsiz
+    - Yaya Okçuların ve Avcı Erlerinin %20 daha fazla DP'si olur
+    - Zorunlu Askerlik ücretsizdir
 teamBonus:
   en: Imperial Skirmisher upgrade available in Imperial Age
   tr: İmparatorluk Çağı'nda İmparatorluk Akıncısı yükseltmesi açılır
@@ -36,16 +36,11 @@ uniqueTechs:
       tr: Oduncular oduna ek olarak yavaşça altın üretir
 strategy:
   en: >-
-    Vietnamese are an Archer civilization from Southeast Asia.
-
-
     ## How to Play Vietnamese
 
 
     **Ideal opening (Dark → Castle):** Lean on a Scouts opening that flows into Skirmishers, or run a
-    Spearman-Skirmisher mix to apply early pressure cheaply. A Scouts-into-Cavalry-Archer line is also viable. Avoid
-    committing to a one-range Archer opening — Vietnamese have no Camel to back up an Archer-heavy game, so the more
-    flexible Scout-and-trash transitions serve you better.
+    Spearman-Skirmisher mix to apply early pressure cheaply. A Scouts-into-Cavalry-Archer line is also viable.
 
 
     **Ideal late-game composition:** Center your army on Rattan Archers (their pierce armor shrugs off enemy archer
@@ -60,16 +55,11 @@ strategy:
 
     **Recommended build:** [Scouts into Skirmishers](/en/builds/scouts-into-skirms/)
   tr: >-
-    Vietnamese, Güneydoğu Asya kökenli bir Archer uygarlığıdır.
-
-
     ## Vietnamese Nasıl Oynanır
 
 
-    **İdeal açılış (Karanlık → Kale):** Scout'larla aç ve Skirmisher'lara geç ya da ucuz baskı için Spearman-Skirmisher
-    karışımı kullan. Scout'tan Cavalry Archer hattına geçiş de işe yarar. Tek Archery Range ile Archer ağırlıklı açılışa
-    bağlanma — Vietnamese'nin Archer ağırlıklı oyunu destekleyecek Camel'ı yoktur; Scout ve trash geçişleri sana daha
-    fazla esneklik sağlar.
+    **İdeal açılış (Karanlık → Kale):** Scout'larla aç ve Skirmisher'lara geç ya da ucuz baskı için
+    Spearman-Skirmisher karışımı kullan. Scout'tan Cavalry Archer hattına geçiş de işe yarar.
 
 
     **İdeal geç oyun kompozisyonu:** Ordunu Rattan Archer'lar üzerine kur (delici zırhları düşman okçu saldırılarını
@@ -82,4 +72,4 @@ strategy:
     makinelerini temizlemek için Bombard Cannon ekle.
 
 
-    **Önerilen build:** [Scouts into Skirmishers](/en/builds/scouts-into-skirms/)
+    **Önerilen build:** [Scouts into Skirmishers](/tr/builds/scouts-into-skirms/)

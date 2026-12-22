@@ -3,9 +3,9 @@
   "_source": {
     "repo": "SiegeEngineers/aoe2techtree",
     "file": "data/data.json + data/trees/*.json + js/techtree.js",
-    "sha": "b9d494df6921d4080df69b22f9dbb7a4d1dcd9f0",
+    "sha": "e56728e76b7d08301fba7b18d5f16bc8554c109a",
     "license": "MIT code / MS Game Content Usage Rules assets",
-    "url": "https://github.com/SiegeEngineers/aoe2techtree/tree/b9d494df6921d4080df69b22f9dbb7a4d1dcd9f0"
+    "url": "https://github.com/SiegeEngineers/aoe2techtree/tree/e56728e76b7d08301fba7b18d5f16bc8554c109a"
   },
   "ageRank": {
     "dark": 1,
@@ -112,7 +112,7 @@
         "food": 50,
         "gold": 20
       },
-      "attackBonus": "+8 Shock Infantry;+4 Standard Buildings"
+      "attackBonus": "+9 Shock Infantry;+4 Standard Buildings"
     },
     "crossbowman": {
       "name": "Crossbowman",
@@ -319,7 +319,7 @@
         "food": 50,
         "gold": 20
       },
-      "attackBonus": "+6 Shock Infantry;+3 Standard Buildings"
+      "attackBonus": "+8 Shock Infantry;+3 Standard Buildings"
     },
     "man-at-arms": {
       "name": "Man-at-Arms",
@@ -329,7 +329,7 @@
         "food": 50,
         "gold": 20
       },
-      "attackBonus": "+2 Shock Infantry;+2 Standard Buildings"
+      "attackBonus": "+3 Shock Infantry;+2 Standard Buildings"
     },
     "mangonel": {
       "name": "Mangonel",
@@ -476,7 +476,7 @@
         "food": 50,
         "gold": 20
       },
-      "attackBonus": "+8 Shock Infantry;+4 Standard Buildings"
+      "attackBonus": "+9 Shock Infantry;+4 Standard Buildings"
     },
     "war-galley": {
       "name": "War Galley",

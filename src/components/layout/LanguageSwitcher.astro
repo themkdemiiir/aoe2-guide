@@ -3,19 +3,21 @@ import { locales, localeMeta } from "@/i18n/locales";
 import { getLocaleFromUrl, localizedPath } from "@/i18n/utils";
 
 const currentLocale = getLocaleFromUrl(Astro.url);
-// On the 404 page, /en/404/ and /tr/404/ don't exist — switch to the locale homes.
+// The 404 page has no address for each language, so it links to the two home pages.
 const pathname = /^\/404\/?$/.test(Astro.url.pathname) ? "/" : Astro.url.pathname;
 ---
-<details class="relative">
-  <summary class="cursor-pointer list-none text-sm text-stone-700 hover:text-gold-500">
-    {localeMeta[currentLocale].flag} {localeMeta[currentLocale].name}
-  </summary>
-  <div class="absolute right-0 mt-2 w-40 rounded border border-stone-700/40 bg-parchment p-1 shadow">
-    {locales.map((l) => (
-      <a href={localizedPath(pathname, l)}
-         class={`block rounded px-2 py-1 text-sm ${l === currentLocale ? "bg-gold-500/20 text-ink" : "text-stone-700 hover:bg-stone-700/10"}`}>
-        {localeMeta[l].flag} {localeMeta[l].name}
-      </a>
-    ))}
-  </div>
-</details>
+<ul class="flex overflow-hidden rounded border border-on-side/35">
+  {/* The narrowest phones have room for one button, so they show the other language only. */}
+  {locales.map((l) => (
+    <li class:list={{ "max-[22.5rem]:hidden": l === currentLocale }}>
+      <a
+        href={localizedPath(pathname, l)}
+        hreflang={l}
+        lang={l}
+        aria-label={localeMeta[l].name}
+        aria-current={l === currentLocale ? "true" : undefined}
+        class="flex h-11 w-9 items-center sm:w-11 justify-center text-sm font-medium uppercase text-on-side-quiet hover:text-on-side aria-[current]:bg-on-side aria-[current]:text-keep"
+      >{l}</a>
+    </li>
+  ))}
+</ul>

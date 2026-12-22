@@ -38,9 +38,6 @@ uniqueTechs:
       tr: Şövalye türleri +1 yakın dövüş/+2 delici zırh kazanır
 strategy:
   en: >-
-    Sicilians are an Infantry and Cavalry civilization from Southern Europe.
-
-
     ## How to Play Sicilians
 
 
@@ -54,15 +51,12 @@ strategy:
     Halberdiers and Trebuchets.
 
 
-    **Deathball composition (closed maps / team games):** Mass Serjeants as the frontline, screen them with
-    Scorpion-Corps genitours for ranged support, and add Trebuchets to dismantle fortifications as you grind forward.
+    **Deathball composition (closed maps / team games):** Mass Serjeants as the frontline, screen them with Scorpions
+    for ranged support, and add Trebuchets to dismantle fortifications as you grind forward.
 
 
     **Recommended build:** [Scout Rush](/en/builds/18pop-scouts/)
   tr: >-
-    Sicilians, Güney Avrupa'dan bir Piyade ve Süvari uygarlığıdır.
-
-
     ## Sicilians Nasıl Oynanır
 
 
@@ -77,7 +71,7 @@ strategy:
 
 
     **Deathball kompozisyonu (kapalı haritalar / takım maçları):** Ön hat olarak kitlesel Serjeant'lar kullan, onları
-    menzilli destek için Scorpion-Corps genitour'larıyla perdele ve ilerlerken tahkimatları yıkmak için Trebuchet ekle.
+    menzilli destek için Scorpion'larla perdele ve ilerlerken tahkimatları yıkmak için Trebuchet ekle.
 
 
     **Önerilen build:** [Scout Rush](/tr/builds/18pop-scouts/)

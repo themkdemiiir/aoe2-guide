@@ -2,9 +2,9 @@
 
 ## Folders
 
-- `layout/` — page chrome (BaseLayout, Header, Footer, LanguageSwitcher, ThemeToggle)
-- `content/` — domain-specific content rendering (CivCard, BuildOrderSteps, UnitStatTable, …)
-- `ui/` — generic primitives (Card, Badge, Icon, future SearchModal)
+- `layout/` — page chrome (BaseLayout, Header, Footer, LanguageSwitcher, ThemeToggle), PageHead (the dark title band of every page), ReadingLayout (text column with a table of contents)
+- `content/` — domain-specific content rendering (CivStats, BuildOrderSteps, MapCivRankings, …)
+- `ui/` — generic primitives (Cost, FilterBar, JsonLd)
 - `islands/` — interactive React/Svelte/Vue widgets that hydrate client-side (e.g. future CivComparator)
 
 ## Astro component vs island — decision tree
@@ -20,26 +20,27 @@ Use the Tailwind utility classes that map to our `@theme {}` tokens:
 
 | Token | Class | Use case |
 |---|---|---|
-| `--color-parchment` | `bg-parchment`, `text-parchment` | Page background |
-| `--color-ink` | `text-ink` | Primary text |
-| `--color-stone-700` | `text-stone-700`, `border-stone-700/40` | Secondary text, borders |
-| `--color-gold-500` | `text-gold-500`, `border-gold-500` | Links, primary accents |
-| `--color-royal` | `text-royal`, `border-royal/40` | Warnings, important callouts |
+| `--color-ground`, `--color-surface`, `--color-sunken` | `bg-ground` etc. | Page, panel, inset |
+| `--color-ink`, `--color-quiet` | `text-ink`, `text-quiet` | Main text, secondary text |
+| `--color-line` | `border-line` | Borders |
+| `--color-lapis` | `text-lapis` | The subject of the page, links, actions, above 50% |
+| `--color-gules` | `text-gules` | The opponent, below 50% |
+| `--color-gold`, `--color-gold-ink` | `bg-gold`, `text-gold-ink` | First place, focus on dark ground. `gold-ink` for text |
+| `--color-keep`, `--color-on-side` | `bg-keep`, `text-on-side` | Dark bands and the text on them |
 | `--color-res-{food,wood,gold,stone}` | `text-res-food` etc. | Resource indicators |
-| `--font-display` | `font-display` | Cinzel headings |
-| `--font-body` | `font-body` | Inter body |
-| `--font-mono` | `font-mono` | JetBrains Mono (build-step timings) |
+| `--font-display` | `font-display` | Cinzel, only for the `h1` and the site name |
+| `--font-body` | `font-body` | Inter, everything else. Numbers in columns use `tabular-nums` |
 
 Dark mode swaps the same tokens via `[data-theme="dark"]` — never write `dark:bg-foo` overrides; let the tokens do the work.
 
 ## Icons
 
-- Domain icons (units, civs, techs): `<Icon slug="..." kind="unit|civ|tech|building" />` from `components/ui/Icon.astro`. Pulls from `src/data/icon-map.json`.
+- Domain icons (units, civs, techs): `unitIcon(slug)` and `crest(slug, size)` from `src/lib/icons.ts`. Both throw on an unknown slug.
 - UI icons (search, menu, theme toggle): inline SVG or `lucide` (when needed).
 
 ## Naming
 
-- PascalCase filenames matching the component name (`CivCard.astro`).
+- PascalCase filenames matching the component name (`PageHead.astro`).
 - One component per file.
 - Props typed inline via `interface Props { … }` at the top of frontmatter.
 

@@ -5,6 +5,7 @@ name:
 difficulty: advanced
 targetAge: imperial
 durationMin: 21
+checkedPatch: "188329"
 civsRecommended: []
 steps:
   - villagers: 6

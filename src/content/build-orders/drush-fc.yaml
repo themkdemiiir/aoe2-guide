@@ -5,6 +5,7 @@ name:
 difficulty: advanced
 targetAge: castle
 durationMin: 16
+checkedPatch: "188329"
 civsRecommended:
   - britons
   - ethiopians

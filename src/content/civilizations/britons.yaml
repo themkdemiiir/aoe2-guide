@@ -24,7 +24,7 @@ uniqueTechs:
       tr: Yeomen
     effect:
       en: Foot Archers and Skirmisher-line +1 range; Watch Tower-line +2 attack
-      tr: Yaya Okçulara ve AAkıncılara1 menzil; Gözcü Kulesi türlerine 2 saldırı kazandırır
+      tr: Yaya Okçulara ve Akıncılara +1 menzil; Gözcü Kulesi türlerine +2 saldırı kazandırır
   imperial:
     name:
       en: Warwolf
@@ -34,15 +34,11 @@ uniqueTechs:
       tr: Katapultlar patlama hasarı verir ve daha isabetlidir
 strategy:
   en: >-
-    Britons are an Archer civilization from Western Europe.
-
-
     ## Playstyle
 
 
     Britons want to reach Castle Age fast with a strong wood economy (Town Center bonus), then mass Crossbowmen behind
-    Longbowman support. The combination of range bonus + Yeomen turns them into the longest-range archer civ in the
-    game.
+    Longbowman support. The combination of range bonus + Yeomen gives their foot archers a very long range.
 
 
     ## When to play Britons
@@ -67,21 +63,16 @@ strategy:
 
 
     **Deathball composition (closed maps / team games):** Stack 12-range Longbowmen behind a wall of Halberdiers and
-    roll forward with Trebuchets — the unmatched range lets you out-shoot everything before the enemy closes.
+    roll forward with Trebuchets — the long range lets you out-shoot everything before the enemy closes.
 
 
     **Recommended build:** [19 Pop 1-Range Archers](/en/builds/19pop-archers/)
   tr: >-
-    Britons, oyunun en güçlü özgün birimlerinden biri olan Uzunyay Okçusuna sahip bir okçu uygarlığıdır. Kale ve
-    İmparatorluk Çağı'nda uzun menzilli yaya okçu kompozisyonunda parlar.
-
-
     ## Oynayış
 
 
     Britons güçlü bir odun ekonomisiyle (Şehir Merkezi bonusu) hızlı Kale Çağı'na geçer; ardından Uzunyay Okçusu
-    desteğiyle Tatar Yayı kalabalığı kurar. Menzil bonusu + Yeomen, Britons'ı oyundaki en uzun menzilli okçu uygarlığı
-    yapar.
+    desteğiyle Tatar Yayı kalabalığı kurar. Menzil bonusu + Yeomen, yaya okçularına çok uzun menzil kazandırır.
 
 
     ## Britons ne zaman oynanır
@@ -106,7 +97,7 @@ strategy:
 
 
     **Deathball kompozisyonu (kapalı haritalar / takım maçları):** 12 menzilli Uzunyay Okçularını bir Halberdier
-    duvarının arkasına diz ve Trebuchet'lerle öne doğru ilerle — eşsiz menzil, düşman yaklaşamadan her şeyi alt etmeni
+    duvarının arkasına diz ve Trebuchet'lerle öne doğru ilerle — uzun menzil, düşman yaklaşamadan her şeyi alt etmeni
     sağlar.
 
 

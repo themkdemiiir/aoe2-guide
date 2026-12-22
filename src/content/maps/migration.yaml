@@ -3,12 +3,6 @@ name:
   en: Migration
   tr: Migration
 type: hybrid
-recommendedCivs:
-  - vikings
-  - malay
-  - cumans
-  - italians
-  - franks
 teamComps:
   2v2:
     flank:
@@ -19,24 +13,24 @@ teamComps:
         - portuguese
       strategy:
         en: >-
-          Navy flank controls the water between islands and raids Transport Ships. Vikings' cheaper boats and Malay's
-          faster Fish Traps fund an early water edge.
+          Navy flank controls the water and hunts Transport Ships. Viking warships are cheaper, Italian Fishing Ships
+          are cheaper, Malay Fish Traps are cheaper and give more food and Portuguese ships have more HP.
         tr: >-
-          Flank donanması adalar arasındaki suyu kontrol eder ve Transport Ship'lere baskın yapar. Vikings'in daha ucuz
-          gemileri ve Malay'ın daha hızlı Fish Trap'leri erken su üstünlüğü sağlar.
+          Donanma flank'ı suyu kontrol eder ve Transport Ship avlar. Vikings savaş gemileri daha ucuzdur, Italians
+          Fishing Ship'leri daha ucuzdur, Malay Fish Trap'leri daha ucuzdur ve daha çok yiyecek verir, Portuguese
+          gemileri ise daha fazla cana sahiptir.
     pocket:
       civs:
-        - franks
-        - cumans
         - lithuanians
         - berbers
+        - persians
       strategy:
         en: >-
-          Pocket transports to the mainland fast and booms on the open land, then pushes with Knights. Cumans' Feudal
-          2TC boom is brutal once safely migrated.
+          Pocket moves to the mainland, booms and pushes with Knights. Lithuanians get +100 food for each Town Center,
+          Berber Stable units are cheaper and Persian Town Centers work faster.
         tr: >-
-          Pocket anakaraya hızlıca geçer ve açık arazide boom yapar, ardından Knight'larla baskı uygular. Cumans'ın
-          Feodal 2TC boom'u, göç güvenle tamamlandığında çok etkilidir.
+          Pocket anakaraya geçer, boom yapar ve Knight'larla baskı kurar. Lithuanians her Town Center için +100 yiyecek
+          alır, Berbers Stable birimleri daha ucuzdur ve Persians Town Center'ları daha hızlı çalışır.
   4v4:
     flank:
       civs:
@@ -45,103 +39,88 @@ teamComps:
         - portuguese
         - malay
       strategy:
-        en: Flanks fight for water control so the team's transports land safely; navy denies enemy migration and fishing.
+        en: >-
+          Flanks fight for the water so that the team transports land safely, and they stop enemy transports and
+          fishing. Viking warships are cheaper, Italian Fishing Ships are cheaper, Portuguese ships have more HP and
+          Malay Fish Traps give more food.
         tr: >-
-          Flank'lar su kontrolü için savaşır; böylece takımın transport gemileri sağ salim karaya çıkar ve donanma
-          düşmanın göçünü ile balık avını engeller.
+          Flank'lar takımın Transport Ship'leri güvenle karaya çıksın diye su için savaşır; düşman taşımasını ve
+          balıkçılığını engeller. Vikings savaş gemileri daha ucuzdur, Italians Fishing Ship'leri daha ucuzdur,
+          Portuguese gemileri daha fazla cana sahiptir ve Malay Fish Trap'leri daha çok yiyecek verir.
     pocket:
       civs:
-        - franks
-        - cumans
         - lithuanians
-        - mongols
+        - berbers
+        - persians
       strategy:
         en: >-
-          Pockets migrate to the mainland and boom into a massed cavalry push. Whoever establishes the bigger land
-          economy after migration wins.
+          Pockets move to the mainland and boom into a massed cavalry push. Lithuanians get extra food from each Town
+          Center, Berber Stable units are cheaper and Persian Town Centers work faster.
         tr: >-
-          Pocket'lar anakaraya göç eder, boom yapar ve toplu süvari baskısına geçer. Göçten sonra daha büyük kara
-          ekonomisini kim kurarsa maçı o kazanır.
+          Pocket'lar anakaraya göç eder ve boom yapıp toplu süvari baskısına geçer. Lithuanians her Town Center'dan ek
+          yiyecek alır, Berbers Stable birimleri daha ucuzdur ve Persians Town Center'ları daha hızlı çalışır.
 body:
   en: >-
-    Migration places each player on a small island with limited resources — one gold and one stone patch, berries,
-    sheep, and forest — that runs dry relatively quickly. The large central continent holds abundant resources,
-    especially wood. The map forces a transition: build a fleet, fish to sustain economy, then migrate to the mainland
-    before island resources exhaust. Naval skirmishing and landing timing are the central skills this map tests.
+    Migration starts each player on a tiny island that cannot support an economy for long. You have to move to the
+    mainland, where most of the fighting happens. The map tests your navy and your timing for the move.
 
 
     ## Opening
 
 
-    Build a Dock in Dark Age and queue 8–12 Fishing Ships across 1–2 Docks. Deep fish last longer than shore fish —
-    prioritize them. Build Galleys simultaneously to protect the fishing fleet. Prioritize migrating to the mainland
-    early: Cumans can build a second TC in Feudal Age and land on the continent while still Feudal, giving a significant
-    tempo advantage. Most other civs migrate in Castle Age after securing water control. When migrating, land near the
-    mainland coast and establish a TC in a defensible position with access to inland gold and stone.
+    Build a Dock early and make Fishing Ships for food. Add Galleys to protect them. Cumans can build a second Town
+    Center in Feudal Age, so they can settle on the mainland early. Other civs can add Town Centers only from Castle
+    Age. Land in a place that you can defend, with access to gold and stone.
 
 
     ## Mid game
 
 
-    Once established on the mainland, the game transitions to a land-focused mid-game. Civs with strong land bonuses for
-    food (Franks with forager bonus, Maya with lasting resources, Tatars with herd animals) gain advantages after
-    migration. The central continent is contested — players who arrive early establish better interior positions. Castle
-    Age is typically reached on the mainland, with knights or archer-line armies defining the primary engagements.
+    After the move, the game turns into a land game. Teams fight for positions on the mainland. Players who arrive early
+    get the better spots. Knights or archer armies usually lead the fights.
 
 
     ## Watch out for
 
 
-    - **Fishing ship vulnerability** — losing your fishing fleet is the single most common early economic collapse on
-    this map.
+    - **Unguarded Fishing Ships** — losing them cuts your food.
 
-    - **Migrating too late** — island resources run out before you land, stalling your economy at a critical moment.
+    - **Moving too late** — the island runs out before you land.
 
-    - **Migrating too early without water control** — transport ships destroyed in transit before reaching mainland.
+    - **Moving without water control** — your Transport Ships sink on the way.
 
-    - **Poor mainland TC location** — landing far from gold or too close to an enemy creates a permanent positional
-    disadvantage.
+    - **A bad landing spot** — far from gold or too close to an enemy.
 
-    - **Playing weak-navy civs without adaptation** — Aztecs need specific tactics such as an early aggressive land rush
-    via transport before enemy navy completes to compensate for naval weakness.
+    - **A weak navy** — plan an early landing before the enemy controls the water.
   tr: >-
-    Migration, her oyuncuyu sınırlı kaynaklara sahip küçük bir adaya yerleştirir — bir altın ve bir taş yatağı,
-    böğürtlenler, koyunlar ve orman — bu kaynaklar nispeten çabuk tükenir. Geniş merkezi kıta, özellikle odun olmak
-    üzere bol kaynak barındırır. Harita bir geçişi zorunlu kılar: bir filo kur, ekonomini sürdürmek için balık avla,
-    ardından ada kaynakları tükenmeden anakaraya göç et. Deniz çatışması ve karaya çıkış zamanlaması, bu haritanın test
-    ettiği temel becerilerdir.
+    Migration'da her oyuncu, ekonomiyi uzun süre besleyemeyen küçük bir adada başlar. Çatışmaların çoğunun yaşandığı
+    anakaraya göç etmen gerekir. Harita donanmanı ve göç zamanlamanı sınar.
 
 
     ## Açılış
 
 
-    Karanlık Çağ'da bir Dock inşa et ve 1–2 Dock'ta 8–12 Fishing Ship sıraya koy. Derin balıklar kıyı balıklarından daha
-    uzun sürer — onlara öncelik ver. Balık filonuzu korumak için aynı anda Galley'ler inşa et. Anakaraya erken göçü
-    önceliklendir: Cumans, Feodal Çağ'da ikinci bir TC inşa edebilir ve hâlâ Feodal'dayken kıtaya çıkabilir; bu da
-    önemli bir tempo avantajı sağlar. Diğer medeniyetlerin çoğu, su kontrolünü sağladıktan sonra Kale Çağı'nda göç eder.
-    Göç ederken kıta kıyısına in ve iç bölgelerdeki altın ile taşa erişimi olan savunulabilir bir konumda TC kur.
+    Erken bir Dock kur ve yiyecek için Fishing Ship üret. Onları korumak için Galley ekle. Cumans Feodal Çağ'da ikinci
+    bir Town Center kurabildiği için anakaraya erken yerleşebilir. Diğer uygarlıklar ancak Kale Çağı'ndan itibaren Town
+    Center ekleyebilir. Savunabileceğin, altın ve taşa erişimin olan bir yere çık.
 
 
     ## Orta Oyun
 
 
-    Anakarada yerleştikten sonra oyun kara odaklı bir orta oyuna dönüşür. Yiyecek için güçlü kara bonuslarına sahip
-    medeniyetler — Franks'ın toplayıcı bonusu, Maya'nın uzun süren kaynakları, Tatars'ın sürü hayvanları — göçten sonra
-    avantaj kazanır. Merkezi kıta çekişmeli bir bölgedir; erken varan oyuncular daha iyi iç mevziler edinir. Kale
-    Çağı'na genellikle anakarada ulaşılır; Knight'lar ya da okçu hattı orduları temel çatışmaları belirler.
+    Göçten sonra oyun kara oyununa döner. Takımlar anakaradaki konumlar için savaşır. Erken varan oyuncular daha iyi
+    yerleri alır. Çatışmaları genellikle Knight veya Archer orduları yürütür.
 
 
     ## Dikkat Et
 
 
-    - **Fishing Ship savunmasızlığı** — balık filonunu kaybetmek bu haritadaki en yaygın erken ekonomik çöküşün tek
-    sebebidir.
+    - **Korumasız Fishing Ship'ler** — onları kaybetmek yiyeceğini keser.
 
-    - **Geç göç** — ada kaynakları karaya çıkmadan önce tükenir ve ekonomin kritik bir anda durur.
+    - **Geç göç** — ada, sen karaya çıkmadan tükenir.
 
-    - **Su kontrolü olmadan erken göç** — transport gemileri anakaraya ulaşmadan yolda imha edilir.
+    - **Su kontrolü olmadan göç** — Transport Ship'lerin yolda batar.
 
-    - **Kötü anakarada TC konumu** — altından uzak ya da düşmana çok yakın inmek kalıcı bir konum dezavantajı yaratır.
+    - **Kötü çıkış yeri** — altından uzak ya da düşmana çok yakın.
 
-    - **Zayıf donanma medeniyetlerini adaptasyon yapmadan oynamak** — Aztekler, deniz zayıflığını telafi etmek için
-    transport aracılığıyla düşman donanması tamamlanmadan erken agresif bir kara rush gibi özel taktikler gerektirir.
+    - **Zayıf donanma** — düşman suyu kontrol etmeden erken bir çıkarma planla.

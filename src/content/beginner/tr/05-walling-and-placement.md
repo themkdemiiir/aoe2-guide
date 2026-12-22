@@ -36,8 +36,4 @@ Her duvar aynı işi görmez. Duvarı durumuna göre seç:
 - **Küçük duvarlar** — takım oyunlarında yaygındır. Tüm haritayı örmezsin, sadece **altınını ve önemli toplayıcılarını düşman okçu menzilinin dışında** tutacak kadar örersin. Hızlı kurulur, köylü maliyeti düşüktür.
 - **Büyük duvarlar** — üssünü tamamen çevreleyen ya da uzun bir duvarla harita kontrolü iddia eden duvarlar. Bu, erken saldırganlığını güvenlikle takas eder: düşmanı dürtmekten vazgeçip sert bir kabuğun arkasında ekonomi büyütürsün (boom). Kapalı haritalarda ve açgözlü bir ekonomi istediğinde güçlüdür.
 
-## Sonraki bölüm
-
-Yakında: **Keşif** — nasıl keşfedilir, nelere bakılır ve rakibinin planı erkenden nasıl okunur.
-
 _ptee'nin AoE2 Noob Rehberi'nden uyarlanmıştır._

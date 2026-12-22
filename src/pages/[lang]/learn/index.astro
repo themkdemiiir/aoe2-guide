@@ -1,52 +1,98 @@
 ---
 import BaseLayout from "@/components/layout/BaseLayout.astro";
+import PageHead from "@/components/layout/PageHead.astro";
+import iconMap from "@data/icon-map.json";
 import { locales, type Locale } from "@/i18n/locales";
-import { t, localizedPath } from "@/i18n/utils";
-import { getLocalizedEntries, canonicalSlug } from "@/lib/content";
+import { localizedPath, t } from "@/i18n/utils";
+import { canonicalSlug, getLocalizedEntries } from "@/lib/content";
 
 export function getStaticPaths() {
   return locales.map((lang) => ({ params: { lang } }));
 }
 const lang = Astro.params.lang as Locale;
-const chapters = (await getLocalizedEntries("beginner", lang)).sort(
-  (a, b) => a.data.order - b.data.order
-);
+const { units, techs, buildings } = iconMap;
+const PICTURES: Record<string, string> = {
+  "01-resources": units.villager,
+  "02-build-orders": buildings["town-center"],
+  "03-scouting": units["scout-cavalry"],
+  "04-economy-upgrades": techs["double-bit-axe"],
+  "05-walling-and-placement": buildings["palisade-wall"],
+  "06-continuous-production": buildings.barracks,
+  "07-using-your-army": units.knight,
+  "08-uptimes-and-timings": techs.wheelbarrow,
+};
+const chapters = (await getLocalizedEntries("beginner", lang))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map(({ id, data }) => {
+    const slug = canonicalSlug(id);
+    const picture = PICTURES[slug];
+    if (!picture) throw new Error(`learn: no picture for chapter "${slug}"`);
+    return { ...data, slug, picture };
+  });
+const more = [
+  { path: "/glossary", key: "nav.glossary" },
+  { path: "/counters", key: "nav.counters" },
+  { path: "/blog", key: "nav.blog" },
+] as const;
 ---
-<BaseLayout title={t(lang, "nav.learn")} description={t(lang, "meta.learn")} canonicalPath="/learn">
-  <section class="mx-auto max-w-prose px-4 py-12">
-    <h1 class="font-display text-4xl text-ink">{t(lang, "nav.learn")}</h1>
-    {chapters.length === 0 ? (
-      <p class="mt-6 text-stone-700">{t(lang, "ui.emptyComingSoon")}</p>
-    ) : (
-      <ol class="mt-8 space-y-2">
-        {chapters.map((c) => (
-          <li>
-            <a href={localizedPath(`/learn/${canonicalSlug(c.id)}`, lang)}
-               class="block rounded border border-stone-700/40 bg-parchment p-4 hover:border-gold-500">
-              <span class="font-mono text-xs text-stone-700">{String(c.data.order).padStart(2, "0")}</span>
-              <span class="ml-2 font-display text-lg text-ink">{c.data.title}</span>
-            </a>
-          </li>
-        ))}
-      </ol>
-    )}
-
-    <div class="mt-10 border-t border-stone-700/30 pt-6">
-      <h2 class="font-display text-lg text-ink">{t(lang, "home.more")}</h2>
-      <ul class="mt-3 flex flex-wrap gap-3">
-        {[
-          { href: "/counters", key: "nav.counters" },
-          { href: "/blog", key: "nav.blog" },
-          { href: "/glossary", key: "nav.glossary" },
-        ].map((l) => (
-          <li>
-            <a href={localizedPath(l.href, lang)}
-               class="rounded border border-stone-700/40 bg-parchment px-3 py-1.5 text-sm text-ink transition-colors hover:border-gold-500 hover:text-gold-500">
-              {t(lang, l.key as "nav.counters" | "nav.blog" | "nav.glossary")}
-            </a>
-          </li>
-        ))}
+<BaseLayout title={t(lang, "learn.title")} description={t(lang, "meta.learn")} canonicalPath="/learn">
+  <PageHead title={t(lang, "learn.title")} lead={t(lang, "learn.intro")} scene="village" />
+  <div class="stack mx-auto max-w-6xl px-4 pt-8">
+    <ol class="chapters">
+      {chapters.map((chapter) => (
+        <li>
+          <a href={localizedPath(`/learn/${chapter.slug}`, lang)}>
+            <img src={chapter.picture} alt="" width="56" height="56" />
+            <span>
+              <b>{chapter.order}. {chapter.title}</b>
+              <span>{chapter.description}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+    <section>
+      <h2 class="section-title">{t(lang, "learn.more")}</h2>
+      <ul class="chips">
+        {more.map(({ path, key }) => <li><a class="chip" href={localizedPath(path, lang)}>{t(lang, key)}</a></li>)}
       </ul>
-    </div>
-  </section>
+    </section>
+  </div>
 </BaseLayout>
+
+<style>
+  .chapters {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 28rem), 1fr));
+    gap: 0.75rem;
+  }
+  .chapters a {
+    display: flex;
+    gap: 1rem;
+    height: 100%;
+    padding: 1rem;
+    background: var(--color-surface);
+    border-radius: var(--radius);
+  }
+  .chapters img {
+    flex: none;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-sm);
+  }
+  .chapters b {
+    display: block;
+    font-size: 1.125rem;
+  }
+  .chapters a:hover b {
+    color: var(--color-lapis);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .chapters span span {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.9375rem;
+    color: var(--color-quiet);
+  }
+</style>

@@ -3,12 +3,6 @@ name:
   en: Arena
   tr: Arena
 type: closed
-recommendedCivs:
-  - teutons
-  - turks
-  - burgundians
-  - bohemians
-  - aztecs
 teamComps:
   2v2:
     flank:
@@ -19,25 +13,26 @@ teamComps:
         - celts
       strategy:
         en: >-
-          Fast Castle flank civs who boom and push with Knights or Rams in Castle Age. Franks' Chivalry gives Knights
-          extra HP; Celts get faster siege production.
+          Fast Castle flank that booms and pushes with Knights or Battering Rams. Frank mounted units have +20% HP.
+          Chinese technologies cost less. Slav Siege Workshop units cost 15% less. Celt siege weapons attack 25% faster
+          and the Celt team bonus speeds up Siege Workshops.
         tr: >-
-          Kale Çağı'nda boom yapıp Knight'lar veya Ram'lerle baskı kuran Fast Castle flank uygarlıkları. Franks'ın
-          Chivalry teknolojisi Knight'lara ekstra can verir; Celts daha hızlı kuşatma üretimi sağlar.
+          Fast Castle'dan boom'layıp Knight veya Battering Ram ile baskı kuran flank. Franks atlı birimleri +%20 cana
+          sahiptir. Chinese teknolojileri daha ucuzdur. Slavs Siege Workshop birimleri %15 daha ucuzdur. Celts kuşatma
+          silahları %25 daha hızlı saldırır ve Celts takım bonusu Siege Workshop'ları hızlandırır.
     pocket:
       civs:
-        - aztecs
-        - byzantines
         - turks
         - bohemians
+        - burgundians
       strategy:
         en: >-
-          Monk + siege pocket. Aztecs get +5 relic gold/sec; Byzantines have cheap Greek Fire and Cataphracts; Turks
-          fast imperial with Janissaries; Bohemians have cheaper Chemistry.
+          Monk, siege and gunpowder pocket. Turks get free Chemistry and gunpowder units with +25% HP. Bohemians get
+          Chemistry and Hand Cannoneers in Castle Age. Burgundian gunpowder units have +25% attack.
         tr: >-
-          Monk + kuşatma pocket. Aztecs her relic için saniyede +5 Altın alır; Byzantines'ın ucuz Greek Fire ve
-          Cataphract'ları vardır; Turks hızlı İmparatorluk Çağı'na Janissary'lerle geçer; Bohemians daha ucuz
-          Chemistry'ye sahiptir.
+          Monk, kuşatma ve barut pocket'ı. Turks Chemistry'yi bedava alır ve barut birimleri +%25 cana sahiptir.
+          Bohemians Chemistry ve Hand Cannoneer'e Kale Çağı'nda erişir. Burgundians barut birimleri +%25 saldırıya
+          sahiptir.
   4v4:
     flank:
       civs:
@@ -47,114 +42,90 @@ teamComps:
         - slavs
       strategy:
         en: >-
-          Flanks boom into Castle Age and push with cavalry + Battering Rams. Cumans 2TC Feudal boom gives the largest
-          economic advantage of any civ on Arena.
+          Flanks boom into Castle Age and push with cavalry and Battering Rams. Frank mounted units have +20% HP, Cumans
+          can build a second Town Center in Feudal Age, Chinese technologies cost less and Slav rams cost 15% less.
         tr: >-
-          Flank'lar Kale Çağı'na boom yaparak süvari ve Battering Ram'lerle baskıya geçer. Cumans'ın 2TC Feodal Çağ
-          boom'u, Arena'daki tüm uygarlıklar arasında en büyük ekonomik avantajı sunar.
+          Flank'lar Kale Çağı'na boom'layıp süvari ve Battering Ram ile baskıya geçer. Franks atlı birimleri +%20 cana
+          sahiptir, Cumans Feodal Çağ'da ikinci bir Town Center kurabilir, Chinese teknolojileri daha ucuzdur ve Slavs
+          ram'leri %15 daha ucuzdur.
     pocket:
       civs:
-        - aztecs
         - turks
         - bohemians
         - burgundians
       strategy:
         en: >-
-          Pocket focuses on monks, relics, and Castle Age siege push. Turks go fast Imperial with gunpowder; Bohemians'
-          cheaper Chemistry means faster Cannon Galleons and Hand Cannoneers.
+          Pocket focuses on Monks, relics and a siege push. Turks get free Chemistry, Bohemians get Chemistry and Hand
+          Cannoneers already in Castle Age, and Burgundian gunpowder units have +25% attack.
         tr: >-
-          Pocket, Monk'lara, relic'lere ve Kale Çağı kuşatma baskısına odaklanır. Turks barut birimleriyle hızlı
-          İmparatorluk Çağı'na geçer; Bohemians'ın ucuz Chemistry'si daha hızlı Cannon Galleon ve Hand Cannoneer sağlar.
+          Pocket Monk'lara, relic'lere ve kuşatma baskısına odaklanır. Turks Chemistry'yi bedava alır, Bohemians
+          Chemistry ve Hand Cannoneer'e Kale Çağı'nda erişir ve Burgundians barut birimleri +%25 saldırıya sahiptir.
 body:
   en: >-
-    Arena is the canonical closed map. Every player starts inside a ring of stone walls that fully encloses their base
-    resources. No Feudal aggression is possible from outside the walls, making the default strategy Fast Castle into
-    Boom. Games extend into late Castle Age or Imperial Age and are decided by relic control, army composition, and
-    economic macro rather than early pressure. Monk-and-siege armies are common and highly effective.
+    Arena is a closed map. Every player starts inside a ring of stone walls. The walls make early pressure hard, so the
+    usual plan is Fast Castle and then a boom. Games often reach Imperial Age.
 
 
     ## Opening
 
 
-    Standard opener is a 23-villager Fast Castle. Advance on exactly 23 villagers, adding 2 more during the transition,
-    then immediately research Castle Age. Most players produce no Feudal military and focus entirely on villager
-    production. An alternative is a 22-villager slightly faster Feudal advance with 1–2 scouts produced during
-    transition to grab relics outside the walls. Relic scouts are critical — whichever player sends their scout out of
-    the gate first can often grab 2–3 relics before the enemy even reaches Feudal Age. On reaching Castle Age,
-    priorities are additional Town Centers (boom to 3–4 TCs), a Monastery, and a University.
+    A standard opener is the 23-villager Fast Castle: click Feudal Age at 23 population, add a few villagers on the way,
+    then research Castle Age (see the build order). The relics are outside the walls, and only Monks can carry them, so
+    you need a Monastery in Castle Age. Scout the relic positions early. In Castle Age add Town Centers, a Monastery and
+    a University.
 
 
     ## Mid game
 
 
-    Castle Age is dominated by monk-and-knight or monk-and-siege combinations. Unique units shine here — the economy is
-    safe enough to afford them. Teutonic Knights, Janissaries, Huskarls, and Coustilliers all excel. Breaking enemy
-    stone walls requires siege — Rams in early Castle Age, Trebuchets and Onagers in late Castle and Imperial. Gunpowder
-    civs (Turks, Portuguese, Bohemians) benefit especially in Imperial Age. Produce 60–80 farms for sustained food. When
-    gold runs low, the market becomes a key resource equalizer. Maintain and repair stone walls actively throughout the
-    game.
+    Castle Age armies are often Monks with Knights or with siege. Your economy is safe enough for unique units. To break
+    stone walls you need siege: Battering Rams and Mangonels in Castle Age, Trebuchets and Onagers in Imperial Age. When
+    gold runs low, use the Market. Repair your walls during the game.
 
 
     ## Watch out for
 
 
-    - **Losing the relic race** — if you do not send your scout out the gate immediately, the opponent grabs 4–5 relics
-    and wins a slow gold war.
+    - **Losing the relics** — if the enemy gets their Monks out first, they collect the gold income.
 
-    - **Over-booming without pressure awareness** — Arena is safe but not impenetrable; a well-timed Castle Age castle
-    drop near your wall can collapse the position.
+    - **Greedy booming** — a forward Castle next to your wall can break your position.
 
-    - **Forgetting Masonry and Architecture** — stone walls have low HP without these upgrades and are trivial to raze
-    with Battering Rams.
+    - **Forgetting Masonry and Architecture** — they give your walls and buildings more HP and armor.
 
-    - **Being out-teched in Imperial Age** — Arena frequently reaches late-game states where Blacksmith and University
-    upgrades matter enormously.
+    - **Falling behind in Imperial Age** — Blacksmith and University upgrades matter in long games.
 
-    - **Conversion vulnerability** — monks converting your knights without Redemption researched is a common game-losing
-    scenario.
+    - **Conversions** — Faith makes your units harder for enemy Monks to convert.
   tr: >-
-    Arena, kapalı haritaların en tipik örneğidir. Her oyuncu, üs kaynaklarını tamamen çevreleyen taş duvarların içinde
-    başlar. Duvarların dışından Feodal Çağ saldırısı mümkün değildir; bu yüzden standart strateji Fast Castle'dan boom'a
-    geçmektir. Oyunlar geç Kale Çağı'na veya İmparatorluk Çağı'na uzar; sonucu erken baskı değil, relic kontrolü, ordu
-    kompozisyonu ve ekonomik macro belirler. Monk ve kuşatma orduları yaygın ve son derece etkilidir.
+    Arena kapalı bir haritadır. Her oyuncu bir taş duvar halkasının içinde başlar. Duvarlar erken baskıyı zorlaştırdığı
+    için olağan plan Fast Castle ve ardından boom'dur. Oyunlar sıklıkla İmparatorluk Çağı'na ulaşır.
 
 
     ## Açılış
 
 
-    Standart açılış, 23 köylülük Fast Castle'dır. Tam 23 köylüde çağ atlama başlatırsın, geçiş sırasında 2 köylü daha
-    ekler ve hemen Kale Çağı araştırırsın. Çoğu oyuncu Feodal Çağ'da hiç asker üretmez ve tamamen köylü üretimine
-    odaklanır. Alternatif olarak, 22 köylülük biraz daha hızlı bir Feodal Çağ geçişiyle geçiş sırasında 1–2 Scout üretip
-    duvarların dışındaki relic'leri kapabilirsin. Scout'ları relic almak için göndermek kritik önem taşır — kapıdan önce
-    çıkan oyuncu, rakip Feodal Çağ'a bile ulaşmadan genellikle 2–3 relic kapabilir. Kale Çağı'na ulaşınca öncelikler
-    şunlardır: ek Town Center'lar (3–4 TC'ye boom), bir Monastery ve bir University.
+    Standart açılışlardan biri 23 köylülük Fast Castle'dır: 23 nüfusta Feodal Çağ'a geç, yolda birkaç köylü ekle, sonra
+    Kale Çağı'nı araştır (build order'a bak). Relic'ler duvarların dışındadır ve onları yalnızca Monk'lar taşıyabilir;
+    bu yüzden Kale Çağı'nda bir Monastery gerekir. Relic konumlarını erken keşfet. Kale Çağı'nda Town Center'lar, bir
+    Monastery ve bir University ekle.
 
 
     ## Orta Oyun
 
 
-    Kale Çağı, Monk + Knight veya Monk + kuşatma kombinasyonlarının hâkimiyetindedir. Özgün birimler burada parlar —
-    ekonomi onları karşılayacak kadar güvende olur. Teutonic Knight'lar, Janissary'ler, Huskarl'lar ve Coustillier'lar
-    özellikle başarılıdır. Düşman taş duvarlarını yıkmak için kuşatma gerekir: erken Kale Çağı'nda Ram'ler, geç Kale ve
-    İmparatorluk'ta Trebuchet'ler ve Onager'lar. Barut uygarlıkları (Turks, Portuguese, Bohemians) İmparatorluk Çağı'nda
-    özellikle güçlenir. Sürekli yiyecek için 60–80 çiftlik üret. Altın azaldığında Market, kaynakları dengelemede kilit
-    rol oynar. Oyun boyunca taş duvarları aktif olarak koru ve onar.
+    Kale Çağı orduları çoğunlukla Monk ile Knight ya da Monk ile kuşatmadır. Ekonomin özgün birimleri karşılayacak kadar
+    güvendedir. Taş duvarları yıkmak için kuşatma gerekir: Kale Çağı'nda Battering Ram ve Mangonel, İmparatorluk
+    Çağı'nda Trebuchet ve Onager. Altın azaldığında Market'i kullan. Oyun boyunca duvarlarını onar.
 
 
     ## Dikkat Et
 
 
-    - **Relic yarışını kaybetmek** — Scout'unu kapıdan hemen dışarı göndermezsen, rakip 4–5 relic kaparak yavaş bir
-    Altın savaşını kazanır.
+    - **Relic'leri kaptırmak** — düşman Monk'larını önce çıkarırsa altın gelirini o toplar.
 
-    - **Baskı farkındalığı olmadan aşırı boom yapmak** — Arena güvenli ama geçilmez değildir; iyi zamanlanmış bir Kale
-    Çağı castle drop duvarının yanına düşebilir ve konumunu çökertebilir.
+    - **Açgözlü boom** — duvarının dibine kurulan ileri bir Castle mevziini kırabilir.
 
-    - **Masonry ve Architecture'ı unutmak** — taş duvarlar bu yükseltmeler olmadan düşük cana sahiptir ve Battering
-    Ram'lerle kolayca yıkılır.
+    - **Masonry ve Architecture'ı unutmak** — duvarlarına ve binalarına daha fazla can ve zırh verirler.
 
-    - **İmparatorluk Çağı'nda teknoloji gerisinde kalmak** — Arena sık sık geç oyun aşamasına ulaşır; burada Blacksmith
-    ve University yükseltmeleri büyük önem taşır.
+    - **İmparatorluk Çağı'nda geride kalmak** — uzun oyunlarda Blacksmith ve University yükseltmeleri önemlidir.
 
-    - **Dönüştürme açığı** — Redemption araştırılmadan düşman Monk'larının Knight'larını dönüştürmesi oyunu kaybettiren
-    yaygın bir senaryodur.
+    - **Dönüştürülmek** — Faith, birimlerini düşman Monk'larının dönüştürmesini zorlaştırır.

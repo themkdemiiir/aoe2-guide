@@ -1,17 +1,17 @@
 slug: longbowman
 name:
   en: Longbowman
-  tr: Uzunyay Okçusu
+  tr: Longbowman
 role:
-  en: Unique foot archer (Britons)
-  tr: Özgün yaya okçu (Britons)
+  en: unique unit
+  tr: özgün birim
 civ: britons
 line: longbowman-line
 lineRank: 1
 description:
   en: British unique Foot Archer with exceptional range. Strong vs. Infantry. Weak vs. Cavalry and Skirmishers.
   tr: >-
-    Son derece uzun menzilli, İngilizlere özgü Yaya Okçusu. Piyadelere karşı güçlüdür. Süvarilere ve AAkıncılarakarşı
+    Son derece uzun menzilli, İngilizlere özgü Yaya Okçusu. Piyadelere karşı güçlüdür. Süvarilere ve Akıncılara karşı
     zayıftır.
 upgrades:
   en: >-

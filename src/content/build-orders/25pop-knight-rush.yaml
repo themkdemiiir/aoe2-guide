@@ -5,6 +5,7 @@ name:
 difficulty: beginner
 targetAge: castle
 durationMin: 16
+checkedPatch: "188329"
 civsRecommended:
   - franks
   - magyars
@@ -90,7 +91,7 @@ steps:
       tr: +4 → altın; Double-Bit Axe ve Horse Collar araştır; Castle çağını tıkla
     note:
       en: "Perfect Castle landing 16:05; add a 2nd Stable as you advance, then research Bow Saw and pump Knights from both Stables"
-      tr: "İdeal Castle varışı 16:05; çağ atlarken 2. Ahırı dik, ardından Bow Saw araştır ve iki Ahırdan da Şövalye bas"
+      tr: "İdeal Castle varışı 16:05; çağ atlarken 2. Ahırı dik, ardından Bow Saw araştır ve iki Ahırdan da Knight bas"
     icons:
       - gold
       - double-bit-axe
@@ -99,7 +100,7 @@ steps:
       - knight
 intro:
   en: Reach Castle Age on a clean economy and flood Knights from two Stables for a forgiving, high-impact attack.
-  tr: Temiz bir ekonomiyle Castle çağına geç ve iki Ahırdan Şövalye yağdırarak affedici, yüksek etkili bir saldırı kur.
+  tr: Temiz bir ekonomiyle Castle çağına geç ve iki Ahırdan Knight yağdırarak affedici, yüksek etkili bir saldırı kur.
 strategy:
   en:
     - >-
@@ -112,14 +113,14 @@ strategy:
       Get Double-Bit Axe and Horse Collar to keep wood and farm income healthy, then add Bow Saw — sustained eco
       upgrades matter more than rushing extra military buildings here.
     - >-
-      Bloodlines is a big Knight power spike for most of these civs; Franks skip it because their team-wide +20% Knight
-      HP already covers the gap.
+      Bloodlines is a big Knight power spike for most of these civs; Franks lack it, but their +20% mounted-unit HP
+      bonus already covers the gap.
     - >-
       Knights fold to Pikemen and Camel Riders, so scout for spears. When you see mass anti-cavalry, stop force-feeding
       Knights and mix in Skirmishers, a Siege Workshop, or a second Town Center to out-boom instead.
     - >-
-      Magyars, Slavs, Berbers, and Huns each sweeten the plan (cheaper or faster Knights, free Houses, cheaper eco), but
-      the order is identical for all five.
+      Magyars, Slavs, Berbers, and Huns each sweeten the plan (free melee attack upgrades, faster farmers, cheaper
+      Stable units, no need for Houses), but the order is identical for all five.
   tr:
     - >-
       Bu, yeni başlayanlar için en uygun saldırı açılışıdır: ekonomin düzenli bir koyun-domuz-meyve-sonra-tarla
@@ -131,14 +132,14 @@ strategy:
       Odun ve tarla gelirini sağlam tutmak için Double-Bit Axe ile Horse Collar al, ardından Bow Saw ekle — burada
       ekstra askeri bina dikmekten çok sürekli ekonomi yükseltmeleri önemlidir.
     - >-
-      Bloodlines çoğu uygarlık için büyük bir Şövalye güç sıçramasıdır; Franks bunu atlar çünkü takım geneli +%20
-      Şövalye canı bu açığı zaten kapatır.
+      Bloodlines çoğu uygarlık için büyük bir Şövalye güç sıçramasıdır; Franks'te bu yoktur ama binekli birimlere gelen
+      +%20 can bonusu bu açığı zaten kapatır.
     - >-
       Şövalyeler Mızraklılara (Pikeman) ve Develilere (Camel Rider) karşı erir, bu yüzden mızrak birimleri için keşif
       yap. Yığınla süvari karşıtı birim görünce Şövalye basmayı zorlamayı bırak; Skirmisher, bir Kuşatma Atölyesi ya da
       ikinci bir Ana Bina ile booma geçerek üstünlük kur.
     - >-
-      Magyars, Slavs, Berbers ve Huns'un her biri planı tatlandırır (daha ucuz ya da daha hızlı Şövalye, bedava Ev, daha
-      ucuz ekonomi), ama düzen beşinde de aynıdır.
+      Magyars, Slavs, Berbers ve Huns'un her biri planı tatlandırır (bedava yakın dövüş saldırı geliştirmeleri, daha
+      hızlı çiftçiler, daha ucuz Ahır birimleri, Ev ihtiyacının olmaması), ama düzen beşinde de aynıdır.
 source:
   author: Hera

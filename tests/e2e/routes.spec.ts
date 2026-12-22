@@ -13,7 +13,8 @@ const routes: Array<{ path: string; titleContains: string }> = [
   { path: "/en/units/longbowman/", titleContains: "Longbowman" },
   { path: "/en/builds/", titleContains: "Build Orders" },
   { path: "/en/maps/", titleContains: "Map Guides" },
-  { path: "/en/matchups/", titleContains: "Comparator" },
+  { path: "/en/matchups/", titleContains: "Compar" },
+  { path: "/en/units/compare/", titleContains: "unit" },
   { path: "/en/analyzer/", titleContains: "Analyzer" },
   { path: "/tr/analyzer/", titleContains: "Analiz" },
   { path: "/en/learn/", titleContains: "Learn" },
@@ -56,10 +57,47 @@ test("TR civ page serves localized content at the TR URL", async ({ page, reques
   await expect(page.getByRole("heading", { name: "Uygarlık Bonusları" })).toBeVisible();
 });
 
-test("comparator restores selection from URL params", async ({ page }) => {
-  await page.goto("/en/matchups/?a=mongols&b=mayans");
-  const selA = page.locator("#civ-a");
-  const selB = page.locator("#civ-b");
-  await expect(selA).toHaveValue("mongols");
-  await expect(selB).toHaveValue("mayans");
+for (const address of ["/en/matchups/#mongols-vs-mayans", "/en/matchups/?a=mongols&b=mayans"]) {
+  test(`civ comparison opens the pair of ${address}`, async ({ page }) => {
+    await page.goto(address);
+    await expect(page.locator("#civ-a")).toHaveValue("mongols");
+    await expect(page.locator("#civ-b")).toHaveValue("mayans");
+    await expect(page.getByRole("table").or(page.locator(".facts-head")).first()).toContainText(
+      "Mongols",
+    );
+  });
+}
+
+test("unit comparison opens the pair of the address", async ({ page }) => {
+  await page.goto("/en/units/compare/#pikeman-vs-knight");
+  await expect(page.getByRole("columnheader", { name: "Pikeman" })).toBeVisible();
+  await expect(page.getByRole("columnheader", { name: "Knight" })).toBeVisible();
+});
+
+test("dark theme stays on after a click to another page", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/en/");
+  await page.getByRole("link", { name: "Glossary" }).first().click();
+  await expect(page).toHaveURL(/glossary/);
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+});
+
+test("the step trainer works by keyboard and goes on after a tick", async ({ page }) => {
+  await page.goto("/en/builds/18pop-scouts/");
+  const steps = page.getByRole("checkbox");
+  await steps.first().press("Enter");
+  await expect(steps.first()).toBeChecked();
+  await expect(steps.nth(1)).toBeFocused();
+  await page.getByRole("button", { name: "Start", exact: true }).press("Enter");
+  await expect(page.getByRole("button", { name: "Pause" })).toBeVisible();
+  await expect(steps.nth(1)).not.toBeChecked();
+});
+
+test("focus mode shows one step and the buttons change it", async ({ page }) => {
+  await page.goto("/en/builds/18pop-scouts/");
+  const steps = page.getByRole("checkbox");
+  await page.getByRole("button", { name: "Focus" }).click();
+  await expect(steps).toHaveCount(1);
+  await page.getByRole("button", { name: "Next" }).click();
+  await expect(steps).toContainText("wood on the first woodline");
 });

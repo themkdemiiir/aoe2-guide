@@ -1,0 +1,23 @@
+slug: elite-varangian-guard
+name:
+  en: Elite Varangian Guard
+  tr: Elite Varangian Guard
+role:
+  en: melee infantry
+  tr: yakın dövüş piyadesi
+line: varangian-guard-line
+lineRank: 2
+description:
+  en: >-
+    Powerful Shock Infantry that generates gold when fighting other units. Strong vs. Cavalry and buildings. Weak vs.
+    Militia-line.
+  tr: >-
+    Diğer birimlerle savaşırken altın üreten, güçlü bir Hücum Piyadesi. Süvarilere ve binalara karşı güçlüdür. Milis
+    türlerine karşı zayıftır.
+upgrades:
+  en: >-
+    attack, armor (Blacksmith); speed, pierce armor (Barracks); creation speed (Castle); more resistant to Monks
+    (Monastery).
+  tr: >-
+    saldırı, zırh (Demirci); hız, delici zırh (Kışla); oluşturma hızı (Kale); Keşişlere karşı daha fazla direnç
+    (Manastır).

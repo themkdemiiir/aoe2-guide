@@ -1,10 +1,11 @@
 slug: portuguese-monk-rush
 name:
   en: Portuguese Monk Rush
-  tr: Portekiz Keşiş Baskını
+  tr: Portekiz Monk Baskını
 difficulty: advanced
 targetAge: castle
 durationMin: 13
+checkedPatch: "188329"
 civsRecommended:
   - portuguese
 steps:
@@ -96,20 +97,20 @@ steps:
       - gold
   - assign:
       en: Barracks + 2 spearmen; send 2 vils + scout toward center
-      tr: Kışla + 2 mızrakçı; 2 köylü + atlıyı merkeze gönder
+      tr: Kışla + 2 Spearman; 2 köylü + atlıyı merkeze gönder
     icons:
       - barracks
       - spearman
       - scout-cavalry
   - assign:
       en: Build 2 Monasteries near map center; start producing Monks; grab relics
-      tr: Harita merkezine yakın 2 Manastır kur; Keşiş üretmeye başla; kalıntıları topla
+      tr: Harita merkezine yakın 2 Manastır kur; Monk üretmeye başla; kalıntıları topla
     icons:
       - monastery
       - monk
   - assign:
       en: Stragglers → farms; add Siege Workshop + Battering Ram to break the opponent's walls
-      tr: Artan köylüler → tarlalar; rakibin surlarını kırmak için Kuşatma Atölyesi + Koçbaşı ekle
+      tr: Artan köylüler → tarlalar; rakibin surlarını kırmak için Kuşatma Atölyesi + Battering Ram ekle
     icons:
       - farm
       - siege-workshop
@@ -119,7 +120,7 @@ intro:
     Reach Castle Age fast on the cheap Portuguese economy, flood the map center with Monks, and seize every relic before
     your opponent can react.
   tr: >-
-    Ucuz Portekiz ekonomisiyle hızlıca Castle Çağı'na çık, harita merkezini Keşişlerle doldur ve rakibin tepki vermesine
+    Ucuz Portekiz ekonomisiyle hızlıca Castle Çağı'na çık, harita merkezini Monk ile doldur ve rakibin tepki vermesine
     fırsat kalmadan tüm kalıntıları ele geçir.
 strategy:
   en:

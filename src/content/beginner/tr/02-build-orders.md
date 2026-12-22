@@ -46,7 +46,3 @@ Bu üçünü içselleştirdikten sonra diğer her yapım bir varyasyondur: drush
 ## Pratik ipucu
 
 Gerçek bir oyunda kullanmadan önce yapım sırasını üç kez tek başınıza (Kolay AI'ya karşı) çalıştırın. Kendinizi kaydedin ya da sadece saate bakın — Feudal Çağ tıklama zamanınız 30 saniyeden fazla saparsa baştan başlayın ve hangi adımı kaçırdığınızı belirleyin.
-
-## Sonraki bölüm
-
-Yakında: **Uygarlıklar** — bir uygarlık nasıl seçilir ve özgün bonusları oyun planınız için ne anlama gelir.

@@ -47,7 +47,6 @@ role: ""
 slug: ${slug}
 name: ""
 type: open
-recommendedCivs: []
 ---
 
 <!-- ${lang.toUpperCase()} body for ${slug} -->

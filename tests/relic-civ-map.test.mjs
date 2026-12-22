@@ -28,11 +28,11 @@ const NON_GUIDE = new Set([
 ]);
 
 describe("relic-civ-id-map (API id space)", () => {
-  it("covers exactly the current-era API ids (0-52, 55-60; 53/54 retired)", () => {
+  it("covers exactly the current-era API ids (0-52, 55-63; 53/54 retired)", () => {
     const ids = Object.keys(relicMap)
       .map(Number)
       .sort((a, b) => a - b);
-    const expected = [...Array(53).keys(), 55, 56, 57, 58, 59, 60];
+    const expected = [...Array(53).keys(), 55, 56, 57, 58, 59, 60, 61, 62, 63];
     expect(ids).toEqual(expected);
   });
 
@@ -50,6 +50,10 @@ describe("relic-civ-id-map (API id space)", () => {
     expect(relicMap["51"]).toBe("jurchens");
     expect(relicMap["58"]).toBe("muisca");
     expect(relicMap["60"]).toBe("tupi");
+    // From the civ_key column of the aoestats weekly dump 2026-12-13..19.
+    expect(relicMap["61"]).toBe("saxons");
+    expect(relicMap["62"]).toBe("varangians");
+    expect(relicMap["63"]).toBe("danes");
   });
 
   it("genuinely differs from the game id space (same table = regression)", () => {

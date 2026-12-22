@@ -5,6 +5,7 @@ name:
 difficulty: intermediate
 targetAge: feudal
 durationMin: 9
+checkedPatch: "188329"
 civsRecommended:
   - franks
   - huns
@@ -97,8 +98,8 @@ steps:
       - skirmisher
       - wood
   - assign:
-      en: Build a Blacksmith; research Fletching and infantry armor ASAP to power your Skirmishers
-      tr: Blacksmith kur; Skirmisher'larını güçlendirmek için Fletching ve piyade zırhını mümkün olan en kısa sürede araştır
+      en: Build a Blacksmith; research Fletching and archer armor ASAP to power your Skirmishers
+      tr: Blacksmith kur; Skirmisher'larını güçlendirmek için Fletching ve okçu zırhını mümkün olan en kısa sürede araştır
     note:
       en: Keep adding farms until about 13-15, then click up after Wheelbarrow
       tr: Yaklaşık 13-15 tarlaya kadar tarla eklemeye devam et, sonra Wheelbarrow sonrası çağ atla
@@ -132,11 +133,11 @@ strategy:
       Keep the economy on wood and food early — Skirmishers and Scouts cost no gold, which lets you delay the gold move
       until berries are spent and you split 6 onto a Mining Camp.
     - >-
-      Blacksmith into Fletching plus infantry armor is the key power-spike: it lifts your Skirmishers above the enemy's
+      Blacksmith into Fletching plus archer armor is the key power-spike: it lifts your Skirmishers above the enemy's
       Archers and keeps your Scouts alive in the skirmish.
     - >-
       Franks, Huns, Malians, and Lithuanians all fit: Franks for hardier cavalry and free farm upgrades, Huns for
-      skipping houses, Malians for cheaper farming, and Lithuanians for the early food bonus that speeds the whole
+      skipping houses, Malians for cheaper buildings, and Lithuanians for the early food bonus that speeds the whole
       opening.
     - >-
       In Castle Age this transitions cleanly into Elite Skirmishers backed by Knights — the Skirmishers screen against
@@ -152,11 +153,11 @@ strategy:
       Ekonomiyi erken dönemde odun ve yiyecekte tut — Skirmisher ve Scouts hiç altın harcamaz, bu da altına geçişi meyve
       tükenip 6 köylüyü Mining Camp'e bölene kadar ertelemene izin verir.
     - >-
-      Blacksmith'in ardından Fletching ve piyade zırhı asıl güç sıçramasıdır: Skirmisher'larını rakibin Archers'ının
+      Blacksmith'in ardından Fletching ve okçu zırhı asıl güç sıçramasıdır: Skirmisher'larını rakibin Archers'ının
       üzerine çıkarır ve çatışmada Scouts'unu hayatta tutar.
     - >-
       Franks, Huns, Malians ve Lithuanians bu açılışa uyar: Franks daha dayanıklı süvari ve bedava tarla yükseltmeleri
-      için, Huns ev kurmayı atladığı için, Malians ucuz tarımı için, Lithuanians ise tüm açılışı hızlandıran erken
+      için, Huns ev kurmayı atladığı için, Malians ucuz binaları için, Lithuanians ise tüm açılışı hızlandıran erken
       yiyecek bonusu için.
     - >-
       Castle Age'de bu, Knights destekli Elite Skirmisher'a temiz şekilde geçer — Skirmisher'lar Crossbow'lara karşı

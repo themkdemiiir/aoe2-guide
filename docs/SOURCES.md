@@ -8,9 +8,57 @@ fact comes from. Sources are pinned to a commit SHA; refresh = bump the SHA in a
 
 | Source | License | Used for | Fetched by |
 |---|---|---|---|
-| [SiegeEngineers/aoe2techtree](https://github.com/SiegeEngineers/aoe2techtree) `@ b9d494df6921d4080df69b22f9dbb7a4d1dcd9f0` | MIT (code) · MS Game Content Usage Rules (assets) | `data/data.json` → unit stats (cost, HP, attack, attack-bonus classes, armour), per-civ tech trees; `img/` → all icons; tree JSON `picture_index` → icon map | `sync:game-data`, `assets:sync`, `icons:map` |
+| [SiegeEngineers/aoe2techtree](https://github.com/SiegeEngineers/aoe2techtree) `@ e56728e76b7d08301fba7b18d5f16bc8554c109a` | MIT (code) · MS Game Content Usage Rules (assets) | `data/data.json` → unit stats (cost, HP, attack, attack-bonus classes, armour), per-civ tech trees; `img/` → all icons; tree JSON `picture_index` → icon map | `sync:game-data`, `assets:sync`, `icons:map` |
 | [aalises/age-of-empires-II-api](https://github.com/aalises/age-of-empires-II-api) `@ 3ec582f` | BSD-3-Clause | `data/units.csv` → **unit Age** (Dark/Feudal/Castle/Imperial), training building, cost, attack/armour bonus; `civilizations.csv` | `sync:game-data` |
 | [aoestats.io](https://aoestats.io) | attribution | civ **win rate / play rate / tier** snapshot, ingested via the VM data pipeline (`pipeline/` — Rust + Dagster + PostgreSQL) | `pipeline/` (dbt `civ_meta`/`matchups`/`benchmark` views + `export` crate) |
+
+## Move the aoe2techtree pin
+
+```bash
+pnpm data:slice <full commit SHA>   # moves the pin and re-cuts reference-data/aoe2techtree-*
+pnpm assets:sync
+pnpm build:refdata
+```
+
+Then bump `PATCH` in `pipeline/crates/refdata/src/unit_stats.rs` to the game build, add the build to
+`src/data/patch-index.json`, and run the refdata tests. A new civ or unit needs a row in the
+hand-curated tables (`civ_region.rs`, `canonical_units.rs`, `unit-lines.tsv`, `unit-lines.json`).
+
+## Weekly game-update job
+
+`.github/workflows/game-update.yml` runs each Monday. You can also start it by hand.
+It compares the pin with the newest upstream commit.
+When the game data changes, it opens a pull request on a `game-update/<sha>` branch.
+The pull request holds the report of `scripts/report-game-update.mjs`.
+A person reviews and merges it. The job does not refresh statistics.
+
+## Refresh the statistics by hand
+
+A person does this step. aoestats.io disallows bots on its backups path.
+Ask the author of aoestats.io before you automate it.
+
+1. Open `https://aoestats.io/backups/` in a browser.
+2. Download `matches.parquet` and `players.parquet` of one week into one directory.
+3. Run `pnpm stats:weekly <directory>`. This step needs Rust.
+4. Run `node scripts/build-matchup-data.mjs`.
+5. Run `pnpm validate:stats`, `pnpm build:llms` and `pnpm content:dates --write`.
+6. Read `git diff --stat`, then commit.
+
+Step 3 writes these files:
+
+- `src/data/civ-meta.json`
+- `src/data/map-meta.json`
+- `src/data/civ-cube-dims.json`
+- `src/data/civ-matchups-current.json`
+- `public/civ-cube.json`
+
+`civ-matchups-current.json` holds the head-to-head win rates of one week, on one game build.
+Each value is `civs.<a>.<b> = [win rate of a, games]`.
+It lists a pair only from `minGames` games. The source is the weekly aoestats.io files.
+
+`civ-tech-tree.json` lists the units and techs that each civilization can build.
+The source is the tree files of aoe2techtree at the pinned commit. `pnpm data:slice` writes it.
+It lists only the entries that two or more civilizations share.
 
 ## Generated data files (do not edit by hand)
 

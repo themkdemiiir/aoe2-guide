@@ -1,5 +1,5 @@
 {
-  "patch": "v100.1.84",
+  "patch": "188329",
   "units": [
     {
       "slug": "militia",
@@ -308,6 +308,42 @@
       "lineRank": 2
     },
     {
+      "slug": "mounted-crossbowman",
+      "hp": 45,
+      "attack": 7,
+      "range": 4,
+      "minRange": 0,
+      "cost": {
+        "food": 0,
+        "wood": 40,
+        "gold": 65,
+        "stone": 0
+      },
+      "trainTime": 40,
+      "armorMelee": 2,
+      "armorPiercing": 0,
+      "line": "mounted-crossbowman-line",
+      "lineRank": 1
+    },
+    {
+      "slug": "heavy-mounted-crossbowman",
+      "hp": 55,
+      "attack": 8,
+      "range": 4,
+      "minRange": 0,
+      "cost": {
+        "food": 0,
+        "wood": 40,
+        "gold": 65,
+        "stone": 0
+      },
+      "trainTime": 30,
+      "armorMelee": 2,
+      "armorPiercing": 0,
+      "line": "mounted-crossbowman-line",
+      "lineRank": 2
+    },
+    {
       "slug": "hand-cannoneer",
       "hp": 40,
       "attack": 17,
@@ -562,7 +598,7 @@
     {
       "slug": "onager",
       "hp": 60,
-      "attack": 50,
+      "attack": 55,
       "range": 8,
       "minRange": 3,
       "cost": {
@@ -573,7 +609,7 @@
       },
       "trainTime": 46,
       "armorMelee": 0,
-      "armorPiercing": 7,
+      "armorPiercing": 8,
       "line": "mangonel-line",
       "lineRank": 2
     },
@@ -980,12 +1016,12 @@
       "range": 6,
       "minRange": 0,
       "cost": {
-        "food": 70,
+        "food": 75,
         "wood": 0,
         "gold": 60,
         "stone": 0
       },
-      "trainTime": 24,
+      "trainTime": 26,
       "armorMelee": 2,
       "armorPiercing": 1,
       "line": "conquistador-line",
@@ -998,7 +1034,7 @@
       "range": 6,
       "minRange": 0,
       "cost": {
-        "food": 70,
+        "food": 75,
         "wood": 0,
         "gold": 60,
         "stone": 0
@@ -1364,7 +1400,7 @@
         "stone": 0
       },
       "trainTime": 12,
-      "armorMelee": 10,
+      "armorMelee": 8,
       "armorPiercing": 2,
       "line": "teutonic-knight-line",
       "lineRank": 2
@@ -1373,7 +1409,7 @@
       "slug": "throwing-axeman",
       "hp": 60,
       "attack": 7,
-      "range": 3,
+      "range": 5,
       "minRange": 0,
       "cost": {
         "food": 55,
@@ -1391,7 +1427,7 @@
       "slug": "elite-throwing-axeman",
       "hp": 70,
       "attack": 8,
-      "range": 4,
+      "range": 6,
       "minRange": 0,
       "cost": {
         "food": 55,
@@ -1550,7 +1586,7 @@
       "lineRank": 2
     },
     {
-      "slug": "longboat",
+      "slug": "longship",
       "hp": 125,
       "attack": 5,
       "range": 6,
@@ -1564,11 +1600,11 @@
       "trainTime": 25,
       "armorMelee": 0,
       "armorPiercing": 3,
-      "line": "longboat-line",
+      "line": "longship-line",
       "lineRank": 1
     },
     {
-      "slug": "elite-longboat",
+      "slug": "elite-longship",
       "hp": 130,
       "attack": 7,
       "range": 7,
@@ -1582,12 +1618,12 @@
       "trainTime": 25,
       "armorMelee": 1,
       "armorPiercing": 6,
-      "line": "longboat-line",
+      "line": "longship-line",
       "lineRank": 2
     },
     {
       "slug": "turtle-ship",
-      "hp": 275,
+      "hp": 260,
       "attack": 9,
       "range": 6,
       "minRange": 0,
@@ -1619,6 +1655,150 @@
       "armorMelee": 3,
       "armorPiercing": 12,
       "line": "turtle-ship-line",
+      "lineRank": 2
+    },
+    {
+      "slug": "varangian-guard",
+      "hp": 70,
+      "attack": 13,
+      "range": 0,
+      "minRange": 0,
+      "cost": {
+        "food": 65,
+        "wood": 0,
+        "gold": 45,
+        "stone": 0
+      },
+      "trainTime": 30,
+      "armorMelee": 2,
+      "armorPiercing": 1,
+      "line": "varangian-guard-line",
+      "lineRank": 1
+    },
+    {
+      "slug": "elite-varangian-guard",
+      "hp": 80,
+      "attack": 17,
+      "range": 0,
+      "minRange": 0,
+      "cost": {
+        "food": 65,
+        "wood": 0,
+        "gold": 45,
+        "stone": 0
+      },
+      "trainTime": 30,
+      "armorMelee": 2,
+      "armorPiercing": 2,
+      "line": "varangian-guard-line",
+      "lineRank": 2
+    },
+    {
+      "slug": "hearth-troop",
+      "hp": 75,
+      "attack": 9,
+      "range": 0,
+      "minRange": 0,
+      "cost": {
+        "food": 0,
+        "wood": 80,
+        "gold": 35,
+        "stone": 0
+      },
+      "trainTime": 16,
+      "armorMelee": 1,
+      "armorPiercing": 4,
+      "line": "hearth-troop-line",
+      "lineRank": 1
+    },
+    {
+      "slug": "elite-hearth-troop",
+      "hp": 85,
+      "attack": 12,
+      "range": 0,
+      "minRange": 0,
+      "cost": {
+        "food": 0,
+        "wood": 80,
+        "gold": 35,
+        "stone": 0
+      },
+      "trainTime": 14,
+      "armorMelee": 1,
+      "armorPiercing": 4,
+      "line": "hearth-troop-line",
+      "lineRank": 2
+    },
+    {
+      "slug": "jarl",
+      "hp": 65,
+      "attack": 9,
+      "range": 4,
+      "minRange": 0,
+      "cost": {
+        "food": 75,
+        "wood": 0,
+        "gold": 55,
+        "stone": 0
+      },
+      "trainTime": 23,
+      "armorMelee": 2,
+      "armorPiercing": 1,
+      "line": "jarl-line",
+      "lineRank": 1
+    },
+    {
+      "slug": "elite-jarl",
+      "hp": 75,
+      "attack": 10,
+      "range": 5,
+      "minRange": 0,
+      "cost": {
+        "food": 75,
+        "wood": 0,
+        "gold": 55,
+        "stone": 0
+      },
+      "trainTime": 23,
+      "armorMelee": 2,
+      "armorPiercing": 1,
+      "line": "jarl-line",
+      "lineRank": 2
+    },
+    {
+      "slug": "jomsviking",
+      "hp": 70,
+      "attack": 8,
+      "range": 0,
+      "minRange": 0,
+      "cost": {
+        "food": 65,
+        "wood": 0,
+        "gold": 15,
+        "stone": 0
+      },
+      "trainTime": 10,
+      "armorMelee": 2,
+      "armorPiercing": 2,
+      "line": "jomsviking-line",
+      "lineRank": 1
+    },
+    {
+      "slug": "elite-jomsviking",
+      "hp": 75,
+      "attack": 9,
+      "range": 0,
+      "minRange": 0,
+      "cost": {
+        "food": 65,
+        "wood": 0,
+        "gold": 15,
+        "stone": 0
+      },
+      "trainTime": 10,
+      "armorMelee": 2,
+      "armorPiercing": 2,
+      "line": "jomsviking-line",
       "lineRank": 2
     }
   ]

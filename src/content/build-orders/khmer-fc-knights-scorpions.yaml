@@ -5,6 +5,7 @@ name:
 difficulty: advanced
 targetAge: castle
 durationMin: 14
+checkedPatch: "188329"
 civsRecommended:
   - khmer
 steps:

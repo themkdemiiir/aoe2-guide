@@ -13,8 +13,8 @@ bonuses:
     - Advancing to Imperial Age costs -33%
     - Fire Ships and Dromons attack +25% faster
   tr:
-    - Binalar Karanlık Çağ'da %10, Feodal Çağ'da %20, Kale Çağı'nda %30, İmparatorluk Çağı'nda %40 DP kazanır
-    - Deve Binicileri, AAkıncılar e Mızraklı asker türleri %25 daha ucuzdur
+    - Binalar Karanlık Çağ'da +%10, Feodal Çağ'da +%20, Kale Çağı'nda +%30, İmparatorluk Çağı'nda +%40 DP kazanır
+    - Deve Binicileri, Avcı Erleri ve Mızraklı asker türleri %25 daha ucuzdur
     - Şehir Gözcüsü ve Şehir Devriyesi ücretsizdir
     - İmparatorluk Çağı'na geçmek %33 daha ucuzdur
     - Ateş Gemileri ve Dromonlar %25 daha hızlı saldırır
@@ -34,13 +34,10 @@ uniqueTechs:
       en: Logistica
       tr: Logistica
     effect:
-      en: Cataphracts deal trample damage, +6 attack vs. Infantry
-      tr: Zırhlı Atlılar ezme hasarı verir ve Piyadelere karşı +6 saldırıya sahiptir
+      en: Cataphracts and Varangian Guards deal trample damage
+      tr: Zırhlı Atlılar ve Vareg Muhafızları ezme hasarı verir
 strategy:
   en: >-
-    Byzantines are a Defensive civilization from the Eastern Mediterranean.
-
-
     ## How to Play Byzantines
 
 
@@ -50,21 +47,18 @@ strategy:
 
 
     **Ideal late-game composition:** Build around Halberdiers and Skirmishers as your cut-rate trash core, fold in Siege
-    to break formations and buildings, and use your +50% heal-speed Monks to reclaim relics and recover units. Top it
-    off with a flexible gold unit — Cataphracts, Hand Cannoneers, or Heavy Camels — depending on what the matchup
-    demands.
+    to break formations and buildings, and use your +100% heal-speed Monks (team bonus) to reclaim relics and recover
+    units. Top it off with a flexible gold unit — Cataphracts, Hand Cannoneers, or Heavy Camels — depending on what the
+    matchup demands.
 
 
     **Deathball composition (closed maps / team games):** March forward behind a wall of Cataphracts, back them with
     Bombard Cannons to shell enemy positions, and keep Monks in the mix for healing and conversions; Bombard Towers
-    anchor the line on defense thanks to your cheap, extra-tough buildings.
+    anchor the line on defense thanks to your extra-tough buildings.
 
 
     **Recommended build:** [Spearman + Skirmisher](/en/builds/korean-spear-skirm/)
   tr: >-
-    Byzantines, Doğu Akdeniz'den savunmacı bir uygarlıktır.
-
-
     ## Byzantines Nasıl Oynanır
 
 
@@ -74,14 +68,14 @@ strategy:
 
 
     **İdeal geç oyun kompozisyonu:** Ucuz trash çekirdeğin olarak Halberdier ve Skirmisher'ları kullan, birlikleri ve
-    binaları kırmak için Siege ekle; rölikleri geri almak ve birimleri iyileştirmek için %50 daha hızlı iyileştiren
-    Monk'lardan yararlan. Üstüne maç durumuna göre esnek bir Altın birimi — Cataphract, Hand Cannoneer ya da Heavy Camel
-    Rider — ekle.
+    binaları kırmak için Siege ekle; rölikleri geri almak ve birimleri iyileştirmek için %100 daha hızlı iyileştiren
+    Monk'lardan (takım bonusu) yararlan. Üstüne maç durumuna göre esnek bir Altın birimi — Cataphract, Hand Cannoneer ya
+    da Heavy Camel Rider — ekle.
 
 
     **Deathball kompozisyonu (kapalı haritalar / takım maçları):** Cataphract duvarının arkasında ilerle, düşman
-    mevzilerini dökmek için Bombard Cannon ekle ve iyileştirme ile dönüştürme için Monk'ları birlikte tut; ucuz ve
-    ekstra dayanıklı binaların sayesinde Bombard Tower'lar savunma hattını sabitlemeye yarar.
+    mevzilerini dökmek için Bombard Cannon ekle ve iyileştirme ile dönüştürme için Monk'ları birlikte tut; ekstra
+    dayanıklı binaların sayesinde Bombard Tower'lar savunma hattını sabitlemeye yarar.
 
 
-    **Önerilen build:** [Spearman + Skirmisher](/en/builds/korean-spear-skirm/)
+    **Önerilen build:** [Spearman + Skirmisher](/tr/builds/korean-spear-skirm/)

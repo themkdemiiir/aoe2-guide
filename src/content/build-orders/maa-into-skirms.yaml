@@ -5,6 +5,7 @@ name:
 difficulty: intermediate
 targetAge: feudal
 durationMin: 9
+checkedPatch: "188329"
 civsRecommended: []
 steps:
   - villagers: 6
@@ -84,7 +85,7 @@ steps:
   - villagers: 19
     assign:
       en: Move 2 off food → gold and drop a Mining Camp; get 3 Militia out
-      tr: Yiyecekten 2 kişiyi → altına al, bir Maden Kampı kur; 3 Milis çıkar
+      tr: Yiyecekten 2 kişiyi → altına al, bir Maden Kampı kur; 3 Militia çıkar
     icons:
       - gold
       - mining-camp
@@ -100,9 +101,9 @@ steps:
   - assign:
       en: Build an Archery Range at the front and start Skirmishers; put new and straggler-tree Villagers onto farms; add a Blacksmith with Fletching, keep adding Man-at-Arms, take Arson at 7-8 Man-at-Arms, then Infantry and Skirmisher armor and Wheelbarrow at 14-16 farms
       tr: >-
-        Ön tarafa bir Okçuluk Menzili kur ve Skirmiş üretmeye başla; yeni köylüleri ve tek tük ağaçtan kesenleri
+        Ön tarafa bir Okçu Menzili kur ve Skirmisher üretmeye başla; yeni köylüleri ve tek tük ağaçtan kesenleri
         tarlalara al; Fletching ile bir Demirci ekle, Man-at-Arms eklemeye devam et, 7-8 Man-at-Arms olunca Arson al,
-        sonra Piyade ve Skirmiş zırhı ve 14-16 tarlada Wheelbarrow
+        sonra Piyade ve Skirmisher zırhı ve 14-16 tarlada Wheelbarrow
     icons:
       - archery-range
       - skirmisher
@@ -116,7 +117,7 @@ intro:
     Hit Feudal Age around 9:15 with Militia already walking out, upgrade to Man-at-Arms, and back them with Skirmishers
     for a full-Feudal composition that beats most early army mixes.
   tr: >-
-    Feudal Çağı'na 9:15 civarında Milisler çıkmış halde gir, onları Man-at-Arms'a yükselt ve Skirmişlerle destekleyerek
+    Feudal Çağı'na 9:15 civarında Militia'lar çıkmış halde gir, onları Man-at-Arms'a yükselt ve Skirmişlerle destekleyerek
     erken ordu karışımlarının çoğunu yenen tam Feudal bir kompozisyon kur.
 strategy:
   en:
@@ -149,7 +150,7 @@ strategy:
       Önce Man-at-Arms ve Double-Bit Axe ile başla, Okçu görür görmez Skirmiş ekle; iki birim birbirinin zayıf yönünü
       kapatır, bu yüzden yakın dövüş hattını menzilli desteğin önünde tut.
     - >-
-      Demirci'de istikrarlı tech çek — önce Fletching, sonra Piyade ve Skirmiş zırhı — ve yedi sekiz Man-at-Arms'a
+      Demirci'de istikrarlı tech çek — önce Fletching, sonra Piyade ve Skirmisher zırhı — ve yedi sekiz Man-at-Arms'a
       ulaşınca Arson al ki binaları parçalasınlar ve her baskıyı çığ gibi büyütsünler.
     - >-
       Savaşın arkasındaki ekonomiyi unutma: Azalan avdan tarlalar kur, 14-16 tarlada Wheelbarrow al ve sürekli birim

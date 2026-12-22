@@ -7,6 +7,7 @@ name:
 difficulty: intermediate
 targetAge: castle
 durationMin: 18
+checkedPatch: "188329"
 civsRecommended:
   - italians
   - japanese

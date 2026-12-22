@@ -4,12 +4,6 @@ name:
   tr: Black Forest
 type: closed
 size: large
-recommendedCivs:
-  - celts
-  - koreans
-  - teutons
-  - spanish
-  - byzantines
 teamComps:
   2v2:
     flank:
@@ -20,137 +14,121 @@ teamComps:
         - slavs
       strategy:
         en: >-
-          Infantry mass in the forest chokepoints. Goths produce cheap infantry endlessly; Teutonic Knights are nearly
-          unkillable in narrow forest corridors.
+          Infantry and siege at the forest gaps. Goth infantry is cheaper and the Goth team bonus speeds up Barracks.
+          Celt infantry moves faster and Celt siege attacks faster. Teuton infantry gets extra melee armor. Slav Siege
+          Workshop units cost 15% less.
         tr: >-
-          Ormandaki dar geçitlerde yoğun piyade kitleleri. Goths'lar ucuz piyade üretimini kesintisiz sürdürür; Teutonic
-          Knight'lar dar orman koridorlarında neredeyse durdurulamazdır.
+          Orman geçitlerinde piyade ve kuşatma. Goths piyadesi daha ucuzdur ve Goths takım bonusu Barracks'ı
+          hızlandırır. Celts piyadesi daha hızlı yürür ve Celts kuşatması daha hızlı saldırır. Teutons piyadesi ek yakın
+          dövüş zırhı alır. Slavs Siege Workshop birimleri %15 daha ucuzdur.
     pocket:
       civs:
-        - aztecs
-        - byzantines
-        - chinese
         - bohemians
+        - turks
+        - burgundians
       strategy:
         en: >-
-          Boom into Imperial and mass unique units or gunpowder. Aztecs' Monks + unique units are dominant; Chinese get
-          discounted tech; Bohemians get powerful gunpowder late game.
+          Boom into Imperial Age and mass gunpowder. Bohemians get Chemistry in Castle Age, Turk gunpowder units have
+          +25% HP and Burgundian gunpowder units have +25% attack.
         tr: >-
-          İmparatorluk Çağı'na boom yap ve özgün birlikleri ya da barut silahlarını yığ. Aztecs'lerin Monk'ları + özgün
-          birimleri baskındır; Chinese indirimli tech alır; Bohemians oyun sonu güçlü barut silahlarına sahiptir.
+          İmparatorluk Çağı'na boom yap ve barut birimleri yığ. Bohemians Chemistry'ye Kale Çağı'nda erişir, Turks barut
+          birimleri +%25 cana, Burgundians barut birimleri +%25 saldırıya sahiptir.
   4v4:
     flank:
       civs:
-        - goths
         - celts
         - koreans
+        - goths
         - teutons
       strategy:
         en: >-
-          Infantry + siege at chokepoints. Koreans get cheaper towers for chokepoint fortification; Celts produce Siege
-          Rams faster.
+          Infantry and siege hold the gaps. Celt siege attacks faster, Koreans get free tower upgrades for fortifying a
+          gap, Goth infantry is cheaper and Teuton infantry gets extra melee armor.
         tr: >-
-          Dar geçitlerde piyade + kuşatma makineleri. Koreans daha ucuz tower'larla dar geçitleri tahkim eder; Celts
-          Siege Ram'leri daha hızlı üretir.
+          Piyade ve kuşatma geçitleri tutar. Celts kuşatması daha hızlı saldırır, Koreans geçidi tahkim etmek için tower
+          yükseltmelerini bedava alır, Goths piyadesi daha ucuzdur ve Teutons piyadesi ek yakın dövüş zırhı alır.
     pocket:
       civs:
-        - chinese
-        - aztecs
-        - byzantines
         - slavs
+        - turks
+        - bohemians
       strategy:
         en: >-
-          Deep boom into Imperial Age. Slavs farm faster; Chinese have tech discounts. Mass unique units or gunpowder
-          for a coordinated Imperial push.
+          Long boom into Imperial Age for one coordinated push. Slav farmers work 15% faster. Turks get free Chemistry
+          and stronger gunpowder units. Bohemians get Hand Cannoneers in Castle Age.
         tr: >-
-          İmparatorluk Çağı'na derin boom yap. Slavs çiftlikleri daha hızlı işler; Chinese tech indirimlerine sahiptir.
-          Koordineli bir İmparatorluk Çağı atağı için özgün birlikleri veya barut silahlarını yığ.
+          Koordineli tek bir atak için İmparatorluk Çağı'na uzun boom. Slavs çiftçileri %15 daha hızlı çalışır. Turks
+          Chemistry'yi bedava alır ve barut birimleri daha dayanıklıdır. Bohemians Hand Cannoneer'e Kale Çağı'nda
+          erişir.
 body:
   en: >-
-    Black Forest is defined by dense, nearly impassable tree coverage that creates natural chokepoints between bases. It
-    strongly favors defensive booming — once the narrow gaps between forests are walled, bases become nearly
-    impregnable. Games are slow and decided by whichever side breaks through with the strongest siege-and-army
-    combination. Aggressive Castle drops and monk-siege rushes that bypass walls are the primary counters to a fortified
-    position.
+    Black Forest is mostly dense forest with paths between the bases. The paths are natural chokepoints that you can
+    wall. This favours a defensive boom, and the game is decided when one side breaks through with siege and army.
 
 
     ## Opening
 
 
-    Walling chokepoints is the single most important early priority. Research Loom immediately and send forward
-    villagers to block gaps — some high-level players send 2–3 starting villagers straight to the nearest gap before
-    building any farms. In team games, coordinate gap assignments between players. Palisade walls suffice initially;
-    upgrade to stone in mid-game. Once walls are secured, boom: build additional Town Centers, maximize villager
-    production, and target a fast Imperial Age (around 30–32 minutes in skilled play). Economy upgrades (Horse Collar →
-    Heavy Plow, Wheelbarrow → Hand Cart) take full priority. Mine gold and stone from within the safe enclosed area.
+    Wall your gaps early, and in team games agree who walls which gap. Palisade walls are enough at first. Then boom:
+    add Town Centers, keep making villagers and research the Mill and Town Center economy upgrades (Horse Collar,
+    Wheelbarrow and later ones). Mine gold and stone inside the protected area.
 
 
     ## Mid game
 
 
-    The Castle Age is primarily a preparation phase — build economy, accumulate army, and reach Imperial Age upgrades
-    before pushing. Trebuchets are the essential offensive tool and nearly always pivot any assault. Onagers and Bombard
-    Cannons supplement Trebs for counter-siege. A common aggressive option in Castle Age is the castle drop: transport a
-    villager near the enemy wall and fast-drop a Castle to threaten the chokepoint. Monk rushes (3 monks + 1–2
-    Mangonels) through a thin gap can be devastating if the wall is not fully sealed.
+    Castle Age is mostly preparation: build the economy and the army for Imperial Age. Trebuchets are the main tool for
+    attacking a walled gap. Onagers and Bombard Cannons help against enemy siege. An aggressive Castle Age option is a
+    Castle drop next to the enemy wall. Monks with Mangonels can also push through a gap that is not fully closed.
 
 
     ## Watch out for
 
 
-    - **Leaving a 1-tile gap unwalled** — scouts will find it and exploit it with a ram rush.
+    - **An open tile** — enemy units will find it.
 
-    - **Forgetting team gap assignments** — leads to permanent vulnerabilities on shared wall sections.
+    - **Unassigned team gaps** — they stay open.
 
-    - **Castle drops near your chokepoints** — opponent places a Castle just beyond sight range, then sieges the wall
-    with Trebuchets.
+    - **Castle drops near your gaps** — the Castle protects Trebuchets or rams that attack your wall.
 
-    - **Monk-and-mangonel sneaks** — a small mobile force fits through partial gaps before you finish walling.
+    - **Monk and Mangonel sneaks** — they get through before you finish your walls.
 
-    - **Booming into no military** — if your wall is breached before you have an army assembled, your boom is useless.
+    - **Booming with no army** — a breach then ends your economy.
 
-    - **Not transitioning to stone walls** — all-palisade defenses collapse quickly to Battering Rams in Castle Age.
+    - **Staying on Palisade walls** — they fall quickly to Battering Rams.
   tr: >-
-    Black Forest, doğal dar geçitler oluşturan yoğun ve neredeyse geçilmez ağaç örtüsüyle tanımlanır. Savunma amaçlı
-    boom'u güçlü biçimde destekler — ormanlar arasındaki dar boşluklar duvarlanınca üsler neredeyse ele geçirilemez hale
-    gelir. Oyunlar yavaş ilerler ve en güçlü kuşatma-ordu kombinasyonunu getiren taraf kazanır. Duvarları aşan saldırgan
-    Castle düşürmeleri ve monk-kuşatma rush'ları, tahkimatlı bir konuma karşı başlıca counter'lardır.
+    Black Forest büyük ölçüde sık ormandır ve üsler arasında yollar bulunur. Bu yollar duvarlayabileceğin doğal dar
+    geçitlerdir. Bu durum savunmalı boom'u kolaylaştırır; oyun, bir taraf kuşatma ve orduyla yarıp geçtiğinde belli
+    olur.
 
 
     ## Açılış
 
 
-    Dar geçitleri duvarlamak erken oyundaki en önemli tek önceliktir. Hemen Loom araştır ve köylüleri boşlukları
-    kapatmaya gönder — bazı üst düzey oyuncular 2–3 başlangıç köylüsünü çiftlik kurmadan doğrudan en yakın boşluğa
-    yönlendirir. Takım oyunlarında boşluk görevlerini oyuncular arasında koordine et. Başlangıçta Palisade duvarları
-    yeterlidir; orta oyunda taş duvara geç. Duvarlar güvence altına alındıktan sonra boom yap: ek Town Center'lar inşa
-    et, köylü üretimini maksimuma çıkar ve hızlı İmparatorluk Çağı'nı hedefle (yetenekli oyunda yaklaşık 30–32 dakika).
-    Ekonomi yükseltmeleri (Horse Collar → Heavy Plow, Wheelbarrow → Hand Cart) tam öncelik taşır. Güvenli kapalı alan
-    içinden Altın ve Taş çıkar.
+    Geçitlerini erken duvarla ve takım oyunlarında hangi geçidi kimin kapatacağını kararlaştır. Başta Palisade duvarlar
+    yeter. Sonra boom yap: Town Center ekle, köylü üretmeyi sürdür ve Mill ile Town Center ekonomi yükseltmelerini
+    araştır (Horse Collar, Wheelbarrow ve sonrakiler). Altın ve taşı korunan alanın içinden çıkar.
 
 
     ## Orta Oyun
 
 
-    Kale Çağı esas olarak bir hazırlık fazıdır — ekonomi kur, ordu biriktir ve atağa geçmeden önce İmparatorluk Çağı
-    yükseltmelerine ulaş. Trebuchet'ler vazgeçilmez saldırı aracıdır ve hemen her taarruzu dönüştürür. Onager'lar ve
-    Bombard Cannon'lar, counter-kuşatma için Trebuchet'leri destekler. Kale Çağı'nda yaygın bir saldırgan seçenek castle
-    drop'tur: düşman duvarının yakınına bir köylü taşı ve dar geçidi tehdit etmek için hızla Castle inşa et. Ince bir
-    boşluktan yapılan Monk rush'ları (3 Monk + 1–2 Mangonel) duvar tam kapanmamışsa yıkıcı olabilir.
+    Kale Çağı çoğunlukla hazırlıktır: İmparatorluk Çağı için ekonomi ve ordu kur. Trebuchet'ler duvarlı bir geçide
+    saldırmanın ana aracıdır. Onager ve Bombard Cannon düşman kuşatmasına karşı yardımcı olur. Saldırgan bir Kale Çağı
+    seçeneği, düşman duvarının yanına castle drop yapmaktır. Monk ve Mangonel de tam kapanmamış bir geçitten sızabilir.
 
 
     ## Dikkat Edilmesi Gerekenler
 
 
-    - **1 karo boşluk bırakmak** — Scout'lar bunu bulur ve ram rush ile istismar eder.
+    - **Açık kalan bir karo** — düşman birimleri onu bulur.
 
-    - **Takım boşluk görevlerini unutmak** — paylaşılan duvar bölümlerinde kalıcı açıklar oluşturur.
+    - **Paylaştırılmamış takım geçitleri** — açık kalır.
 
-    - **Dar geçitlerin yanına castle drop** — rakip görüş alanının hemen dışına bir Castle yerleştirir, ardından
-    Trebuchet'lerle duvarı yıkar.
+    - **Geçitlerinin yanına castle drop** — Castle, duvarına saldıran Trebuchet veya ram'leri korur.
 
-    - **Monk ve Mangonel sızmaları** — küçük bir mobil kuvvet, duvarlamayı bitirmeden kısmi boşluklardan geçer.
+    - **Monk ve Mangonel sızmaları** — duvarların bitmeden içeri girerler.
 
-    - **Ordu kurmadan boom yapmak** — duvarın delinmesi sırasında askerin yoksa boom'un bir değeri kalmaz.
+    - **Ordusuz boom** — duvar delinirse ekonomin biter.
 
-    - **Taş duvara geçmemek** — tamamen palisade savunması Kale Çağı'nda Battering Ram'lere karşı hızla çöker.
+    - **Palisade duvarda kalmak** — Battering Ram'lere karşı hızla yıkılır.

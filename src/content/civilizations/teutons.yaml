@@ -9,13 +9,13 @@ bonuses:
   en:
     - Farms cost -40%
     - Town Centers +10 garrison capacity; Towers +5 garrison capacity
-    - Barracks and Stable Units +1/+2 melee armor in Castle/Imperial Age
+    - Infantry and Mounted Units +1/+2 melee armor in Castle/Imperial Age
     - Monks +100% healing range
     - Murder Holes, Herbal Medicine free
   tr:
     - Tarlalar %40 daha ucuz olur
     - Şehir Merkezleri +10; Kuleler +5 garnizon kapasitesi kazanır
-    - Kışla ve Ahır Birimleri Kale Çağı'nda 1, İmparatorluk Çağı'nda 2 yakın dövüş zırhı kazanır
+    - Piyade ve Binekli Birimler Kale Çağı'nda 1, İmparatorluk Çağı'nda 2 yakın dövüş zırhı kazanır
     - Keşişlerin iyileştirme menzili %100 artar
     - Senkendazlar ve Bitkisel İlaçlar ücretsizdir
 teamBonus:
@@ -38,9 +38,6 @@ uniqueTechs:
       tr: Kaleler +3 menzil kazanır, garnizondaki Piyadeler ok atar
 strategy:
   en: >-
-    Teutons are an Infantry civilization from Central Europe.
-
-
     ## How to Play Teutons
 
 
@@ -62,9 +59,6 @@ strategy:
 
     **Recommended build:** [17 Pop Teuton Tower Rush](/en/builds/17pop-teuton-tower-rush/)
   tr: >-
-    Teutons, Orta Avrupa'dan bir Piyade uygarlığıdır.
-
-
     ## Teutons Nasıl Oynanır
 
 
@@ -84,4 +78,4 @@ strategy:
     Siege Onager ile Bombard Cannon yığ.
 
 
-    **Önerilen build:** [17 Pop Teuton Tower Rush](/en/builds/17pop-teuton-tower-rush/)
+    **Önerilen build:** [17 Pop Teuton Tower Rush](/tr/builds/17pop-teuton-tower-rush/)

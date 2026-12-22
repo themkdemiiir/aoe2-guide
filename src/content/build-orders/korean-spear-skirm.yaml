@@ -5,6 +5,7 @@ name:
 difficulty: beginner
 targetAge: feudal
 durationMin: 9
+checkedPatch: "188329"
 civsRecommended:
   - koreans
   - byzantines
@@ -81,7 +82,7 @@ steps:
       - lumber-camp
   - assign:
       en: Build a Barracks and an Archery Range; push Spearmen forward as soon as they pop
-      tr: Bir Barracks ve bir Archery Range kur; mızrakçılar çıkar çıkmaz öne sür
+      tr: Bir Barracks ve bir Archery Range kur; Spearman'ler çıkar çıkmaz öne sür
     icons:
       - barracks
       - archery-range
@@ -116,7 +117,7 @@ intro:
     easy to mass and hard to lose value on.
   tr: >-
     Yaklaşık 8:50'de Feudal'a geç ve kolayca yığılan, değer kaybetmesi zor ucuz "çöp" birliklerle öne
-    mızrakçı-skirmisher baskısı uygula.
+    Spearman-Skirmisher baskısı uygula.
 strategy:
   en:
     - >-
@@ -129,8 +130,9 @@ strategy:
       Double-Bit Axe and Horse Collar keep your wood and farm income flowing while you produce nonstop from one Barracks
       and one Range — don't skip them just to make a couple more units.
     - >-
-      Koreans are the headline pick for their cheaper towers and wood discount on buildings; Byzantines get discounted
-      trash units to mass even harder, and Lithuanians add early speed plus a flexible follow-up.
+      Koreans are the headline pick for their 50% wood discount on ranged soldiers and infantry and their free archer
+      armor and tower upgrades; Byzantines get discounted trash units to mass even harder, and Lithuanians add early
+      speed plus a flexible follow-up.
     - >-
       Pull 7 villagers onto gold only once farms cover your food, then Blacksmith into Fletching to boost the
       Skirmishers before you wall and start clicking to Castle.
@@ -148,8 +150,9 @@ strategy:
       Double-Bit Axe ve Horse Collar, tek Barracks ve tek Range'den durmadan üretirken odun ve çiftlik gelirini akışta
       tutar; sırf birkaç ekstra birlik için bunları atlamayın.
     - >-
-      Koreans, daha ucuz kuleleri ve binalarda odun indirimiyle başroldeki seçim; Byzantines indirimli çöp birliklerle
-      daha da fazla yığar, Lithuanians ise erken hız ve esnek bir devam sunar.
+      Koreans, menzilli askerler ve piyadelerdeki %50 odun indirimi ile bedava okçu zırhı ve kule yükseltmeleriyle
+      başroldeki seçim; Byzantines indirimli çöp birliklerle daha da fazla yığar, Lithuanians ise erken hız ve esnek bir
+      devam sunar.
     - >-
       7 köylüyü altına ancak çiftlikler yiyeceğini karşıladığında çekin, sonra surları çekip Castle'a tıklamadan önce
       Blacksmith'ten Fletching alıp Skirmisher'ları güçlendirin.

@@ -5,6 +5,7 @@ name:
 difficulty: intermediate
 targetAge: castle
 durationMin: 15
+checkedPatch: "188329"
 civsRecommended: []
 steps:
   - villagers: 6
@@ -117,7 +118,7 @@ intro:
     Race to Castle Age behind your walls, then flood the center with monks and a handful of Light Cavalry to scoop up
     every relic before your opponent reacts.
   tr: >-
-    Surlarının arkasında Kale Çağı'na koş, ardından merkezi keşişler ve birkaç Light Cavalry ile doldurup rakip daha
+    Surlarının arkasında Kale Çağı'na koş, ardından merkezi Monk ve birkaç Light Cavalry ile doldurup rakip daha
     tepki veremeden tüm kalıntıları kap.
 strategy:
   en:

@@ -36,15 +36,12 @@ uniqueTechs:
       tr: Piyadeler ezme hasarı verir
 strategy:
   en: >-
-    Slavs are a Cavalry civilization from Eastern Europe.
-
-
     ## How to Play Slavs
 
 
     **Ideal opening (Dark → Castle):** Begin with a Scout Rush to pressure the enemy economy, then transition into
-    either Supplies-backed Longswords for an infantry push or commit to a Cavalry-plus-Siege composition that leans on
-    your cheaper siege workshop units as you reach Castle Age.
+    either Long Swordsmen (Arson and Gambesons are free) for an infantry push or commit to a Cavalry-plus-Siege
+    composition that leans on your cheaper siege workshop units as you reach Castle Age.
 
 
     **Ideal late-game composition:** Pair Halberdiers as your trash backbone with your discounted Siege Onagers or Siege
@@ -57,15 +54,12 @@ strategy:
 
     **Recommended build:** [Scout Rush](/en/builds/18pop-scouts/)
   tr: >-
-    Slavlar, Doğu Avrupa'dan bir Süvari uygarlığıdır.
-
-
     ## Slavlar Nasıl Oynanır
 
 
-    **İdeal açılış (Karanlık → Kale):** Scout Rush ile düşman ekonomisine baskı yaparak başla, ardından Supplies
-    destekli Longsword'larla piyade atağına geç ya da Kale Çağı'na ulaştığında daha ucuz Siege Workshop birimlerine
-    dayanan bir Cavalry ve Siege kompozisyonuna yatırım yap.
+    **İdeal açılış (Karanlık → Kale):** Scout Rush ile düşman ekonomisine baskı yaparak başla, ardından Long
+    Swordsman'lerle (Arson ve Gambesons ücretsiz) piyade atağına geç ya da Kale Çağı'na ulaştığında daha ucuz Siege
+    Workshop birimlerine dayanan bir Cavalry ve Siege kompozisyonuna yatırım yap.
 
 
     **İdeal geç oyun kompozisyonu:** Halberdier'ları trash omurgası olarak kullan, indirimli Siege Onager'larını veya

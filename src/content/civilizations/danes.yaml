@@ -1,0 +1,69 @@
+slug: danes
+name:
+  en: Danes
+  tr: Danes
+tagline:
+  en: Danes — an Infantry and Siege civilization from Northern Europe.
+  tr: Danes, Kuzey Avrupa'dan bir Piyade ve Kuşatma uygarlığıdır.
+bonuses:
+  en:
+    - Fishing Ships and Villagers drop off +5% food
+    - Loot 25% of the resource cost of each destroyed building
+    - Barracks and Siege Workshop upgrades cost -66% gold
+    - Varangian Guards and Longships move +10% faster
+  tr:
+    - Balıkçı Gemileri ve Köylüler %5 daha fazla yiyecek bırakır
+    - Yıkılan her binanın kaynak maliyetinin %25'i yağmalanır
+    - Kışla ve Kuşatma Atölyesi yükseltmelerinin altın maliyeti %66 azalır
+    - Vareg Muhafızları ve Uzun Yelkenliler %10 daha hızlı hareket eder
+teamBonus:
+  en: Siege Weapons +2 line of sight
+  tr: Kuşatma Silahlarına +2 görüş hattı
+uniqueTechs:
+  castle:
+    name:
+      en: Hamask
+      tr: Hamask
+    effect:
+      en: Infantry deal more damage as they lose HP
+      tr: Piyadeler DP kaybettikçe daha fazla hasar verir
+  imperial:
+    name:
+      en: Northmen's Fury
+      tr: Northmen's Fury
+    effect:
+      en: Mangonel-line and Catapult Galleons +1 range; Siege Weapons and Siege Warships +40% attack vs buildings
+      tr: >-
+        Mancınık türleri ve Mancınıklı Kalyonlar +1 menzil kazanır; Kuşatma Silahları ve Kuşatma Gemileri, binalara
+        karşı +%40 hasar kazanır
+strategy:
+  en: >
+    ## How to Play Danes
+
+
+    **Ideal opening (Dark → Castle):** Fishing Ships and Villagers drop off 5% more food. Open with infantry: Barracks
+    upgrades cost 66% less gold, and every building you destroy returns 25% of its resource cost.
+
+
+    **Ideal late-game composition:** Build around Jomsvikings, which are strong against cavalry and buildings and cost
+    little gold, and back them with Siege Onagers or Trebuchets, because Jomsvikings are weak against ranged soldiers.
+    Northmen's Fury gives Mangonel-line units +1 range and Siege Weapons +40% attack against buildings. Danes have no
+    Arbalester or Cavalier.
+
+
+    **Recommended build:** [Man-at-Arms Into Skirms](/en/builds/maa-into-skirms/)
+  tr: >
+    ## Danes Nasıl Oynanır
+
+
+    **İdeal açılış (Karanlık → Kale):** Balıkçı Gemileri ve köylüler %5 daha fazla yiyecek bırakır. Piyadeyle aç:
+    Barracks yükseltmeleri %66 daha az altın ister ve yıktığın her bina maliyetinin %25'ini geri verir.
+
+
+    **İdeal geç oyun kompozisyonu:** Süvariye ve binalara karşı güçlü, az altın isteyen Jomsviking'leri merkeze al;
+    Jomsviking menzilli askerlere karşı zayıf olduğu için Siege Onager veya Trebuchet ile destekle. Northmen's Fury,
+    Mangonel hattına +1 menzil, kuşatma silahlarına binalara karşı +%40 saldırı verir. Danes'te Arbalester ve Cavalier
+    yoktur.
+
+
+    **Önerilen build:** [Man-at-Arms Into Skirms](/tr/builds/maa-into-skirms/)

@@ -10,12 +10,10 @@ bonuses:
     - Start with 2 Forage Bushes
     - Can garrison livestock in Mills to passively produce food
     - Mounted Units deal +20/30/40% bonus damage in Feudal/Castle/Imperial Age
-    - Docks +5 garrison capacity
   tr:
-    - 2 Böğürtlen Çalısıyla başlanır
+    - 2 Böğürtlen Çalısıyla başlarsın
     - Besi hayvanları pasif olarak yiyecek üretecek şekilde Değirmenlere yerleştirilebilir
     - Binekli Birimler; Feodal Çağ'da %20, Kale Çağı'nda %30, İmparatorluk Çağı'nda %40 daha fazla hasar verir
-    - Rıhtımlar +5 garnizon kapasitesi kazanır
 teamBonus:
   en: Camel and Elephant Units train +25% faster
   tr: Deve ve Fil Birimleri %25 daha hızlı eğitilir
@@ -36,9 +34,6 @@ uniqueTechs:
       tr: Deve Binicileri ve Filli Okçular +4 yakın dövüş zırhı kazanır
 strategy:
   en: >-
-    Gurjaras are a Cavalry and Naval civilization from South Asia.
-
-
     ## How to Play Gurjaras
 
 
@@ -57,9 +52,6 @@ strategy:
 
     **Recommended build:** [19 Pop 1-Range Archers](/en/builds/19pop-archers/)
   tr: >-
-    Gurjaras, Güney Asya'dan gelen bir Süvari ve Denizcilik uygarlığıdır.
-
-
     ## Gurjaras Nasıl Oynanır
 
 
@@ -76,4 +68,4 @@ strategy:
     Chakram Thrower kitle; tahkimatlı mevzileri kırmak için uzun menzilli güç olarak Bombard Cannon kullan.
 
 
-    **Önerilen build:** [19 Pop 1-Range Archers](/en/builds/19pop-archers/)
+    **Önerilen build:** [19 Pop 1-Range Archers](/tr/builds/19pop-archers/)

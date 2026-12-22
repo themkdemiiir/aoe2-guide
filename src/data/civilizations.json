@@ -1,5 +1,5 @@
 {
-  "patch": "v100.1.84",
+  "patch": "188329",
   "civs": [
     {
       "slug": "armenians",
@@ -23,8 +23,8 @@
           "effect": "Demolition Ships +20% blast radius; Galley-line and Dromons +1 range"
         },
         "imperial": {
-          "name": "Fereters (Infantry (except Spearman-line) +30 HP; Warrior Priests heal +100% faster)",
-          "effect": ""
+          "name": "Fereters",
+          "effect": "Infantry (except Spearman-line) +30 HP; Warrior Priests heal +100% faster"
         }
       },
       "regionNoun": "the Caucasus"
@@ -127,7 +127,7 @@
       "uniqueTechs": {
         "castle": {
           "name": "Wagenburg Tactics",
-          "effect": "Gunpowder Units move +15% faster"
+          "effect": "Gunpowder Units move +10% faster"
         },
         "imperial": {
           "name": "Hussite Reforms",
@@ -262,7 +262,7 @@
         },
         "imperial": {
           "name": "Logistica",
-          "effect": "Cataphracts deal trample damage, +6 attack vs. Infantry"
+          "effect": "Cataphracts and Varangian Guards deal trample damage"
         }
       },
       "regionNoun": "the Eastern Mediterranean"
@@ -277,7 +277,7 @@
       "civBonuses": [
         "Lumberjacks work +15% faster",
         "Livestock animals within Celt unit line of sight cannot be stolen",
-        "Infantry moves +5/10/15/20% faster in Dark/Feudal/",
+        "Infantry moves +5/10/15/20% faster in Dark/Feudal/Castle/Imperial Age",
         "Siege Weapons attack +25% faster"
       ],
       "teamBonus": "Siege Workshops work +20% faster",
@@ -329,7 +329,7 @@
       ],
       "civBonuses": [
         "One additional Town Center can be built in Feudal Age",
-        "Mounted Units move +5/10/15% faster in Feudal/",
+        "Mounted Units move +5/10/15% faster in Feudal/Castle/Imperial Age",
         "Archery Ranges and Stables cost -75 wood",
         "Siege Workshop and Battering Ram available in Feudal Age; Capped Ram available in Castle Age"
       ],
@@ -345,6 +345,32 @@
         }
       },
       "regionNoun": "Central Asia"
+    },
+    {
+      "slug": "danes",
+      "region": "Northern European",
+      "specialty": "Infantry and Siege",
+      "uniqueUnits": [
+        "jomsviking"
+      ],
+      "civBonuses": [
+        "Fishing Ships and Villagers drop off +5% food",
+        "Loot 25% of the resource cost of each destroyed building",
+        "Barracks and Siege Workshop upgrades cost -66% gold",
+        "Varangian Guards and Longships move +10% faster"
+      ],
+      "teamBonus": "Siege Weapons +2 line of sight",
+      "uniqueTechs": {
+        "castle": {
+          "name": "Hamask",
+          "effect": "Infantry deal more damage as they lose HP"
+        },
+        "imperial": {
+          "name": "Northmen's Fury",
+          "effect": "Mangonel-line and Catapult Galleons +1 range; Siege Weapons and Siege Warships +40% attack vs buildings"
+        }
+      },
+      "regionNoun": "Northern Europe"
     },
     {
       "slug": "dravidians",
@@ -415,8 +441,8 @@
       "teamBonus": "Knight-line +2 line of sight",
       "uniqueTechs": {
         "castle": {
-          "name": "Bearded Axe",
-          "effect": "Throwing Axemen +2 range"
+          "name": "Ordonnance Companies",
+          "effect": "Mounted Crossbowmen cost -40% gold"
         },
         "imperial": {
           "name": "Chivalry",
@@ -461,8 +487,8 @@
       "civBonuses": [
         "Loom is researched instantly",
         "Hunters carry +15; hunted animals last +20% longer",
-        "Infantry costs -15/20/25/30% in Dark/Feudal/Castle/",
-        "Infantry +1/+2/+3 attack vs. buildings in Feudal/",
+        "Infantry costs -15/20/25/30% in Dark/Feudal/Castle/Imperial Age",
+        "Infantry +1/+2/+3 attack vs. buildings in Feudal/Castle/Imperial Age",
         "+10 population space in Imperial Age"
       ],
       "teamBonus": "Barracks work +20% faster",
@@ -490,8 +516,7 @@
       "civBonuses": [
         "Start with 2 Forage Bushes",
         "Can garrison livestock in Mills to passively produce food",
-        "Mounted Units deal +20/30/40% bonus damage in Feudal/Castle/Imperial Age",
-        "Docks +5 garrison capacity"
+        "Mounted Units deal +20/30/40% bonus damage in Feudal/Castle/Imperial Age"
       ],
       "teamBonus": "Camel and Elephant Units train +25% faster",
       "uniqueTechs": {
@@ -516,7 +541,7 @@
         "ghulam"
       ],
       "civBonuses": [
-        "Villagers cost -8/13/18/23% in Dark/Feudal/Castle/",
+        "Villagers cost -8/13/18/23% in Dark/Feudal/Castle/Imperial Age",
         "Camel Riders attack +20% faster",
         "Gunpowder Units +1 melee/+1 pierce armor",
         "Can build Caravanserai in Imperial Age"
@@ -836,7 +861,7 @@
       "civBonuses": [
         "Buildings cost -15% wood",
         "Villagers drop off +10% more gold",
-        "Barracks Units +1/+2/+3 pierce armor in Feudal/"
+        "Barracks Units +1/+2/+3 pierce armor in Feudal/Castle/Imperial Age"
       ],
       "teamBonus": "Universities work +80% faster",
       "uniqueTechs": {
@@ -870,7 +895,7 @@
       "uniqueTechs": {
         "castle": {
           "name": "Malon",
-          "effect": "Bolas Riders, Slingers and Skirmishers deal pass through damage"
+          "effect": "Bolas Riders, Slingers, and Skirmishers deal pass through damage"
         },
         "imperial": {
           "name": "Butalmapu",
@@ -1092,6 +1117,32 @@
       "regionNoun": "the Middle East"
     },
     {
+      "slug": "saxons",
+      "region": "Northern European",
+      "specialty": "Infantry and Defensive",
+      "uniqueUnits": [
+        "hearth-troop"
+      ],
+      "civBonuses": [
+        "Mills, Lumber- and Mining Camps provide +35 food and +10 stone when built",
+        "Foot Soldiers cost -5% per Town Center or Castle controlled (maximum -20%)",
+        "Towers and Castles fire +100% base arrows starting in Castle Age",
+        "Longships and Catapult Galleons +20% HP"
+      ],
+      "teamBonus": "Repairers work +25% faster",
+      "uniqueTechs": {
+        "castle": {
+          "name": "Clerical Recruitment",
+          "effect": "Monks +1 conversion range; train +33% faster"
+        },
+        "imperial": {
+          "name": "Shield Wall",
+          "effect": "Infantry gain additional armor when massed"
+        }
+      },
+      "regionNoun": "Northern Europe"
+    },
+    {
       "slug": "shu",
       "region": "East Asian",
       "specialty": "Archer and Siege",
@@ -1236,7 +1287,7 @@
       "civBonuses": [
         "Farms cost -40%",
         "Town Centers +10 garrison capacity; Towers +5 garrison capacity",
-        "Barracks and Stable Units +1/+2 melee armor in Castle/Imperial Age",
+        "Infantry and Mounted Units +1/+2 melee armor in Castle/Imperial Age",
         "Monks +100% healing range",
         "Murder Holes, Herbal Medicine free"
       ],
@@ -1307,6 +1358,32 @@
       "regionNoun": "the Middle East"
     },
     {
+      "slug": "varangians",
+      "region": "Northern European",
+      "specialty": "Cavalry and Naval",
+      "uniqueUnits": [
+        "jarl"
+      ],
+      "civBonuses": [
+        "Shepherding, fishing, and hunting also generate gold",
+        "Bloodlines and Caravan effects +50%",
+        "Varangian Guards attack +25% faster and generate +50% gold",
+        "Longships and Catapult Galleons attack +15% faster"
+      ],
+      "teamBonus": "Knight-line +1 attack vs. Infantry",
+      "uniqueTechs": {
+        "castle": {
+          "name": "Vendel Legacy",
+          "effect": "Knight-line deals trample damage"
+        },
+        "imperial": {
+          "name": "Gothikon",
+          "effect": "Varangian Guards throw axes periodically"
+        }
+      },
+      "regionNoun": "Northern Europe"
+    },
+    {
       "slug": "vietnamese",
       "region": "Southeast Asian",
       "specialty": "Archer",
@@ -1317,7 +1394,7 @@
       "civBonuses": [
         "Enemy Town Centers are revealed at the start of the game",
         "Economic upgrades cost no wood and research +100% faster",
-        "Archery Range units and Fire Lancers +20% HP",
+        "Foot Archers and Skirmishers +20% HP",
         "Conscription free"
       ],
       "teamBonus": "Imperial Skirmisher upgrade available in Imperial Age",
@@ -1338,8 +1415,7 @@
       "region": "Northern European",
       "specialty": "Infantry and Naval",
       "uniqueUnits": [
-        "berserk",
-        "longboat"
+        "berserk"
       ],
       "civBonuses": [
         "Wheelbarrow, Hand Cart free",
@@ -1350,11 +1426,11 @@
       "uniqueTechs": {
         "castle": {
           "name": "Chieftains",
-          "effect": "Infantry +5 attack vs. Cavalry, +4 vs. Camel Units; generate +5 gold when defeating Villagers, Trade Units and Monks"
+          "effect": "Infantry +5 attack vs. Cavalry, +4 vs. Camel Units"
         },
         "imperial": {
           "name": "Bogsveigar",
-          "effect": "Archer-line and Longboats +1 attack"
+          "effect": "Archer-line and Longships +1 attack"
         }
       },
       "regionNoun": "Northern Europe"
@@ -1396,7 +1472,7 @@
         "sun-jian"
       ],
       "civBonuses": [
-        "Military production buildings and Docks provide +55 food",
+        "Military production buildings and Docks provide +55 food when built",
         "Infantry regenerates 10/15/30 HP per minute in Feudal/Castle/Imperial Age",
         "Jian Swordsmen and Hei Guang Cavalry +2 attack in Imperial Age",
         "Careening, Dry Dock free"

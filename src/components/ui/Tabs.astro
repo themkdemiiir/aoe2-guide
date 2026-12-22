@@ -30,7 +30,7 @@ const {
 const initial = defaultTab ?? tabs[0]?.id;
 ---
 <div class:list={["w-full", className]} data-ui-tabs>
-  <div role="tablist" class="flex gap-1 border-b border-stone-700/40">
+  <div role="tablist" class="flex gap-1 border-b border-line">
     {tabs.map((tab) => (
       <label class="cursor-pointer">
         <input
@@ -40,7 +40,7 @@ const initial = defaultTab ?? tabs[0]?.id;
           checked={tab.id === initial}
           class="peer sr-only"
         />
-        <span class="block px-4 py-2 text-sm text-stone-700 peer-checked:text-gold-500 peer-checked:border-b-2 peer-checked:border-gold-500 transition-colors">
+        <span class="block px-4 py-2 text-sm text-quiet peer-checked:text-lapis peer-checked:border-b-2 peer-checked:border-lapis transition-colors">
           {tab.label}
         </span>
       </label>

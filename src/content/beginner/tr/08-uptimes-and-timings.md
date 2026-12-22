@@ -49,8 +49,4 @@ Kendini meta ile kıyaslamak için bunları kullan:
 
 Gerçek oyunların bu sürelerin birkaç dakika gerisinde kalıyorsa, sızıntı neredeyse her zaman **boşta kalan üretim** ya da **biriken kaynaklar**dır; eksik bir numara değil. Önce sıkıcı temel işleri düzelt.
 
-## Sonraki bölüm
-
-Yakında: zamanlamaları, ordu kompozisyonunu ve harita farkındalığını tek ve tekrarlanabilir bir oyun planında birleştirmek.
-
 _ptee'nin AoE2 Noob Rehberi'nden uyarlanmıştır._

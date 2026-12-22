@@ -40,6 +40,8 @@ const buildOrders = defineCollection({
     difficulty: z.enum(["beginner", "intermediate", "advanced"]),
     targetAge: z.enum(["feudal", "castle", "imperial"]),
     durationMin: z.number(),
+    /** The game update that the steps were last checked against. */
+    checkedPatch: z.string(),
     civsRecommended: z.array(z.string()),
     steps: z
       .array(
@@ -132,7 +134,6 @@ const maps = defineCollection({
     name: localizedString,
     type: z.enum(["open", "closed", "hybrid", "water", "nomad"]),
     size: z.enum(["tiny", "small", "medium", "large"]).optional(),
-    recommendedCivs: z.array(z.string()),
     teamComps: z
       .object({
         "2v2": z.object({ flank: teamCompSlot, pocket: teamCompSlot }).optional(),
@@ -178,7 +179,6 @@ const articles = defineCollection({
     order: z.number().default(0),
     published: z.string().optional(), // first-publication date (Article JSON-LD datePublished)
     updated: z.string().optional(),
-    heroIcon: z.string().optional(),
     sources: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
     draft: z.boolean().default(false),
   }),

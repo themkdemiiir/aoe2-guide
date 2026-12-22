@@ -26,9 +26,10 @@
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+# Not content-hashed, so no immutable: a changed icon must reach returning visitors.
 /favicon.svg
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=2592000
 /favicon.png
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=2592000
 /apple-touch-icon.png
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=2592000

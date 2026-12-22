@@ -5,6 +5,7 @@ name:
 difficulty: intermediate
 targetAge: castle
 durationMin: 15
+checkedPatch: "188329"
 civsRecommended:
   - spanish
   - turks

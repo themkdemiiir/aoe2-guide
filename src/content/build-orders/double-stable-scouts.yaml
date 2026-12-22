@@ -1,10 +1,11 @@
 slug: double-stable-scouts
 name:
   en: Double Stable Scouts
-  tr: Çift Ahırlı Atlı Keşifçiler
+  tr: Çift Ahırlı Scout Cavalry
 difficulty: intermediate
 targetAge: feudal
 durationMin: 9
+checkedPatch: "188329"
 civsRecommended:
   - franks
   - huns
@@ -82,7 +83,7 @@ steps:
   - villagers: 18
     assign:
       en: Build a stable with 2 vils; start Scout Cavalry the moment it finishes
-      tr: 2 köylüyle ahır kur; biter bitmez Atlı Keşifçi basmaya başla
+      tr: 2 köylüyle ahır kur; biter bitmez Scout Cavalry basmaya başla
     note:
       en: Research Double-Bit Axe and Horse Collar; wall with the builders and seed farms
       tr: Double-Bit Axe ve Horse Collar'ı araştır; köylülerle sur ör ve tarlaları ek
@@ -94,7 +95,7 @@ steps:
       tr: Durmadan keşifçi bas; ~15 tarlada 2. ahırı kurarak ikisinden birden üret
     note:
       en: Add 1–4 Spearmen only versus enemy scouts; skip them versus archers
-      tr: 1–4 Mızraklıyı yalnızca rakip keşifçiye karşı ekle; okçulara karşı atla
+      tr: 1–4 Spearman'i yalnızca rakip Scout Cavalry'ye karşı ekle; Archer'a karşı üretme
     icons:
       - scout-cavalry
       - stable
@@ -114,7 +115,7 @@ intro:
     Land in Feudal at 18 pop around 8:50, then ramp into two stables so a steady stream of Scout Cavalry overwhelms the
     opponent's economy.
   tr: >-
-    8:50 civarında 18 nüfusla Feudal'a geç, sonra iki ahıra çıkarak sürekli Atlı Keşifçi akışıyla rakibin ekonomisini
+    8:50 civarında 18 nüfusla Feudal'a geç, sonra iki ahıra çıkarak sürekli Scout Cavalry akışıyla rakibin ekonomisini
     ez.
 strategy:
   en:

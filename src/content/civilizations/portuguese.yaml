@@ -36,13 +36,10 @@ uniqueTechs:
       tr: Barut Birimleri, hareket eden hedefleri daha yüksek isabetle vurur
 strategy:
   en: >-
-    Portuguese are a Naval and Gunpowder civilization from Southern Europe.
-
-
     ## How to Play Portuguese
 
 
-    **Ideal opening (Dark → Castle):** Begin with a single-range Archer push backed by your gold-based units — the -15%
+    **Ideal opening (Dark → Castle):** Begin with a single-range Archer push backed by your gold-based units — the -20%
     gold discount lets you afford a heavier gold composition than most civs at the same number of villagers. Keep
     pressure up while transitioning smoothly into the Castle Age.
 
@@ -59,14 +56,11 @@ strategy:
 
     **Recommended build:** [Portuguese Monk Rush](/en/builds/portuguese-monk-rush/)
   tr: >-
-    Portuguese, Güney Avrupa'dan bir Denizcilik ve Barut uygarlığıdır.
-
-
     ## Portuguese Nasıl Oynanır
 
 
     **İdeal açılış (Karanlık → Kale):** Tek bir Okçu Talimhanesi'nden Archer atağıyla başla; altın bazlı birimlerdeki
-    -%15 indirim, aynı köylü sayısıyla çoğu uygarlıktan daha ağır altın kompozisyon kurmanı sağlar. Baskını sürdürürken
+    -%20 indirim, aynı köylü sayısıyla çoğu uygarlıktan daha ağır altın kompozisyon kurmanı sağlar. Baskını sürdürürken
     Kale Çağı'na akıcı biçimde geç.
 
 
@@ -80,4 +74,4 @@ strategy:
     haritalarında üstündür.
 
 
-    **Önerilen build:** [Portuguese Monk Rush](/en/builds/portuguese-monk-rush/)
+    **Önerilen build:** [Portuguese Monk Rush](/tr/builds/portuguese-monk-rush/)

@@ -1,12 +1,29 @@
 ---
 import BaseLayout from "@/components/layout/BaseLayout.astro";
+import PageHead from "@/components/layout/PageHead.astro";
+import { localeMeta, locales } from "@/i18n/locales";
+import { localizedPath, t } from "@/i18n/utils";
+
+const SECTIONS = [
+  { path: "/", key: "nav.home" },
+  { path: "/civs", key: "nav.civs" },
+  { path: "/builds", key: "nav.builds" },
+  { path: "/units", key: "nav.units" },
+  { path: "/maps", key: "nav.maps" },
+  { path: "/matchups", key: "nav.matchups" },
+] as const;
 ---
-<BaseLayout title="Not Found" description="This page does not exist — find civilizations, build orders and strategy guides from the AOE2 Guide home page." canonicalPath="/404" noindex>
-  <section class="mx-auto max-w-prose px-4 py-24 text-center">
-    <h1 class="font-display text-5xl text-royal">404</h1>
-    <p class="mt-4 text-stone-700">This guide does not exist (yet).</p>
-    <p class="mt-1 text-stone-700" lang="tr">Bu rehber (henüz) mevcut değil.</p>
-    <p class="mt-4 text-sm text-stone-700"><a class="underline hover:text-gold-500" href="/en/">Return home</a></p>
-    <p class="mt-1 text-sm text-stone-700" lang="tr"><a class="underline hover:text-gold-500" href="/tr/">Ana sayfaya dön</a></p>
-  </section>
+<BaseLayout title={t("en", "notFound.title")} description={t("en", "notFound.lead")} canonicalPath="/404" noindex>
+  <PageHead title={t("en", "notFound.title")} lead={t("en", "notFound.lead")} scene="forest" />
+  <div class="two-columns mx-auto max-w-6xl px-4 pt-8">
+    {locales.map((lang) => (
+      <section lang={lang}>
+        <h2 class="section-title">{localeMeta[lang].name}</h2>
+        {lang !== "en" && <p class="mt-1 text-quiet">{t(lang, "notFound.lead")}</p>}
+        <ul class="chips">
+          {SECTIONS.map(({ path, key }) => <li><a class="chip" href={localizedPath(path, lang)}>{t(lang, key)}</a></li>)}
+        </ul>
+      </section>
+    ))}
+  </div>
 </BaseLayout>

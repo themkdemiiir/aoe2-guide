@@ -1,38 +1,37 @@
 ---
 slug: best-aoe2-learning-resources
 title: "The Best AoE2 Learning Resources"
-description: "A curated list of the build-order sites, counter guides, stats trackers, creators, and tools we recommend for improving at Age of Empires II."
+description: "Five free websites that help you improve at Age of Empires II: the tech tree, win rates, build orders and the community wiki, and what each one is good for."
 category: resources
 order: 2
 published: "2026-06-08"
-updated: "2026-06-08"
-heroIcon: "lucide:book-open"
+updated: "2026-12-23"
 sources:
-  - { label: "AoE Companion — build guides", url: "https://aoecompanion.com/build-guides" }
-  - { label: "r/aoe2 wiki", url: "https://www.reddit.com/r/aoe2/wiki/index/" }
   - { label: "aoe2techtree.net", url: "https://aoe2techtree.net" }
+  - { label: "aoestats.io", url: "https://aoestats.io" }
+  - { label: "AoE Companion", url: "https://aoecompanion.com/build-guides" }
   - { label: "Build Order Guide", url: "https://www.buildorderguide.com/" }
+  - { label: "r/aoe2 wiki", url: "https://www.reddit.com/r/aoe2/wiki/index/" }
 ---
 
-You don't have to reinvent the wheel to improve at Age of Empires II — the community has produced excellent, well-tuned material. These are the resources we lean on, and that informed the guides on this site.
+These are free community websites that go deeper than this one in a single topic. Each entry says what to use it for.
+
+## Numbers
+
+- **[aoe2techtree.net](https://aoe2techtree.net)** shows the complete technology tree of every civ, with costs and the attack bonuses that the game does not print on the unit card. The unit numbers on this site come from its data files.
+- **[aoestats.io](https://aoestats.io)** collects ranked games and shows win rates by civ, map and rating. The win rates on this site come from there.
 
 ## Build orders
 
-- **[AoE Companion](https://aoecompanion.com/build-guides)** — clean, categorised build guides (Scout Rush, Archer Rush, Fast Castle variants, drush, water). Our build orders are cross-checked against these.
-- **[Build Order Guide](https://www.buildorderguide.com/)** — an interactive build-order tool you can step through.
+- **[AoE Companion](https://aoecompanion.com/build-guides)** has a large list of build guides, sorted by strategy, and an app that shows your ranked games.
+- **[Build Order Guide](https://www.buildorderguide.com/)** walks you through a build step by step.
 
-## Unit counters & stats
+## Everything else
 
-- **[aoe2techtree.net](https://aoe2techtree.net)** — the full tech tree with *hidden* unit stats and attack bonuses. Indispensable when you want exact numbers.
-- **Spirit of the Law (YouTube)** — deeply researched balance breakdowns, a beginner counters guide, and a "countering every unique unit" series.
+- **[r/aoe2 wiki](https://www.reddit.com/r/aoe2/wiki/index/)** links to community guides, beginner material and tools.
 
-## Strategy & improvement
+## How to use them
 
-- **[r/aoe2 wiki](https://www.reddit.com/r/aoe2/wiki/index/)** — a hub linking community guides, counter cheat-sheets, and beginner material.
-- **T90Official, ViBE (YouTube)** — pro and educational creators whose build guides and coaching content are gold for ladder players.
+Work on one weakness at a time: idle Town Center time, a shaky build order or late scouting. Play a few games with only that in mind, then watch your own recordings. The [Replay Analyzer](/en/analyzer/) on this site measures the first two for you.
 
-## How to actually use them
-
-Pick **one** weakness at a time — idle Town Center time, a shaky build order, poor scouting — fix it across a few games, then move to the next. Reviewing your own recorded games against these references is the fastest way to find the gap between what you *think* you did and what actually happened.
-
-For a structured path, start with our [Learn](/en/learn/) chapters and the [Counters](/en/counters/) page.
+If you are new, start with the [Learn](/en/learn/) chapters.

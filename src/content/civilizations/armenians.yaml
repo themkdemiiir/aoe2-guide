@@ -31,16 +31,13 @@ uniqueTechs:
       tr: İmha Gemilerinin patlama yarıçapı %20 artar; Kadırga türlerinin ve Dromonların menzili 1 artar
   imperial:
     name:
-      en: Fereters (Infantry (except Spearman-line) +30 HP; Warrior Priests heal +100% faster)
-      tr: Fereters (Infantry (except Spearman-line) +30 HP; Warrior Priests heal +100% faster)
+      en: Fereters
+      tr: Fereters
     effect:
-      en: ''
+      en: Infantry (except Spearman-line) +30 HP; Warrior Priests heal +100% faster
       tr: Mızraklı Asker türleri hariç Piyadeler +30 DP kazanır; Savaşçı Rahipler ise %100 daha hızlı iyileşir
 strategy:
   en: >-
-    Armenians are an Infantry and Cavalry civilization from the Caucasus.
-
-
     ## How to Play Armenians
 
 
@@ -50,13 +47,7 @@ strategy:
 
 
     **Recommended build:** [Armenian Spear into Fast Castle Relic](/en/builds/armenian-spear-fc-relic/)
-
-
-    *(Late-game and deathball compositions not yet covered for this civ.)*
   tr: >-
-    Armenians, Kafkasya'dan gelen bir Piyade ve Süvari uygarlığıdır.
-
-
     ## Armenians Nasıl Oynanır
 
 
@@ -65,7 +56,4 @@ strategy:
     da Champion'larına geçmeden önce Fortified Church ve Warrior Priest'lerinle relic kontrolünü ele geçir.
 
 
-    **Önerilen build:** [Armenian Spear into Fast Castle Relic](/en/builds/armenian-spear-fc-relic/)
-
-
-    *(Bu uygarlık için geç oyun ve deathball kompozisyonları henüz kapsanmamıştır.)*
+    **Önerilen build:** [Armenian Spear into Fast Castle Relic](/tr/builds/armenian-spear-fc-relic/)

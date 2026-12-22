@@ -34,15 +34,12 @@ uniqueTechs:
       tr: Kuşatma Atölyesi Birimleri %50 daha hızlı hareket eder
 strategy:
   en: >-
-    Mongols are a Cavalry Archer civilization from East Asia.
-
-
     ## How to Play Mongols
 
 
-    **Ideal opening (Dark → Castle):** Open with Scouts and transition into Steppe Lancers, which is the strongest line
-    for the civ; a Fast Castle straight into Steppe Lancers also works as a cheesy aggressive option. Scouts into
-    Cavalry Archers or Men-at-Arms are solid alternatives depending on what your opponent commits to.
+    **Ideal opening (Dark → Castle):** Open with Scouts and transition into Steppe Lancers, which gain extra HP in the
+    Castle Age; a Fast Castle straight into Steppe Lancers also works as an aggressive option. Scouts into Cavalry
+    Archers or Men-at-Arms are solid alternatives depending on what your opponent commits to.
 
 
     **Ideal late-game composition:** Lean on Mangudai backed by Hussars, with Siege Rams or Siege Onagers (boosted by
@@ -56,14 +53,11 @@ strategy:
 
     **Recommended build:** [Mongol Scouts into Cavalry Archers](/en/builds/mongol-scouts-ca/)
   tr: >-
-    Mongols, Doğu Asya'dan bir Cavalry Archer uygarlığıdır.
-
-
     ## Mongols Nasıl Oynanır
 
 
-    **İdeal açılış (Karanlık → Kale):** Scout rush ile aç, ardından Steppe Lancer'lara geç — bu uygarlık için en güçlü
-    hat bunlardır; Kale Çağı'na direkt atlayıp Steppe Lancer'lara geçmek agresif bir seçenek olarak da işe yarar.
+    **İdeal açılış (Karanlık → Kale):** Scout rush ile aç, ardından Steppe Lancer'lara geç — bunlar Kale Çağı'nda ekstra
+    can kazanır; Kale Çağı'na direkt atlayıp Steppe Lancer'lara geçmek agresif bir seçenek olarak da işe yarar.
     Scout'lardan Cavalry Archer'lara veya Man-at-Arms'a geçiş de rakibinin tercihine göre sağlam alternatiflerdir.
 
 
@@ -76,4 +70,4 @@ strategy:
     bir Hussar ekranıyla yığ; hem birimleri hem yapıları parçalayan hareketli, yüksek hasarlı bir top oluştur.
 
 
-    **Önerilen build:** [Mongol Scouts into Cavalry Archers](/en/builds/mongol-scouts-ca/)
+    **Önerilen build:** [Mongol Scouts into Cavalry Archers](/tr/builds/mongol-scouts-ca/)

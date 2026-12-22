@@ -1,640 +1,256 @@
 ---
+import "@/styles/versus.css";
+import { readFileSync } from "node:fs";
+import civMeta from "@data/civ-meta.json";
+import techTree from "@data/civ-tech-tree.json";
+import iconMap from "@data/icon-map.json";
+import unitCombat from "@data/unit-combat.json";
 import BaseLayout from "@/components/layout/BaseLayout.astro";
 import { getCollection } from "astro:content";
-import iconMap from "@data/icon-map.json";
-import byEloData from "@data/civ-matchups-by-elo.json";
-import byMapData from "@data/civ-matchups-by-map.json";
-import mapMetaData from "@data/map-meta.json";
-import civMeta from "@data/civ-meta.json";
+import { Icon as UIIcon } from "astro-icon/components";
 import { locales, type Locale } from "@/i18n/locales";
-import { t } from "@/i18n/utils";
-import { displayName } from "@/lib/display";
-import { TIER_COLORS } from "@/lib/tiers";
-import { readFileSync } from "node:fs";
-import path from "node:path";
+import { localizedPath, t } from "@/i18n/utils";
+import { bodyHtml, headline, pairOf, type CompareCiv, type CompareText, type TreeNode } from "@/lib/compare-view";
+import { cardAttack, type Combatant } from "@/lib/combat";
+import { longDate, numberLocale } from "@/lib/dates";
+import { mapName } from "@/lib/map-names";
+import { MATCHUPS as data } from "@/lib/matchup-file";
+import type { Rate } from "@/lib/rates";
 
 export function getStaticPaths() {
   return locales.map((lang) => ({ params: { lang } }));
 }
 const lang = Astro.params.lang as Locale;
-// Locale for number grouping — toLocaleString() with no arg uses the build
-// machine's locale (renders "2.316 games" on EN). Pin it to the page language.
-const numLocale = lang === "tr" ? "tr-TR" : "en-US";
 
-// Sort civs alphabetically by slug for the dropdowns.
-// Bonuses / team bonus / unique-tech text come from the LOCALIZED `civilizations`
-// collection so TR pages show Turkish sentences (not English). civ-data only
-// supplies the language-agnostic bits: region, specialty and unique-unit slugs.
-const civDataBySlug = new Map((await getCollection("civ-data")).map((e) => [e.data.slug, e.data]));
-const civs = (await getCollection("civilizations"))
-  .map((entry) => {
-    const d = entry.data;
-    const meta = civDataBySlug.get(entry.id);
-    return {
-      slug: entry.id,
-      region: meta?.region ?? "",
-      specialty: meta?.specialty ?? "",
-      uniqueUnits: meta?.uniqueUnits ?? [],
-      civBonuses: d.bonuses[lang],
-      teamBonus: d.teamBonus[lang],
-      uniqueTechs: {
-        castle: { name: d.uniqueTechs.castle.name[lang], effect: d.uniqueTechs.castle.effect[lang] },
-        imperial: { name: d.uniqueTechs.imperial.name[lang], effect: d.uniqueTechs.imperial.effect[lang] },
-      },
-    };
-  })
-  .sort((a, b) => a.slug.localeCompare(b.slug));
+const icons = iconMap as unknown as Record<"civs" | "units" | "techs", Record<string, string>>;
+const slugify = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-const civIcons = (iconMap as any).civs ?? {};
-const unitIcons = (iconMap as any).units ?? {};
+const units = new Map((await getCollection("units")).map((u) => [u.id, u.data.name[lang]]));
+const unitHref = (slug: string) => (units.has(slug) ? localizedPath(`/units/${slug}`, lang) : undefined);
 
-// Unique-unit names link to their unit pages — only slugs that HAVE a page
-// (most elite/regional variants don't). Panel headers link to the civ page.
-// Used by BOTH panelSSR and the client panel() (via define:vars) — keep in sync.
-const unitPageIds = new Set((await getCollection("units")).map((u) => u.id));
-const unitHrefs: Record<string, string> = Object.fromEntries(
-  [...new Set(civs.flatMap((c) => c.uniqueUnits ?? []))]
-    .filter((s) => unitPageIds.has(s))
-    .map((s) => [s, `/${lang}/units/${s}/`]),
-);
-const civBase = `/${lang}/civs/`;
-
-// Localized UI labels — passed to client JS via define:vars.
-const labels = {
-  civBonuses:  t(lang, "matchups.civBonuses"),
-  teamBonus:   t(lang, "matchups.teamBonus"),
-  uniqueUnits: t(lang, "matchups.uniqueUnits"),
-  uniqueTechs: t(lang, "matchups.uniqueTechs"),
-  meta:        t(lang, "matchups.meta"),
-  winRate:     t(lang, "matchups.winRate"),
-  playRate:    t(lang, "matchups.playRate"),
-  tier:        t(lang, "matchups.tier"),
-  noMeta:      t(lang, "matchups.noMeta"),
-  castleAge:   t(lang, "matchups.castleAge"),
-  imperialAge: t(lang, "matchups.imperialAge"),
-  winnersBuild: lang === "tr" ? "Kazananların ordusu" : "Winners build",
-  winnersNote: lang === "tr" ? "Kazananların Kale Çağı'na dek ürettikleri (tüm haritalar)" : "What winners produce through Castle Age (all maps)",
-};
-
-// Winner army comps per civ × elo bucket — trimmed to the top 5 units for a
-// compact define:vars payload. Source: public/winner-comps.json (units produced
-// through Castle Age by ranked-1v1 WINNERS; also feeds the analyzer). Per-civ×elo
-// only — not map- or opponent-specific.
-const winnerComps = JSON.parse(readFileSync(path.resolve("public/winner-comps.json"), "utf8")) as {
-  civs: Record<string, Record<string, { units: Array<{ unit: string; pct: number }> }>>;
-};
-const titleCaseUnit = (s: string) => s.replace(/\b\w/g, (ch) => ch.toUpperCase());
-const wc: Record<string, Record<string, Array<{ u: string; p: number }>>> = {};
-for (const [civ, buckets] of Object.entries(winnerComps.civs)) {
-  const bo: Record<string, Array<{ u: string; p: number }>> = {};
-  for (const [bk, cell] of Object.entries(buckets)) {
-    bo[bk] = cell.units.slice(0, 5).map((u) => ({ u: titleCaseUnit(u.unit), p: Math.round(u.pct) }));
-  }
-  wc[civ] = bo;
-}
-const eloBucketNames = (byEloData.eloBuckets as string[]) ?? [];
-
-// Display names precomputed server-side (canonical prettifier in
-// src/lib/display.ts) so the is:inline script below needs no local copy.
-// Covers every slug the client renders: civs + their unique units.
-const displayNames = Object.fromEntries(
-  [...civs.map((c) => c.slug), ...civs.flatMap((c) => c.uniqueUnits ?? [])].map((s) => [s, displayName(s)]),
-);
-
-// Head-to-head by elo bucket: h2hElo[a][b] = { bucketIdx: [winRate, games] } where
-// bucketIdx indexes ELO_BUCKETS (["all", "<1000", …]). Lets the comparator filter
-// the verdict by elo. Real per-civ meta also goes to the client.
-type MM = { opp: string; games: number; winRate: number };
-const ELO_BUCKETS = (byEloData.eloBuckets as string[]) ?? ["all"];
-const eloIdx = Object.fromEntries(ELO_BUCKETS.map((b, i) => [b, i]));
-// Cumulative "X+" cuts pool every band bucket ≥ the edge; the option value carries
-// the start index so the client sums slice[idx] for idx ≥ that without ELO_BUCKETS.
-const cumOpts = [1650, 1800, 2000]
-  .map((lo) => ({ lo, idx: ELO_BUCKETS.findIndex((b) => Number.parseInt(b, 10) >= lo) }))
-  .filter((o) => o.idx > 0);
-const byEloCivs = byEloData.civs as unknown as Record<string, Record<string, Record<string, [number, number]>>>;
-const h2hElo: Record<string, Record<string, Record<number, [number, number]>>> = {};
-for (const [civ, opps] of Object.entries(byEloCivs)) {
-  h2hElo[civ] = {};
-  for (const [opp, slice] of Object.entries(opps)) {
-    // "all" keeps [winRate, games] for the headline; elo buckets keep just the
-    // win rate to keep the inline payload small.
-    const enc: Record<number, [number, number]> = {};
-    for (const [b, v] of Object.entries(slice)) {
-      // Keep [winRate, games] for EVERY bucket, not just "all". Dropping the band-bucket games was
-      // the "az veri / too few at this bracket" bug: the client couldn't sum a cumulative "+1650"
-      // sample (it read games = 0 for every band) and fell back to all-elos even when the bracket
-      // had plenty. One extra int per (pair × bucket) — modest payload cost for correct slicing.
-      enc[eloIdx[b]] = [Math.round(v[0] * 10) / 10, v[1]];
-    }
-    h2hElo[civ][opp] = enc;
-  }
-}
-type Ladder = { tier: string; winRate: number; playRate: number } | null;
-const civMetaLite: Record<string, { tier: string | null; winRate: number | null; playRate: number | null; teamTier: string | null; teamWinRate: number | null }> = {};
-for (const [slug, m] of Object.entries(civMeta.civs as Record<string, { "1v1": Ladder; team: Ladder }>)) {
-  civMetaLite[slug] = {
-    tier: m["1v1"]?.tier ?? null,
-    winRate: m["1v1"]?.winRate ?? null,
-    playRate: m["1v1"]?.playRate ?? null,
-    teamTier: m.team?.tier ?? null,
-    teamWinRate: m.team?.winRate ?? null,
+const nodes: TreeNode[] = techTree.nodes.map(({ kind, name }) => {
+  const slug = slugify(name.en);
+  return {
+    // Unit and technology names are English in both languages of the site.
+    name: name.en,
+    icon: icons[kind === "unit" ? "units" : "techs"][slug],
+    href: kind === "unit" ? unitHref(slug) : undefined,
   };
-}
+});
 
-// Per-pair-per-map: a's win rate vs b on each of the most-played maps. Encoded
-// with map indices (into mapNames) to keep the inline payload compact.
-const COMMON_MAPS = Object.entries(mapMetaData.maps as Record<string, { games: { "1v1": number } }>)
-  .map(([k, v]) => [k, v.games["1v1"] ?? 0] as [string, number])
-  .sort((a, b) => b[1] - a[1])
-  .slice(0, 15)
-  .map(([k]) => k);
-const mapIdx = Object.fromEntries(COMMON_MAPS.map((m, i) => [m, i]));
-const mapNames = COMMON_MAPS.map((m) => displayName(m));
-// pm[a][opp][mapIdx] = [winRate, games]; the games count drives the DISTRIBUTION (most-played
-// first) and is shown alongside the rate. Per-map is ALL-elos (the by-map export has no elo split).
-const pm: Record<string, Record<string, Record<number, [number, number]>>> = {};
-for (const [a, maps] of Object.entries(byMapData.civs as Record<string, Record<string, MM[]>>)) {
-  for (const [map, arr] of Object.entries(maps)) {
-    const idx = mapIdx[map];
-    if (idx === undefined) continue;
-    for (const m of arr) ((pm[a] ??= {})[m.opp] ??= {})[idx] = [Math.round(m.winRate), m.games];
-  }
-}
-
-const h2hLabels = {
-  favored: lang === "tr" ? "favori" : "favored",
-  even: lang === "tr" ? "başa baş" : "even",
-  games: lang === "tr" ? "maç" : "games",
-  lowSample: lang === "tr" ? "az veri" : "low sample",
-  allElos: lang === "tr" ? "tüm elolar — bu dilimde az veri" : "all elos — too few at this bracket",
-  noData: lang === "tr" ? "Bu eşleşme için yeterli veri yok." : "Not enough data for this matchup.",
-  team: lang === "tr" ? "Takım" : "Team",
-  byElo: lang === "tr" ? "Elo'ya göre (düşük → yüksek)" : "By elo (low → high)",
-  byMap: lang === "tr" ? "Haritaya göre · en çok oynanan (tüm elolar)" : "By map · most played (all elos)",
-  unknownCiv: lang === "tr" ? "Bilinmeyen uygarlık: " : "Unknown civ: ",
+const combat = unitCombat.units as unknown as Record<string, Combatant & { name: { en: string } }>;
+const statLine = (slug: string) => {
+  const unit = combat[slug];
+  return [
+    `${unit.hp} ${t(lang, "stats.hp")}`,
+    `${cardAttack(unit)} ${t(lang, "stats.attack")}`,
+    ...(unit.range ? [`${unit.range} ${t(lang, "stats.range")}`] : []),
+  ].join(" · ");
 };
 
-// --- Server-rendered default pair (britons vs franks) so the comparator and
-// head-to-head banner are non-blank without JS. The inline script re-renders the
-// identical markup on load and layers selection interactivity on top. These are
-// TS ports of the panel()/h2hBanner() helpers below — kept in sync with them. ---
-const escSSR = (s: unknown) =>
-  String(s).replace(/[&<>"']/g, (ch) => {
-    const map: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
-    return map[ch] ?? ch;
+// The bracket with the most winners gives the steadiest army shares.
+const comps = JSON.parse(readFileSync("public/winner-comps.json", "utf8")) as {
+  civs: Record<string, Record<string, { winners: number; units: { unit: string; pct: number }[] }>>;
+};
+const army = (slug: string) => {
+  const cells = Object.values(comps.civs[slug] ?? {}).sort((a, b) => b.winners - a.winners);
+  return (cells[0]?.units ?? []).slice(0, 5).map(({ unit, pct }) => {
+    const id = slugify(unit.replace(" (packed)", ""));
+    return { name: units.get(id) ?? unit.replace(" (packed)", "").replace(/\b\w/g, (c) => c.toUpperCase()), share: pct };
   });
-const byslugSSR: Record<string, (typeof civs)[number]> = Object.fromEntries(civs.map((c) => [c.slug, c]));
-const displayNameSSR = (slug: string) => displayNames[slug] ?? slug;
-const fmtSSR = (n: number | null | undefined, suffix: string) => (typeof n === "number" ? n.toFixed(1) + suffix : "—");
-const tierColorMap = TIER_COLORS as Record<string, string>;
-const tierBadgeSSR = (tier: string | null) =>
-  !tier
-    ? '<span class="text-stone-700">—</span>'
-    : '<span class="inline-flex h-6 w-6 items-center justify-center rounded font-display text-sm font-bold text-parchment" style="background:'
-        + (tierColorMap[tier] || tierColorMap.D) + '">' + escSSR(tier) + '</span>';
-
-const panelSSR = (slug: string): string => {
-  const c = byslugSSR[slug];
-  if (!c) return '<div class="rounded border border-royal/40 p-4 text-royal">' + h2hLabels.unknownCiv + escSSR(slug) + '</div>';
-  const icon = civIcons[slug];
-  const meta = civMetaLite[slug];
-  const bonusesHtml = (c.civBonuses || []).map((b) => '<li>' + escSSR(b) + '</li>').join('');
-  const uniqueUnitsHtml = (c.uniqueUnits || []).map((uslug) => {
-    const uIcon = unitIcons[uslug];
-    const uHref = unitHrefs[uslug];
-    const uName = '<span>' + escSSR(displayNameSSR(uslug)) + '</span>';
-    return '<li class="flex items-center gap-2">'
-      + (uIcon ? '<img src="' + escSSR(uIcon) + '" alt="" width="24" height="24" loading="lazy" decoding="async" class="h-6 w-6"/>' : '')
-      + (uHref ? '<a href="' + escSSR(uHref) + '" class="transition-colors hover:text-gold-500">' + uName + '</a>' : uName)
-      + '</li>';
-  }).join('');
-  const techsHtml = c.uniqueTechs
-    ? '<li><strong>' + escSSR(c.uniqueTechs.castle?.name || '—') + '</strong> (' + labels.castleAge + ') — '
-        + escSSR(c.uniqueTechs.castle?.effect || '—') + '</li>'
-      + '<li><strong>' + escSSR(c.uniqueTechs.imperial?.name || '—') + '</strong> (' + labels.imperialAge + ') — '
-        + escSSR(c.uniqueTechs.imperial?.effect || '—') + '</li>'
-    : '<li>—</li>';
-  const metaRow = (key: string, tier: string | null, wr: number | null) =>
-    '<div class="flex items-center gap-3 text-sm">'
-    + '<span class="w-10 font-mono text-[11px] uppercase tracking-wide text-stone-700">' + key + '</span>'
-    + tierBadgeSSR(tier)
-    + '<span class="font-mono text-ink">' + fmtSSR(wr, '%') + '</span></div>';
-  const metaHtml = meta && meta.tier
-    ? '<div class="mt-3 space-y-1">' + metaRow("1v1", meta.tier, meta.winRate) + metaRow(h2hLabels.team, meta.teamTier, meta.teamWinRate) + '</div>'
-    : '<p class="mt-3 text-sm italic text-stone-700">' + labels.noMeta + '</p>';
-  return ''
-    + '<article class="rounded border border-stone-700/40 bg-parchment p-3">'
-    + '  <header class="flex items-center gap-3">'
-    + (icon ? '    <img src="' + escSSR(icon) + '" alt="" width="56" height="56" loading="lazy" decoding="async" class="h-12 w-12 rounded border border-stone-700/40"/>' : '')
-    + '    <div>'
-    + '      <h2 class="font-display text-xl text-ink"><a href="' + escSSR(civBase + slug + '/') + '" class="transition-colors hover:text-gold-500">' + escSSR(displayNameSSR(slug)) + '</a></h2>'
-    + '      <p class="text-sm text-stone-700">' + escSSR(c.region || '') + ' · ' + escSSR(c.specialty || '') + '</p>'
-    + '    </div>'
-    + '  </header>'
-    + '  <section class="mt-3"><h3 class="font-display text-sm uppercase text-stone-700">' + labels.meta + '</h3>' + metaHtml + '</section>'
-    + '  <section class="mt-3"><h3 class="font-display text-sm uppercase text-stone-700">' + labels.civBonuses + '</h3><ul class="mt-1 list-inside list-disc space-y-1 text-sm text-ink">' + bonusesHtml + '</ul></section>'
-    + '  <section class="mt-3"><h3 class="font-display text-sm uppercase text-stone-700">' + labels.teamBonus + '</h3><p class="mt-1 text-sm text-ink">' + escSSR(c.teamBonus || '—') + '</p></section>'
-    + '  <section class="mt-3"><h3 class="font-display text-sm uppercase text-stone-700">' + labels.uniqueUnits + '</h3><ul class="mt-1 space-y-1 text-sm text-ink">' + uniqueUnitsHtml + '</ul></section>'
-    + '  <section class="mt-3"><h3 class="font-display text-sm uppercase text-stone-700">' + labels.uniqueTechs + '</h3><ul class="mt-1 space-y-1 text-sm text-ink">' + techsHtml + '</ul></section>'
-    + '</article>';
 };
 
-const crownSSR = (kind: string) => {
-  const color = kind === "gold" ? "#d9a93a" : "#b9bcc4";
-  return '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="display:block">'
-    + '<path fill="' + color + '" d="M5 17 3 7l5.5 4L12 5l3.5 6L21 7l-2 10z"/>'
-    + '<rect x="5" y="18" width="14" height="2" fill="' + color + '"/></svg>';
-};
-const civHeadSSR = (icon: string | undefined, kind: string, size: number) =>
-  '<div class="flex flex-col items-center gap-1">' + crownSSR(kind)
-  + (icon ? '<img src="' + escSSR(icon) + '" alt="" width="' + size + '" height="' + size + '" class="rounded border border-stone-700/30"/>' : '')
-  + '</div>';
-const wrColor = (wr: number) =>
-  wr >= 52 ? 'var(--color-fav)' : wr <= 48 ? 'var(--color-wr-bad)' : 'var(--color-stone-700)';
+type Ladder = { tier: string; winRate: number; games: number };
+const meta = civMeta.civs as unknown as Record<string, { "1v1": Ladder; team: Ladder }>;
+const facts = new Map((await getCollection("civ-data")).map((c) => [c.data.slug, c.data]));
+const tree = techTree.civs as Record<string, number[]>;
+const rate = (l: Ladder): Rate => [l.winRate, l.games];
 
-// Elo win-rate curve for a↔b: one row per band bucket present in the payload (the export already
-// drops sub-minGames buckets), low→high, so the swing (e.g. 43% at <1000 → 54% at 2000+) is
-// visible up front instead of buried behind the dropdown.
-const eloCurveHtmlSSR = (a: string, b: string): string => {
-  const slice = h2hElo[a] && h2hElo[a][b];
-  if (!slice) return '';
-  const rows = ELO_BUCKETS.map((name, i) => ({ name, i }))
-    .filter((r) => r.i > 0 && slice[r.i] != null)
-    .map((r) => ({ name: r.name, wr: slice[r.i][0], games: slice[r.i][1] }));
-  if (rows.length < 2) return '';
-  return '<div class="mt-4 border-t border-stone-700/15 pt-3">'
-    + '<h3 class="mb-2 font-mono text-[10px] uppercase tracking-wide text-stone-700">' + h2hLabels.byElo + '</h3>'
-    + '<div class="space-y-1">'
-    + rows.map((r) =>
-        '<div class="flex items-center gap-2 text-sm">'
-        + '<span class="w-20 shrink-0 font-mono text-[11px] text-stone-700">' + escSSR(r.name) + '</span>'
-        + '<span class="w-9 shrink-0 font-mono font-medium" style="color:' + wrColor(r.wr) + '">' + Math.round(r.wr) + '%</span>'
-        + '<span class="relative h-2 flex-1 overflow-hidden rounded-full border border-stone-700/20 bg-stone-700/10">'
-        + '<span class="absolute inset-y-0 left-0" style="width:' + Math.max(3, Math.min(97, r.wr)) + '%;background:' + wrColor(r.wr) + '"></span>'
-        + '<span class="absolute inset-y-0 w-px bg-ink/30" style="left:50%"></span></span>'
-        + '<span class="w-12 shrink-0 text-right text-[11px] text-stone-700/60">' + r.games.toLocaleString(numLocale) + '</span>'
-        + '</div>',
-      ).join('')
-    + '</div></div>';
-};
+const civs: Record<string, CompareCiv> = Object.fromEntries(
+  (await getCollection("civilizations"))
+    .sort((a, b) => a.data.name[lang].localeCompare(b.data.name[lang], lang))
+    .map(({ id, data: d }) => [
+      id,
+      {
+        name: d.name[lang],
+        href: localizedPath(`/civs/${id}`, lang),
+        icon: icons.civs[id],
+        tagline: d.tagline[lang],
+        tier: meta[id]["1v1"].tier,
+        solo: rate(meta[id]["1v1"]),
+        teamTier: meta[id].team.tier,
+        team: rate(meta[id].team),
+        bonuses: d.bonuses[lang],
+        teamBonus: d.teamBonus[lang],
+        units: facts.get(id)!.uniqueUnits.map((slug: string) => ({
+          name: units.get(slug) ?? combat[slug].name.en,
+          icon: icons.units[slug],
+          href: unitHref(slug),
+          stats: statLine(slug),
+        })),
+        techs: (["castle", "imperial"] as const).map((age) => ({
+          name: d.uniqueTechs[age].name[lang],
+          age: t(lang, `matchups.${age}Age`),
+          effect: d.uniqueTechs[age].effect[lang],
+        })),
+        army: army(id),
+        tree: tree[id],
+      } satisfies CompareCiv,
+    ]),
+);
 
-const perMapHtmlSSR = (a: string, b: string) => {
-  const data = (pm[a] && pm[a][b]) || null;
-  if (!data) return '';
-  const entries = Object.keys(data)
-    .map((i) => [mapNames[Number(i)], data[Number(i)][0], data[Number(i)][1]] as [string, number, number])
-    .sort((x, y) => y[2] - x[2]);
-  if (!entries.length) return '';
-  return '<div class="mt-4 border-t border-stone-700/15 pt-3">'
-    + '<h3 class="mb-2 font-mono text-[10px] uppercase tracking-wide text-stone-700">' + h2hLabels.byMap + '</h3>'
-    + '<div class="grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-3">'
-    + entries.map((e) =>
-        '<div class="flex items-center justify-between gap-2 text-sm">'
-        + '<span class="truncate text-ink">' + escSSR(e[0]) + '</span>'
-        + '<span class="font-mono"><span class="font-medium" style="color:' + wrColor(e[1]) + '">' + e[1] + '%</span> '
-        + '<span class="text-[11px] text-stone-700/60">' + e[2].toLocaleString(numLocale) + '</span></span>'
-        + '</div>',
-      ).join('')
-    + '</div></div>';
-};
-const h2hBannerSSR = (a: string, b: string, eIdx: number): string => {
-  if (a === b) return '';
-  const slice = h2hElo[a] && h2hElo[a][b];
-  const rec = slice ? slice[eIdx] : null;
-  if (rec == null) {
-    return '<div class="rounded border border-stone-700/30 bg-parchment p-4">'
-      + '<p class="text-sm italic text-stone-700">' + h2hLabels.noData + '</p></div>';
-  }
-  const wr = Array.isArray(rec) ? rec[0] : rec;
-  const games = Array.isArray(rec) ? rec[1] : null;
-  const fav = wr >= 52 ? displayNameSSR(a) : wr <= 48 ? displayNameSSR(b) : null;
-  const favHtml = fav
-    ? '<span class="font-semibold" style="color:var(--color-fav)">' + escSSR(fav) + '</span> ' + h2hLabels.favored
-    : '<span class="font-semibold">' + h2hLabels.even + '</span>';
-  const iconA = civIcons[a], iconB = civIcons[b];
-  const fill = Math.max(4, Math.min(96, wr));
-  const favColor = wr >= 52 ? "var(--color-fav)" : wr <= 48 ? "var(--color-wr-bad)" : "var(--color-stone-700)";
-  const aCrown = wr >= 52 ? "gold" : "silver";
-  const bCrown = wr <= 48 ? "gold" : "silver";
-  return ''
-    + '<div class="rounded border border-stone-700/30 bg-parchment p-4">'
-    + '<div class="flex items-center justify-center gap-5">'
-    + civHeadSSR(iconA, aCrown, 48)
-    + '<div class="text-center">'
-    + '<div class="font-display text-3xl text-ink">' + wr.toFixed(1) + '%'
-    + ' <span class="text-lg text-stone-700/60">vs ' + (100 - wr).toFixed(1) + '%</span></div>'
-    + '<div class="mt-1 text-sm text-stone-700">' + favHtml + (games != null ? ' · ' + games.toLocaleString(numLocale) + ' ' + h2hLabels.games + (games < 150 ? ' <span style="color:var(--color-royal)">(' + h2hLabels.lowSample + ')</span>' : '') : '') + '</div>'
-    + '</div>'
-    + civHeadSSR(iconB, bCrown, 48)
-    + '</div>'
-    + '<div class="relative mt-3 h-2.5 overflow-hidden rounded-full border border-stone-700/20 bg-stone-700/10">'
-    + '<div class="h-full" style="width:' + fill + '%;background:' + favColor + '"></div>'
-    + '<div class="absolute inset-y-0 w-px bg-ink/40" style="left:50%"></div>'
-    + '</div>'
-    + eloCurveHtmlSSR(a, b)
-    + perMapHtmlSSR(a, b)
-    + '</div>';
+const STRINGS = [
+  "ahead", "even", "period", "nowPrefix", "nowMissing", "noPair", "mirror", "byRating", "byRatingNote",
+  "byMap", "byMapNote", "aheadLegend", "only", "onlyNote", "onlyNone", "facts", "now", "solo", "team", "army",
+  "armyNote", "armyMissing", "loading", "failed",
+] as const;
+const { patch, from, to } = data.period;
+const text: CompareText = {
+  locale: numberLocale(lang),
+  games: t(lang, "stats.games"),
+  maps: Object.fromEntries(data.maps.map((key) => [key, mapName(key)])),
+  archive: t(lang, "compare.archive"),
+  current: t(lang, "compare.current")
+    .replace("{patch}", patch)
+    .replace("{from}", longDate(from, lang))
+    .replace("{to}", longDate(to, lang)),
+  strings: {
+    ...Object.fromEntries(STRINGS.map((key) => [key, t(lang, `compare.${key}`)])),
+    bonuses: t(lang, "matchups.civBonuses"),
+    teamBonus: t(lang, "matchups.teamBonus"),
+    uniqueUnits: t(lang, "matchups.uniqueUnits"),
+    uniqueTechs: t(lang, "matchups.uniqueTechs"),
+  },
 };
 
-const initialA = byslugSSR["britons"] ? "britons" : (civs[0]?.slug ?? "");
-const initialB = byslugSSR["franks"] ? "franks" : (civs[1]?.slug ?? civs[0]?.slug ?? "");
-const defaultH2hHtml = h2hBannerSSR(initialA, initialB, 0);
-const defaultComparatorHtml = panelSSR(initialA) + panelSSR(initialB);
+const first = { a: "britons", b: "franks" };
+const pair = pairOf(data, first.a, first.b);
+const head = headline(civs[first.a], civs[first.b], pair, text);
+const payload = { civs, nodes, text };
+const sides = [
+  { id: "civ-a", side: "a", slug: first.a, rate: head.rateA, label: t(lang, "compare.pickA") },
+  { id: "civ-b", side: "b", slug: first.b, rate: head.rateB, label: t(lang, "compare.pickB") },
+] as const;
 ---
-<BaseLayout title={t(lang, "matchups.title")} description={t(lang, "meta.matchups")} canonicalPath="/matchups">
-  <section class="mx-auto max-w-7xl px-4 py-6">
-    <div class="flex flex-wrap items-end justify-between gap-3">
-      <h1 class="font-display text-2xl text-ink sm:text-3xl">{t(lang, "matchups.title")}</h1>
-      <select id="h2h-elo" aria-label="elo" class="select-field">
-        {ELO_BUCKETS.map((b, i) => <option value={i}>{b === "all" ? (lang === "tr" ? "Tüm Elo" : "All Elo") : b}</option>)}
-        {cumOpts.length > 0 && <option disabled>──</option>}
-        {cumOpts.map((o) => <option value={`cum:${o.idx}`}>{o.lo}+</option>)}
-      </select>
+<BaseLayout title={t(lang, "compare.metaTitle")} description={t(lang, "meta.matchups")} canonicalPath="/matchups">
+  <div class="keep versus" data-compare style={`--split:${head.split}%`}>
+    <div class="versus-title">
+      <div class="mx-auto max-w-6xl px-4 pb-6 pt-8">
+        <h1 class="font-display text-3xl leading-tight sm:text-4xl">{t(lang, "compare.title")}</h1>
+        <p class="keep-lead mt-2">{t(lang, "compare.lead")}</p>
+      </div>
     </div>
-    <p class="mt-1 max-w-prose text-xs text-stone-700">{t(lang, "matchups.intro")}</p>
-
-    <form class="mt-4 grid gap-3 sm:grid-cols-2">
-      <label class="block">
-        <span class="text-xs text-stone-700">{t(lang, "matchups.pickA")}</span>
-        <select id="civ-a" class="mt-1 w-full select-field">
-          {civs.map((c) => <option value={c.slug} selected={c.slug === initialA}>{displayNames[c.slug]}</option>)}
-        </select>
-      </label>
-      <label class="block">
-        <span class="text-xs text-stone-700">{t(lang, "matchups.pickB")}</span>
-        <select id="civ-b" class="mt-1 w-full select-field">
-          {civs.map((c) => <option value={c.slug} selected={c.slug === initialB}>{displayNames[c.slug]}</option>)}
-        </select>
-      </label>
-    </form>
-
-    <div id="h2h" class="mt-4" set:html={defaultH2hHtml}></div>
-
-    <div id="comparator" class="mt-6 grid gap-6 sm:grid-cols-2" set:html={defaultComparatorHtml}>
-      <!-- Server-rendered default pair; JS replaces this on load / selection. -->
+    <div class="versus-field">
+      <div class="versus-grid mx-auto max-w-6xl px-4">
+        {sides.map(({ id, side, slug, rate, label }) => (
+          <div class="versus-side" data-side={side}>
+            <img data-shield src={civs[slug].icon} alt="" width="104" height="104" class="versus-shield" fetchpriority="high" />
+            <div class="min-w-0">
+              <label for={id} class="text-sm text-on-side-quiet">{label}</label>
+              <select id={id} class="versus-select" lang="en" autocomplete="off">
+                {Object.entries(civs).map(([s, civ]) => (
+                  <option value={s} selected={s === slug}>{civ.name}</option>
+                ))}
+              </select>
+              <p data-rate class="versus-rate">{rate}</p>
+            </div>
+          </div>
+        ))}
+        <button type="button" data-swap class="versus-swap" aria-label={t(lang, "compare.swap")} title={t(lang, "compare.swap")}>
+          <UIIcon name="lucide:arrow-left-right" class="h-5 w-5" />
+        </button>
+      </div>
     </div>
+    <div class="versus-verdict" aria-live="polite">
+      <div class="mx-auto max-w-6xl px-4 pb-8 pt-5">
+        <p data-lead class="text-lg font-bold sm:text-xl">{head.lead}</p>
+        <p data-detail class="mt-1 max-w-[75ch] text-on-side-quiet">{head.detail}</p>
+      </div>
+    </div>
+  </div>
 
-    <script is:inline data-astro-rerun define:vars={{ civs, civIcons, unitIcons, labels, h2hElo, civMetaLite, h2hLabels, pm, mapNames, displayNames, TIER_COLORS, numLocale, wc, eloBucketNames, unitHrefs, civBase }}>
-      // @ts-nocheck — plain client JS shipped verbatim; the define:vars globals above
-      // (civs, displayNames, TIER_COLORS, …) are invisible to astro-check.
-      // Build a slug -> civ lookup
-      const byslug = Object.fromEntries(civs.map((c) => [c.slug, c]));
-
-      // Escape data-derived strings before inserting into innerHTML — defense-in-depth.
-      // Civ data is authored today, but community contributions are planned; this prevents
-      // any HTML/script in a data field from executing.
-      // mirror of src/scripts/html.ts (is:inline can't import — keep in sync)
-      function esc(s) {
-        return String(s).replace(/[&<>"']/g, (ch) =>
-          ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch],
-        );
-      }
-
-      const params = new URLSearchParams(location.search);
-      const initialA = byslug[params.get("a")] ? params.get("a") : "britons";
-      const initialB = byslug[params.get("b")] ? params.get("b") : "franks";
-
-      const selA = document.getElementById("civ-a");
-      const selB = document.getElementById("civ-b");
-      selA.value = initialA;
-      selB.value = initialB;
-
-      // Names are precomputed server-side with the canonical prettifier
-      // (src/lib/display.ts) and passed in via define:vars.
-      const displayName = (slug) => displayNames[slug] ?? slug;
-
-      function fmt(n, suffix) {
-        return (typeof n === "number" ? n.toFixed(1) + suffix : "—");
-      }
-
-      function tierBadge(tier) {
-        if (!tier) return '<span class="text-stone-700">—</span>';
-        // TIER_COLORS comes from src/lib/tiers.ts via define:vars.
-        return '<span class="inline-flex h-6 w-6 items-center justify-center rounded font-display text-sm font-bold text-parchment" style="background:'
-          + (TIER_COLORS[tier] || TIER_COLORS.D) + '">' + esc(tier) + '</span>';
-      }
-
-      // Map the selected elo (index, or "cum:N") to a winner-comps bucket name;
-      // "all"/cumulative/top bracket fall back to a representative mid bracket.
-      function wcBucket(eloVal) {
-        const idx = (typeof eloVal === "string" && eloVal.indexOf("cum:") === 0) ? +eloVal.slice(4) : +eloVal;
-        let name = eloBucketNames[idx];
-        if (!name || name === "all" || name === "2500+") name = "1200-1399";
-        return name;
-      }
-      function compsHtml(slug, eloVal) {
-        const byBucket = wc[slug];
-        if (!byBucket) return "";
-        let bucket = wcBucket(eloVal);
-        if (!byBucket[bucket]) {
-          const keys = Object.keys(byBucket);
-          if (!keys.length) return "";
-          bucket = keys[Math.floor(keys.length / 2)];
-        }
-        const units = byBucket[bucket];
-        if (!units || !units.length) return "";
-        const chips = units
-          .map((u) => '<span class="text-ink">' + esc(u.u) + ' <span class="text-stone-700">' + u.p + '%</span></span>')
-          .join('<span class="text-stone-700/40"> · </span>');
-        return '<section class="mt-3"><h3 class="font-display text-sm uppercase text-stone-700">' + labels.winnersBuild
-          + ' <span class="font-mono text-[11px] normal-case tracking-normal text-stone-700/70">· ' + esc(bucket) + '</span></h3>'
-          + '<p class="mt-1 text-sm leading-relaxed">' + chips + '</p>'
-          + '<p class="mt-1 text-[11px] italic text-stone-700/70">' + labels.winnersNote + '</p></section>';
-      }
-
-      function panel(slug, eloVal) {
-        const c = byslug[slug];
-        if (!c) return '<div class="rounded border border-royal/40 p-4 text-royal">' + h2hLabels.unknownCiv + esc(slug) + '</div>';
-
-        const icon = civIcons[slug];
-        const meta = civMetaLite[slug] || {};
-
-        const bonusesHtml = (c.civBonuses || []).map((b) => '<li>' + esc(b) + '</li>').join('');
-
-        const uniqueUnitsHtml = (c.uniqueUnits || []).map((uslug) => {
-          const uIcon = unitIcons[uslug];
-          const uHref = unitHrefs[uslug];
-          const uName = '<span>' + esc(displayName(uslug)) + '</span>';
-          return '<li class="flex items-center gap-2">'
-               + (uIcon ? '<img src="' + esc(uIcon) + '" alt="" width="24" height="24" loading="lazy" decoding="async" class="h-6 w-6"/>' : '')
-               + (uHref ? '<a href="' + esc(uHref) + '" class="transition-colors hover:text-gold-500">' + uName + '</a>' : uName)
-               + '</li>';
-        }).join('');
-
-        const techsHtml = c.uniqueTechs
-          ? '<li><strong>' + esc(c.uniqueTechs.castle?.name || '—') + '</strong> (' + labels.castleAge + ') — '
-              + esc(c.uniqueTechs.castle?.effect || '—') + '</li>'
-          + '<li><strong>' + esc(c.uniqueTechs.imperial?.name || '—') + '</strong> (' + labels.imperialAge + ') — '
-              + esc(c.uniqueTechs.imperial?.effect || '—') + '</li>'
-          : '<li>—</li>';
-
-        const metaRow = (key, tier, wr) =>
-          '<div class="flex items-center gap-3 text-sm">'
-          + '<span class="w-10 font-mono text-[11px] uppercase tracking-wide text-stone-700">' + key + '</span>'
-          + tierBadge(tier)
-          + '<span class="font-mono text-ink">' + fmt(wr, '%') + '</span></div>';
-        const metaHtml = (meta && meta.tier)
-          ? '<div class="mt-3 space-y-1">'
-            + metaRow("1v1", meta.tier, meta.winRate)
-            + metaRow(h2hLabels.team, meta.teamTier, meta.teamWinRate)
-          + '</div>'
-          : '<p class="mt-3 text-sm italic text-stone-700">' + labels.noMeta + '</p>';
-
-        return ''
-          + '<article class="rounded border border-stone-700/40 bg-parchment p-3">'
-          + '  <header class="flex items-center gap-3">'
-          + (icon ? '    <img src="' + esc(icon) + '" alt="" width="56" height="56" loading="lazy" decoding="async" class="h-12 w-12 rounded border border-stone-700/40"/>' : '')
-          + '    <div>'
-          + '      <h2 class="font-display text-xl text-ink"><a href="' + esc(civBase + slug + '/') + '" class="transition-colors hover:text-gold-500">' + esc(displayName(slug)) + '</a></h2>'
-          + '      <p class="text-sm text-stone-700">' + esc(c.region || '') + ' · ' + esc(c.specialty || '') + '</p>'
-          + '    </div>'
-          + '  </header>'
-          + '  <section class="mt-3"><h3 class="font-display text-sm uppercase text-stone-700">' + labels.meta + '</h3>' + metaHtml + '</section>'
-          + compsHtml(slug, eloVal)
-          + '  <section class="mt-3"><h3 class="font-display text-sm uppercase text-stone-700">' + labels.civBonuses + '</h3><ul class="mt-1 list-inside list-disc space-y-1 text-sm text-ink">' + bonusesHtml + '</ul></section>'
-          + '  <section class="mt-3"><h3 class="font-display text-sm uppercase text-stone-700">' + labels.teamBonus + '</h3><p class="mt-1 text-sm text-ink">' + esc(c.teamBonus || '—') + '</p></section>'
-          + '  <section class="mt-3"><h3 class="font-display text-sm uppercase text-stone-700">' + labels.uniqueUnits + '</h3><ul class="mt-1 space-y-1 text-sm text-ink">' + uniqueUnitsHtml + '</ul></section>'
-          + '  <section class="mt-3"><h3 class="font-display text-sm uppercase text-stone-700">' + labels.uniqueTechs + '</h3><ul class="mt-1 space-y-1 text-sm text-ink">' + techsHtml + '</ul></section>'
-          + '</article>';
-      }
-
-      function crown(kind) {
-        const color = kind === "gold" ? "#d9a93a" : "#b9bcc4";
-        return '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="display:block">'
-          + '<path fill="' + color + '" d="M5 17 3 7l5.5 4L12 5l3.5 6L21 7l-2 10z"/>'
-          + '<rect x="5" y="18" width="14" height="2" fill="' + color + '"/></svg>';
-      }
-      function civHead(icon, kind, size) {
-        return '<div class="flex flex-col items-center gap-1">' + crown(kind)
-          + (icon ? '<img src="' + esc(icon) + '" alt="" width="' + size + '" height="' + size + '" class="rounded border border-stone-700/30"/>' : '')
-          + '</div>';
-      }
-
-      function h2hBanner(a, b, eloVal) {
-        if (a === b) return '';
-        const slice = h2hElo[a] && h2hElo[a][b];
-        // Cumulative "X+" (value "cum:<startIdx>") pools every band bucket ≥ the edge
-        // into one exact weighted pairwise rate — stabler at thin high elo.
-        const cut = typeof eloVal === 'string' && eloVal.startsWith('cum:') ? +eloVal.slice(4) : null;
-        let wr = null, games = null, fellBack = false;
-        if (cut != null) {
-          let g = 0, w = 0;
-          for (const [idxStr, rec] of Object.entries(slice || {})) {
-            if (+idxStr < cut) continue;
-            const bwr = Array.isArray(rec) ? rec[0] : rec;
-            const bg = Array.isArray(rec) ? rec[1] : 0;
-            if (bg > 0) { g += bg; w += bg * bwr; }
-          }
-          if (g > 0) { wr = +(w / g).toFixed(1); games = g; }
-        } else {
-          const rec = slice ? slice[+eloVal] : null;
-          if (rec != null) { wr = Array.isArray(rec) ? rec[0] : rec; games = Array.isArray(rec) ? rec[1] : null; }
-        }
-        // Too thin at the chosen bracket → fall back to the All-Elo cell (every stored
-        // pairing has one), so we show the real number instead of "not enough data".
-        if (wr == null && slice && slice[0] != null && String(eloVal) !== '0') {
-          const r0 = slice[0];
-          wr = Array.isArray(r0) ? r0[0] : r0; games = Array.isArray(r0) ? r0[1] : null; fellBack = true;
-        }
-        if (wr == null) {
-          return '<div class="rounded border border-stone-700/30 bg-parchment p-4">'
-            + '<p class="text-sm italic text-stone-700">' + h2hLabels.noData + '</p></div>';
-        }
-        const fav = wr >= 52 ? displayName(a) : wr <= 48 ? displayName(b) : null;
-        const favHtml = fav
-          ? '<span class="font-semibold" style="color:var(--color-fav)">' + esc(fav) + '</span> ' + h2hLabels.favored
-          : '<span class="font-semibold">' + h2hLabels.even + '</span>';
-        const iconA = civIcons[a], iconB = civIcons[b];
-        const fill = Math.max(4, Math.min(96, wr));
-        const favColor = wr >= 52 ? "var(--color-fav)" : wr <= 48 ? "var(--color-wr-bad)" : "var(--color-stone-700)";
-        const aCrown = wr >= 52 ? "gold" : "silver";
-        const bCrown = wr <= 48 ? "gold" : "silver";
-        return ''
-          + '<div class="rounded border border-stone-700/30 bg-parchment p-4">'
-          + '<div class="flex items-center justify-center gap-5">'
-          + civHead(iconA, aCrown, 48)
-          + '<div class="text-center">'
-          + '<div class="font-display text-3xl text-ink">' + wr.toFixed(1) + '%'
-          + ' <span class="text-lg text-stone-700/60">vs ' + (100 - wr).toFixed(1) + '%</span></div>'
-          + '<div class="mt-1 text-sm text-stone-700">' + favHtml + (games != null ? ' · ' + games.toLocaleString(numLocale) + ' ' + h2hLabels.games + (games < 150 ? ' <span style="color:var(--color-royal)">(' + h2hLabels.lowSample + ')</span>' : '') : '') + '</div>'
-          + '</div>'
-          + civHead(iconB, bCrown, 48)
-          + '</div>'
-          + '<div class="relative mt-3 h-2.5 overflow-hidden rounded-full border border-stone-700/20 bg-stone-700/10">'
-          + '<div class="h-full" style="width:' + fill + '%;background:' + favColor + '"></div>'
-          + '<div class="absolute inset-y-0 w-px bg-ink/40" style="left:50%"></div>'
-          + '</div>'
-          + (fellBack ? '<p class="mt-2 text-center font-mono text-[11px] tracking-wide text-stone-700/60">' + h2hLabels.allElos + '</p>' : '')
-          + eloCurveHtml(a, b)
-          + perMapHtml(a, b)
-          + '</div>';
-      }
-
-      const wrColor = (wr) => wr >= 52 ? 'var(--color-fav)' : wr <= 48 ? 'var(--color-wr-bad)' : 'var(--color-stone-700)';
-
-      // Elo win-rate curve (mirror of eloCurveHtmlSSR): one row per band bucket in the payload,
-      // low→high, so the swing across elo is always visible regardless of the selected bracket.
-      function eloCurveHtml(a, b) {
-        const slice = h2hElo[a] && h2hElo[a][b];
-        if (!slice) return '';
-        const rows = eloBucketNames.map((name, i) => ({ name, i }))
-          .filter((r) => r.i > 0 && slice[r.i] != null)
-          .map((r) => ({ name: r.name, wr: slice[r.i][0], games: slice[r.i][1] }));
-        if (rows.length < 2) return '';
-        return '<div class="mt-4 border-t border-stone-700/15 pt-3">'
-          + '<h3 class="mb-2 font-mono text-[10px] uppercase tracking-wide text-stone-700">' + h2hLabels.byElo + '</h3>'
-          + '<div class="space-y-1">'
-          + rows.map((r) =>
-              '<div class="flex items-center gap-2 text-sm">'
-              + '<span class="w-20 shrink-0 font-mono text-[11px] text-stone-700">' + esc(r.name) + '</span>'
-              + '<span class="w-9 shrink-0 font-mono font-medium" style="color:' + wrColor(r.wr) + '">' + Math.round(r.wr) + '%</span>'
-              + '<span class="relative h-2 flex-1 overflow-hidden rounded-full border border-stone-700/20 bg-stone-700/10">'
-              + '<span class="absolute inset-y-0 left-0" style="width:' + Math.max(3, Math.min(97, r.wr)) + '%;background:' + wrColor(r.wr) + '"></span>'
-              + '<span class="absolute inset-y-0 w-px bg-ink/30" style="left:50%"></span></span>'
-              + '<span class="w-12 shrink-0 text-right text-[11px] text-stone-700/60">' + r.games.toLocaleString(numLocale) + '</span>'
-              + '</div>',
-            ).join('')
-          + '</div></div>';
-      }
-
-      function perMapHtml(a, b) {
-        const data = (pm[a] && pm[a][b]) || null;
-        if (!data) return '';
-        const entries = Object.keys(data)
-          .map((i) => [mapNames[i], data[i][0], data[i][1]])
-          .sort((x, y) => y[2] - x[2]);
-        if (!entries.length) return '';
-        return '<div class="mt-4 border-t border-stone-700/15 pt-3">'
-          + '<h3 class="mb-2 font-mono text-[10px] uppercase tracking-wide text-stone-700">' + h2hLabels.byMap + '</h3>'
-          + '<div class="grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-3">'
-          + entries.map((e) =>
-              '<div class="flex items-center justify-between gap-2 text-sm">'
-              + '<span class="truncate text-ink">' + esc(e[0]) + '</span>'
-              + '<span class="font-mono"><span class="font-medium" style="color:' + wrColor(e[1]) + '">' + e[1] + '%</span> '
-              + '<span class="text-[11px] text-stone-700/60">' + e[2].toLocaleString(numLocale) + '</span></span>'
-              + '</div>',
-            ).join('')
-          + '</div></div>';
-      }
-
-      const eloSel = document.getElementById("h2h-elo");
-
-      function render() {
-        const a = selA.value;
-        const b = selB.value;
-        document.getElementById("h2h").innerHTML = h2hBanner(a, b, eloSel.value);
-        document.getElementById("comparator").innerHTML = panel(a, eloSel.value) + panel(b, eloSel.value);
-        const url = new URL(location.href);
-        url.searchParams.set("a", a);
-        url.searchParams.set("b", b);
-        history.replaceState(null, "", url.toString());
-      }
-
-      selA.addEventListener("change", render);
-      selB.addEventListener("change", render);
-      eloSel.addEventListener("change", render);
-      render();
-    </script>
-  </section>
+  <div class="mx-auto max-w-6xl px-4 py-10">
+    <div data-body class="compare-body" set:html={bodyHtml(civs[first.a], civs[first.b], pair, nodes, text)} />
+    <p class="mt-10 text-sm text-quiet">
+      {t(lang, "data.source")} <a class="underline underline-offset-2" href="https://aoestats.io">aoestats.io</a>
+    </p>
+  </div>
+  <script type="application/json" data-compare-payload is:inline set:html={JSON.stringify(payload).replace(/</g, "\\u003c")} />
 </BaseLayout>
+
+<script>
+  import { bodyHtml, headline, pairOf, type CompareCiv, type CompareText, type MatchupData, type TreeNode } from "@/lib/compare-view";
+
+  let request: Promise<MatchupData> | null = null;
+  function loadData() {
+    request ??= fetch("/matchup-data.json").then((response) => {
+      if (!response.ok) throw new Error(`matchup-data.json ${response.status}`);
+      return response.json();
+    });
+    // A failed load must not block the next choice.
+    request.catch(() => { request = null; });
+    return request;
+  }
+
+  document.addEventListener("astro:page-load", () => {
+    const root = document.querySelector<HTMLElement>("[data-compare]");
+    const source = document.querySelector("[data-compare-payload]")?.textContent;
+    if (!root || !source) return;
+    const { civs, nodes, text }: { civs: Record<string, CompareCiv>; nodes: TreeNode[]; text: CompareText } = JSON.parse(source);
+    const selectA = root.querySelector<HTMLSelectElement>("#civ-a")!;
+    const selectB = root.querySelector<HTMLSelectElement>("#civ-b")!;
+    const lead = root.querySelector<HTMLElement>("[data-lead]")!;
+    const detail = root.querySelector<HTMLElement>("[data-detail]")!;
+    const body = document.querySelector<HTMLElement>("[data-body]")!;
+
+    async function show() {
+      const [a, b] = [selectA.value, selectB.value];
+      for (const [side, slug] of [["a", a], ["b", b]]) {
+        root!.querySelector<HTMLImageElement>(`[data-side="${side}"] [data-shield]`)!.src = civs[slug].icon;
+      }
+      const url = new URL(location.href);
+      url.search = new URLSearchParams({ a, b }).toString();
+      url.hash = "";
+      history.replaceState(history.state, "", url);
+
+      const paint = (split: number, rateA: string, rateB: string, first: string, second: string) => {
+        root!.style.setProperty("--split", `${split}%`);
+        root!.querySelector('[data-side="a"] [data-rate]')!.textContent = rateA;
+        root!.querySelector('[data-side="b"] [data-rate]')!.textContent = rateB;
+        lead.textContent = first;
+        detail.textContent = second;
+      };
+      if (a === b) {
+        paint(50, "–", "–", text.strings.mirror, "");
+        body.replaceChildren();
+        return;
+      }
+      try {
+        const data = await loadData();
+        if (selectA.value !== a || selectB.value !== b) return;
+        const pair = pairOf(data, a, b);
+        const head = headline(civs[a], civs[b], pair, text);
+        paint(head.split, head.rateA, head.rateB, head.lead, head.detail);
+        body.innerHTML = bodyHtml(civs[a], civs[b], pair, nodes, text);
+      } catch {
+        paint(50, "–", "–", text.strings.failed, "");
+      }
+    }
+
+    // Links from other pages use a fragment (#britons-vs-franks), so that a search engine sees one page.
+    const [hashA, hashB] = location.hash.slice(1).split("-vs-");
+    const query = new URLSearchParams(location.search);
+    const a = query.get("a") ?? hashA;
+    const b = query.get("b") ?? hashB;
+    if (civs[a]) selectA.value = a;
+    if (civs[b]) selectB.value = b;
+    if (civs[a] || civs[b]) show();
+
+    selectA.addEventListener("change", show);
+    selectB.addEventListener("change", show);
+    root.querySelector("[data-swap]")!.addEventListener("click", () => {
+      [selectA.value, selectB.value] = [selectB.value, selectA.value];
+      show();
+    });
+  });
+</script>
