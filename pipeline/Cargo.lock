@@ -1301,6 +1301,7 @@ name = "export"
 version = "0.1.0"
 dependencies = [
  "anyhow",
+ "aoestats",
  "chrono",
  "clap",
  "futures-util",
@@ -3208,6 +3209,19 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn",
+]
+
+[[package]]
+name = "refdata"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "clap",
+ "pipeline-core",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "tracing",
 ]
 
 [[package]]

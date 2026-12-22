@@ -34,6 +34,9 @@ pub struct CivMetaDoc {
     /// (see that function's doc + the "no defaults, fail loud" rule).
     #[serde(rename = "sourceDate")]
     pub source_date: Option<String>,
+    /// The build and days that the headline numbers cover. `None` for an export of the whole
+    /// archive.
+    pub period: Option<StatsPeriod>,
     pub appearances: Appearances,
     pub patches: Vec<PatchEntry>,
     #[serde(rename = "eloBuckets")]
@@ -127,6 +130,71 @@ pub struct AgeUp {
     pub feudal: i64,
     pub castle: i64,
     pub imperial: i64,
+}
+
+/// The one game build and the days that a set of current numbers covers.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct StatsPeriod {
+    pub patch: String,
+    /// `YYYY-MM-DD`.
+    pub from: String,
+    /// `YYYY-MM-DD`, inclusive.
+    pub to: String,
+}
+
+// --- map-meta (`weekly`) ------------------------------------------------------------------------
+
+/// The whole `map-meta.json` document: civs ranked by win rate, per map.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct MapMetaDoc {
+    pub source: String,
+    pub generated: String,
+    #[serde(rename = "sourceDate")]
+    pub source_date: String,
+    #[serde(rename = "eloBuckets")]
+    pub elo_buckets: Vec<String>,
+    #[serde(rename = "minGames")]
+    pub min_games: BTreeMap<String, u64>,
+    /// Keyed by the raw aoestats map key, such as `four_lakes`.
+    pub maps: BTreeMap<String, MapMetaEntry>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct MapMetaEntry {
+    /// `None` (JSON `null`) for a map whose numbers still come from the archive.
+    #[serde(default)]
+    pub period: Option<StatsPeriod>,
+    pub games: Appearances,
+    #[serde(rename = "1v1")]
+    pub ladder_1v1: Option<MapLadder>,
+    pub team: Option<MapLadder>,
+}
+
+/// Elo bracket (or `all`) to the civs ranked in it.
+pub type MapLadder = BTreeMap<String, Vec<MapCivRow>>;
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct MapCivRow {
+    pub civ: String,
+    pub games: u64,
+    #[serde(rename = "winRate")]
+    pub win_rate: f64,
+}
+
+/// `civ-matchups-current.json`: `civs.<slug>.<opponent> = [winRate, games]` on the current build.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CivMatchupsCurrentDoc {
+    pub source: String,
+    pub generated: String,
+    pub period: StatsPeriod,
+    #[serde(rename = "minGames")]
+    pub min_games: u64,
+    pub civs: BTreeMap<String, BTreeMap<String, EloWinRateGames>>,
 }
 
 // --- matchups (task M5b) — typed mirrors of `civ-matchups*.json` -------------------------------
@@ -356,8 +424,6 @@ pub struct CivCubeDoc {
     /// Sorted by total games descending (most-played first), ties broken alphabetically for
     /// determinism.
     pub maps: Vec<String>,
-    #[serde(rename = "mapNames")]
-    pub map_names: Vec<String>,
     pub months: Vec<CivCubeMonth>,
     pub rows: Vec<CivCubeRowPacked>,
 }
@@ -371,8 +437,6 @@ pub struct CivCubeDimsDoc {
     pub generated: String,
     pub elos: Vec<String>,
     pub maps: Vec<String>,
-    #[serde(rename = "mapNames")]
-    pub map_names: Vec<String>,
     pub months: Vec<CivCubeMonth>,
 }
 

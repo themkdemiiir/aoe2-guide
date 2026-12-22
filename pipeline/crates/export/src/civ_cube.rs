@@ -18,9 +18,9 @@
 //!   longer clears the bar. A real, intentional change, not a bug.
 //! - **No `__unknown__` map sentinel.** `matches.map_id` is a `NOT NULL` foreign key here — a
 //!   match whose source map slug doesn't resolve is excluded at INSERT time (`aoestats::db`), so
-//!   there is no unresolved-map case left for a sentinel to catch. `maps`/`mapNames` in the
-//!   committed file's OLD shape end with `"__unknown__"`/`"Unknown"`; this exporter's output
-//!   simply never has that trailing entry.
+//!   there is no unresolved-map case left for a sentinel to catch.
+//! - **No display names.** `maps` holds slugs. The site resolves them to names in
+//!   `src/lib/map-names.ts`, because a slug such as `cityoflakes` has lost its word breaks.
 //! - **No guide-civs filter.** The old generator restricted to the site's 53 guide-covered civs
 //!   (`loadGuideCivs()`). This view covers the full ~59-civ game roster the `civs` dim tracks
 //!   (minus the `civ_id = 0` "random" sentinel) — same posture `civ_meta.sql` already established
@@ -40,22 +40,6 @@ const SOURCE: &str = "aoestats.io ranked archive + live replay crawl, unified in
 /// `YYYY-MM-DD` — same convention as `winner_comps.rs`'s own `today()`.
 fn today() -> String {
     chrono::Utc::now().format("%Y-%m-%d").to_string()
-}
-
-/// Title-cases a `snake_case`/`kebab-case` map slug into a display name — `"mega_random"` ->
-/// `"Mega Random"`, `"black_forest"` -> `"Black Forest"`, `"arabia"` -> `"Arabia"`. Byte-for-byte
-/// mirror of the old `build-civ-cube.mjs`'s `prettify`.
-fn prettify(slug: &str) -> String {
-    slug.split(['-', '_'])
-        .map(|word| {
-            let mut chars = word.chars();
-            match chars.next() {
-                Some(first) => first.to_uppercase().collect::<String>() + chars.as_str(),
-                None => String::new(),
-            }
-        })
-        .collect::<Vec<_>>()
-        .join(" ")
 }
 
 /// Builds both `civ-cube.json` and `civ-cube-dims.json` from `civ_cube` view rows plus the SAME
@@ -100,9 +84,11 @@ pub fn build_civ_cube(rows: &[CivCubeRow], patches: &[PatchEntry]) -> (CivCubeDo
         // invariant worth reproducing (see the module doc).
         let mut ordered: Vec<(&str, i64)> = totals.into_iter().collect();
         ordered.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(b.0)));
-        ordered.into_iter().map(|(slug, _)| slug.to_string()).collect()
+        ordered
+            .into_iter()
+            .map(|(slug, _)| slug.to_string())
+            .collect()
     };
-    let map_names: Vec<String> = maps.iter().map(|s| prettify(s)).collect();
 
     let present_builds: HashSet<&str> = rows.iter().map(|r| r.build.as_str()).collect();
     let months: Vec<CivCubeMonth> = patches
@@ -162,7 +148,6 @@ pub fn build_civ_cube(rows: &[CivCubeRow], patches: &[PatchEntry]) -> (CivCubeDo
         civs,
         elos: elos.clone(),
         maps: maps.clone(),
-        map_names: map_names.clone(),
         months: months.clone(),
         rows: packed,
     };
@@ -170,7 +155,6 @@ pub fn build_civ_cube(rows: &[CivCubeRow], patches: &[PatchEntry]) -> (CivCubeDo
         generated,
         elos,
         maps,
-        map_names,
         months,
     };
     (doc, dims)
@@ -218,7 +202,6 @@ mod tests {
 
         assert_eq!(doc.civs, vec!["franks"]);
         assert_eq!(doc.maps, vec!["arabia"]);
-        assert_eq!(doc.map_names, vec!["Arabia"]);
         assert_eq!(doc.months.len(), 1);
         assert_eq!(doc.months[0].patch, "179158");
 
@@ -246,7 +229,11 @@ mod tests {
         ];
         let patches = vec![patch("179158", "Update 179158")];
         let (doc, _dims) = build_civ_cube(&rows, &patches);
-        assert_eq!(doc.civs, vec!["aztecs", "teutons"], "sorted, only civs with data");
+        assert_eq!(
+            doc.civs,
+            vec!["aztecs", "teutons"],
+            "sorted, only civs with data"
+        );
     }
 
     #[test]
@@ -298,16 +285,7 @@ mod tests {
         assert_eq!(dims.generated, doc.generated);
         assert_eq!(dims.elos, doc.elos);
         assert_eq!(dims.maps, doc.maps);
-        assert_eq!(dims.map_names, doc.map_names);
         assert_eq!(month_pairs(&dims.months), month_pairs(&doc.months));
-    }
-
-    #[test]
-    fn prettify_handles_snake_case_and_bare_slugs() {
-        assert_eq!(prettify("arabia"), "Arabia");
-        assert_eq!(prettify("mega_random"), "Mega Random");
-        assert_eq!(prettify("black_forest"), "Black Forest");
-        assert_eq!(prettify("fortified_clearing"), "Fortified Clearing");
     }
 
     #[test]

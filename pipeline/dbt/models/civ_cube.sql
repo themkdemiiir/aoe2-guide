@@ -45,28 +45,27 @@
 --    the `civs` migration's doc) and otherwise covers the FULL ~59-civ game roster the `civs` dim
 --    tracks. A newly-added DLC civ can appear here before its guide page ships — a real, harmless,
 --    already-precedented divergence (`civ_meta.sql` made the identical choice first).
--- 5. **`elo_bucket`** is the same `GENERATED ALWAYS AS (...)` column every other view reads (see
---    `match_players`' migration doc) — already NULL-safe (a NULL `elo` yields a NULL bucket),
---    dropped here via `WHERE elo_bucket IS NOT NULL`, mirroring the old generator's
---    `eloBucket(...) == null` skip.
+-- 5. **`elo_bucket`** is the band of the average rating of the match (see `match_elo.sql`). A match
+--    without an average is dropped, mirroring the old generator's `eloBucket(...) == null` skip.
 --
 -- Threshold (>= 20 games per cell) mirrors `build-cube-history.sql`'s own `HAVING` — see point 1
 -- above for why it now applies to the whole corpus, not just the archive months.
 
 select
     c.slug as civ_slug,
-    mp.elo_bucket,
+    {{ elo_bucket('me.elo') }} as elo_bucket,
     mo.slug as map_slug,
     m.build::text as build,
     count(*) as games,
     sum(case when mp.won then 1 else 0 end) as wins
 from match_players mp
 inner join matches m on m.match_id = mp.match_id
+inner join {{ ref('match_elo') }} me on me.match_id = mp.match_id
 inner join civs c on c.civ_id = mp.civ_id
 inner join maps mo on mo.map_id = m.map_id
 where m.ladder = '1v1'
   and mp.won is not null
-  and mp.elo_bucket is not null
+  and me.elo is not null
   and c.civ_id <> 0
   and m.build is not null
 group by 1, 2, 3, 4

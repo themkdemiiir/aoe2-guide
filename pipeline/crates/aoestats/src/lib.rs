@@ -19,11 +19,12 @@ pub mod db;
 pub mod error;
 pub mod parquet_read;
 pub mod py;
+pub mod weekly;
 
 pub use db::{import_ages, import_pair, AgesImportStats, ImportStats, UnknownSlugCounts};
 pub use error::{AoestatsError, Result};
 pub use parquet_read::{
-    read_matches, read_player_age_sources, read_players, RawAgeSourceRow, RawMatchRow,
-    RawPlayerRow,
+    read_matches, read_player_age_sources, read_players, RawAgeSourceRow, RawMatchRow, RawPlayerRow,
 };
 pub use py::{AgeOutputRow, AgeSourceRow};
+pub use weekly::{read_week, Ladder, WeeklyGame, WeeklyPlayer};

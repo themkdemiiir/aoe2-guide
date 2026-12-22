@@ -1,6 +1,12 @@
 version: 2
 
 models:
+  - name: match_elo
+    description: Average rating of each match. NULL when a player of the match has no rating.
+    columns:
+      - name: match_id
+        data_tests: [not_null, unique]
+
   - name: civ_meta
     description: >
       Per (civ, ladder) overall win/game counts plus a per-elo-bucket breakdown, one flat grain.

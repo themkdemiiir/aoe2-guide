@@ -1,5 +1,5 @@
 //! Builds the intermediate `unit-descriptions.json` — parsed bilingual `description`/`upgrades`
-//! text for each of the 90 [`crate::canonical_units::CANONICAL_UNITS`] — a strict Rust replacement
+//! text for each of the [`crate::canonical_units::CANONICAL_UNITS`] — a strict Rust replacement
 //! for the aoe2techtree-PARSING half of `scripts/build-unit-descriptions.mjs`.
 //!
 //! **Reuses [`crate::techtree::TechTree::resolve`] instead of re-implementing that script's own
@@ -7,7 +7,7 @@
 //! their SLUGIFIED help-string bold name and requires byte-identical help text across a group
 //! before picking the lowest id; [`crate::techtree`] groups by the EXACT bold name and requires
 //! stat-identity instead — a different grouping key and a different identity check. Verified (task
-//! research, cross-checked against the real committed data) that for all 90 canonical units both
+//! research, cross-checked against the real committed data) that for all canonical units both
 //! algorithms pick the exact same `language_name_id`, so reusing `techtree::resolve` here is a
 //! faithful simplification, not a divergence — and it's the SAME resolved unit
 //! [`crate::unit_stats`] already uses for its stats, so a unit's description and its stats are
@@ -257,10 +257,10 @@ mod tests {
     }
 
     #[test]
-    fn real_reference_data_produces_ninety_units_matching_the_committed_yaml() {
+    fn real_reference_data_produces_one_hundred_units_matching_the_committed_yaml() {
         let doc = build_from_committed_reference_data()
             .expect("build must succeed against the real committed reference data");
-        assert_eq!(doc.units.len(), 90);
+        assert_eq!(doc.units.len(), 100);
 
         let archer = &doc.units["archer"];
         assert_eq!(

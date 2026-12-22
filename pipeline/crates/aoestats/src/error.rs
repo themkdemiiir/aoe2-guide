@@ -38,6 +38,21 @@ pub enum AoestatsError {
         actual: String,
     },
 
+    // --- The weekly dump of the relaunched site (`crate::weekly`). ---
+    #[error("{path} column '{column}' is null at row {row}, but every weekly row must have it")]
+    UnexpectedNull {
+        path: PathBuf,
+        column: &'static str,
+        row: usize,
+    },
+
+    #[error("game {game_id} lists {expected} players, but players.parquet has {actual}")]
+    PlayerCountMismatch {
+        game_id: String,
+        expected: i32,
+        actual: usize,
+    },
+
     #[error("database error")]
     Db(#[from] tokio_postgres::Error),
 

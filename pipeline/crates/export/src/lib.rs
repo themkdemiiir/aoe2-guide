@@ -21,6 +21,7 @@ pub mod model;
 pub mod query;
 pub mod shape;
 pub mod stats;
+pub mod weekly;
 pub mod winner_comps;
 pub mod winner_refs;
 
@@ -37,5 +38,6 @@ pub use model::{
     BenchmarkDoc, CivCubeDimsDoc, CivCubeDoc, CivMatchupsByEloDoc, CivMatchupsByMapDoc,
     CivMatchupsDoc, CivMetaDoc, EcoBenchmarkDoc, WinnerCompsDoc, WinnerRefsDoc,
 };
+pub use weekly::{build_weekly_docs, PreviousDocs, WeeklyDocs};
 pub use winner_comps::build_winner_comps;
 pub use winner_refs::build_winner_refs;

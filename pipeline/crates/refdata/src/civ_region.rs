@@ -3,7 +3,7 @@
 //! aoe2techtree's `data.json` civ entries have no expansion/region/army-type metadata at all (see
 //! this crate's task report), so a civ's `region` has always ultimately come from a hand-curated
 //! map in the JS generator (`REGION_OVERRIDE`), not a genuinely-parsed CSV column: that table
-//! already covers all 53 real civs directly (`REGION_MAP`, the `expansion` CSV-column fallback it
+//! already covers every real civ directly (`REGION_MAP`, the `expansion` CSV-column fallback it
 //! sits in front of, is DEAD CODE against the current civ roster — verified by diffing
 //! `REGION_OVERRIDE`'s keys against every `aoe2techtree-civs.json` civ), so only the override half
 //! is ported here, as a genuinely-static Rust table instead of a runtime CSV read.
@@ -12,8 +12,7 @@
 //! real information the aoe2techtree help text doesn't carry: 3 of 53 civs' help strings omit or
 //! reorder a unique unit the CSV had right (Incas' Slinger, Hindustanis' Elephant Archer, and
 //! Portuguese's Caravel/Organ-Gun order) — verified by diffing every civ's help-derived unique-unit
-//! list against the committed `civilizations.json` (see the task report). Everywhere else (50/53
-//! civs), the help-derived list is already byte-identical to committed, so no CSV parsing is
+//! list against the committed `civilizations.json` (see the task report). Everywhere else, the help-derived list is already byte-identical to committed, so no CSV parsing is
 //! needed — just this tiny, fully-enumerated exception list.
 
 use crate::error::{RefdataError, Result};
@@ -75,6 +74,11 @@ pub const REGION_OVERRIDE: &[(&str, &str)] = &[
     ("khitans", "East Asian"),
     ("tupi", "South American"),
     ("muisca", "South American"),
+    // "3 new civilizations centered around historical northern Europe":
+    // https://www.ageofempires.com/news/faq-the-viking-sagas/
+    ("danes", "Northern European"),
+    ("saxons", "Northern European"),
+    ("varangians", "Northern European"),
 ];
 
 /// Looks up `slug`'s region, or [`RefdataError::MissingCivRegion`] — every real committed civ must
@@ -316,12 +320,10 @@ mod tests {
 
     #[test]
     fn region_override_covers_every_real_committed_civ() {
-        // Cross-checked against reference-data/aoe2techtree-civs.json in the task's research: all
-        // 53 civs resolve directly, so the REGION_MAP/expansion fallback this table replaces was
-        // already dead code.
+        // The loader needs a region for every civ, so the two counts must match.
         let civs = crate::civs::load().unwrap();
-        assert_eq!(civs.len(), 53);
-        assert_eq!(REGION_OVERRIDE.len(), 53);
+        assert_eq!(civs.len(), 56);
+        assert_eq!(REGION_OVERRIDE.len(), 56);
     }
 
     #[test]

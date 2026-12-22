@@ -4,8 +4,8 @@
 //! dimension tables — see those modules' doc for the id space they back (`GameUnitId`/`TechId`).
 //!
 //! Pipeline, mirroring `build-unit-tech-names.mjs`'s `buildDim` exactly:
-//! 1. walk the FULL authoritative DAT id space for units ([`crate::techtree::load_unit_ids`], 245
-//!    ids) / techs ([`crate::techs::load_tech_ids`], 194 ids) — NOT the tree data, so an id with
+//! 1. walk the FULL authoritative DAT id space for units ([`crate::techtree::load_unit_ids`], 255
+//!    ids) / techs ([`crate::techs::load_tech_ids`], 201 ids) — NOT the tree data, so an id with
 //!    zero tree observations still gets a chance;
 //! 2. resolve each id's base-game civ-tree display name via [`crate::tree_nodes`];
 //! 3. an id with no resolvable name is OMITTED from both `map` and `internalNames` — never
@@ -93,12 +93,12 @@ mod tests {
         // Matches the committed src/data/{unit,tech}-names.json resolved counts exactly (see
         // tests/shape_parity.rs for the shape-parity side of this).
         let units = build_unit_names().expect("build_unit_names must succeed");
-        assert_eq!(units.map.len(), 238);
-        assert_eq!(units.internal_names.len(), 238);
+        assert_eq!(units.map.len(), 248);
+        assert_eq!(units.internal_names.len(), 248);
 
         let techs = build_tech_names().expect("build_tech_names must succeed");
-        assert_eq!(techs.map.len(), 192);
-        assert_eq!(techs.internal_names.len(), 192);
+        assert_eq!(techs.map.len(), 199);
+        assert_eq!(techs.internal_names.len(), 199);
     }
 
     #[test]

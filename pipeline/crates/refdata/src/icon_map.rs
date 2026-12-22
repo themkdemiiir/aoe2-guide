@@ -63,7 +63,7 @@ pub fn build(inventory: &AssetInventory) -> Result<IconMapDoc> {
 }
 
 /// The actual cross-reference logic, taking an already-parsed item list — split out from [`build`]
-/// so tests can drive it with small inline [`IconItem`] fixtures instead of the real 8746-item
+/// so tests can drive it with small inline [`IconItem`] fixtures instead of the real 9205-item
 /// committed slice.
 pub fn build_from_items(items: &[IconItem], inventory: &AssetInventory) -> IconMapDoc {
     let mut units = BTreeMap::new();
@@ -245,10 +245,10 @@ mod tests {
             civs,
         };
         let doc = build(&inventory).expect("build must succeed against the real committed slice");
-        assert_eq!(doc.units.len(), 278);
-        assert_eq!(doc.techs.len(), 242);
+        assert_eq!(doc.units.len(), 288);
+        assert_eq!(doc.techs.len(), 250);
         assert_eq!(doc.buildings.len(), 45);
-        assert_eq!(doc.civs.len(), 59);
+        assert_eq!(doc.civs.len(), 62);
         assert_eq!(doc.units.get("archer"), Some(&"/images/aoe2/Unit/17.png".to_string()));
     }
 }

@@ -3,8 +3,8 @@
 //! [`CANONICAL_UNITS`] maps a unit's aoe2techtree display `name` (the `<b>...</b>` span of its
 //! help string — see [`crate::techtree`]) → our content `slug`. **Order matters** — the `units`
 //! array in `unit-stats.json` is emitted in this exact declaration order. A game unit whose
-//! display name has no entry here is excluded from the output (this is how the source's 245 units
-//! narrow to the 90 trainable units the site tracks).
+//! display name has no entry here is excluded from the output (this is how the source's units
+//! narrow to the 100 trainable units the site tracks).
 //!
 //! **Three names differ from the old aalises-sourced list**, because aalises used abbreviated
 //! display names the actual game doesn't: aalises `"Arbalest"`/`"Camel"`/`"Heavy Camel"` are the
@@ -41,6 +41,9 @@ pub const CANONICAL_UNITS: &[(&str, &str)] = &[
     // Cavalry Archer line
     ("Cavalry Archer", "cavalry-archer"),
     ("Heavy Cavalry Archer", "heavy-cavalry-archer"),
+    // Mounted Crossbowman line (regional)
+    ("Mounted Crossbowman", "mounted-crossbowman"),
+    ("Heavy Mounted Crossbowman", "heavy-mounted-crossbowman"),
     // Hand Cannoneer
     ("Hand Cannoneer", "hand-cannoneer"),
     // Scout line
@@ -119,10 +122,18 @@ pub const CANONICAL_UNITS: &[(&str, &str)] = &[
     ("Elite Woad Raider", "elite-woad-raider"),
     ("Karambit Warrior", "karambit-warrior"),
     ("Elite Karambit Warrior", "elite-karambit-warrior"),
-    ("Longboat", "longboat"),
-    ("Elite Longboat", "elite-longboat"),
+    ("Longship", "longship"),
+    ("Elite Longship", "elite-longship"),
     ("Turtle Ship", "turtle-ship"),
     ("Elite Turtle Ship", "elite-turtle-ship"),
+    ("Varangian Guard", "varangian-guard"),
+    ("Elite Varangian Guard", "elite-varangian-guard"),
+    ("Hearth Troop", "hearth-troop"),
+    ("Elite Hearth Troop", "elite-hearth-troop"),
+    ("Jarl", "jarl"),
+    ("Elite Jarl", "elite-jarl"),
+    ("Jomsviking", "jomsviking"),
+    ("Elite Jomsviking", "elite-jomsviking"),
 ];
 
 #[cfg(test)]
@@ -130,8 +141,8 @@ mod tests {
     use super::*;
 
     #[test]
-    fn has_exactly_ninety_entries() {
-        assert_eq!(CANONICAL_UNITS.len(), 90);
+    fn has_exactly_one_hundred_entries() {
+        assert_eq!(CANONICAL_UNITS.len(), 100);
     }
 
     #[test]

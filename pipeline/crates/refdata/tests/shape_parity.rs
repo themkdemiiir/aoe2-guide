@@ -37,7 +37,7 @@ fn committed_unit_stats_matches_the_doc_shape() {
     let doc: UnitStatsDoc = serde_json::from_str(COMMITTED_UNIT_STATS_JSON).expect(
         "committed src/data/unit-stats.json no longer matches refdata::model::UnitStatsDoc's shape",
     );
-    assert_eq!(doc.units.len(), 90, "sanity: 90 canonical units");
+    assert_eq!(doc.units.len(), 100, "sanity: 100 canonical units");
     assert!(!doc.patch.is_empty());
 }
 
@@ -75,14 +75,14 @@ fn generated_game_facts_is_a_drop_in_shape_with_authoritative_values() {
 fn generated_unit_stats_is_a_drop_in_shape_with_authoritative_values() {
     let produced = refdata::unit_stats::build_from_committed_reference_data()
         .expect("build_from_committed_reference_data must succeed");
-    assert_eq!(produced.units.len(), 90);
+    assert_eq!(produced.units.len(), 100);
 
     // The produced doc round-trips through the SAME model the committed file uses — i.e. it is a
     // shape-compatible drop-in (only values differ, which is the point of the redesign).
     let json = serde_json::to_string(&produced).expect("serialize produced doc");
     let reparsed: UnitStatsDoc =
         serde_json::from_str(&json).expect("produced JSON must re-parse into the model");
-    assert_eq!(reparsed.units.len(), 90);
+    assert_eq!(reparsed.units.len(), 100);
 
     // Authoritative-value spot check: the Archer HP/Range transpose that the old aalises pipeline
     // had to patch with STAT_CORRECTIONS is simply correct at the source now.
@@ -96,8 +96,8 @@ fn committed_unit_names_matches_the_doc_shape() {
     let doc: NameMapDoc = serde_json::from_str(COMMITTED_UNIT_NAMES_JSON).expect(
         "committed src/data/unit-names.json no longer matches refdata::model::NameMapDoc's shape",
     );
-    assert_eq!(doc.map.len(), 238, "sanity: 238 resolved units");
-    assert_eq!(doc.internal_names.len(), 238);
+    assert_eq!(doc.map.len(), 248, "sanity: 248 resolved units");
+    assert_eq!(doc.internal_names.len(), 248);
     assert!(!doc.provenance.sha.is_empty());
 }
 
@@ -106,8 +106,8 @@ fn committed_tech_names_matches_the_doc_shape() {
     let doc: NameMapDoc = serde_json::from_str(COMMITTED_TECH_NAMES_JSON).expect(
         "committed src/data/tech-names.json no longer matches refdata::model::NameMapDoc's shape",
     );
-    assert_eq!(doc.map.len(), 192, "sanity: 192 resolved techs");
-    assert_eq!(doc.internal_names.len(), 192);
+    assert_eq!(doc.map.len(), 199, "sanity: 199 resolved techs");
+    assert_eq!(doc.internal_names.len(), 199);
 }
 
 #[test]
@@ -115,10 +115,10 @@ fn committed_icon_map_matches_the_doc_shape() {
     let doc: IconMapDoc = serde_json::from_str(COMMITTED_ICON_MAP_JSON).expect(
         "committed src/data/icon-map.json no longer matches refdata::model::IconMapDoc's shape",
     );
-    assert_eq!(doc.units.len(), 278, "sanity: 278 unit icons");
-    assert_eq!(doc.techs.len(), 242, "sanity: 242 tech icons");
+    assert_eq!(doc.units.len(), 288, "sanity: 288 unit icons");
+    assert_eq!(doc.techs.len(), 250, "sanity: 250 tech icons");
     assert_eq!(doc.buildings.len(), 45, "sanity: 45 building icons");
-    assert_eq!(doc.civs.len(), 59, "sanity: 59 civ icons");
+    assert_eq!(doc.civs.len(), 62, "sanity: 62 civ icons");
 }
 
 #[test]
@@ -181,7 +181,7 @@ fn committed_civilizations_matches_the_doc_shape() {
     let doc: CivilizationsDoc = serde_json::from_str(COMMITTED_CIVILIZATIONS_JSON).expect(
         "committed src/data/civilizations.json no longer matches refdata::model::CivilizationsDoc's shape",
     );
-    assert_eq!(doc.civs.len(), 53, "sanity: 53 base-game civs");
+    assert_eq!(doc.civs.len(), 56, "sanity: 56 base-game civs");
     assert!(!doc.patch.is_empty());
 }
 

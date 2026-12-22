@@ -4,7 +4,7 @@
 //!
 //! Two committed slices (both `include_str!`'d at compile time, both sliced verbatim from
 //! `.cache/aoe2-data/{data.json,strings-en.json}` at the pinned `AOE2TECHTREE_SHA`):
-//!   * `reference-data/aoe2techtree-units.json`      — the whole `data.Unit` map (245 units)
+//!   * `reference-data/aoe2techtree-units.json`      — the whole `data.Unit` map (255 units)
 //!   * `reference-data/aoe2techtree-unit-names.json` — `LanguageNameId+21000 -> help string`
 //!
 //! This is the SINGLE SOURCE OF TRUTH for unit stats — the aalises `units.csv` middleman (and its
@@ -26,7 +26,7 @@ pub(crate) const HELP_STRING_OFFSET: i64 = 21_000;
 /// this crate consumes are modeled; serde ignores the ~17 others (`Speed`, `LineOfSight`,
 /// `Attacks`, ...) present in the slice — no `deny_unknown_fields` here, on purpose (the slice is a
 /// faithful superset kept for future use, not a fixed schema this crate owns). Every numeric field
-/// is `#[serde(default)]` so a non-combat game object in the 245-unit map that lacks e.g. `HP`
+/// is `#[serde(default)]` so a non-combat game object in the 255-unit map that lacks e.g. `HP`
 /// still deserializes (this crate only ever reads the stats of a unit it successfully resolves by
 /// name, all of which are real combat units with real values).
 #[derive(Debug, Clone, PartialEq, Deserialize)]
@@ -193,7 +193,7 @@ pub fn load() -> Result<TechTree> {
     )
 }
 
-/// Parses `aoe2techtree-units.json` ALONE into the full `data.Unit` id space (245 ids), keyed by
+/// Parses `aoe2techtree-units.json` ALONE into the full `data.Unit` id space (255 ids), keyed by
 /// id rather than grouped by resolved display name. Unlike [`parse`]/[`TechTree::by_name`] (which
 /// only covers units whose `LanguageNameId+21000` resolves to a help-string name), this covers
 /// EVERY id `data.Unit` defines — [`crate::unit_tech_names`] needs that full space (mirroring
@@ -330,9 +330,9 @@ mod tests {
     }
 
     #[test]
-    fn real_unit_ids_slice_has_the_full_245_id_space_with_internal_names() {
+    fn real_unit_ids_slice_has_the_full_255_id_space_with_internal_names() {
         let ids = load_unit_ids().expect("committed slice must parse");
-        assert_eq!(ids.len(), 245);
+        assert_eq!(ids.len(), 255);
         assert_eq!(ids[&4].internal_name.as_deref(), Some("ARCHR"));
     }
 
@@ -350,8 +350,8 @@ mod tests {
     fn real_en_and_tr_help_string_slices_share_the_same_id_space() {
         let en = load_help_strings_en().expect("committed EN slice must parse");
         let tr = load_help_strings_tr().expect("committed TR slice must parse");
-        assert_eq!(en.len(), 225);
-        assert_eq!(tr.len(), 225);
+        assert_eq!(en.len(), 235);
+        assert_eq!(tr.len(), 235);
         let mut en_ids: Vec<&String> = en.keys().collect();
         let mut tr_ids: Vec<&String> = tr.keys().collect();
         en_ids.sort();

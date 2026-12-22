@@ -78,12 +78,7 @@ impl Lang {
     }
 }
 
-/// One parsed unique tech: `{ name, effect }` — `effect` is `""` when the source line has no
-/// trailing `(...)` parenthetical the "find the LAST valid `(...)` at the line's end" split (see
-/// [`split_name_effect`]) can extract (a genuine upstream-data quirk some civs' help strings carry
-/// — e.g. Armenians' imperial tech nests a parenthetical INSIDE its effect text, which defeats that
-/// split exactly as it defeats the source `.mjs`'s own regex; ported faithfully, not "fixed", so
-/// this crate's output matches the committed `civilizations.json` byte-for-byte).
+/// One parsed unique tech. `effect` is `""` when the source line has none.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct UniqueTechText {
     pub name: String,
@@ -136,7 +131,15 @@ pub fn parse_help(raw: &str, lang: Lang) -> Option<HelpParse> {
         let text = strip_bullet_prefix(&line).trim().to_string();
         match section {
             Section::Bonuses if has_bullet => out.civ_bonuses.push(text),
-            Section::Bonuses => {}
+            // A long bonus wraps onto a line without a bullet ("…Dark/Feudal/<br>Castle…").
+            Section::Bonuses => {
+                if let Some(bonus) = out.civ_bonuses.last_mut() {
+                    if !bonus.ends_with('/') {
+                        bonus.push(' ');
+                    }
+                    bonus.push_str(&text);
+                }
+            }
             Section::Unit => {
                 for part in text.split(',') {
                     let name = strip_trailing_parenthetical(part.trim());
@@ -297,23 +300,18 @@ fn strip_bullet_prefix(line: &str) -> &str {
 /// must be extracted (not just dropped) and must be non-empty.
 fn strip_trailing_parenthetical(s: &str) -> String {
     let trimmed = s.trim_end();
-    let Some(open_idx) = find_unnested_trailing_paren_open(trimmed) else {
+    let Some(open_idx) = find_trailing_paren_open(trimmed) else {
         return s.trim().to_string();
     };
     trimmed[..open_idx].trim_end().to_string()
 }
 
-/// Splits `"Name (Effect)"` into `("Name", "Effect")` — a regex-free port of
-/// `text.match(/^(.+?)\s*\(([^)]+)\)\s*$/)`. Returns `(text, "")` when no such trailing
-/// parenthetical exists OR its content is EMPTY OR it's preceded by nothing (an empty `name`) —
-/// every one of those is a non-match for the source regex too (`[^)]+` requires >=1 content char;
-/// `(.+?)` requires >=1 name char). See [`find_unnested_trailing_paren_open`] for why a NESTED
-/// parenthetical (e.g. Armenians' imperial tech, `"Fereters (Infantry (except Spearman-line) +30
-/// HP...)"`) also falls through to this no-match case — faithfully, since the source regex's
-/// `[^)]+` can't cross the inner `)` either.
+/// Splits `"Name (Effect)"` into `("Name", "Effect")`. The effect can hold brackets of its own, as in
+/// `"Fereters (Infantry (except Spearman-line) +30 HP)"`. Returns `(text, "")` when the line has no
+/// bracket at its end, or an empty one, or no name before it.
 fn split_name_effect(text: &str) -> (String, String) {
     let trimmed = text.trim_end();
-    let Some(open_idx) = find_unnested_trailing_paren_open(trimmed) else {
+    let Some(open_idx) = find_trailing_paren_open(trimmed) else {
         return (text.trim().to_string(), String::new());
     };
     let name = trimmed[..open_idx].trim_end();
@@ -324,25 +322,21 @@ fn split_name_effect(text: &str) -> (String, String) {
     (name.to_string(), effect.to_string())
 }
 
-/// The shared search behind [`strip_trailing_parenthetical`]/[`split_name_effect`]: `trimmed` (no
-/// trailing whitespace) must end with `')'`; this then scans BACKWARD from just before that closing
-/// paren looking for the matching `'('` — succeeding only if NO other `')'` is crossed first (i.e.
-/// the parenthetical's content contains no nested `)`, matching `[^)]+`/`[^)]*`'s exclusion) and at
-/// least one character remains before it (a non-empty `name`, `(.+?)`'s `>=1` requirement). Returns
-/// the BYTE INDEX of the opening `'('` on success.
-fn find_unnested_trailing_paren_open(trimmed: &str) -> Option<usize> {
+/// The byte index of the `'('` that the `')'` at the end of `trimmed` closes. `None` without such a
+/// bracket, or when no text stands before it.
+fn find_trailing_paren_open(trimmed: &str) -> Option<usize> {
     if !trimmed.ends_with(')') {
         return None;
     }
-    let bytes = trimmed.as_bytes();
-    let close_idx = bytes.len() - 1;
-    let mut i = close_idx;
-    while i > 0 {
-        i -= 1;
-        match bytes[i] {
-            b')' => return None, // a nested close paren before any open — no valid split
-            b'(' => return if i == 0 { None } else { Some(i) },
-            _ => continue,
+    let mut depth = 0;
+    for (index, byte) in trimmed.bytes().enumerate().rev() {
+        match byte {
+            b')' => depth += 1,
+            b'(' => depth -= 1,
+            _ => {}
+        }
+        if depth == 0 {
+            return (index > 0).then_some(index);
         }
     }
     None
@@ -351,6 +345,20 @@ fn find_unnested_trailing_paren_open(trimmed: &str) -> Option<usize> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_bonus_that_wraps_onto_a_second_line_stays_whole() {
+        let raw = "• Infantry moves +5% faster in Dark/Feudal/<br>\nCastle/Imperial Age<br>\n\
+                   • Buildings gain HP in Dark,<br>\nFeudal Age";
+        let parsed = parse_help(raw, Lang::En).unwrap();
+        assert_eq!(
+            parsed.civ_bonuses,
+            [
+                "Infantry moves +5% faster in Dark/Feudal/Castle/Imperial Age",
+                "Buildings gain HP in Dark, Feudal Age",
+            ]
+        );
+    }
 
     const BRITONS_EN: &str = "Foot Archer civilization<br>\n<br>\n\
         • Shepherds work +25% faster<br>\n\
@@ -422,13 +430,14 @@ mod tests {
     }
 
     #[test]
-    fn nested_parenthetical_falls_through_to_name_only_like_armenians_imperial_tech() {
-        // The exact real-data quirk this crate must reproduce byte-for-byte (see the module doc
-        // and split_name_effect's doc) — a REAL committed value, not a synthetic edge case.
-        let text = "Fereters (Infantry (except Spearman-line) +30 HP; Warrior Priests heal +100% faster)";
-        let (name, effect) = split_name_effect(text);
-        assert_eq!(name, text);
-        assert_eq!(effect, "");
+    fn an_effect_with_brackets_of_its_own_stays_whole() {
+        assert_eq!(
+            split_name_effect("Fereters (Infantry (except Spearman-line) +30 HP; Monks +1)"),
+            (
+                "Fereters".to_string(),
+                "Infantry (except Spearman-line) +30 HP; Monks +1".to_string()
+            )
+        );
     }
 
     #[test]
@@ -458,7 +467,7 @@ mod tests {
             assert!(!en.civ_type.is_empty(), "{key}: EN civ_type must be non-empty");
             assert!(!tr.civ_type.is_empty(), "{key}: TR civ_type must be non-empty");
         }
-        assert_eq!(civs.len(), 53);
+        assert_eq!(civs.len(), 56);
     }
 
     #[test]

@@ -92,6 +92,17 @@ enum Command {
         #[arg(long, value_name = "DIR")]
         out: PathBuf,
     },
+    /// Refresh the current win rates in a site checkout from one week of the relaunched aoestats
+    /// dump. Reads no database. Updates `civ-meta.json`, `map-meta.json`, `civ-cube-dims.json`
+    /// and `civ-matchups-current.json` in `src/data`, and `public/civ-cube.json`.
+    Weekly {
+        /// Directory with `matches.parquet` and `players.parquet`.
+        #[arg(long, value_name = "DIR")]
+        week: PathBuf,
+        /// Root of the site checkout to update.
+        #[arg(long, value_name = "DIR")]
+        site: PathBuf,
+    },
     /// Print the structural (key-set + type-family) diff between two JSON files; exits 1 if the
     /// diff is non-empty. Values are ignored — see `export::shape`'s doc.
     ShapeDiff {
@@ -112,6 +123,12 @@ async fn main() {
 
     match cli.command {
         Command::ShapeDiff { a, b } => std::process::exit(run_shape_diff(&a, &b)),
+        Command::Weekly { week, site } => {
+            if let Err(err) = run_weekly(&week, &site) {
+                tracing::error!(error = %format!("{err:#}"), "weekly refresh failed");
+                std::process::exit(1);
+            }
+        }
         Command::CivMeta { out } => {
             let secret = database_url_or_exit();
             if let Err(err) = run_civ_meta_export(&out, secret.expose()).await {
@@ -374,6 +391,43 @@ async fn run_civ_meta_export(out: &Path, database_url: &str) -> anyhow::Result<(
 /// Serializes `value` as pretty JSON (trailing newline, matching every committed `src/data`/
 /// `public` JSON file's own convention) and writes it to `out/name`. Shared by every exporter
 /// subcommand — `out` is caller-created (`fs::create_dir_all`) before the first call.
+fn run_weekly(week: &Path, site: &Path) -> anyhow::Result<()> {
+    let data = site.join("src/data");
+    let public = site.join("public");
+    let previous = export::PreviousDocs {
+        civ_meta: read_json(&data.join("civ-meta.json"))?,
+        map_meta: read_json(&data.join("map-meta.json"))?,
+        cube: read_json(&public.join("civ-cube.json"))?,
+    };
+    let games = aoestats::read_week(week)
+        .with_context(|| format!("failed to read the week in {}", week.display()))?;
+    let docs = export::build_weekly_docs(&games, previous)?;
+
+    write_json_pretty(&data, "civ-meta.json", &docs.civ_meta)?;
+    write_json_pretty(&data, "map-meta.json", &docs.map_meta)?;
+    write_json_pretty(&data, "civ-cube-dims.json", &docs.cube_dims)?;
+    write_json_pretty(&data, "civ-matchups-current.json", &docs.pairs)?;
+    // The browser downloads the cube, and indentation makes it three times larger.
+    let cube = public.join("civ-cube.json");
+    fs::write(&cube, serde_json::to_string(&docs.cube)?)
+        .with_context(|| format!("failed to write {}", cube.display()))?;
+
+    tracing::info!(
+        games = games.len(),
+        period = ?docs.civ_meta.period,
+        civs = docs.civ_meta.civs.len(),
+        cube_rows = docs.cube.rows.len(),
+        "weekly refresh complete"
+    );
+    Ok(())
+}
+
+fn read_json<T: serde::de::DeserializeOwned>(path: &Path) -> anyhow::Result<T> {
+    let text =
+        fs::read_to_string(path).with_context(|| format!("failed to read {}", path.display()))?;
+    serde_json::from_str(&text).with_context(|| format!("failed to parse {}", path.display()))
+}
+
 fn write_json_pretty<T: Serialize>(out: &Path, name: &str, value: &T) -> anyhow::Result<()> {
     let path = out.join(name);
     let json = serde_json::to_string_pretty(value)

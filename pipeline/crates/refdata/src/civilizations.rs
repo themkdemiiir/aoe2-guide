@@ -199,11 +199,11 @@ mod tests {
     }
 
     #[test]
-    fn real_reference_data_produces_fifty_three_civs_in_slug_order() {
+    fn real_reference_data_produces_fifty_six_civs_in_slug_order() {
         let (civilizations, help) = build_from_committed_reference_data()
             .expect("build must succeed against the real committed reference data");
-        assert_eq!(civilizations.civs.len(), 53);
-        assert_eq!(help.civs.len(), 53);
+        assert_eq!(civilizations.civs.len(), 56);
+        assert_eq!(help.civs.len(), 56);
         assert_eq!(civilizations.patch, crate::unit_stats::PATCH);
 
         let slugs: Vec<&str> = civilizations.civs.iter().map(|c| c.slug.as_str()).collect();
@@ -254,16 +254,13 @@ mod tests {
     }
 
     #[test]
-    fn armenians_imperial_tech_reproduces_the_committed_nested_paren_quirk() {
-        // Armenians' imperial tech effect text nests a parenthetical, which defeats the
-        // "trailing (...)" split exactly like the source .mjs's own regex (see civ_help's doc) —
-        // this crate must reproduce that byte-for-byte, not "fix" it.
+    fn a_unique_tech_effect_keeps_its_own_brackets() {
         let (civilizations, _) = build_from_committed_reference_data().unwrap();
         let armenians = civilizations.civs.iter().find(|c| c.slug == "armenians").unwrap();
+        assert_eq!(armenians.unique_techs.imperial.name, "Fereters");
         assert_eq!(
-            armenians.unique_techs.imperial.name,
-            "Fereters (Infantry (except Spearman-line) +30 HP; Warrior Priests heal +100% faster)"
+            armenians.unique_techs.imperial.effect,
+            "Infantry (except Spearman-line) +30 HP; Warrior Priests heal +100% faster"
         );
-        assert_eq!(armenians.unique_techs.imperial.effect, "");
     }
 }

@@ -137,6 +137,7 @@ pub fn build_doc(inputs: CivMetaInputs) -> CivMetaDoc {
         // Never fabricate a sentinel — `None` (JSON `null`) is the honest value on a genuinely
         // empty `matches` table (see `query::fetch_source_date`'s doc + `model::CivMetaDoc`'s).
         source_date: inputs.source_date,
+        period: None,
         appearances,
         patches,
         elo_buckets: pipeline_core::elo::ELO_BUCKETS

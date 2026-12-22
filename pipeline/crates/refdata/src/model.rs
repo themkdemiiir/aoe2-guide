@@ -398,7 +398,7 @@ mod tests {
     #[test]
     fn civilizations_doc_round_trips_a_minimal_fixture_with_camel_case_keys() {
         let json = r#"{
-            "patch": "v100.1.84",
+            "patch": "188329",
             "civs": [{
                 "slug": "britons",
                 "region": "Western European",

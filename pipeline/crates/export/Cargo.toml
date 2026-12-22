@@ -20,6 +20,8 @@ path = "src/main.rs"
 # Cargo.toml/lib.rs doc). So, like `aoestats`/`ingest`, `default-features = false`: no `refdata`,
 # no repo-root `include_str!` data files, lean Docker context.
 pipeline-core = { path = "../core", default-features = false }
+# `weekly` reads the relaunched aoestats dump through this crate's parquet reader.
+aoestats = { path = "../aoestats" }
 tokio = { workspace = true }
 tokio-postgres = { workspace = true }
 chrono = { workspace = true }

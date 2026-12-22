@@ -65,7 +65,7 @@ pub use error::{RefdataError, Result};
 /// same commit the repo pins for civ text, unit/tech names, and icons). Kept as a literal here
 /// (this crate has no reason to depend on the `.mjs`): if the pin moves, bump both together AND
 /// re-slice `reference-data/aoe2techtree-*.json` from that SHA at the same time.
-pub const AOE2TECHTREE_SHA: &str = "b9d494df6921d4080df69b22f9dbb7a4d1dcd9f0";
+pub const AOE2TECHTREE_SHA: &str = "e56728e76b7d08301fba7b18d5f16bc8554c109a";
 
 #[cfg(test)]
 mod tests {

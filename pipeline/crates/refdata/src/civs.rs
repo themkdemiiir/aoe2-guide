@@ -1,4 +1,4 @@
-//! Reads the committed `reference-data/aoe2techtree-civs.json` — all 53 base-game civs from
+//! Reads the committed `reference-data/aoe2techtree-civs.json` — all base-game civs from
 //! `data.json`'s `civs` map, each carrying its raw EN+TR `help` string verbatim (civ bonuses,
 //! unique unit(s), unique techs, team bonus — see [`crate::civ_help`] for the parser). Mirrors
 //! [`crate::techs`]'s role for `data.Tech`: a thin, pared committed-slice reader: the actual
@@ -65,9 +65,9 @@ mod tests {
     }
 
     #[test]
-    fn real_slice_has_all_fifty_three_base_game_civs() {
+    fn real_slice_has_all_fifty_six_base_game_civs() {
         let civs = load().expect("committed slice must parse");
-        assert_eq!(civs.len(), 53);
+        assert_eq!(civs.len(), 56);
         let britons = &civs["Britons"];
         assert!(britons.help_en.contains("Shepherds work +25% faster"));
         assert!(britons.help_tr.contains("medeniyeti"));

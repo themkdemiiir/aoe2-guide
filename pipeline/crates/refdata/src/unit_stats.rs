@@ -24,10 +24,10 @@ use crate::model::{Cost, GameNumber, UnitEntry, UnitStatsDoc};
 use crate::techtree::{self, RawCost, RawUnit, TechTree};
 use crate::unit_lines::{self, UnitLineTable};
 
-/// Hand-set patch label — the game data carries no display game-version string, so this preserves
-/// the previously committed `unit-stats.json`'s label. Bump manually when re-syncing the source
-/// slices to a newer patch.
-pub const PATCH: &str = "v100.1.84";
+/// The AoE2:DE game build that the source slices hold. The game data carries no build number, so
+/// bump it by hand with every re-slice. Source:
+/// <https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-188329/>
+pub const PATCH: &str = "188329";
 
 /// Builds `unit-stats.json` from the committed reference data baked into this binary at compile
 /// time — the entry point `main.rs` calls.
@@ -86,10 +86,10 @@ mod tests {
     use super::*;
 
     #[test]
-    fn real_reference_data_produces_ninety_units_without_error() {
+    fn real_reference_data_produces_one_hundred_units_without_error() {
         let doc = build_from_committed_reference_data()
             .expect("build must succeed against the real committed reference data");
-        assert_eq!(doc.units.len(), 90);
+        assert_eq!(doc.units.len(), 100);
         assert_eq!(doc.patch, PATCH);
     }
 

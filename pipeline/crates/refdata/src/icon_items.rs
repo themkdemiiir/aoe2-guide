@@ -54,6 +54,6 @@ mod tests {
     #[test]
     fn real_slice_loads_and_has_the_expected_item_count() {
         let items = load().expect("committed slice must parse");
-        assert_eq!(items.len(), 8746);
+        assert_eq!(items.len(), 9205);
     }
 }

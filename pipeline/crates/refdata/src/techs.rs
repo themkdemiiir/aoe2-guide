@@ -1,4 +1,4 @@
-//! The full `data.Tech` id space (194 ids), from the committed
+//! The full `data.Tech` id space (201 ids), from the committed
 //! `reference-data/aoe2techtree-techs.json` — a PARED `{ID, internal_name}` slice of aoe2techtree's
 //! `data.Tech` map. Mirrors [`crate::techtree`]'s role for `data.Unit`, but minimal: unlike
 //! `aoe2techtree-units.json` (a verbatim `data.Unit` mirror carrying every stat field
@@ -41,7 +41,7 @@ pub fn parse(json: &str) -> Result<HashMap<i32, RawTech>> {
 }
 
 /// Loads the real committed `aoe2techtree-techs.json`, baked into the binary at compile time —
-/// the full 194-id tech DAT id space.
+/// the full 201-id tech DAT id space.
 pub fn load_tech_ids() -> Result<HashMap<i32, RawTech>> {
     parse(include_str!(
         "../../../../reference-data/aoe2techtree-techs.json"
@@ -67,7 +67,7 @@ mod tests {
     #[test]
     fn real_slice_has_the_full_tech_id_space() {
         let table = load_tech_ids().expect("committed slice must parse");
-        assert_eq!(table.len(), 194);
+        assert_eq!(table.len(), 201);
         assert_eq!(table[&22].internal_name.as_deref(), Some("Loom"));
     }
 }

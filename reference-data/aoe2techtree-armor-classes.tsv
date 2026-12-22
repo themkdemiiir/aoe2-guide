@@ -2,7 +2,7 @@
 # attackBonus labels. Columns: class_id<TAB>label
 #
 # Source: SiegeEngineers/aoe2techtree js/techtree.js `attackAndArmorClasses` at pinned SHA
-#   b9d494df6921d4080df69b22f9dbb7a4d1dcd9f0 (the same commit the repo pins for data.json/strings/icons).
+#   e56728e76b7d08301fba7b18d5f16bc8554c109a (the same commit the repo pins for data.json/strings/icons).
 #   HTML `<abbr>` wrappers stripped to their visible text (e.g. class 8 -> "Mounted Units").
 #   This IS aoe2techtree's own tooltip vocabulary — authoritative, NOT aalises editorial text.
 # Classes 3 (Base Pierce) and 4 (Base Melee) are a unit's OWN base attack, never an attack BONUS;

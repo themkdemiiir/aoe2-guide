@@ -17,6 +17,9 @@ pub enum ExportError {
         source: std::io::Error,
     },
 
+    #[error("no build in the weekly dump has at least {min_matches} ranked 1v1 matches")]
+    NoUsableBuild { min_matches: i64 },
+
     #[error("failed to serialize the civ-meta document to JSON")]
     Serialize(#[from] serde_json::Error),
 

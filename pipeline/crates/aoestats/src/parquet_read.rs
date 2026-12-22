@@ -182,7 +182,7 @@ const PLAYER_AGE_SOURCE_COLUMNS: &[&str] =
 /// Opens `path`, projects it down to `columns` (skips everything else — notably
 /// `replay_summary_raw`, which can be a sizeable JSON blob per row and is M4b's concern, not
 /// this crate's), and returns every [`RecordBatch`] in the file.
-fn read_projected_batches(
+pub(crate) fn read_projected_batches(
     path: &Path,
     columns: &'static [&'static str],
 ) -> Result<Vec<RecordBatch>> {
@@ -232,7 +232,7 @@ fn read_projected_batches(
     Ok(batches)
 }
 
-fn column<'a>(
+pub(crate) fn column<'a>(
     batch: &'a RecordBatch,
     path: &Path,
     name: &'static str,
@@ -245,7 +245,7 @@ fn column<'a>(
         })
 }
 
-fn downcast<'a, T: 'static>(
+pub(crate) fn downcast<'a, T: 'static>(
     array: &'a std::sync::Arc<dyn Array>,
     path: &Path,
     name: &'static str,
@@ -318,7 +318,7 @@ impl ProfileIdColumn<'_> {
 /// `Microsecond`/`Nanosecond` have been observed in the real archive; `Second`/`Millisecond` are
 /// accepted too since they're the only other members of arrow's `TimeUnit` enum and cost nothing
 /// extra to handle uniformly.
-enum TimestampColumn<'a> {
+pub(crate) enum TimestampColumn<'a> {
     Second(&'a TimestampSecondArray),
     Millisecond(&'a TimestampMillisecondArray),
     Microsecond(&'a TimestampMicrosecondArray),
@@ -329,7 +329,7 @@ enum TimestampColumn<'a> {
 /// is irrelevant to decoding — see the module doc: a tz-aware Arrow timestamp's physical integer is
 /// always a UTC epoch count no matter what the declared tz is). Anything that isn't a `Timestamp`
 /// at all is genuinely-unexpected schema drift and fails loud.
-fn read_started_timestamp<'a>(
+pub(crate) fn read_started_timestamp<'a>(
     array: &'a Arc<dyn Array>,
     path: &Path,
     name: &'static str,
@@ -371,7 +371,7 @@ impl TimestampColumn<'_> {
     /// that range, so — matching the pre-existing microsecond-only behavior this replaces — an
     /// out-of-range value fails loud (`Err`) rather than silently defaulting, since a `None` return
     /// here must stay reserved for "the cell was NULL" (checked separately via `is_null`).
-    fn value_utc(&self, i: usize, path: &Path, name: &'static str) -> Result<DateTime<Utc>> {
+    pub(crate) fn value_utc(&self, i: usize, path: &Path, name: &'static str) -> Result<DateTime<Utc>> {
         let out_of_range = |raw: i64| AoestatsError::UnexpectedColumnType {
             path: path.to_owned(),
             column: name,

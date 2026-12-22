@@ -5,6 +5,8 @@
 -- committed src/data/civ-meta.json shape's civs.<slug>.<ladder>.{games,winRate,ci95,playRate,
 -- tier} (the `elo_bucket = 'all'` rollup row) and .byElo (the nine real buckets).
 --
+-- The bucket is the average rating of the match (see `match_elo.sql`).
+--
 -- civ_id -> slug is resolved HERE, via the `civs` JOIN — pipeline/crates/export never does its
 -- own civ_id->slug lookup (see that crate's lib.rs doc). civ_id = 0 ("random") is excluded, per
 -- the `civs` migration's own doc: it is a sentinel, not a real civilization.
@@ -19,10 +21,11 @@ with base as (
     select
         c.slug as civ_slug,
         m.ladder::text as ladder,
-        mp.elo_bucket,
+        {{ elo_bucket('me.elo') }} as elo_bucket,
         mp.won
     from match_players mp
     inner join matches m on m.match_id = mp.match_id
+    inner join {{ ref('match_elo') }} me on me.match_id = mp.match_id
     inner join civs c on c.civ_id = mp.civ_id
     where c.civ_id <> 0
       -- A missing result is excluded, never counted as a loss (see the "fail-loud vs bulk-safe"
