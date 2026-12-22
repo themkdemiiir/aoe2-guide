@@ -1,0 +1,140 @@
+name: Game update
+
+# Opens a pull request when a new commit of SiegeEngineers/aoe2techtree changes the game data.
+# It never merges and never pushes to main, because a push to main deploys the live site.
+
+on:
+  schedule:
+    - cron: "17 6 * * 1" # Mondays, 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: game-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - name: Compare the pin with upstream
+        id: pin
+        run: |
+          latest=$(gh api repos/SiegeEngineers/aoe2techtree/commits/master --jq .sha)
+          pinned=$(node -e 'import("./scripts/lib/aoe2-sources.mjs").then((m) => process.stdout.write(m.AOE2TECHTREE_SHA))')
+          branch="game-update/${latest:0:7}"
+          prs=$(gh pr list --head "$branch" --state all --json number --jq length)
+          run=false
+          if [ "$latest" = "$pinned" ]; then
+            echo "Nothing to do: the pin $pinned is the newest upstream commit." >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$prs" != "0" ]; then
+            echo "Nothing to do: a pull request for $branch exists already." >> "$GITHUB_STEP_SUMMARY"
+          else
+            run=true
+          fi
+          {
+            echo "latest=$latest"
+            echo "branch=$branch"
+            echo "run=$run"
+          } >> "$GITHUB_OUTPUT"
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        if: steps.pin.outputs.run == 'true'
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.pin.outputs.run == 'true'
+        with:
+          node-version-file: ".nvmrc"
+          cache: "pnpm"
+
+      - name: Move the pin and cut the reference data
+        id: slice
+        if: steps.pin.outputs.run == 'true'
+        env:
+          LATEST: ${{ steps.pin.outputs.latest }}
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm data:slice "$LATEST"
+          changed=$(node scripts/report-game-update.mjs --data-changed)
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+          if [ "$changed" != "true" ]; then
+            echo "Nothing to do: upstream $LATEST changes no game data." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Sync the icons
+        if: steps.slice.outputs.changed == 'true'
+        run: pnpm assets:sync
+
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable branch
+        if: steps.slice.outputs.changed == 'true'
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        if: steps.slice.outputs.changed == 'true'
+        with:
+          workspaces: "pipeline -> target"
+
+      # A new civ or unit needs a row in a hand-written table first, and then this step fails. The
+      # pull request still opens, because its report says what to add. The last step fails the run.
+      - name: Regenerate src/data
+        id: refdata
+        if: steps.slice.outputs.changed == 'true'
+        continue-on-error: true
+        run: pnpm build:refdata
+
+      - name: Open the pull request
+        if: steps.slice.outputs.changed == 'true'
+        env:
+          BRANCH: ${{ steps.pin.outputs.branch }}
+          LATEST: ${{ steps.pin.outputs.latest }}
+          REFDATA: ${{ steps.refdata.outcome }}
+        run: |
+          body="$RUNNER_TEMP/body.md"
+          {
+            if [ "$REFDATA" != "success" ]; then
+              printf '**WARNING: `pnpm build:refdata` failed. `src/data` is stale. See the log of this run.**\n\n'
+            fi
+            printf 'Upstream: SiegeEngineers/aoe2techtree@%s\n\n' "$LATEST"
+            node scripts/report-game-update.mjs
+            cat <<'CHECKLIST'
+
+          ## By hand before the merge
+
+          - [ ] Set `PATCH` in `pipeline/crates/refdata/src/unit_stats.rs` and add the build to `src/data/patch-index.json`.
+          - [ ] Add rows for new civs and units (see `docs/SOURCES.md`).
+          - [ ] Run `pnpm content:dates --write`.
+          CHECKLIST
+          } > "$body"
+          cat "$body" >> "$GITHUB_STEP_SUMMARY"
+          # GitHub rejects a longer body. The job summary keeps the full report.
+          if [ "$(wc -m < "$body")" -gt 60000 ]; then
+            head -c 60000 "$body" > "$body.short"
+            printf '\n\nCut here. The job summary of the run holds the full report.\n' >> "$body.short"
+            body="$body.short"
+          fi
+
+          # A branch with no pull request is left from a failed run. Keep it, never force.
+          if ! git ls-remote --exit-code --heads origin "$BRANCH" > /dev/null; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git switch -c "$BRANCH"
+            git add -A -- reference-data src/data src/content public/images/aoe2 \
+              scripts/lib/aoe2-sources.mjs pipeline/crates/refdata/src/lib.rs docs/SOURCES.md
+            git commit -m "data: game update from aoe2techtree ${LATEST:0:7}"
+            git push origin "$BRANCH"
+          fi
+          gh pr create --base main --head "$BRANCH" \
+            --title "Game update: aoe2techtree ${LATEST:0:7}" --body-file "$body"
+
+      - name: Fail the run when src/data is stale
+        if: steps.refdata.outcome == 'failure'
+        run: exit 1
