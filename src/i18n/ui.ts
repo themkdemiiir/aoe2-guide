@@ -455,7 +455,7 @@ export const ui = {
       'Replays live in your game folder under savegame/ — the newest "MP Replay …" file is your last game.',
     "analyzer.privacy": "Everything runs in your browser. The replay never leaves your computer.",
     "analyzer.version":
-      "Replays from the current game update (188329) do not open yet. Replays from earlier in 2026 do.",
+      "Replays from the current game update (188329) and from earlier in 2026 open here.",
     "analyzer.parsing": "Parsing replay…",
     "analyzer.loadingEngine": "Loading engine…",
     "analyzer.dropAria": "Upload a replay file to analyze",
@@ -1103,7 +1103,7 @@ export const ui = {
       'Tekrar kayıtları oyun klasöründe savegame/ altında durur — en yeni "MP Replay …" dosyası son oyunundur.',
     "analyzer.privacy": "Her şey tarayıcında çalışır. Tekrar kaydı bilgisayarından asla çıkmaz.",
     "analyzer.version":
-      "Güncel oyun sürümünün (188329) tekrar kayıtları henüz açılmıyor. 2026'nın daha önceki kayıtları açılıyor.",
+      "Güncel oyun sürümünün (188329) ve 2026'nın daha önceki sürümlerinin tekrar kayıtları burada açılır.",
     "analyzer.parsing": "Tekrar kaydı çözümleniyor…",
     "analyzer.loadingEngine": "Motor yükleniyor…",
     "analyzer.dropAria": "Analiz için tekrar kaydı yükle",
