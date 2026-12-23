@@ -3,6 +3,7 @@ import {
   civSlugsIn,
   currentMatchupIssues,
   eloMatchupIssues,
+  gameLengthIssues,
 } from "../scripts/lib/stats-checks.mjs";
 
 const current = (back) => ({
@@ -41,6 +42,21 @@ describe("eloMatchupIssues", () => {
   it("names the bracket of a missing mirror entry", () => {
     const doc = { eloBuckets: ["all", "<1000"], civs: { a: { b: { "<1000": [60, 40] } } } };
     expect(eloMatchupIssues(doc)).toEqual(["a vs b (<1000): no mirror entry"]);
+  });
+});
+
+describe("gameLengthIssues", () => {
+  it("refuses an unknown bracket, a rate out of range and too few games", () => {
+    const doc = {
+      minGames: 100,
+      brackets: ["5-20"],
+      civs: { a: { "5-20": [50, 100] }, b: { "5-20": [101, 99] }, c: { "0-5": [50, 100] } },
+    };
+    expect(gameLengthIssues(doc)).toEqual([
+      "b at 5-20 minutes: winRate 101 out of [0,100]",
+      "b at 5-20 minutes: 99 games, below 100",
+      "c at 0-5 minutes: unknown bracket",
+    ]);
   });
 });
 
