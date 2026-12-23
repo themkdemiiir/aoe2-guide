@@ -231,10 +231,9 @@ fn players_map(game: &Savegame) -> HashMap<i32, PlayerInfo> {
 }
 
 /// Decodes raw `.aoe2record` bytes into an `aoe2rec::Savegame`, converting BOTH an ordinary parse
-/// error and a caught PANIC into `Error::Parse`. The vendored `aoe2rec` header decoder `.unwrap()`s
-/// internally (`vendor/aoe2rec/src/header/mod.rs:14,16`; `lib.rs:51`) — a newer game build the
-/// vendored copy doesn't understand yet panics instead of returning `Err`, which would otherwise
-/// crash the 24/7 crawler (see `pipeline/vendor/aoe2rec/VENDORED.md`). `AssertUnwindSafe`: `bytes`
+/// error and a caught PANIC into `Error::Parse`. The vendored `aoe2rec` decoder returns `Err` for a
+/// format it doesn't know, but upstream still panics there, so this guard keeps a later re-vendor
+/// from crashing the 24/7 crawler (see `pipeline/vendor/aoe2rec/VENDORED.md`). `AssertUnwindSafe`: `bytes`
 /// is moved in and never read again after this call, panic or not, so there is no shared mutable
 /// state an unwind could leave inconsistent.
 fn parse_savegame(bytes: Bytes) -> Result<Savegame> {
@@ -444,19 +443,16 @@ pub fn parse(match_id: MatchId, bytes: Bytes) -> Result<ParsedReplay> {
 mod tests {
     use super::*;
 
-    /// Crafted so the VENDORED `aoe2rec` header decompressor PANICS rather than returning `Err`:
-    /// `Savegame`'s `length: u32` field (first 4 bytes, LE) drives `#[br(count = length - 8)]`'s
-    /// header-blob size; `length = 12` asks for 4 more bytes, which are not valid raw-deflate, so
-    /// `header::decompress`'s `yazi::decompress(...).unwrap()` (`header/mod.rs:14`) panics with
-    /// `InvalidBitstream`. Verified empirically against the unguarded vendored call before this
-    /// fix landed (see the task report) — this is a real, reproducible panic, not a guess.
-    const PANIC_INDUCING_BYTES: [u8; 12] = [12, 0, 0, 0, 0, 0, 0, 0, 0xDE, 0xAD, 0xBE, 0xEF];
+    /// `Savegame`'s `length: u32` field (first 4 bytes, LE) says where the header ends. `length = 12`
+    /// leaves 4 bytes for the header, and they are not valid raw deflate. Upstream `aoe2rec` panics
+    /// on them.
+    const CORRUPT_HEADER_BYTES: [u8; 12] = [12, 0, 0, 0, 0, 0, 0, 0, 0xDE, 0xAD, 0xBE, 0xEF];
 
     #[test]
-    fn parse_savegame_returns_err_not_panic_on_bytes_that_panic_the_vendored_decoder() {
+    fn parse_savegame_returns_err_on_a_header_that_does_not_decompress() {
         // `Savegame` (the `Ok` type) isn't `Debug` (vendored, not our type to change), so match
         // directly rather than `.expect_err`/`.unwrap_err`.
-        match parse_savegame(Bytes::from_static(&PANIC_INDUCING_BYTES)) {
+        match parse_savegame(Bytes::from_static(&CORRUPT_HEADER_BYTES)) {
             Err(Error::Parse(_)) => {}
             Err(other) => panic!("expected Error::Parse, got {other:?}"),
             Ok(_) => panic!("crafted bytes must fail, never panic the caller"),
@@ -464,9 +460,9 @@ mod tests {
     }
 
     #[test]
-    fn public_parse_returns_err_not_panic_on_bytes_that_panic_the_vendored_decoder() {
+    fn public_parse_returns_err_on_a_header_that_does_not_decompress() {
         // Exercises the actual public entry point the crawler calls, not just the internal helper.
-        let result = parse(MatchId(1), Bytes::from_static(&PANIC_INDUCING_BYTES));
+        let result = parse(MatchId(1), Bytes::from_static(&CORRUPT_HEADER_BYTES));
         assert!(
             result.is_err(),
             "must return Err, never unwind past parse()"
@@ -475,8 +471,7 @@ mod tests {
 
     #[test]
     fn parse_savegame_returns_err_on_ordinary_garbage_too() {
-        // Plain-old malformed input (not the panic-inducing shape above) must also stay an
-        // ordinary `Err`, matching the pre-existing (non-panicking) failure path.
+        // Plain-old malformed input (not the corrupt header above) must also stay an ordinary `Err`.
         let result = parse_savegame(Bytes::from_static(b"not a real aoe2record at all"));
         assert!(matches!(result, Err(Error::Parse(_))));
     }

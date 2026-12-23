@@ -13,7 +13,7 @@ members = [
     "crates/replay",
 ]
 # vendor/aoe2rec sits inside this workspace's directory tree but is third-party, committed
-# as-is (never edited) — exclude it so it builds as an ordinary path dependency (no clippy
+# with one documented patch (vendor/aoe2rec/VENDORED.md) — exclude it so it builds as an ordinary path dependency (no clippy
 # lints, no `cargo test`/`clippy --workspace` reaching into it) rather than being implicitly
 # absorbed into the workspace by path proximity (analyzer/Cargo.toml hit this same Cargo
 # behavior first — see its comment).

@@ -38,17 +38,6 @@ fn spend_to(evs: &[Ev], player: i32, t: u32, c: &Costs) -> f64 {
 
 pub fn estimate(evs: &[Ev], player: i32, c: &Costs, duration_ms: u32) -> Vec<FloatWindow> {
     let mut out = Vec::new();
-    let income_to = |t: u32| {
-        // integrate villagers(t)*rate by stepping; cheap and good enough
-        let mut acc = 0.0;
-        let mut s = 0u32;
-        while s < t {
-            acc += vils_at(evs, player, s) as f64 * GATHER_PER_S * (STEP_MS as f64 / 1000.0);
-            s += STEP_MS;
-        }
-        acc
-    };
-    let surplus_at = |t: u32| (income_to(t) - spend_to(evs, player, t, c)).max(0.0);
     // track the surplus AT WINDOW START so rate_gap_per_min is a true per-minute rate.
     let mut win: Option<(u32, f64)> = None; // (start_ms, surplus_at_start)
     let mut prev_surplus = 0.0;
@@ -62,9 +51,11 @@ pub fn estimate(evs: &[Ev], player: i32, c: &Costs, duration_ms: u32) -> Vec<Flo
             approx_banked: banked,
         });
     };
-    let mut t = STEP_MS;
-    while t <= duration_ms {
-        let surplus = surplus_at(t);
+    // integrate villagers(t)*rate by stepping; cheap and good enough
+    let mut income = 0.0;
+    for t in (STEP_MS..=duration_ms).step_by(STEP_MS as usize) {
+        income += vils_at(evs, player, t - STEP_MS) as f64 * GATHER_PER_S * (STEP_MS as f64 / 1000.0);
+        let surplus = (income - spend_to(evs, player, t, c)).max(0.0);
         let gap_per_min = (surplus - prev_surplus) / (STEP_MS as f64 / 60_000.0);
         if gap_per_min >= MIN_GAP_PER_MIN {
             win.get_or_insert((t - STEP_MS, prev_surplus));
@@ -72,7 +63,6 @@ pub fn estimate(evs: &[Ev], player: i32, c: &Costs, duration_ms: u32) -> Vec<Flo
             close(start, start_surplus, t, surplus, &mut out);
         }
         prev_surplus = surplus;
-        t += STEP_MS;
     }
     if let Some((start, start_surplus)) = win {
         close(start, start_surplus, duration_ms, prev_surplus, &mut out);

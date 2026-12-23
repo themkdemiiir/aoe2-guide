@@ -158,19 +158,14 @@ mod tests {
     }
 
     #[test]
-    fn reparse_dir_counts_a_replay_that_panics_the_vendored_decoder_as_a_parse_failure_not_a_crash()
-    {
-        // Crafted so the VENDORED `aoe2rec` header decompressor PANICS rather than returning
-        // `Err` — see `replay::parse`'s own test of the identical bytes for the full derivation.
-        // `replay::parse` already catches this itself, but this test proves `reparse_dir`'s OWN
-        // independent `catch_unwind` guard also holds (the module doc's point: this loop's
-        // resilience must not depend solely on `replay::parse`'s).
-        const PANIC_INDUCING_BYTES: [u8; 12] = [12, 0, 0, 0, 0, 0, 0, 0, 0xDE, 0xAD, 0xBE, 0xEF];
+    fn reparse_dir_counts_a_corrupt_replay_header_as_a_parse_failure_not_a_crash() {
+        // The header does not decompress. See `replay::parse`'s own test of the identical bytes.
+        const CORRUPT_HEADER_BYTES: [u8; 12] = [12, 0, 0, 0, 0, 0, 0, 0, 0xDE, 0xAD, 0xBE, 0xEF];
 
         let dir = tempfile::tempdir().expect("create temp dir");
         let archive = RawArchive::new(dir.path());
         archive
-            .save(MatchId(1), &Bytes::copy_from_slice(&PANIC_INDUCING_BYTES))
+            .save(MatchId(1), &Bytes::copy_from_slice(&CORRUPT_HEADER_BYTES))
             .expect("save must succeed regardless of content");
         archive
             .save(

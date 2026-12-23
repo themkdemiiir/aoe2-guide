@@ -11,6 +11,7 @@ use header::{decompress, RecHeader};
 use serde::Serialize;
 use std::error::Error;
 use std::fs::File;
+use std::io::Read;
 use summary::GameTeam;
 
 #[binrw]
@@ -18,7 +19,7 @@ use summary::GameTeam;
 pub struct Savegame {
     pub length: u32,
     pub other: u32,
-    #[br(count = length - 8, map = decompress)]
+    #[br(parse_with = decompress, args(length))]
     pub zheader: RecHeader,
     pub log_version: u32,
     pub meta: Meta,
@@ -48,9 +49,9 @@ pub struct Meta {
 pub struct ChapterData {
     chapter_end: u32,
     chapter_address: u32,
-    #[br(calc=s.stream_position().unwrap())]
+    #[br(try_calc = s.stream_position(), assert(u64::from(chapter_end) >= current_position))]
     current_position: u64,
-    #[br(count = (chapter_end as u64) - current_position)]
+    #[br(parse_with = read_bytes, args(u64::from(chapter_end) - current_position))]
     chapter_data: Vec<u8>,
 }
 
@@ -60,6 +61,7 @@ pub struct ChapterData {
 pub enum Operation {
     #[br(magic = 1u32)]
     Action {
+        #[br(parse_with = read_action_length)]
         length: u32,
         #[br(pad_size_to = length, args(length, major))]
         action_data: actions::ActionData,
@@ -209,7 +211,7 @@ impl Into<bool> for Bool {
 #[derive(Debug)]
 pub struct LenString {
     length: u32,
-    #[br(count = length)]
+    #[br(parse_with = read_bytes, args(u64::from(length)))]
     value: Vec<u8>,
 }
 
@@ -376,6 +378,36 @@ impl Savegame {
             teams: GameTeam::from_savegame(self),
         }
     }
+}
+
+/// Reads `len` bytes. `#[br(count = len)]` on a `Vec<u8>` reserves `len` bytes before it reads. In
+/// an unknown format `len` can be any number, and a failed reservation panics.
+#[binrw::parser(reader)]
+fn read_bytes(len: u64) -> BinResult<Vec<u8>> {
+    let mut bytes = Vec::new();
+    let read = reader.by_ref().take(len).read_to_end(&mut bytes)?;
+    if read as u64 == len {
+        Ok(bytes)
+    } else {
+        Err(std::io::Error::from(std::io::ErrorKind::UnexpectedEof).into())
+    }
+}
+
+/// Reads the length of an action and refuses one that the file cannot hold. The variants of
+/// `ActionData` subtract their 4 fixed bytes from it and reserve the rest.
+#[binrw::parser(reader, endian)]
+fn read_action_length() -> BinResult<u32> {
+    let length: u32 = reader.read_type(endian)?;
+    let pos = reader.stream_position()?;
+    let end = reader.seek(SeekFrom::End(0))?;
+    reader.seek(SeekFrom::Start(pos))?;
+    if length < 4 || u64::from(length) > end - pos {
+        return Err(binrw::Error::AssertFail {
+            pos,
+            message: format!("action length {length} does not fit the file"),
+        });
+    }
+    Ok(length)
 }
 
 #[binrw::parser(reader, endian)]
