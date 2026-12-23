@@ -14,7 +14,7 @@ const SECTIONS = [
 ] as const;
 ---
 <BaseLayout title={t("en", "notFound.title")} description={t("en", "notFound.lead")} canonicalPath="/404" noindex>
-  <PageHead title={t("en", "notFound.title")} lead={t("en", "notFound.lead")} scene="forest" />
+  <PageHead title={t("en", "notFound.title")} lead={t("en", "notFound.lead")} />
   <div class="two-columns mx-auto max-w-6xl px-4 pt-8">
     {locales.map((lang) => (
       <section lang={lang}>

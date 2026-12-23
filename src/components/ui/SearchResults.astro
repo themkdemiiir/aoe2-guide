@@ -1,0 +1,27 @@
+---
+// SearchResults: the hits of Pagefind, each with its section of the site (`data-pagefind-meta` in
+// BaseLayout) and the full extract. Pagefind cuts the extract after one line.
+import type { Locale } from "@/i18n/locales";
+import { t } from "@/i18n/utils";
+
+interface Props {
+  lang: Locale;
+  class?: string;
+}
+const { lang, class: className } = Astro.props;
+const HIT = `<li class="search-hit">
+  <a href="{{ meta.url | default(url) | safeUrl }}">{{ meta.title }}</a>
+  {{#if meta.section}}<span>{{ meta.section }}</span>{{/if}}
+  {{#if excerpt}}<p>{{+ excerpt +}}</p>{{/if}}
+</li>`;
+---
+<div class:list={["search-results", className]}>
+  <pagefind-results><script type="text/pagefind-template" is:inline set:html={HIT} /></pagefind-results>
+  <button type="button" data-all-hits class="button button-quiet">{t(lang, "search.more")}</button>
+</div>
+<script>
+  document.addEventListener("click", (event) => {
+    const button = (event.target as Element).closest("[data-all-hits]");
+    button?.parentElement?.setAttribute("data-all", "");
+  });
+</script>

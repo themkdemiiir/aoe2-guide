@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "@/components/layout/BaseLayout.astro";
 import PageHead from "@/components/layout/PageHead.astro";
+import SearchResults from "@/components/ui/SearchResults.astro";
 import PagefindConfig from "astro-pagefind/components/PagefindConfig.astro";
 import { locales, type Locale } from "@/i18n/locales";
 import { localizedPath, t } from "@/i18n/utils";
@@ -20,17 +21,30 @@ const START = [
 ] as const;
 ---
 <BaseLayout title={t(lang, "nav.search")} description={t(lang, "meta.search")} canonicalPath="/search" noindex>
-  <PageHead title={t(lang, "nav.search")} scene="mountains" />
+  <PageHead title={t(lang, "nav.search")} />
   <PagefindConfig lang={lang} preload={true} />
   <div class="mx-auto min-h-96 max-w-6xl px-4 pt-8">
     <div class="max-w-prose">
       <pagefind-input placeholder={t(lang, "ui.search.placeholder")}></pagefind-input>
       <pagefind-summary class="mt-3 block"></pagefind-summary>
-      <pagefind-results class="mt-3 block"></pagefind-results>
+      <SearchResults lang={lang} class="mt-3" />
       <h2 class="section-title mt-8">{t(lang, "search.start")}</h2>
       <ul class="chips">
         {START.map(({ path, key }) => <li><a class="chip" href={localizedPath(path, lang)}>{t(lang, key)}</a></li>)}
       </ul>
     </div>
   </div>
+  <script>
+    // A link with ?q= shows its results at once.
+    document.addEventListener("astro:page-load", async () => {
+      const box = document.querySelector("main pagefind-input");
+      const words = new URLSearchParams(location.search).get("q");
+      if (!box || !words) return;
+      await customElements.whenDefined("pagefind-input");
+      const field = box.querySelector("input");
+      if (!field) return;
+      field.value = words;
+      field.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  </script>
 </BaseLayout>

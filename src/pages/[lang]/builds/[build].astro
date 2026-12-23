@@ -7,6 +7,7 @@ import JsonLd from "@/components/ui/JsonLd.astro";
 import { getCollection } from "astro:content";
 import { locales, type Locale } from "@/i18n/locales";
 import { localizedPath, t } from "@/i18n/utils";
+import { buildPicture } from "@/lib/build-pictures";
 import { crest, unitIcon } from "@/lib/icons";
 import { marked } from "marked";
 
@@ -60,8 +61,8 @@ const howToLd = {
 ---
 <BaseLayout title={`${name} — ${t(lang, "build.titleSuffix")}`} breadcrumbName={name} description={summary} canonicalPath={`/builds/${build.id}`}>
   <JsonLd slot="head" data={howToLd} />
-  <PageHead title={name} titleEn={data.name.en} lead={`${t(lang, `difficulty.${data.difficulty}`)} · ${age}`} scene="village">
-    <img slot="icon" src={`/images/aoe2/Ages/base_${data.targetAge}_age.png`} alt="" width="80" height="100" class="head-age" fetchpriority="high" />
+  <PageHead title={name} titleEn={data.name.en} lead={`${t(lang, `difficulty.${data.difficulty}`)} · ${age}`} picture="settlement">
+    <img slot="icon" src={buildPicture(build.id)} alt="" width="256" height="256" class="head-unit frame" fetchpriority="high" />
     <dl class="figures">
       <div>
         <dt>{t(lang, "build.villagers")}</dt>
@@ -103,7 +104,12 @@ const howToLd = {
     <section>
       <h2 class="section-title">{t(lang, "build.stepsTitle")}</h2>
       <p class="section-note">{t(lang, data.steps.some((s) => s.resources) ? "build.stepsNote" : "build.stepsNoteShort")}</p>
-      <BuildOrderSteps steps={data.steps} lang={lang} slug={build.id} />
+      {data.difficulty === "beginner" && <p class="section-note">{t(lang, "build.words")}</p>}
+      <BuildOrderSteps steps={data.steps} lang={lang} slug={build.id} civs={data.civsRecommended} />
+      <p class="mt-6 print:hidden">
+        <b>{t(lang, "build.analyze")}</b> {t(lang, "build.analyzeText")}
+        <a class="text-link" href={localizedPath("/analyzer", lang)}>{t(lang, "nav.analyzer")}</a>
+      </p>
     </section>
 
     {(data.strategy || used.length > 0) && (

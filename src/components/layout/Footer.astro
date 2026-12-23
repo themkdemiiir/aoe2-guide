@@ -4,7 +4,7 @@ const locale = getLocaleFromUrl(Astro.url);
 const links = [
   { key: "nav.learn", path: "/learn" },
   { key: "nav.glossary", path: "/glossary" },
-  { key: "nav.unitCompare", path: "/units/compare" },
+  { key: "nav.blog", path: "/blog" },
   { key: "nav.about", path: "/about" },
   { key: "nav.support", path: "/support" },
 ] as const;
@@ -15,9 +15,10 @@ const links = [
       {links.map(({ key, path }) => (
         <a class="flex min-h-11 items-center text-on-side underline-offset-4 hover:underline" href={localizedPath(path, locale)}>{t(locale, key)}</a>
       ))}
+      <a class="flex min-h-11 items-center text-on-side underline-offset-4 hover:underline" href={`${localizedPath("/about", locale)}#ai`}>{t(locale, "footer.ai")}</a>
       <a class="flex min-h-11 items-center text-on-side underline-offset-4 hover:underline" href="https://github.com/themkdemiiir/aoe2-guide">GitHub</a>
     </nav>
     <p class="mt-4 max-w-[80ch]">{t(locale, "footer.data")} <a class="underline underline-offset-2 hover:text-on-side" href="https://aoestats.io">aoestats.io</a></p>
-    <p class="mt-2 max-w-[80ch]">{t(locale, "footer.attribution")}</p>
+    <p class="mt-2 max-w-[80ch]">{t(locale, "footer.attribution")} <a class="underline underline-offset-2 hover:text-on-side" href="https://www.xbox.com/en-US/developers/rules">Game Content Usage Rules</a></p>
   </div>
 </footer>

@@ -51,7 +51,7 @@ const rows: RateRow[] = ladders[first].all.map(([civ, rate, games], i) => ({
 }));
 const payload = { ladders, civs, cubeKey, text, minGames: mapMeta.minGames };
 ---
-<section data-map-rankings>
+<section id="ranking" class="scroll-mt-20" data-map-rankings>
   <h2 class="section-title">{t(lang, "map.ranking")}</h2>
   <div class="filter-row">
     {Object.keys(ladders).length > 1 && (

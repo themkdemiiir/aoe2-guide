@@ -15,7 +15,7 @@ const articles = (await getLocalizedEntries("articles", lang))
   .sort((a, b) => a.data.order - b.data.order);
 ---
 <BaseLayout title={t(lang, "blog.seoTitle")} description={t(lang, "meta.blog")} canonicalPath="/blog">
-  <PageHead title={t(lang, "blog.title")} lead={t(lang, "blog.intro")} scene="hills" />
+  <PageHead title={t(lang, "blog.title")} lead={t(lang, "blog.intro")} />
   <ul class="articles mx-auto max-w-6xl px-4 pt-8">
     {articles.map(({ id, data }) => (
       <li>

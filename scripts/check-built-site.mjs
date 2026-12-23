@@ -3,22 +3,13 @@
 // Exit 1 on any finding. The list of thin pages is information only.
 
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { createRequire } from "node:module";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
+import { fromHtml } from "./lib/html-parser.mjs";
 
 const ORIGIN = "https://aoe2guide.com";
 const MAX_HTML_BYTES = 2 * 1024 * 1024;
 const THIN_PAGES = 15;
 const SHOWN_PER_CHECK = 20;
-
-// The HTML parser (parse5 behind a hast tree) is a dependency of Astro's Markdown package, not of
-// this repo, so resolve it along that chain.
-let resolver = createRequire(import.meta.url);
-for (const name of ["astro/package.json", "@astrojs/markdown-remark"]) {
-  resolver = createRequire(resolver.resolve(name));
-}
-const { fromHtml } = await import(pathToFileURL(resolver.resolve("hast-util-from-html")));
 
 const textOf = (node) =>
   node.type === "text" ? node.value : (node.children ?? []).map(textOf).join(" ");

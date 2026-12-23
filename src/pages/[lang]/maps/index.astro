@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "@/components/layout/BaseLayout.astro";
-import Scene from "@/components/content/Scene.astro";
 import PageHead from "@/components/layout/PageHead.astro";
 import FilterBar from "@/components/ui/FilterBar.astro";
 import { getCollection } from "astro:content";
@@ -8,9 +7,9 @@ import { locales, type Locale } from "@/i18n/locales";
 import { t, localizedPath } from "@/i18n/utils";
 import { dedupedMetaMaps, leaders, mapData } from "@/lib/data-maps";
 import { numberLocale } from "@/lib/dates";
+import { mapPicture } from "@/lib/game-art";
 import { crest } from "@/lib/icons";
 import { canon, mapName } from "@/lib/map-names";
-import { mapScene } from "@/lib/map-scenes";
 import { percentFormat } from "@/lib/rates";
 import { PERIOD, periodText } from "@/lib/site-stats";
 
@@ -56,23 +55,25 @@ const facets = [
 ];
 ---
 <BaseLayout title={t(lang, "title.maps")} description={t(lang, "meta.maps")} canonicalPath="/maps">
-  <PageHead title={t(lang, "maps.h1")} lead={t(lang, "maps.lead")} scene="mountains" />
+  <PageHead title={t(lang, "maps.h1")} lead={t(lang, "maps.lead")} picture="lands" />
   <div class="mx-auto max-w-6xl px-4 pt-8" data-filter-root>
     <FilterBar lang={lang} facets={facets} total={maps.length} />
     {groups.map((g) => (
       <section class="filter-group mt-8">
         <h2 class="section-title">{g.title}</h2>
         <p class="section-note">{t(lang, "maps.bestNote").replace("{period}", g.note)}</p>
-        <ul class="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+        <ul class="mt-3 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
           {g.maps.map((m) => (
             <li data-filter-item data-search={m.name.toLowerCase()} data-type={m.type}>
-              <a href={localizedPath(`/maps/${m.slug}`, lang)} class="map-card" data-type={m.type ?? "none"}>
-                <Scene name={mapScene(m.slug, m.type)} />
+              <a href={localizedPath(`/maps/${m.slug}`, lang)} class="picture-card map-card">
+                <img src={mapPicture(m.slug)} alt="" width="540" height="330" loading="lazy" decoding="async" />
                 <span>
-                  <b>{m.name}</b>
-                  {m.best?.text}
+                  <span>
+                    <b>{m.name}</b>
+                    {m.best?.text}
+                  </span>
+                  {m.best && <img src={crest(m.best.civ, 108)} alt="" width="40" height="40" loading="lazy" />}
                 </span>
-                {m.best && <img src={crest(m.best.civ, 108)} alt="" width="44" height="44" loading="lazy" />}
               </a>
             </li>
           ))}

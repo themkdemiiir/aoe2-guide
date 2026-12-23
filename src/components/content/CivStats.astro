@@ -1,17 +1,18 @@
 ---
-// CivStats: the win rates of a civ by rating, map and update, and its best and worst opponents.
+// CivStats: the win rates of a civ by rating, game length, map and update, and its best and worst opponents.
+import gameLength from "@data/civ-game-length.json";
 import civMeta from "@data/civ-meta.json";
 import { getCollection } from "astro:content";
 import { localizedPath, t } from "@/i18n/utils";
 import type { Locale } from "@/i18n/locales";
-import { pairOf } from "@/lib/compare-view";
+import { opponentsOf } from "@/lib/civ-opponents";
 import { numberLocale } from "@/lib/dates";
 import { crest } from "@/lib/icons";
 import { mapSlug } from "@/lib/data-maps";
 import { mapName } from "@/lib/map-names";
-import { MATCHUPS } from "@/lib/matchup-file";
-import { type RateRow, rateRowsHtml } from "@/lib/rates";
-import { PERIOD, periodText } from "@/lib/site-stats";
+import { margin, percentFormat, type Rate, type RateRow, rateRowsHtml } from "@/lib/rates";
+import { historyText, PERIOD, periodText, UPDATES } from "@/lib/site-stats";
+import { updateHistoryHtml } from "@/lib/update-history";
 
 interface Props {
   slug: string;
@@ -31,20 +32,24 @@ const byMap = Object.entries(solo?.byMap ?? {})
     const slug = mapSlug(key);
     return { ...row(mapName(key), cell), href: slug && localizedPath(`/maps/${slug}`, lang) };
   });
-const byPatch = Object.entries(solo?.byPatch ?? {})
-  .sort((a, b) => Number(a[0]) - Number(b[0]))
-  .map(([patch, cell]) => row(patch, cell));
-
-// The archive has far more games for each pair. A civ of the newest expansion has the current period only.
-const names = new Map((await getCollection("civilizations")).map((c) => [c.id, c.data.name[lang]]));
-const pairs = [...names.keys()].flatMap((other) => {
-  const pair = other === slug ? null : pairOf(MATCHUPS, slug, other);
-  return pair ? [{ other, pair }] : [];
+const byPatch = UPDATES.flatMap((update) => {
+  const cell = solo?.byPatch[update.patch];
+  return cell ? [{ ...update, rate: [cell.winRate, cell.games] as Rate }] : [];
 });
-const source = pairs.some(({ pair }) => pair.all) ? "all" : "now";
-const opponents = pairs
-  .flatMap(({ other, pair }) => (pair[source] ? [{ other, rate: pair[source] }] : []))
-  .sort((a, b) => b.rate[0] - a.rate[0])
+
+const lengths = gameLength.civs as unknown as Record<string, Record<string, Rate>>;
+const byLength = gameLength.brackets.flatMap((bracket) => {
+  const rate = lengths[slug]?.[bracket];
+  return rate ? [{ bracket: bracket.replace("-", "–"), rate }] : [];
+});
+const lengthRows = byLength.map(({ bracket, rate }) => ({
+  label: t(lang, "civ.lengthMinutes").replace("{range}", bracket),
+  rate,
+}));
+
+const names = new Map((await getCollection("civilizations")).map((c) => [c.id, c.data.name[lang]]));
+const { source, rows } = opponentsOf(slug, [...names.keys()]);
+const opponents = rows
   .map(({ other, rate }) => ({
     label: names.get(other)!,
     rate,
@@ -56,22 +61,49 @@ const best = opponents.filter((o) => o.rate[0] > 50).slice(0, SHOWN);
 const worst = opponents.filter((o) => o.rate[0] < 50).slice(-SHOWN).reverse();
 
 const options = { locale: numberLocale(lang), gamesWord: t(lang, "stats.games") };
-const lists = [
-  { title: t(lang, "civ.byRating"), rows: byElo },
-  { title: t(lang, "civ.byMap"), rows: byMap },
-].filter((l) => l.rows.length > 0);
+
+const percent = percentFormat(options.locale);
+const [strongest, ...rest] = [...byLength].sort((a, b) => b.rate[0] - a.rate[0]);
+const weakest = rest.at(-1);
+// The difference of two samples is clear when it is larger than its own 95% range.
+const lengthSummary =
+  strongest && weakest
+    ? strongest.rate[0] - weakest.rate[0] > Math.hypot(margin(strongest.rate), margin(weakest.rate))
+      ? t(lang, "civ.lengthSummary")
+          .replace("{civ}", names.get(slug)!)
+          .replace("{best}", strongest.bracket)
+          .replace("{bestRate}", percent(strongest.rate[0]))
+          .replace("{worst}", weakest.bracket)
+          .replace("{worstRate}", percent(weakest.rate[0]))
+      : t(lang, "civ.lengthEven")
+    : null;
 ---
-{lists.length > 0 && (
+{solo && (
   <section>
     <h2 class="section-title">{t(lang, "civ.rates")}</h2>
     <p class="section-note">{periodText(PERIOD, lang)}. {t(lang, "compare.byRatingNote")}</p>
     <div class="rate-columns">
-      {lists.map((l) => (
+      <div class="stack-tight">
+        {byElo.length > 0 && (
+          <div>
+            <h3 class="font-bold">{t(lang, "civ.byRating")}</h3>
+            <ul class="rate-list" set:html={rateRowsHtml(byElo, options)} />
+          </div>
+        )}
+        {lengthSummary && (
+          <div>
+            <h3 class="font-bold">{t(lang, "civ.byLength")}</h3>
+            <p class="section-note">{`${lengthSummary} ${t(lang, "civ.lengthNote")}`}</p>
+            <ul class="rate-list" set:html={rateRowsHtml(lengthRows, options)} />
+          </div>
+        )}
+      </div>
+      {byMap.length > 0 && (
         <div>
-          <h3 class="font-bold">{l.title}</h3>
-          <ul class="rate-list" set:html={rateRowsHtml(l.rows, options)} />
+          <h3 class="font-bold">{t(lang, "civ.byMap")}</h3>
+          <ul class="rate-list" set:html={rateRowsHtml(byMap, options)} />
         </div>
-      ))}
+      )}
     </div>
   </section>
 )}
@@ -97,6 +129,6 @@ const lists = [
   <section>
     <h2 class="section-title">{t(lang, "civ.byPatch")}</h2>
     <p class="section-note">{`${t(lang, "civ.byPatchNote")} `}<a class="text-link" href={`${localizedPath("/explorer", lang)}#${slug}`}>{t(lang, "civ.explorer")}</a></p>
-    <ul class="rate-list max-w-3xl" set:html={rateRowsHtml(byPatch, options)} />
+    <div class="max-w-3xl" set:html={updateHistoryHtml(byPatch, historyText(lang))} />
   </section>
 )}

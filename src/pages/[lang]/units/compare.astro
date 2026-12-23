@@ -1,10 +1,11 @@
 ---
 import "@/styles/versus.css";
 import BaseLayout from "@/components/layout/BaseLayout.astro";
+import PageHead from "@/components/layout/PageHead.astro";
 import { Icon as UIIcon } from "astro-icon/components";
 import { locales, type Locale } from "@/i18n/locales";
 import { localizedPath, t } from "@/i18n/utils";
-import { unitIcon } from "@/lib/icons";
+import { unitIcon, unitPortrait } from "@/lib/icons";
 import { BUILDINGS, canDuel, COMBAT } from "@/lib/unit-data";
 import { duelText, unitHeadline, unitTableHtml } from "@/lib/unit-versus";
 import { unitVersusText } from "@/lib/unit-versus-text";
@@ -23,7 +24,7 @@ const groups = [...new Set(slugs.map((s) => COMBAT[s].building))]
   }))
   .sort((a, b) => a.name.localeCompare(b.name, lang));
 
-const first = { a: "knight", b: "pikeman" };
+const first = { a: "knight", b: "camel-rider" };
 const head = unitHeadline(first.a, first.b, text);
 const sides = [
   { id: "unit-a", side: "a", slug: first.a, ...head.a, label: t(lang, "duel.pickA") },
@@ -36,6 +37,7 @@ const COMMON = [
   ["man-at-arms", "scout-cavalry"],
   ["archer", "skirmisher"],
   ["knight", "camel-rider"],
+  ["knight", "pikeman"],
   ["knight", "crossbowman"],
   ["knight", "long-swordsman"],
   ["eagle-warrior", "knight"],
@@ -49,43 +51,44 @@ const COMMON = [
 ] as const;
 ---
 <BaseLayout title={t(lang, "duel.metaTitle")} description={t(lang, "duel.metaDescription")} canonicalPath="/units/compare" breadcrumbName={t(lang, "nav.unitCompare")}>
-  <div class="keep versus" data-duel style={`--split:${head.split}%`}>
-    <div class="versus-title">
-      <div class="mx-auto max-w-6xl px-4 pb-6 pt-8">
-        <h1 class="font-display text-3xl leading-tight sm:text-4xl">{t(lang, "duel.title")}</h1>
-        <p class="keep-lead mt-2">{t(lang, "duel.lead")}</p>
-      </div>
-    </div>
-    <div class="versus-field">
-      <div class="versus-grid mx-auto max-w-6xl px-4">
-        {sides.map(({ id, side, slug, result, hits, label }) => (
-          <div class="versus-side" data-side={side}>
-            <img data-picture src={unitIcon(slug)} alt="" width="96" height="96" class="versus-unit" />
-            <div class="min-w-0">
-              <label for={id} class="text-sm text-on-side-quiet">{label}</label>
-              <select id={id} class="versus-select" lang="en" autocomplete="off">
-                {groups.map((group) => (
-                  <optgroup label={group.name}>
-                    {group.units.map((s) => (
-                      <option value={s} data-icon={unitIcon(s)} selected={s === slug}>{COMBAT[s].name.en}</option>
-                    ))}
-                  </optgroup>
-                ))}
-              </select>
-              <p class="versus-rate"><span data-result>{result}</span> <small data-hits>{hits}</small></p>
-            </div>
-          </div>
+  <div class="versus" data-duel>
+    <PageHead title={t(lang, "duel.title")} lead={t(lang, "duel.lead")} picture="clash">
+      <div class="versus-pick">
+        {sides.map(({ id, side, slug, label }) => (
+          <label for={id} data-side={side}>
+            <span>{label}</span>
+            <select id={id} class="versus-select" lang="en" autocomplete="off">
+              {groups.map((group) => (
+                <optgroup label={group.name}>
+                  {group.units.map((s) => (
+                    <option value={s} data-portrait={unitPortrait(s)} selected={s === slug}>{COMBAT[s].name.en}</option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+          </label>
         ))}
         <button type="button" data-swap class="versus-swap" aria-label={t(lang, "compare.swap")} title={t(lang, "compare.swap")}>
           <UIIcon name="lucide:arrow-left-right" class="h-5 w-5" />
         </button>
       </div>
-    </div>
-    <div class="versus-verdict" aria-live="polite">
-      <div class="mx-auto max-w-6xl px-4 pb-8 pt-5">
+    </PageHead>
+    <div class="versus-result frame" aria-live="polite">
+      {sides.map(({ side, slug, name, result, hits, health }) => (
+        <div class="versus-side versus-fighter" data-side={side}>
+          <img data-picture src={unitPortrait(slug)} alt="" width="256" height="256" />
+          <div>
+            <p data-name class="versus-unit-name" lang="en">{name}</p>
+            <p data-result class="versus-outcome">{result}</p>
+            <div class="health" style={`--health:${health}%`}></div>
+            <p data-hits class="mt-2 text-quiet">{hits}</p>
+          </div>
+        </div>
+      ))}
+      <div class="versus-verdict">
         <p data-lead class="text-lg font-bold sm:text-xl">{head.lead}</p>
         <p data-caveat class="mt-1 text-lg">{head.caveat}</p>
-        <p class="mt-2 max-w-[75ch] text-on-side-quiet">{t(lang, "duel.note")}</p>
+        <p class="mt-1 text-quiet">{t(lang, "duel.note")}</p>
       </div>
     </div>
   </div>
@@ -102,10 +105,11 @@ const COMMON = [
       <ul class="duel-list">
         {COMMON.map(([a, b]) => (
           <li>
-            <a href={`#${a}-vs-${b}`} class="duel-link">
+            {/* Without this attribute the router of Astro takes the click, and then no `hashchange` event comes. */}
+            <a href={`#${a}-vs-${b}`} class="duel-link" data-astro-reload>
               <span class="flex flex-none gap-1">
-                <img src={unitIcon(a)} alt="" width="36" height="36" loading="lazy" class="rounded-sm" />
-                <img src={unitIcon(b)} alt="" width="36" height="36" loading="lazy" class="rounded-sm" />
+                <img src={unitIcon(a)} alt="" width="48" height="48" loading="lazy" class="rounded-sm" />
+                <img src={unitIcon(b)} alt="" width="48" height="48" loading="lazy" class="rounded-sm" />
               </span>
               <span>
                 <b>{COMBAT[a].name.en} – {COMBAT[b].name.en}</b>
@@ -143,10 +147,11 @@ const COMMON = [
     function show() {
       const [a, b] = [selectA.value, selectB.value];
       const head = unitHeadline(a, b, text);
-      root!.style.setProperty("--split", `${head.split}%`);
       for (const [side, select] of [["a", selectA], ["b", selectB]] as const) {
-        const field = root!.querySelector(`[data-side="${side}"]`)!;
-        field.querySelector<HTMLImageElement>("[data-picture]")!.src = select.selectedOptions[0].dataset.icon!;
+        const field = root!.querySelector(`.versus-side[data-side="${side}"]`)!;
+        field.querySelector<HTMLImageElement>("[data-picture]")!.src = select.selectedOptions[0].dataset.portrait!;
+        field.querySelector("[data-name]")!.textContent = head[side].name;
+        field.querySelector<HTMLElement>(".health")!.style.setProperty("--health", `${head[side].health}%`);
         field.querySelector("[data-result]")!.textContent = head[side].result;
         field.querySelector("[data-hits]")!.textContent = head[side].hits;
       }

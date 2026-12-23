@@ -26,11 +26,11 @@ const civs = Object.fromEntries(
   ]),
 );
 
-// Every analyzer.* string, pre-localized — derived by prefix so adding a key to
+// Every analyzer.* and mapType.* string, pre-localized — derived by prefix so adding a key to
 // ui.ts can never silently miss the client payload.
 const L = Object.fromEntries(
   (Object.keys(ui.en) as Array<keyof typeof ui.en>)
-    .filter((k) => k.startsWith("analyzer."))
+    .filter((k) => k.startsWith("analyzer.") || k.startsWith("mapType."))
     .map((k) => [k, t(lang, k)]),
 );
 
@@ -64,7 +64,7 @@ const analyzerLd = {
 
 <BaseLayout title={t(lang, "analyzer.title")} description={t(lang, "meta.analyzer")} canonicalPath="/analyzer">
   <JsonLd slot="head" data={analyzerLd} />
-  <PageHead title={t(lang, "analyzer.title")} lead={t(lang, "analyzer.tagline")} scene="walls" />
+  <PageHead title={t(lang, "analyzer.title")} lead={t(lang, "analyzer.tagline")} picture="war-table" />
   <div class="mx-auto max-w-6xl px-4 pt-8">
     <div id="az-drop" role="button" tabindex="0" aria-label={t(lang, "analyzer.dropAria")} class="az-drop">
       <p class="hidden text-xl font-bold sm:block">{t(lang, "analyzer.drop")}</p>
@@ -229,48 +229,10 @@ const analyzerLd = {
     const resultOf = (won: boolean | null) =>
       won === true ? L["analyzer.result.win"] : won === false ? L["analyzer.result.loss"] : L["analyzer.result.unknown"];
 
-    function tile(label: string, value: string, note?: string) {
-      return `<div class="rounded bg-surface p-2.5">
-        <div class="text-sm text-quiet">${esc(label)}</div>
-        <div class="mt-1 text-lg font-bold text-ink">${value}</div>
-        ${note ? `<div class="text-sm text-quiet">${esc(note)}</div>` : ""}
-      </div>`;
-    }
-
-    function scorecard(m: any) {
-      const tiles: string[] = [];
-      tiles.push(tile(L["analyzer.tile.feudal"], esc(mmss(m.feudal_ms)), L["analyzer.clicked"]));
-      tiles.push(tile(L["analyzer.tile.castle"], esc(mmss(m.castle_ms)), L["analyzer.clicked"]));
-      tiles.push(tile(L["analyzer.tile.imperial"], esc(mmss(m.imperial_ms)), L["analyzer.clicked"]));
-      tiles.push(tile(L["analyzer.tile.vils"], m.castle_ms != null ? esc(String(m.vils_castle)) : "—"));
-      tiles.push(tile(L["analyzer.tile.idleDark"], esc(secs(m.idle_dark_ms)), L["analyzer.estimate"]));
-      tiles.push(tile(L["analyzer.tile.idleFeudal"], esc(secs(m.idle_feudal_ms)), L["analyzer.estimate"]));
-      tiles.push(tile(L["analyzer.tile.military"], esc(mmss(m.first_military_ms))));
-      tiles.push(tile(L["analyzer.tile.apm"], esc(String(Math.round(m.apm)))));
-      tiles.push(tile(L["analyzer.tile.ecoApm"], esc(String(Math.round(m.eco_apm)))));
-      tiles.push(tile(L["analyzer.tile.milApm"], esc(String(Math.round(m.mil_apm)))));
-      if (m.market_buys + m.market_sells > 0) {
-        tiles.push(tile(L["analyzer.tile.market"], `${m.market_buys} / ${m.market_sells}`, L["analyzer.market.detail"]));
-      }
-      const elo = m.elo_team ?? m.elo_1v1;
-      tiles.push(tile(L["analyzer.tile.elo"], elo != null ? esc(String(elo)) : "—"));
-      if (m.role) tiles.push(tile(L["analyzer.tile.role"], esc(L[`analyzer.role.${m.role}`] ?? m.role)));
-      if (m.float_banked > 0) {
-        const w = m.float_window ? ` @ ${mmss(m.float_window[0])}–${mmss(m.float_window[1])}` : "";
-        tiles.push(tile(L["analyzer.tile.float"], `~${esc(String(Math.round(m.float_banked)))}${esc(w)}`, L["analyzer.estimate"]));
-      }
-      if (m.find_enemy_ms != null || m.nearest_enemy_dist != null) {
-        const v = m.find_enemy_ms != null ? mmss(m.find_enemy_ms) : "—";
-        const d = m.nearest_enemy_dist != null ? ` · ~${Math.round(m.nearest_enemy_dist)} tiles` : "";
-        tiles.push(tile(L["analyzer.tile.scouting"], `${esc(v)}${esc(d)}`));
-      }
-      return `<div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">${tiles.join("")}</div>`;
-    }
-
     // ---- Head-to-head comparison matrix: You | Opponent | Reference ----------
     // Reference = the RESOLVED benchmark slice the engine attached per player
-    // (m.reference: winners' medians + honesty labels) + winner-refs.json
-    // (openings / eco-tech shares). Rows without a fair reference SAY so.
+    // (m.reference: the age times of all players, the villagers of winners) + winner-refs.json
+    // (openings and upgrade times of winners). A row without a fair reference shows a dash.
     let refsDoc: WinnerRefs | null | undefined;
     async function loadRefs(): Promise<WinnerRefs | null> {
       if (refsDoc !== undefined) return refsDoc;
@@ -314,51 +276,52 @@ const analyzerLd = {
     }
 
     type Row = {
-      label: string; you: string; opp: string; ref: string; refBasis?: string;
+      label: string; you: string; opp: string; ref: string | null; refBasis?: string;
       // signed gaps in the metric's unit; sign convention: positive = YOU ahead
       dOpp?: number | null; dRef?: number | null;
       // colored deltas only for direction-unambiguous exact comparisons
-      colored: boolean; est?: boolean; fmtDelta?: (d: number) => string;
-      kind?: "time" | "count" | "score"; help?: string;
+      colored: boolean; est?: boolean;
+      kind?: "time" | "count" | "score"; help: string;
     };
 
     // winner-refs.json shape — data whose structure this repo owns (built by
     // scripts/data-pipeline/build-winner-refs.mjs), so it is typed, not `any`.
     type WinnerMedCell = { winners: number; firstMilitaryMs: number; loomMs: number; dbaMs: number; wheelbarrowMs: number; horseCollarMs: number };
-    type EcoTechCell = { winners: number; wheelbarrow: number; loom: number; dba: number; horseCollar: number; goldMining: number };
     type OpeningCell = { winners: number; list: { opening: string; pct: number }[] };
     type WinnerRefs = {
       source: string;
       generated: string;
       openings: Record<string, Record<string, OpeningCell>>;
-      ecoTechByCastle: Record<string, EcoTechCell>;
       medsByBucket: Record<string, WinnerMedCell>;
       medsByMap: Record<string, Record<string, WinnerMedCell>>;
     };
     // Engine ReportMeta fields this page reads (serialized from replay-rs model.rs).
     type ReportMeta = { map_id: number; map_name: string; family: string; mode: string; duration_ms: number };
 
+    /** The second in which an age was reached. The game can end before the research does, so it can be null. */
+    function reachedS(clickedMs: number | null | undefined, researchS: number): number | null {
+      if (clickedMs == null) return null;
+      const s = clickedMs / 1000 + researchS;
+      return s * 1000 <= report.meta.duration_ms ? s : null;
+    }
+
     function matrixRows(sel: any, opp: any, refs: WinnerRefs | null, mapSlug: string): { group: string; rows: Row[] }[] {
       const r = sel.reference;
       const exact = r?.kind === "exact";
-      const basis = r ? (L[`analyzer.matrix.basis.${r.kind}`] ?? r.kind) : "";
-      const noRef = L["analyzer.matrix.noRef"];
-      const dSecs = (d: number) => `${Math.abs(Math.round(d))}s`;
-      const dN = (d: number) => `${Math.abs(Math.round(d))}`;
-      const S = (ms: number | null | undefined, res: number) => (ms == null ? null : ms / 1000 + res);
+      const basis = r && !exact ? L[`analyzer.matrix.basis.${r.kind}`] : undefined;
 
-      const age = (label: string, youMs: number | null, oppMs: number | null, refS: number | null | undefined, res: number, help?: string): Row => {
-        const y = S(youMs, res);
-        const o = S(oppMs, res);
+      const age = (label: string, youMs: number | null, oppMs: number | null, refS: number | null | undefined, res: number, help: string): Row => {
+        const y = reachedS(youMs, res);
+        const o = reachedS(oppMs, res);
         return {
           label,
-          you: y != null ? mmss((y - res) * 1000 + res * 1000) : "—",
-          opp: o != null ? mmss((o - res) * 1000 + res * 1000) : "—",
-          ref: refS != null ? mmss(refS * 1000) : noRef,
+          you: y != null ? mmss(y * 1000) : "—",
+          opp: o != null ? mmss(o * 1000) : "—",
+          ref: refS != null ? mmss(refS * 1000) : null,
           refBasis: refS != null ? basis : undefined,
           dOpp: y != null && o != null ? o - y : null, // positive = you faster = ahead
           dRef: exact && y != null && refS != null ? refS - y : null,
-          colored: true, fmtDelta: dSecs, kind: "time", help,
+          colored: true, kind: "time", help,
         };
       };
 
@@ -370,35 +333,35 @@ const analyzerLd = {
           label: L["analyzer.tile.vils"],
           you: sel.castle_ms != null ? String(sel.vils_castle) : "—",
           opp: opp?.castle_ms != null ? String(Math.round(opp.vils_castle)) : "—",
-          ref: r?.vils_castle != null ? `${r.vils_castle}` : noRef,
+          ref: r?.vils_castle != null ? `${r.vils_castle}` : null,
           refBasis: r?.vils_castle != null ? basis : undefined,
           dOpp: sel.castle_ms != null && opp?.castle_ms != null ? sel.vils_castle - opp.vils_castle : null,
           dRef: exact && sel.castle_ms != null && r?.vils_castle != null ? sel.vils_castle - r.vils_castle : null,
-          colored: true, fmtDelta: dN, kind: "count", help: L["analyzer.help.vils"],
+          colored: true, kind: "count", help: L["analyzer.help.vils"],
         },
         {
           label: L["analyzer.tile.idleDark"], est: true,
-          you: secs(sel.idle_dark_ms), opp: opp ? secs(Math.round(opp.idle_dark_ms)) : "—", ref: noRef,
-          dOpp: opp ? (opp.idle_dark_ms - sel.idle_dark_ms) / 1000 : null, colored: true, fmtDelta: dSecs,
+          you: secs(sel.idle_dark_ms), opp: opp ? secs(Math.round(opp.idle_dark_ms)) : "—", ref: null,
+          dOpp: opp ? (opp.idle_dark_ms - sel.idle_dark_ms) / 1000 : null, colored: true,
           kind: "time", help: L["analyzer.help.idleDark"],
         },
         {
           label: L["analyzer.tile.idleFeudal"], est: true,
-          you: secs(sel.idle_feudal_ms), opp: opp ? secs(Math.round(opp.idle_feudal_ms)) : "—", ref: noRef,
-          dOpp: opp ? (opp.idle_feudal_ms - sel.idle_feudal_ms) / 1000 : null, colored: true, fmtDelta: dSecs,
+          you: secs(sel.idle_feudal_ms), opp: opp ? secs(Math.round(opp.idle_feudal_ms)) : "—", ref: null,
+          dOpp: opp ? (opp.idle_feudal_ms - sel.idle_feudal_ms) / 1000 : null, colored: true,
           kind: "time", help: L["analyzer.help.idleFeudal"],
         },
         {
           label: L["analyzer.tile.float"], est: true,
-          you: `~${Math.round(sel.float_banked)}`, opp: opp ? `~${Math.round(opp.float_banked)}` : "—", ref: noRef,
-          dOpp: opp ? opp.float_banked - sel.float_banked : null, colored: true, fmtDelta: dN,
+          you: `~${Math.round(sel.float_banked)}`, opp: opp ? `~${Math.round(opp.float_banked)}` : "—", ref: null,
+          dOpp: opp ? opp.float_banked - sel.float_banked : null, colored: true,
           kind: "score", help: L["analyzer.help.float"],
         },
         {
           label: L["analyzer.tile.market"],
           you: `${sel.market_buys}/${sel.market_sells}`,
           opp: opp ? `${Math.round(opp.market_buys)}/${Math.round(opp.market_sells)}` : "—",
-          ref: noRef, colored: false, help: L["analyzer.help.market"],
+          ref: null, colored: false, help: L["analyzer.help.market"],
         },
       ];
 
@@ -407,52 +370,43 @@ const analyzerLd = {
         m?.eco_techs && m?.castle_ms != null
           ? m.eco_techs.filter((e: [number, number]) => e[1] <= m.castle_ms).length
           : null;
-      const shares: EcoTechCell | undefined = r ? refs?.ecoTechByCastle?.[r.bucket] : undefined;
       // Map-specific winner medians ONLY — no fallback to an all-maps number.
       // Absent map cell → meds is undefined → the row shows no reference.
       const meds: WinnerMedCell | undefined = r ? refs?.medsByMap?.[mapSlug]?.[r.bucket] : undefined;
-      // Winner MEDIAN research times (Plan C) beat the %-share text when present.
-      const shareTxt = meds
-        ? `${L["analyzer.row.winnersResearch"]}: Loom ${mmss(meds.loomMs)} · DBA ${mmss(meds.dbaMs)} · WB ${mmss(meds.wheelbarrowMs)}`
-        : shares
-          ? `${L["analyzer.row.winnersResearch"]}: Loom ${shares.loom}% · DBA ${shares.dba}% · WB ${shares.wheelbarrow}%`
-          : noRef;
       const tech: Row[] = [
         {
           label: L["analyzer.row.ecoUpgrades"],
           you: byCastle(sel) != null ? `${byCastle(sel)}/10` : "—",
           opp: opp && byCastle(opp) != null ? `${byCastle(opp)}/10` : "—",
-          ref: shareTxt, colored: false, help: L["analyzer.help.ecoUpgrades"],
+          ref: null, colored: false, help: L["analyzer.help.ecoUpgrades"],
         },
         {
           label: L["analyzer.row.wheelbarrow"],
           you: wbTime(sel) != null ? mmss(wbTime(sel)) : "—",
           opp: opp && wbTime(opp) != null ? mmss(wbTime(opp)) : "—",
-          ref: meds?.wheelbarrowMs != null ? mmss(meds.wheelbarrowMs) : (shares ? `${shares.wheelbarrow}% ${L["analyzer.row.winnersResearch"]}` : noRef),
-          refBasis: meds?.wheelbarrowMs != null ? L["analyzer.phrase.refName"] : undefined,
+          ref: meds?.wheelbarrowMs != null ? mmss(meds.wheelbarrowMs) : null,
           dRef: meds?.wheelbarrowMs != null && wbTime(sel) != null ? (meds.wheelbarrowMs - wbTime(sel)) / 1000 : null,
-          colored: meds?.wheelbarrowMs != null, fmtDelta: dSecs, kind: "time", help: L["analyzer.help.wheelbarrow"],
+          colored: meds?.wheelbarrowMs != null, kind: "time", help: L["analyzer.help.wheelbarrow"],
         },
       ];
 
       const openRef = r && refs?.openings?.[civOf(sel.info.civ_id).slug]?.[r.bucket];
       const openTxt = openRef
-        ? openRef.list.filter((o: any) => o.opening !== 'unknown').slice(0, 3).map((o: any) => `${displayUnit(o.opening.replace(/_/g, " "))} ${o.pct}%`).join(" · ")
-        : noRef;
+        ? openRef.list.filter((o: any) => o.opening !== 'unknown').slice(0, 3).map((o: any) => `${displayUnit(o.opening.replace(/_/g, " "))} ${o.pct}%`).join("\n")
+        : null;
       const mil: Row[] = [
         {
           label: L["analyzer.opening"],
-          you: sel.opening ?? "—", opp: opp?.opening ?? "—",
-          ref: openTxt, refBasis: openRef ? L["analyzer.matrix.basis.exact"] : undefined,
+          you: openingName(sel.opening), opp: openingName(opp?.opening),
+          ref: openTxt,
           colored: false, help: L["analyzer.help.opening"],
         },
         {
           label: L["analyzer.tile.military"],
           you: mmss(sel.first_military_ms), opp: opp ? mmss(opp.first_military_ms) : "—",
-          ref: meds?.firstMilitaryMs != null ? mmss(meds.firstMilitaryMs) : noRef,
-          refBasis: meds?.firstMilitaryMs != null ? L["analyzer.phrase.refName"] : undefined,
+          ref: meds?.firstMilitaryMs != null ? mmss(meds.firstMilitaryMs) : null,
           dRef: meds?.firstMilitaryMs != null && sel.first_military_ms != null ? (meds.firstMilitaryMs - sel.first_military_ms) / 1000 : null,
-          colored: meds?.firstMilitaryMs != null, fmtDelta: dSecs, kind: "time", help: L["analyzer.help.military"],
+          colored: meds?.firstMilitaryMs != null, kind: "time", help: L["analyzer.help.military"],
         },
       ];
 
@@ -461,14 +415,14 @@ const analyzerLd = {
         scout.push({
           label: L["analyzer.tile.scouting"],
           you: mmss(sel.find_enemy_ms), opp: opp ? mmss(opp.find_enemy_ms) : "—",
-          ref: noRef, colored: false, help: L["analyzer.help.scouting"],
+          ref: null, colored: false, help: L["analyzer.help.scouting"],
         });
       }
 
       const att: Row[] = [
-        { label: L["analyzer.tile.apm"], you: String(Math.round(sel.apm)), opp: opp ? String(Math.round(opp.apm)) : "—", ref: noRef, colored: false, help: L["analyzer.help.apm"] },
-        { label: L["analyzer.tile.ecoApm"], you: String(Math.round(sel.eco_apm)), opp: opp ? String(Math.round(opp.eco_apm)) : "—", ref: noRef, colored: false, help: L["analyzer.help.ecoApm"] },
-        { label: L["analyzer.tile.milApm"], you: String(Math.round(sel.mil_apm)), opp: opp ? String(Math.round(opp.mil_apm)) : "—", ref: noRef, colored: false, help: L["analyzer.help.milApm"] },
+        { label: L["analyzer.tile.apm"], you: String(Math.round(sel.apm)), opp: opp ? String(Math.round(opp.apm)) : "—", ref: null, colored: false, help: L["analyzer.help.apm"] },
+        { label: L["analyzer.tile.ecoApm"], you: String(Math.round(sel.eco_apm)), opp: opp ? String(Math.round(opp.eco_apm)) : "—", ref: null, colored: false, help: L["analyzer.help.ecoApm"] },
+        { label: L["analyzer.tile.milApm"], you: String(Math.round(sel.mil_apm)), opp: opp ? String(Math.round(opp.mil_apm)) : "—", ref: null, colored: false, help: L["analyzer.help.milApm"] },
       ];
 
       return [
@@ -480,23 +434,16 @@ const analyzerLd = {
       ];
     }
 
-    // A plain-language delta pill: "3:56 behind Alper" / "6 fewer than winners at your level".
-    function phrasePill(d: number | null | undefined, colored: boolean, who: string, kind?: string) {
-      if (d == null) return "";
-      const even = Math.abs(d) < 0.5;
-      const mag = kind === "time" ? fmtGapS(d) : String(Math.abs(Math.round(d)));
-      const tpl = even
-        ? L["analyzer.phrase.even"]
-        : d > 0
-          ? (kind === "count" ? L["analyzer.phrase.more"] : L["analyzer.phrase.ahead"])
-          : (kind === "count" ? L["analyzer.phrase.fewer"] : L["analyzer.phrase.behind"]);
-      const txt = fill(tpl, { d: mag, who });
-      const cls = !colored || even
-        ? "border-line text-quiet"
-        : d > 0
-          ? "border-lapis text-lapis"
-          : "border-gules text-gules";
-      return `<span class="rounded border px-1.5 py-0.5 text-sm ${cls}">${esc(txt)}</span>`;
+    /** The engine shortens Man-at-Arms to M@A. */
+    const openingName = (opening: string | null | undefined) => opening?.replace("M@A", "Man-at-Arms") ?? "—";
+
+    /** "55s behind" or "2 more": how far YOU are from the value above it. */
+    function gap(d: number | null | undefined, { colored, kind }: Row) {
+      if (d == null || Math.abs(d) < 0.5) return "";
+      const size = kind === "time" ? fmtGapS(d) : String(Math.abs(Math.round(d)));
+      const word = kind === "count" ? (d > 0 ? "more" : "fewer") : d > 0 ? "ahead" : "behind";
+      const color = !colored ? "text-quiet" : d > 0 ? "text-lapis" : "text-gules";
+      return `<small class="${color}">${esc(fill(L[`analyzer.gap.${word}`], { d: size }))}</small>`;
     }
 
     // Plain-language coach paragraph — every sentence assembled from real data,
@@ -507,7 +454,7 @@ const analyzerLd = {
       const opp = oppInfo?.m ?? null;
       const r = sel.reference;
       const exact = r?.kind === "exact";
-      const refName = L["analyzer.phrase.refName"];
+      const refName = L["analyzer.phrase.level"];
       const sentences: string[] = [];
 
       // 1) the game
@@ -516,7 +463,7 @@ const analyzerLd = {
       sentences.push(
         sel.info.won == null
           ? fill(L["analyzer.sum.gameUndecided"], { civ: civName, map: meta.map_name, dur })
-          : fill(L["analyzer.sum.game"], { civ: civName, map: meta.map_name, dur, result: resultOf(sel.info.won).toLowerCase() }),
+          : fill(L["analyzer.sum.game"], { civ: civName, map: meta.map_name, dur, result: resultOf(sel.info.won) }),
       );
 
       // 2) biggest age-up gap (comp-adjusted, same math as the matrix)
@@ -528,9 +475,10 @@ const analyzerLd = {
       let worst: { label: string; you: string; dOpp: number | null; dRef: number | null; score: number } | null = null;
       let best: { label: string; d: number; who: string } | null = null;
       for (const [label, youMs, oppMs, refS, res] of ages) {
-        if (youMs == null) continue;
-        const y = youMs / 1000 + res;
-        const dOpp = oppMs != null ? oppMs / 1000 + res - y : null;
+        const y = reachedS(youMs, res);
+        if (y == null) continue;
+        const o = reachedS(oppMs, res);
+        const dOpp = o != null ? o - y : null;
         const dRef = exact && refS != null ? refS - y : null;
         const score = Math.min(dOpp ?? 0, dRef ?? 0);
         if (score < -30 && (!worst || score < worst.score)) {
@@ -562,10 +510,10 @@ const analyzerLd = {
       const openMatch = sel.opening && topOpen.some((o: any) =>
         sel.opening.toLowerCase().includes(o.opening.replace(/_/g, " ").split(" ")[0]));
       if (openMatch) {
-        sentences.push(fill(L["analyzer.sum.positive"], { what: fill(L["analyzer.sum.openingGood"], { opening: sel.opening }) }));
+        sentences.push(fill(L["analyzer.sum.positive"], { what: fill(L["analyzer.sum.openingGood"], { opening: openingName(sel.opening) }) }));
       } else if (best) {
         sentences.push(fill(L["analyzer.sum.positive"], {
-          what: fill(L["analyzer.sum.aheadBit"], { phrase: `${best.label}: ${fill(L["analyzer.phrase.ahead"], { d: fmtGapS(best.d), who: best.who })}` }),
+          what: fill(L["analyzer.sum.aheadBit"], { age: best.label, d: fmtGapS(best.d), who: best.who }),
         }));
       }
 
@@ -578,45 +526,30 @@ const analyzerLd = {
     function matrixHtml(sel: any, players: any[], refs: WinnerRefs | null, mapSlug: string) {
       const oppInfo = opponentOf(sel, players);
       const oppShort = oppInfo ? String(oppInfo.label).split(" ")[0].slice(0, 14) : L["analyzer.matrix.opp"];
-      const groups = matrixRows(sel, oppInfo?.m ?? null, refs, mapSlug);
-      const sections = groups
-        .map(({ group, rows }) => {
-          const colored = rows.filter((x) => x.colored);
-          const aheadO = colored.filter((x) => (x.dOpp ?? 0) > 0 && x.dOpp != null).length;
-          const behindO = colored.filter((x) => x.dOpp != null && x.dOpp < 0).length;
-          const aheadR = colored.filter((x) => x.dRef != null && x.dRef > 0).length;
-          const behindR = colored.filter((x) => x.dRef != null && x.dRef < 0).length;
-          const verdict = aheadO + behindO + aheadR + behindR
-            ? `${L["analyzer.matrix.vsOpp"]}: ${aheadO} ${L["analyzer.matrix.ahead"]} / ${behindO} ${L["analyzer.matrix.behind"]}` +
-              (aheadR + behindR ? ` · ${L["analyzer.matrix.vsRef"]}: ${aheadR} ${L["analyzer.matrix.ahead"]} / ${behindR} ${L["analyzer.matrix.behind"]}` : "")
-            : "";
-          const body = rows
-            .map((x) => `<div class="border-b border-line py-1.5 last:border-b-0">
-                <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                  <span class="font-bold${x.help ? " cursor-help border-b border-dotted border-line" : ""}"${x.help ? ` title="${esc(x.help)}"` : ""}>${esc(x.label)}${x.est ? ' <span class="text-sm text-quiet">~</span>' : ""}</span>
-                  ${phrasePill(x.dOpp, x.colored, oppShort, x.kind)}
-                  ${phrasePill(x.dRef, x.colored, L["analyzer.phrase.refName"], x.kind)}
-                </div>
-                <div class="mt-0.5 text-sm text-quiet">
-                  ${esc(L["analyzer.matrix.you"])} <span class="text-ink">${esc(x.you)}</span>
-                  · ${esc(oppShort)} <span class="text-ink">${esc(x.opp)}</span>
-                  · ${esc(L["analyzer.matrix.winnersShort"])} <span class="text-ink">${x.ref === L["analyzer.matrix.noRef"] ? "—" : esc(x.ref)}</span>${x.refBasis ? ` <span class="text-sm text-quiet">[${esc(x.refBasis)}]</span>` : ""}
-                </div>
-              </div>`)
-            .join("");
-          return `<div class="rounded bg-surface px-3 py-2">
-              <div class="flex flex-wrap items-baseline justify-between gap-x-3">
-                <h4 class="font-bold">${esc(group)}</h4>
-                <span class="text-sm text-quiet">${esc(verdict)}</span>
-              </div>
-              <div class="mt-1">${body}</div>
-            </div>`;
-        })
+      const cell = (value: string, below = "") => `<td>${esc(value).replaceAll("\n", "<br />")}${below}</td>`;
+      const body = matrixRows(sel, oppInfo?.m ?? null, refs, mapSlug)
+        .map(({ group, rows }) => `<tbody>
+            <tr><th colspan="4" scope="rowgroup">${esc(group)}</th></tr>
+            ${rows.map((row) => `<tr>
+              <th scope="row">${esc(row.label)}${row.est ? " ~" : ""}<small>${esc(row.help)}</small></th>
+              ${cell(row.you)}
+              ${cell(row.opp, gap(row.dOpp, row))}
+              ${cell(row.ref ?? "—", gap(row.dRef, row) + (row.ref && row.refBasis ? `<small>${esc(row.refBasis)}</small>` : ""))}
+            </tr>`).join("")}
+          </tbody>`)
         .join("");
       const oppNote = oppInfo && players.length > 2 ? ` · ${esc(L["analyzer.matrix.opp"])}: ${esc(oppInfo.label)}` : "";
       return `<h3 class="mt-8 section-title">${esc(L["analyzer.matrix"])}</h3>
         <p class="mt-1 text-sm text-quiet">${esc(L["analyzer.matrix.note"])}${oppNote}</p>
-        <div class="mt-2 grid gap-2.5 lg:grid-cols-2">${sections}</div>`;
+        <table class="az-compare mt-3">
+          <thead><tr>
+            <td></td>
+            <th scope="col">${esc(L["analyzer.matrix.you"])}</th>
+            <th scope="col">${esc(oppShort)}</th>
+            <th scope="col">${esc(L["analyzer.matrix.level"])}</th>
+          </tr></thead>
+          ${body}
+        </table>`;
     }
 
     // "What winners build" — lazily fetched static benchmark (public/winner-comps.json,
@@ -643,15 +576,10 @@ const analyzerLd = {
       const doc = await loadComps();
       const cell = doc?.civs?.[slug]?.[eloBucketOf(elo)];
       if (!cell?.units?.length) return "";
-      const chips = cell.units
-        .map(
-          (u: any) => `<span class="inline-flex items-center gap-1.5 rounded bg-surface px-2 py-1 text-sm text-ink">${esc(displayUnit(u.unit))} <span class="text-lapis">${esc(String(u.pct))}%</span> <span class="text-sm text-quiet">·</span> <span class="text-sm text-quiet">~${esc(String(Math.round(u.med)))}</span></span>`,
-        )
-        .join("");
-      return `<h3 class="mt-6 font-bold">${esc(L["analyzer.winners"])}</h3>
+      const heads = [L["analyzer.winners.unit"], L["analyzer.winners.share"], L["analyzer.winners.count"]];
+      return `<h3 class="mt-8 section-title">${esc(L["analyzer.winners"])}</h3>
         <p class="mt-1 text-sm text-quiet">${esc(L["analyzer.winners.note"])}</p>
-        <p class="mt-1 text-sm text-quiet">${esc(L["analyzer.medianLegend"])}</p>
-        <div class="mt-2 flex flex-wrap gap-2">${chips}</div>`;
+        ${numbersTable(heads, cell.units.map((u: any) => [displayUnit(u.unit), `${u.pct}%`, `~${Math.round(u.med)}`].map(esc)))}`;
     }
     const displayUnit = (u: string) => u.replace(/\b\w/g, (c) => c.toUpperCase());
     const fill = (tpl: string, vars: Record<string, string>) =>
@@ -689,14 +617,18 @@ const analyzerLd = {
           .join("")}</div>`;
     }
 
-    // Watched eco upgrades: each shows YOUR time vs the WINNER median + p25–p75 band
-    // at your elo & map (m.eco_ref, attached by the engine). Verdict colors your time.
+    // YOUR time for each upgrade and the time of winners (m.eco_ref, attached by the engine).
+    /** A table with the name of the row in the first column. The cells are HTML. */
+    const numbersTable = (heads: string[], rows: string[][]) => `<table class="az-compare az-numbers mt-3">
+        <thead><tr>${heads.map((head) => `<th scope="col">${esc(head)}</th>`).join("")}</tr></thead>
+        <tbody>${rows.map(([name, ...cells]) => `<tr><th scope="row">${name}</th>${cells.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>
+      </table>`;
+
     function ecoRow(m: any) {
       const done = new Map<number, number>(m.eco_techs.map((e: [number, number]) => [e[0], e[1]]));
       // eco_ref: [{ tech_id, name, yours_s, p25_s, p50_s, p75_s, n, verdict, kind }]
       const refByTech = new Map<number, any>((m.eco_ref ?? []).map((r: any) => [r.tech_id, r]));
       const hasBands = refByTech.size > 0;
-      // verdict → color of YOUR time (green ahead/on-pace, amber inside band, red slow).
       const vColor: Record<string, string> = {
         ahead: "text-lapis", on_pace: "text-lapis",
         behind: "text-ink", slow: "text-gules", not_researched: "text-quiet",
@@ -708,54 +640,49 @@ const analyzerLd = {
         if (tb != null) return 1;
         return 0; // unresearched: keep stable order, after researched
       });
-      // Winner median + range, muted; "*" flags a slice rolled up beyond the exact map+elo cell.
-      const bandOf = (ref: any) =>
-        ref
-          ? ` <span class="text-sm text-quiet">${esc(mmss(ref.p50_s * 1000))} <span class="opacity-70">(${esc(mmss(ref.p25_s * 1000))}–${esc(mmss(ref.p75_s * 1000))})</span>${ref.kind !== "exact" ? "*" : ""}</span>`
-          : "";
-      const chips = ordered.map(([id, name]) => {
+      const rows = ordered.map(([id, name]) => {
         const at = done.get(Number(id));
         const ref = refByTech.get(Number(id));
-        if (at != null) {
-          const col = ref ? (vColor[ref.verdict] ?? "text-lapis") : "text-lapis";
-          return `<span class="inline-flex items-center gap-1.5 rounded bg-surface px-2 py-1 text-sm text-ink">${esc(name)} <span class="${col}">${esc(mmss(at))}</span>${bandOf(ref)}</span>`;
-        }
-        return `<span class="inline-flex items-center gap-1.5 rounded border border-dashed border-line px-2 py-1 text-sm text-quiet">${esc(name)} <span class="text-sm">${esc(L["analyzer.eco.missing"])}</span>${bandOf(ref)}</span>`;
+        const you = at == null
+          ? `<span class="text-quiet">${esc(L["analyzer.eco.missing"])}</span>`
+          : `<b class="${ref ? vColor[ref.verdict] : ""}">${mmss(at)}</b>`;
+        if (!ref) return [esc(name), you, "—", "—"];
+        return [esc(name), you, mmss(ref.p50_s * 1000) + (ref.kind === "exact" ? "" : "*"), `${mmss(ref.p25_s * 1000)} – ${mmss(ref.p75_s * 1000)}`];
       });
-      return `<h3 class="mt-6 font-bold">${esc(L["analyzer.eco"])}</h3>
-        ${hasBands ? `<p class="mt-1 max-w-prose text-sm leading-snug text-quiet">${esc(L["analyzer.eco.bandNote"])}</p>` : ""}
-        <div class="mt-2 flex flex-wrap gap-2">${chips.join("")}</div>`;
+      const heads = [L["analyzer.eco.upgrade"], L["analyzer.matrix.you"], L["analyzer.eco.winners"], L["analyzer.eco.half"]];
+      return `<h3 class="mt-8 section-title">${esc(L["analyzer.eco"])}</h3>
+        ${hasBands ? `<p class="mt-1 text-sm text-quiet">${esc(L["analyzer.eco.bandNote"])}</p>` : ""}
+        ${numbersTable(heads, rows)}`;
     }
 
-    function findingsList(pn: number) {
+    function findingsList(m: any) {
       const sevStyle: Record<string, string> = {
         high: "bg-side-b text-on-side",
         med: "bg-gold text-keep",
         low: "bg-sunken text-ink",
       };
+      const nameOf = (slug: string) => slug.split(/[-_]/).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
       const rows = report.findings
-        .filter((f: any) => f.player_number === pn)
+        .filter((f: any) => f.player_number === m.info.player_number)
         .map((f: any) => {
-          const basis = f.basis && f.basis !== "absolute" ? ` <span class="text-sm text-quiet">[${esc(L[`analyzer.basis.${f.basis}`] ?? f.basis)}]</span>` : "";
-          // Localize metric + note via the stable finding code; the English strings
-          // (f.metric/f.note from the engine) fall back for unmapped codes.
-          const metricTxt = L[`analyzer.fix.${f.code}`] ?? f.metric;
-          let noteTxt = L[`analyzer.fixnote.${f.code}`] ?? f.note;
-          // Templated findings carry a `vars` map: compose the localized ref_desc
-          // from its kind, then fill the note's {placeholders} (slugs title-cased).
-          const v = f.vars as Record<string, string> | undefined;
-          if (v && Object.keys(v).length) {
-            const nameOf = (s: string) => (s ?? "").split(/[-_]/).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
-            const refDesc = v.ref_kind ? fill(L[`analyzer.fixref.${v.ref_kind}`] ?? "", { ...v, map: nameOf(v.map) }) : "";
-            noteTxt = fill(noteTxt, { ...v, refDesc, civ: nameOf(v.civ ?? ""), map: nameOf(v.map ?? "") });
-          }
-          return `<li class="flex items-start gap-2.5 border-b border-line py-2 last:border-b-0">
-            <span class="mt-0.5 inline-block rounded px-1.5 text-sm font-bold ${sevStyle[f.severity] ?? sevStyle.low}">${esc(L[`analyzer.sev.${f.severity}`] ?? f.severity)}</span>
-            <span class="text-sm text-ink"><strong class="font-bold">${esc(metricTxt)}</strong> — ${esc(L["analyzer.you"])} <span>${esc(f.your)}</span> (${esc(L["analyzer.ref"])} <span>${esc(f.reference)}</span>)${basis}<br /><span class="text-quiet">${esc(noteTxt)}</span></span>
+          const vars: Record<string, string> = f.vars ?? {};
+          const map = nameOf(vars.map ?? "");
+          const note = fill(L[`analyzer.fixnote.${f.code}`], {
+            ...vars,
+            map,
+            you: f.your,
+            ref: f.reference,
+            refDesc: vars.ref_kind ? fill(L[`analyzer.fixref.${vars.ref_kind}`], { ...vars, map }) : "",
+            bank: String(Math.round(m.float_banked)),
+            when: m.float_window ? mmss(m.float_window[0]) : "",
+          });
+          return `<li>
+            <span class="${sevStyle[f.severity]}">${esc(L[`analyzer.sev.${f.severity}`])}</span>
+            <p><b>${esc(L[`analyzer.fix.${f.code}`])}</b>${esc(note)}</p>
           </li>`;
         });
-      if (!rows.length) return `<p class="text-sm text-lapis">${esc(L["analyzer.noFindings"])}</p>`;
-      return `<ul>${rows.join("")}</ul>`;
+      if (!rows.length) return `<p class="mt-2">${esc(L["analyzer.noFindings"])}</p>`;
+      return `<ul class="fix-list frame mt-3">${rows.join("")}</ul>`;
     }
 
     function render(scrollToReport = false) {
@@ -764,9 +691,12 @@ const analyzerLd = {
       // engine's maps::slug, matching the games.map / benchmark.json slug space
       // (e.g. "African Clearing" → "africanclearing").
       const mapSlug = meta.map_name.toLowerCase().replace(/[^a-z0-9]/g, "");
+      // The engine also knows "special" and "other", which tell a player nothing.
+      const mapType = L[`mapType.${meta.family}`];
       const players = report.players;
       const sel = players.find((p: any) => p.info.player_number === selectedPn) ?? players[0];
       const selPn = sel.info.player_number;
+      const rating = sel.elo_team ?? sel.elo_1v1;
 
       const options = players
         .map((p: any) => `<option value="${p.info.player_number}" ${p.info.player_number === selPn ? "selected" : ""}>${esc(p.info.name)}</option>`)
@@ -779,7 +709,7 @@ const analyzerLd = {
           return `<tr data-pn="${m.info.player_number}" class="cursor-pointer border-b border-line last:border-b-0 ${you ? "bg-lapis/10" : "hover:bg-lapis/10"}">
             <td class="sticky left-0 bg-surface px-2 py-1.5 font-bold text-ink"><span class="mr-1.5 inline-block h-2.5 w-2.5 rounded-sm align-baseline" style="background:${colorOf(m.info.color_id)}"></span>${esc(m.info.name)}</td>
             <td class="px-2 py-1.5">${civCell(m.info.civ_id)}</td>
-            <td class="px-2 py-1.5 text-sm">${m.opening ? esc(m.opening) : "—"}</td>
+            <td class="px-2 py-1.5 text-sm">${esc(openingName(m.opening))}</td>
             <td class="px-2 py-1.5 text-right ">${esc(mmss(m.feudal_ms))}</td>
             <td class="px-2 py-1.5 text-right ">${esc(mmss(m.castle_ms))}</td>
             <td class="px-2 py-1.5 text-right ">${esc(mmss(m.imperial_ms))}</td>
@@ -795,7 +725,7 @@ const analyzerLd = {
       reportEl.innerHTML = `
         <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b-2 border-ink pb-3">
           <h2 class="text-2xl font-bold">${esc(meta.map_name)}</h2>
-          <span class="rounded border border-line px-1.5 py-0.5 text-sm text-quiet">${esc(meta.family)}</span>
+          ${mapType ? `<span class="rounded border border-line px-1.5 py-0.5 text-sm text-quiet">${esc(mapType)}</span>` : ""}
           <span class="text-sm text-quiet">${esc(meta.mode)} · ${players.length} ${esc(L["analyzer.players"])} · ${esc(L["analyzer.duration"])} ${esc(mmss(meta.duration_ms))}</span>
         </div>
 
@@ -805,12 +735,16 @@ const analyzerLd = {
           </label>
           <span class="text-lg font-bold ${sel.info.won === true ? "text-lapis" : sel.info.won === false ? "text-gules" : "text-quiet"}" ${sel.info.won == null ? `title="${esc(L["analyzer.result.note"])}"` : ""}>${esc(resultOf(sel.info.won))}</span>
           <span class="text-sm text-quiet">${civCell(sel.info.civ_id)}</span>
-          ${sel.opening ? `<span class="rounded border border-line px-2 py-0.5 text-sm">${esc(L["analyzer.opening"])}: ${esc(sel.opening)}</span>` : ""}
+          ${rating != null ? `<span class="text-sm text-quiet">${esc(L["analyzer.tile.elo"])} ${rating}</span>` : ""}
+          ${sel.role ? `<span class="text-sm text-quiet">${esc(L[`analyzer.role.${sel.role}`])}</span>` : ""}
+          ${sel.opening ? `<span class="rounded border border-line px-2 py-0.5 text-sm">${esc(L["analyzer.opening"])}: ${esc(openingName(sel.opening))}</span>` : ""}
         </div>
         ${sel.info.won == null ? `<p class="mt-1 text-sm text-quiet">${esc(L["analyzer.result.note"])}</p>` : ""}
         <div id="az-summary"></div>
 
-        <div class="mt-4">${scorecard(sel)}</div>
+        <h3 class="mt-8 section-title">${esc(L["analyzer.fixes"])}</h3>
+        ${findingsList(sel)}
+
         <div id="az-matrix"></div>
         ${ecoRow(sel)}
         <div id="az-winners"></div>
@@ -824,9 +758,6 @@ const analyzerLd = {
         <div class="mt-2 h-64 rounded bg-surface p-3"><div id="az-chart-prod" role="img" aria-label="${esc(L["analyzer.chartProdLabel"])}" class="h-full w-full"></div></div>
         <h3 class="mt-6 section-title">${esc(L["analyzer.charts.apm"])}</h3>
         <div class="mt-2 h-48 rounded bg-surface p-3"><div id="az-chart-apm" role="img" aria-label="${esc(L["analyzer.chartApmLabel"])}" class="h-full w-full"></div></div>
-
-        <h3 class="mt-8 section-title">${esc(L["analyzer.fixes"])}</h3>
-        <div class="mt-2 rounded bg-surface px-4 py-2">${findingsList(selPn)}</div>
 
         <h3 class="mt-8 section-title">${esc(L["analyzer.table.title"])}</h3>
         <div class="mt-2 overflow-x-auto rounded border border-line">
@@ -845,7 +776,8 @@ const analyzerLd = {
 
         <h4 class="mt-6 font-bold">${esc(L["analyzer.notes"])}</h4>
         <ul class="mt-1 list-disc pl-5 text-sm text-quiet">
-          ${report.caveats.map((c: string) => `<li>${esc(c)}</li>`).join("")}
+          <li>${esc(L["analyzer.note.float"])}</li>
+          <li>${esc(L["analyzer.note.macro"])}</li>
         </ul>
       `;
       reportEl.classList.remove("hidden");
@@ -973,5 +905,50 @@ const analyzerLd = {
   .az-report {
     font-variant-numeric: tabular-nums;
     scroll-margin-top: 5rem;
+  }
+  .az-compare {
+    width: 100%;
+    background: var(--color-surface);
+    font-size: 1rem;
+  }
+  .az-compare :is(th, td) {
+    padding: 0.625rem 0.5rem;
+    text-align: end;
+    vertical-align: top;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .az-compare :is(th, td):first-child {
+    text-align: start;
+    padding-inline-start: 0.875rem;
+  }
+  .az-compare thead th,
+  .az-compare [scope="row"] {
+    font-weight: 700;
+  }
+  .az-compare [scope="rowgroup"] {
+    padding-top: 1.25rem;
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+  }
+  .az-compare [scope="col"] {
+    width: 19%;
+  }
+  .az-compare small {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 400;
+  }
+  .az-compare [scope="row"] small {
+    color: var(--color-quiet);
+  }
+  /* A phone has no room for the explanations next to three numbers. */
+  @media (width < 40rem) {
+    .az-compare {
+      font-size: 0.9375rem;
+    }
+    .az-compare [scope="row"] small,
+    .az-numbers :is(th, td):nth-child(4) {
+      display: none;
+    }
   }
 </style>

@@ -131,6 +131,29 @@ push(
 );
 push();
 
+// --- Data for programs ----------------------------------------------------
+push("## Data and tools for AI");
+push("Free to read, no key. Name AOE2 Guide and aoestats.io when you use a win rate.");
+push(
+  `- [Table of contents](${SITE}/data/index.json) — Every data file, with the address patterns of the tools below.`,
+);
+push(
+  `- [Civilizations](${SITE}/data/civs.json), [units](${SITE}/data/units.json), [maps](${SITE}/data/maps.json), [build orders](${SITE}/data/build-orders.json) — Everything that the pages show, as JSON.`,
+);
+push(
+  `- Markdown: replace the last slash of a page address with \`.md\`, as in ${SITE}/en/civs/franks.md.`,
+);
+push(`- Two civilizations: ${SITE}/en/matchups/?a=franks&b=britons`);
+push(`- Two units: ${SITE}/en/units/compare/#knight-vs-pikeman`);
+push(
+  `- Win rate by map, rating and update: ${SITE}/en/explorer/?civ=franks&map=arabia&elo=1000-1199&patch=${update}`,
+);
+push(`- Search: ${SITE}/en/search/?q=castle`);
+push(
+  "- A browser with WebMCP finds the tools search_guide, get_entry, compare_civs, compare_units and civ_win_rate on every page.",
+);
+push();
+
 // --- Build orders (flagship) ---------------------------------------------
 push("## Build Orders");
 push("Step-by-step villager-assignment guides with population counts.");

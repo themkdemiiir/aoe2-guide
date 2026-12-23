@@ -23,6 +23,8 @@
 /tr/builds/dark-age-rush-archers/ /tr/builds/maa-archers/                   301
 /en/builds/fc-crossbows/          /en/builds/                               301
 /tr/builds/fc-crossbows/          /tr/builds/                               301
+/en/builds/win-water/             /en/builds/galley-rush/                   301
+/tr/builds/win-water/             /tr/builds/galley-rush/                   301
 
 # --- Matchup detail route deleted pre-launch (7f674d9); index page remains ---
 /en/matchups/britons-vs-franks/  /en/matchups/  301

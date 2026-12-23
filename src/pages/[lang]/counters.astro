@@ -30,8 +30,8 @@ function hits(winner: string, loser: string): string | undefined {
 const units = Object.entries(counters.units).sort(([a], [b]) => nameOf(a).localeCompare(nameOf(b)));
 ---
 <BaseLayout title={t(lang, "counters.title")} description={t(lang, "meta.counters")} canonicalPath="/counters">
-  <PageHead title={t(lang, "counters.title")} lead={t(lang, "counters.intro")} scene="camp">
-    <a class="button button-on-keep mt-6" href={localizedPath("/units/compare", lang)}>{t(lang, "counters.compare")}</a>
+  <PageHead title={t(lang, "counters.title")} lead={t(lang, "counters.intro")} picture="charge">
+    <a class="button mt-6" href={localizedPath("/units/compare", lang)}>{t(lang, "counters.compare")}</a>
   </PageHead>
   <div class="stack mx-auto max-w-6xl px-4 pt-8">
     {(["feudal", "castle"] as const).map((age) => (

@@ -54,8 +54,8 @@ const facets = [
 ];
 ---
 <BaseLayout title={t(lang, "title.units")} description={t(lang, "meta.units")} canonicalPath="/units">
-  <PageHead title={t(lang, "units.h1")} lead={t(lang, "units.lead")} scene="camp">
-    <a href={localizedPath("/units/compare", lang)} class="button button-on-keep mt-5">{t(lang, "units.compareTwo")}</a>
+  <PageHead title={t(lang, "units.h1")} lead={t(lang, "units.lead")} picture="army">
+    <a href={localizedPath("/units/compare", lang)} class="button mt-5">{t(lang, "units.compareTwo")}</a>
   </PageHead>
   <div class="mx-auto max-w-6xl px-4 pt-8" data-filter-root>
     <FilterBar lang={lang} facets={facets} total={lines.length} />

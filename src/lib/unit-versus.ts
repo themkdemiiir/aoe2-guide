@@ -4,11 +4,12 @@ import { esc } from "@/scripts/html";
 import { bonusDamage } from "./armor-classes";
 import { type Attack, cardAttack, duel, isTooClose } from "./combat";
 import { AGE_KEYS, BUILDINGS, COMBAT, RESOURCES, totalCost, type UnitNumbers } from "./unit-data";
+import type { DuelStrings } from "./unit-versus-text";
 
 export interface UnitVersusText {
   lang: "en" | "tr";
   locale: string;
-  strings: Record<string, string>;
+  strings: DuelStrings;
 }
 
 const fill = (text: string, values: Record<string, string>) =>
@@ -60,14 +61,18 @@ function caveatText(slugA: string, slugB: string, { strings }: UnitVersusText) {
 
 export function unitHeadline(slugA: string, slugB: string, text: UnitVersusText) {
   const { strings } = text;
-  const { onA, onB, winner } = duel(COMBAT[slugA], COMBAT[slugB]);
+  const { onA, onB, winner, hpLeft } = duel(COMBAT[slugA], COMBAT[slugB]);
+  // One unit wins the duel and the other one wins for the same resources, so both sides say how.
+  const byCost = duelCaveat(slugA, slugB) === "cost";
+  const [won, lost] = byCost ? (["wonSolo", "wonCost"] as const) : (["won", "lost"] as const);
   const side = (id: "a" | "b", attack: Attack | null) => ({
-    result: strings[winner === null ? "tie" : winner === id ? "won" : "lost"],
+    name: nameOf(id === "a" ? slugA : slugB),
+    /** The health at the end, in percent. */
+    health: winner === id ? (hpLeft / COMBAT[id === "a" ? slugA : slugB].hp) * 100 : 0,
+    result: strings[winner === null ? "tie" : winner === id ? won : lost],
     hits: fill(strings.needs, { n: attack ? String(attack.hits) : "–" }),
   });
   return {
-    // The winner gets the larger part of the band.
-    split: winner === null ? 50 : winner === "a" ? 56 : 44,
     a: side("a", onB),
     b: side("b", onA),
     lead: duelText(slugA, slugB, text),

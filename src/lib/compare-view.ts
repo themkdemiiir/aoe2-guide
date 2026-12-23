@@ -55,6 +55,8 @@ export interface CompareCiv {
   name: string;
   href: string;
   icon: string;
+  /** The ink drawing of the civ. */
+  drawing: string;
   tagline: string;
   tier: string;
   solo: Rate;

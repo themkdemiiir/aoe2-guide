@@ -7,6 +7,7 @@ import { defineConfig } from "astro/config";
 import icon from "astro-icon";
 import pagefind from "astro-pagefind";
 import { dateFor } from "./scripts/lib/content-dates.mjs";
+import { markdownCopies } from "./scripts/lib/markdown-copies.mjs";
 import contentDates from "./src/data/content-dates.json" with { type: "json" };
 import { remarkBuildOrderTruncate } from "./src/lib/remark/build-order-truncate.mjs";
 
@@ -42,6 +43,7 @@ export default defineConfig({
       },
     }),
     pagefind(),
+    markdownCopies((url) => dateFor(contentDates, url)),
     icon({ include: { lucide: ["*"], heroicons: ["*"] } }),
   ],
   markdown: {

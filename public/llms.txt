@@ -1,6 +1,6 @@
 # AOE2 Guide
 
-> Free, bilingual (English/Turkish) Age of Empires II: Definitive Edition strategy reference covering all 56 civilizations, 43 build orders, 13 maps, 100 units, and 20 glossary terms — plus a free in-browser replay analyzer.
+> Free, bilingual (English/Turkish) Age of Empires II: Definitive Edition strategy reference covering all 56 civilizations, 49 build orders, 13 maps, 100 units, and 20 glossary terms — plus a free in-browser replay analyzer.
 
 Current game update: 188329. Head-line civilization win rates come from ranked matches of 2026-12-13 to 2026-12-19.
 
@@ -12,12 +12,24 @@ AOE2 Guide provides step-by-step build orders with villager counts, civilization
 - [Unit vs unit](https://aoe2guide.com/en/units/compare/) — Pick two units and see hits to kill and time to kill, from the base stats of the game.
 - [Civilization comparison](https://aoe2guide.com/en/matchups/) — Head-to-head win rates of two civilizations, with sample sizes.
 
+## Data and tools for AI
+Free to read, no key. Name AOE2 Guide and aoestats.io when you use a win rate.
+- [Table of contents](https://aoe2guide.com/data/index.json) — Every data file, with the address patterns of the tools below.
+- [Civilizations](https://aoe2guide.com/data/civs.json), [units](https://aoe2guide.com/data/units.json), [maps](https://aoe2guide.com/data/maps.json), [build orders](https://aoe2guide.com/data/build-orders.json) — Everything that the pages show, as JSON.
+- Markdown: replace the last slash of a page address with `.md`, as in https://aoe2guide.com/en/civs/franks.md.
+- Two civilizations: https://aoe2guide.com/en/matchups/?a=franks&b=britons
+- Two units: https://aoe2guide.com/en/units/compare/#knight-vs-pikeman
+- Win rate by map, rating and update: https://aoe2guide.com/en/explorer/?civ=franks&map=arabia&elo=1000-1199&patch=188329
+- Search: https://aoe2guide.com/en/search/?q=castle
+- A browser with WebMCP finds the tools search_guide, get_entry, compare_civs, compare_units and civ_win_rate on every page.
+
 ## Build Orders
 Step-by-step villager-assignment guides with population counts.
 - [18 Pop Korean Spear Skirm Rush](https://aoe2guide.com/en/builds/korean-spear-skirm/) — beginner, feudal ~9min. Land in Feudal around 8:50 and apply forward Spearman-plus-Skirmisher pressure with cheap, trash-cost units that are easy to mass and hard to lose value on.
 - [Fast Castle into Boom](https://aoe2guide.com/en/builds/fast-castle-boom/) — beginner, castle ~14min. Goal: Reach Castle Age as fast as possible with enough resources to boom on extra Town Centers and economy upgrades.
 - [Knight Rush (Beginner)](https://aoe2guide.com/en/builds/25pop-knight-rush/) — beginner, castle ~16min. Reach Castle Age on a clean economy and flood Knights from two Stables for a forgiving, high-impact attack.
 - [1-Stable Scouts](https://aoe2guide.com/en/builds/18pop-scouts/) — intermediate, feudal ~9min. Land in Feudal at 18 pop around 8:50 with a single stable, then pump Scout Cavalry to harass enemy villagers while your economy snowballs.
+- [18 Pop Champi Rush](https://aoe2guide.com/en/builds/champi-rush/) — intermediate, feudal ~9min. Goal: Send three Champi Scouts to the enemy before Feudal Age begins, then upgrade them to Champi Runners.
 - [18 Pop Cumans 2 TC Boom](https://aoe2guide.com/en/builds/18pop-cumans-2tc-boom/) — intermediate, castle ~20min. Drop a second Town Center the moment you hit Feudal so your villager count snowballs ahead of any opponent who is still on one TC.
 - [18 Pop Double Barracks Eagles](https://aoe2guide.com/en/builds/18pop-double-barracks-eagles/) — intermediate, feudal ~9min. Land Feudal fast off heavy hunt, then flood the enemy with Eagle Scouts trained from two Barracks at once.
 - [18 Pop Feudal Drush](https://aoe2guide.com/en/builds/18pop-feudal-drush/) — intermediate, feudal ~9min. Reach Feudal at 18 population, push 2 Militia plus your scout into the enemy base, and keep the pressure on while your economy ticks along behind a slow wall.
@@ -25,14 +37,16 @@ Step-by-step villager-assignment guides with population counts.
 - [18 Pop Scouts into Archers](https://aoe2guide.com/en/builds/18pop-scouts-into-archers/) — intermediate, feudal ~14min. Open with Scout Cavalry pressure off an 18-pop Feudal landing, then surprise the opponent with an Archer switch once the harass has them committed to anti-cavalry play.
 - [18 Pop Scouts into Cavalry Archers](https://aoe2guide.com/en/builds/18pop-scouts-into-cavalry-archers/) — intermediate, castle ~18min. Open with Scouts for map control, wall up safely behind them, then hide a Cavalry Archer mass behind your walls in Castle Age.
 - [18 Pop Scouts into Skirms](https://aoe2guide.com/en/builds/scouts-into-skirms/) — intermediate, feudal ~9min. Open with Scout Cavalry off an 18-pop Feudal landing, then layer in Skirmishers the moment the opponent shows Archers, giving you a cheap answer to both ranged play and S…
+- [18 Pop Varangian Scouts with Bloodlines](https://aoe2guide.com/en/builds/varangian-scouts-bloodlines/) — intermediate, feudal ~9min. Goal: Get Bloodlines much earlier than other civs, because sheep, boar and deer also give gold to the Varangians.
 - [19 Pop + 3 Fishing Ship Build](https://aoe2guide.com/en/builds/fishing-ship-build/) — intermediate, feudal ~9min. Use the extra food from three Fishing Ships to reach Feudal Age around 9:15 with a faster, water-fed economy on hybrid and water maps.
 - [19 Pop 1-Range Archers](https://aoe2guide.com/en/builds/19pop-archers/) — intermediate, feudal ~9min. Land in Feudal at 19 pop, throw down a single Archery Range, and pump Fletching-backed Archers before your opponent has a counter ready.
+- [2-Range Archers into Crossbows](https://aoe2guide.com/en/builds/2range-archers-crossbows/) — intermediate, castle ~19min. Goal: Train Archers from two Ranges at once in Feudal Age and turn all of them into Crossbowmen near minute 19.
 - [21 Vils Malay Flexible Opening](https://aoe2guide.com/en/builds/malay-flexible-opening/) — intermediate, feudal ~9min. Reach Feudal a step ahead of the field on Malay's faster age-up, then commit to Archers, Scouts, or Spear-Skirm only after you read what the opponent is doing.
 - [23 Pop Fast Castle Boom — Arena](https://aoe2guide.com/en/builds/23pop-fast-castle-boom-arena/) — intermediate, castle ~14min. Race to Castle Age off a clean 23-pop economy on a closed map, then snowball with extra Town Centers before the opponent can punish you.
 - [Double Stable Scouts](https://aoe2guide.com/en/builds/double-stable-scouts/) — intermediate, feudal ~9min. Land in Feudal at 18 pop around 8:50, then ramp into two stables so a steady stream of Scout Cavalry overwhelms the opponent's economy.
 - [Eagle and Range Feudal Rush](https://aoe2guide.com/en/builds/eagle-range-feudal/) — intermediate, feudal ~9min. Hit Feudal fast off a heavy hunt, then apply two-pronged pressure with Eagle Scouts plus an Archery Range backing them up.
 - [Ethiopian 2-Range Archers for Team Games](https://aoe2guide.com/en/builds/ethiopian-2range-archers/) — intermediate, feudal ~9min. Land in Feudal at 18 pop and open two Archery Ranges at once, leaning on Ethiopia's faster Archers and free age-up resources to flood the flank with arrows.
-- [Fast Castle 2-Stable Knights (Pocket)](https://aoe2guide.com/en/builds/fc-knights-pocket/) — intermediate, castle ~17min. Goal: Click Feudal at 27 villagers (~10:00), reach Castle Age around 17:00 with 29 villagers, then flood Knights from 2 Stables to support your team's flanks.
+- [Fast Castle 2-Stable Knights (Pocket)](https://aoe2guide.com/en/builds/fc-knights-pocket/) — intermediate, castle ~16min. Goal: Click Feudal at 27 villagers without Loom and go straight to Castle Age with 29.
 - [Fast Castle into Unique Unit](https://aoe2guide.com/en/builds/25pop-fast-castle-unique-unit/) — intermediate, castle ~15min. Rush to Castle Age at 25 pop, immediately drop a Castle, and flood Unique Units while the opponent is still scrambling for an answer.
 - [Fast Castle Light Cav Relic Control](https://aoe2guide.com/en/builds/fc-light-cav-relic/) — intermediate, castle ~15min. Race to Castle Age behind your walls, then flood the center with monks and a handful of Light Cavalry to scoop up every relic before your opponent reacts.
 - [Fast Castle on Fortress](https://aoe2guide.com/en/builds/fc-fortress/) — intermediate, castle ~11min. Reach Castle Age around 10:40 from the Fortress map's pre-built start, using its free walls and towers as cover while your eco snowballs.
@@ -41,21 +55,24 @@ Step-by-step villager-assignment guides with population counts.
 - [Fire Galleys and Archers](https://aoe2guide.com/en/builds/fire-galleys-and-archers/) — intermediate, castle ~18min. Goal: Control the water with Fire Galleys while applying land pressure with Archers, using a Fishing Ship economy to fund a smooth two-front push into Castle Age.
 - [Man-at-Arms Into Skirms](https://aoe2guide.com/en/builds/maa-into-skirms/) — intermediate, feudal ~9min. Hit Feudal Age around 9:15 with Militia already walking out, upgrade to Man-at-Arms, and back them with Skirmishers for a full-Feudal composition that beats most early ar…
 - [Romans 5 Man-at-Arms Rush](https://aoe2guide.com/en/builds/romans-5-maa/) — intermediate, feudal ~9min. Reach Feudal Age around 9:15 with five Militia ready, then convert them to Man-at-Arms and lean on the Roman infantry armor bonus to grind down the opponent.
-- [Scouts into Cavalry Archers](https://aoe2guide.com/en/builds/mongol-scouts-ca/) — intermediate, castle ~18min. Open with Scout Cavalry to grab map control in Feudal, wall up safely, then snowball into massed Cavalry Archers — and Mangudai for Mongols — in Castle Age.
-- [Win Water](https://aoe2guide.com/en/builds/win-water/) — intermediate, feudal ~11min. Goal: Open a strong fishing economy behind defensive walls, take Feudal Age at 21 villagers, and contest the water with Fire Galleys from two Docks while booming on fish.
+- [Scouts into 2-Stable Knights](https://aoe2guide.com/en/builds/scouts-into-knights/) — intermediate, castle ~18min. Goal: Slow the enemy with a few Scouts in Feudal Age, then attack with Knights from two Stables soon after minute 18.
+- [Scouts into Cavalry Archers](https://aoe2guide.com/en/builds/mongol-scouts-ca/) — intermediate, castle ~18min. Open with Scout Cavalry to grab map control in Feudal, wall up safely, then snowball into massed Cavalry Archers in Castle Age.
 - [17 Pop Japanese Man-at-Arms Rush](https://aoe2guide.com/en/builds/17pop-japanese-maa-rush/) — advanced, feudal ~9min. Reach Feudal Age around 8:25 and apply the fastest possible Man-at-Arms pressure, layering in Archers right behind the Militia.
 - [17 Pop Teuton Tower Rush](https://aoe2guide.com/en/builds/17pop-teuton-tower-rush/) — advanced, feudal ~9min. Reach Feudal at 17 pop, march ten villagers forward, and choke the enemy economy under a chain of garrison-stuffed Teuton towers.
+- [18 Pop Saxon Archers and Tower](https://aoe2guide.com/en/builds/saxons-archers-tower/) — advanced, castle ~20min. Goal: Use the free stone of the Saxon camps for a tower, press with Archers, then grow on three Town Centers.
 - [28 Pop Turks Fast Imperial](https://aoe2guide.com/en/builds/28pop-turks-fast-imp/) — advanced, imperial ~20min. Rush to Imperial Age around the 20-minute mark and flood the field with instant gunpowder.
 - [30 Pop Fast Imperial Age (Generic)](https://aoe2guide.com/en/builds/30pop-fast-imp-generic/) — advanced, imperial ~21min. Goal: Reach Imperial Age at ~21 minutes through a balanced economy with no Feudal military investment.
 - [Anti-Lame Fast Up Dark Age](https://aoe2guide.com/en/builds/anti-lame-dark-age/) — advanced, feudal ~8min. Secure every scrap of your own food — both boars under the Town Center and a mandatory deer lure — so no opponent can lame you out of a reliable, civ-agnostic fast Feudal…
 - [Armenian Spear Rush into Fast Castle Relic Control](https://aoe2guide.com/en/builds/armenian-spear-fc-relic/) — advanced, castle ~16min. Poke with early Spearmen to deny the enemy opening, then Fast Castle into a Fortified Church that floods the map with Warrior Priests and locks down the relics.
-- [Chinese Fast Feudal](https://aoe2guide.com/en/builds/chinese-fast-feudal/) — advanced, feudal ~8min. Exploit the Chinese extra starting villagers and house-free opening to reach Feudal Age fast and pick whichever aggression your scouting demands.
+- [Aztec Monk and Siege Push — Arena](https://aoe2guide.com/en/builds/aztec-monk-siege-arena/) — advanced, castle ~15min. Goal: Reach Castle Age at 14:25 on Arena and break in with Monks and Rams before the enemy has an army.
+- [Chinese Fast Feudal](https://aoe2guide.com/en/builds/chinese-fast-feudal/) — advanced, feudal ~8min. Exploit the Chinese extra starting villagers and opening with no early house to reach Feudal Age fast and pick whichever aggression your scouting demands.
 - [Drush Fast Castle](https://aoe2guide.com/en/builds/drush-fc/) — advanced, castle ~16min. Harass with three Dark Age Militia, then reach Castle Age first with a clean economic and technology lead.
 - [Georgians Healing Scout Rush](https://aoe2guide.com/en/builds/georgians-healing-scouts/) — advanced, feudal ~8min. Land in Feudal at 16 pop around 8:00 and abuse the Georgian self-healing cavalry — 2 HP per minute in Feudal, 8 in Castle — to harass relentlessly without ever paying for…
 - [Jurchens Fast Castle Fire Lancer Rush](https://aoe2guide.com/en/builds/jurchens-fc-fire-lancer/) — advanced, castle ~14min. A greedy Fast Castle that skips Feudal military and lands on the Jurchens' food-free Fire Lancers and siege for a relentless mid-game push.
 - [Khmer Fast Castle Knights and Scorpions](https://aoe2guide.com/en/builds/khmer-fc-knights-scorpions/) — advanced, castle ~14min. Goal: Exploit Khmer's no-building-prerequisite bonus to skip Feudal structures entirely and slam into Castle Age (~13:30) with an aggressive Knight-and-Scorpion push.
 - [Khmer Super Fast Scouts](https://aoe2guide.com/en/builds/khmer-fast-scouts/) — advanced, feudal ~8min. Abuse the Khmer no-buildings-required age-up bonus to reach Feudal at 16 pop around 7:35 and flood the map with Scout Cavalry before your opponent can react.
 - [Men-at-Arms + Tower Rush](https://aoe2guide.com/en/builds/men-at-arms-towers/) — advanced, feudal ~10min. Goal: Control your opponent's access to resources by placing towers in strategic locations in their base and severely restrict their economy.
+- [Portuguese Castle Drop — Arena](https://aoe2guide.com/en/builds/portuguese-arena-castle-drop/) — advanced, castle ~14min. Goal: Reach Castle Age at 14:00 with enough stone and build a Castle next to the enemy base.
 - [Portuguese Monk Rush](https://aoe2guide.com/en/builds/portuguese-monk-rush/) — advanced, castle ~13min. Reach Castle Age fast on the cheap Portuguese economy, flood the map center with Monks, and seize every relic before your opponent can react.
 
 ## Civilizations
@@ -136,12 +153,12 @@ All 56 AoE2 DE civilizations — bonuses, team bonus, unique units and techs. 56
 Stats, costs, and role of 100 standard and unique units.
 - [Arbalester](https://aoe2guide.com/en/units/arbalester/) — ranged infantry
 - [Archer](https://aoe2guide.com/en/units/archer/) — ranged infantry
-- [Battering Ram](https://aoe2guide.com/en/units/battering-ram/) — siege
+- [Battering Ram](https://aoe2guide.com/en/units/battering-ram/) — siege against buildings
 - [Berserk](https://aoe2guide.com/en/units/berserk/) — unique unit
 - [Bombard Cannon](https://aoe2guide.com/en/units/bombard-cannon/) — siege gunpowder
-- [Camel Rider](https://aoe2guide.com/en/units/camel-rider/) — anti-cavalry cavalry
-- [Cannon Galleon](https://aoe2guide.com/en/units/cannon-galleon/) — naval siege
-- [Capped Ram](https://aoe2guide.com/en/units/capped-ram/) — siege
+- [Camel Rider](https://aoe2guide.com/en/units/camel-rider/) — cavalry against cavalry
+- [Cannon Galleon](https://aoe2guide.com/en/units/cannon-galleon/) — siege ship
+- [Capped Ram](https://aoe2guide.com/en/units/capped-ram/) — siege against buildings
 - [Cataphract](https://aoe2guide.com/en/units/cataphract/) — unique unit
 - [Cavalier](https://aoe2guide.com/en/units/cavalier/) — heavy cavalry
 - [Cavalry Archer](https://aoe2guide.com/en/units/cavalry-archer/) — mounted archer
@@ -149,10 +166,10 @@ Stats, costs, and role of 100 standard and unique units.
 - [Chu Ko Nu](https://aoe2guide.com/en/units/chu-ko-nu/) — unique unit
 - [Conquistador](https://aoe2guide.com/en/units/conquistador/) — unique unit
 - [Crossbowman](https://aoe2guide.com/en/units/crossbowman/) — ranged infantry
-- [Demolition Ship](https://aoe2guide.com/en/units/demolition-ship/) — naval suicide
+- [Demolition Ship](https://aoe2guide.com/en/units/demolition-ship/) — exploding ship
 - [Eagle Warrior](https://aoe2guide.com/en/units/eagle-warrior/) — light infantry
 - [Elite Berserk](https://aoe2guide.com/en/units/elite-berserk/) — unique unit
-- [Elite Cannon Galleon](https://aoe2guide.com/en/units/elite-cannon-galleon/) — naval siege
+- [Elite Cannon Galleon](https://aoe2guide.com/en/units/elite-cannon-galleon/) — siege ship
 - [Elite Cataphract](https://aoe2guide.com/en/units/elite-cataphract/) — unique unit
 - [Elite Chu Ko Nu](https://aoe2guide.com/en/units/elite-chu-ko-nu/) — unique unit
 - [Elite Conquistador](https://aoe2guide.com/en/units/elite-conquistador/) — unique unit
@@ -170,7 +187,7 @@ Stats, costs, and role of 100 standard and unique units.
 - [Elite Mangudai](https://aoe2guide.com/en/units/elite-mangudai/) — unique unit
 - [Elite Plumed Archer](https://aoe2guide.com/en/units/elite-plumed-archer/) — unique unit
 - [Elite Samurai](https://aoe2guide.com/en/units/elite-samurai/) — unique unit
-- [Elite Skirmisher](https://aoe2guide.com/en/units/elite-skirmisher/) — anti-archer ranged
+- [Elite Skirmisher](https://aoe2guide.com/en/units/elite-skirmisher/) — ranged unit against archers
 - [Elite Tarkan](https://aoe2guide.com/en/units/elite-tarkan/) — unique unit
 - [Elite Teutonic Knight](https://aoe2guide.com/en/units/elite-teutonic-knight/) — unique unit
 - [Elite Throwing Axeman](https://aoe2guide.com/en/units/elite-throwing-axeman/) — unique unit
@@ -179,19 +196,19 @@ Stats, costs, and role of 100 standard and unique units.
 - [Elite War Elephant](https://aoe2guide.com/en/units/elite-war-elephant/) — unique unit
 - [Elite War Wagon](https://aoe2guide.com/en/units/elite-war-wagon/) — unique unit
 - [Elite Woad Raider](https://aoe2guide.com/en/units/elite-woad-raider/) — unique unit
-- [Fast Fire Ship](https://aoe2guide.com/en/units/fast-fire-ship/) — anti-ship naval
-- [Fire Ship](https://aoe2guide.com/en/units/fire-ship/) — anti-ship naval
-- [Fishing Ship](https://aoe2guide.com/en/units/fishing-ship/) — economic naval
-- [Galleon](https://aoe2guide.com/en/units/galleon/) — naval
-- [Galley](https://aoe2guide.com/en/units/galley/) — naval
-- [Halberdier](https://aoe2guide.com/en/units/halberdier/) — anti-cavalry infantry
+- [Fast Fire Ship](https://aoe2guide.com/en/units/fast-fire-ship/) — close-range warship
+- [Fire Ship](https://aoe2guide.com/en/units/fire-ship/) — close-range warship
+- [Fishing Ship](https://aoe2guide.com/en/units/fishing-ship/) — food gatherer at sea
+- [Galleon](https://aoe2guide.com/en/units/galleon/) — ranged warship
+- [Galley](https://aoe2guide.com/en/units/galley/) — ranged warship
+- [Halberdier](https://aoe2guide.com/en/units/halberdier/) — infantry against cavalry
 - [Hand Cannoneer](https://aoe2guide.com/en/units/hand-cannoneer/) — gunpowder ranged
 - [Hearth Troop](https://aoe2guide.com/en/units/hearth-troop/) — unique unit
-- [Heavy Camel Rider](https://aoe2guide.com/en/units/heavy-camel-rider/) — anti-cavalry cavalry
+- [Heavy Camel Rider](https://aoe2guide.com/en/units/heavy-camel-rider/) — cavalry against cavalry
 - [Heavy Cavalry Archer](https://aoe2guide.com/en/units/heavy-cavalry-archer/) — mounted archer
-- [Heavy Demolition Ship](https://aoe2guide.com/en/units/heavy-demolition-ship/) — naval suicide
-- [Heavy Mounted Crossbowman](https://aoe2guide.com/en/units/heavy-mounted-crossbowman/) — mounted archer
-- [Heavy Scorpion](https://aoe2guide.com/en/units/heavy-scorpion/) — siege
+- [Heavy Demolition Ship](https://aoe2guide.com/en/units/heavy-demolition-ship/) — exploding ship
+- [Heavy Mounted Crossbowman](https://aoe2guide.com/en/units/heavy-mounted-crossbowman/) — mounted crossbow
+- [Heavy Scorpion](https://aoe2guide.com/en/units/heavy-scorpion/) — siege with piercing bolts
 - [Huskarl](https://aoe2guide.com/en/units/huskarl/) — unique unit
 - [Hussar](https://aoe2guide.com/en/units/hussar/) — light cavalry
 - [Jaguar Warrior](https://aoe2guide.com/en/units/jaguar-warrior/) — unique unit
@@ -206,32 +223,32 @@ Stats, costs, and role of 100 standard and unique units.
 - [Longship](https://aoe2guide.com/en/units/longship/) — naval
 - [Mameluke](https://aoe2guide.com/en/units/mameluke/) — unique unit
 - [Man-at-Arms](https://aoe2guide.com/en/units/man-at-arms/) — melee infantry
-- [Mangonel](https://aoe2guide.com/en/units/mangonel/) — siege
+- [Mangonel](https://aoe2guide.com/en/units/mangonel/) — siege against groups
 - [Mangudai](https://aoe2guide.com/en/units/mangudai/) — unique unit
 - [Militia](https://aoe2guide.com/en/units/militia/) — melee infantry
-- [Monk](https://aoe2guide.com/en/units/monk/) — support / conversion
-- [Mounted Crossbowman](https://aoe2guide.com/en/units/mounted-crossbowman/) — mounted archer
-- [Onager](https://aoe2guide.com/en/units/onager/) — siege
+- [Monk](https://aoe2guide.com/en/units/monk/) — heals and converts
+- [Mounted Crossbowman](https://aoe2guide.com/en/units/mounted-crossbowman/) — mounted crossbow
+- [Onager](https://aoe2guide.com/en/units/onager/) — siege against groups
 - [Paladin](https://aoe2guide.com/en/units/paladin/) — heavy cavalry
-- [Pikeman](https://aoe2guide.com/en/units/pikeman/) — anti-cavalry infantry
+- [Pikeman](https://aoe2guide.com/en/units/pikeman/) — infantry against cavalry
 - [Plumed Archer](https://aoe2guide.com/en/units/plumed-archer/) — unique unit
 - [Samurai](https://aoe2guide.com/en/units/samurai/) — unique unit
-- [Scorpion](https://aoe2guide.com/en/units/scorpion/) — siege
+- [Scorpion](https://aoe2guide.com/en/units/scorpion/) — siege with piercing bolts
 - [Scout Cavalry](https://aoe2guide.com/en/units/scout-cavalry/) — light cavalry
-- [Siege Onager](https://aoe2guide.com/en/units/siege-onager/) — siege
-- [Siege Ram](https://aoe2guide.com/en/units/siege-ram/) — siege
-- [Skirmisher](https://aoe2guide.com/en/units/skirmisher/) — anti-archer ranged
-- [Spearman](https://aoe2guide.com/en/units/spearman/) — anti-cavalry infantry
+- [Siege Onager](https://aoe2guide.com/en/units/siege-onager/) — siege against groups
+- [Siege Ram](https://aoe2guide.com/en/units/siege-ram/) — siege against buildings
+- [Skirmisher](https://aoe2guide.com/en/units/skirmisher/) — ranged unit against archers
+- [Spearman](https://aoe2guide.com/en/units/spearman/) — infantry against cavalry
 - [Tarkan](https://aoe2guide.com/en/units/tarkan/) — unique unit
 - [Teutonic Knight](https://aoe2guide.com/en/units/teutonic-knight/) — unique unit
 - [Throwing Axeman](https://aoe2guide.com/en/units/throwing-axeman/) — unique unit
-- [Transport Ship](https://aoe2guide.com/en/units/transport-ship/) — utility naval
+- [Transport Ship](https://aoe2guide.com/en/units/transport-ship/) — carries units over water
 - [Trebuchet](https://aoe2guide.com/en/units/trebuchet/) — siege long-range
 - [Turtle Ship](https://aoe2guide.com/en/units/turtle-ship/) — unique unit
 - [Two-Handed Swordsman](https://aoe2guide.com/en/units/two-handed-swordsman/) — melee infantry
 - [Varangian Guard](https://aoe2guide.com/en/units/varangian-guard/) — melee infantry
 - [War Elephant](https://aoe2guide.com/en/units/war-elephant/) — unique unit
-- [War Galley](https://aoe2guide.com/en/units/war-galley/) — naval
+- [War Galley](https://aoe2guide.com/en/units/war-galley/) — ranged warship
 - [War Wagon](https://aoe2guide.com/en/units/war-wagon/) — unique unit
 - [Woad Raider](https://aoe2guide.com/en/units/woad-raider/) — unique unit
 

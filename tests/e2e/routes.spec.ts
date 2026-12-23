@@ -74,6 +74,14 @@ test("unit comparison opens the pair of the address", async ({ page }) => {
   await expect(page.getByRole("columnheader", { name: "Knight" })).toBeVisible();
 });
 
+test("a common question on the unit comparison loads its duel", async ({ page }) => {
+  await page.goto("/en/units/compare/");
+  await page.getByRole("link", { name: /Archer – Skirmisher/ }).click();
+  await expect(page.locator("#unit-a")).toHaveValue("archer");
+  await expect(page.locator("#unit-b")).toHaveValue("skirmisher");
+  await expect(page.locator("[data-lead]")).toContainText("Skirmisher wins");
+});
+
 test("dark theme stays on after a click to another page", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/en/");
@@ -96,7 +104,7 @@ test("the step trainer works by keyboard and goes on after a tick", async ({ pag
 test("focus mode shows one step and the buttons change it", async ({ page }) => {
   await page.goto("/en/builds/18pop-scouts/");
   const steps = page.getByRole("checkbox");
-  await page.getByRole("button", { name: "Focus" }).click();
+  await page.getByRole("button", { name: "One step at a time" }).click();
   await expect(steps).toHaveCount(1);
   await page.getByRole("button", { name: "Next" }).click();
   await expect(steps).toContainText("wood on the first woodline");
