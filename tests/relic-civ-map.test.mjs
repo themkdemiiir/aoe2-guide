@@ -71,7 +71,13 @@ describe("civ-id-map (game/replay id space)", () => {
     expect(gameMap["57"]).toBe("muisca"); // was "non-guide-57" — a real civ all along
     expect(gameMap["58"]).toBe("mapuche");
     expect(gameMap["59"]).toBe("tupi");
-    expect(gameMap["60"]).toBeUndefined(); // no game id 60 exists (was a spurious "muisca")
+    expect(gameMap["60"]).toBeUndefined(); // no replay seen yet (was a spurious "muisca")
+  });
+
+  it("maps 61 to varangians, unlike the Relic table", () => {
+    // Replay of 2026-10-01, build 185872: the player with civ_id 61 trained 22 of unit 2708 (Jarl).
+    expect(gameMap["61"]).toBe("varangians");
+    expect(relicMap["61"]).toBe("saxons");
   });
 });
 
