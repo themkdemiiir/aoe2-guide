@@ -9,16 +9,17 @@ const REPLAY: &[u8] = include_bytes!(
 );
 
 #[test]
-fn reports_civs_and_map_of_a_build_188329_replay() {
+fn reports_civs_map_and_winner_of_a_build_188329_replay() {
     let game = Savegame::from_bytes(bytes::Bytes::from_static(REPLAY)).unwrap();
     let report = analyze(&game, &YouSel::Auto).unwrap();
 
     assert_eq!(report.meta.map_name, "Arabia");
     assert_eq!(report.meta.duration_ms, 1_352_663);
-    let civs: Vec<(i32, u32)> = report
+    let players: Vec<(i32, u32, u8, Option<bool>)> = report
         .players
         .iter()
-        .map(|p| (p.info.player_number, p.info.civ_id))
+        .map(|p| (p.info.player_number, p.info.civ_id, p.info.team_id, p.info.won))
         .collect();
-    assert_eq!(civs, [(1, 7), (2, 25)]); // Byzantines, Ethiopians
+    // Byzantines beat Ethiopians. Neither player picked a team, so each has a team of their own.
+    assert_eq!(players, [(1, 7, 9, Some(true)), (2, 25, 10, Some(false))]);
 }

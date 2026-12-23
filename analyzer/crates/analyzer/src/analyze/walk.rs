@@ -109,6 +109,15 @@ fn pid(ad: &ActionData) -> i32 {
     }) as i32
 }
 
+/// The replay stores team 1 for a player who picked no team. Each such player plays alone, so they
+/// get a team of their own (9 + slot). source: aoe2rec `GameTeam::from_savegame`.
+fn team_id(slot: usize, resolved_team_id: u8) -> u8 {
+    match resolved_team_id {
+        1 => (9 + slot).try_into().unwrap_or(9),
+        _ => resolved_team_id,
+    }
+}
+
 pub fn walk(game: &Savegame) -> Walked {
     let gs = &game.zheader.game_settings;
     // Team-aware winner: the winning team is the one with ZERO resignations (losers
@@ -118,8 +127,8 @@ pub fn walk(game: &Savegame) -> Walked {
     let resigned: std::collections::HashSet<i32> =
         game.get_resignations().iter().map(|&r| r as i32).collect();
     let mut team_resigns: std::collections::HashMap<u8, (u32, u32)> = Default::default(); // team -> (members, resigned)
-    for p in gs.players.iter().filter(|p| p.civ_id != 0) {
-        let e = team_resigns.entry(p.resolved_team_id).or_insert((0, 0));
+    for (slot, p) in gs.players.iter().enumerate().filter(|(_, p)| p.civ_id != 0) {
+        let e = team_resigns.entry(team_id(slot, p.resolved_team_id)).or_insert((0, 0));
         e.0 += 1;
         if resigned.contains(&p.player_number) {
             e.1 += 1;
@@ -132,15 +141,19 @@ pub fn walk(game: &Savegame) -> Walked {
     let players: Vec<PlayerInfo> = gs
         .players
         .iter()
-        .filter(|p| p.civ_id != 0)
-        .map(|p| PlayerInfo {
-            player_number: p.player_number,
-            profile_id: p.profile_id as i64,
-            civ_id: p.civ_id,
-            name: String::from(&p.name),
-            color_id: p.color_id,
-            team_id: p.resolved_team_id,
-            won: won(p.resolved_team_id),
+        .enumerate()
+        .filter(|(_, p)| p.civ_id != 0)
+        .map(|(slot, p)| {
+            let team_id = team_id(slot, p.resolved_team_id);
+            PlayerInfo {
+                player_number: p.player_number,
+                profile_id: p.profile_id as i64,
+                civ_id: p.civ_id,
+                name: String::from(&p.name),
+                color_id: p.color_id,
+                team_id,
+                won: won(team_id),
+            }
         })
         .collect();
 

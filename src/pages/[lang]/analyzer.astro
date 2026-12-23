@@ -282,8 +282,7 @@ const analyzerLd = {
       return refsDoc;
     }
 
-    // Opponent for the matrix: 1v1 = the other player (team ids can be equal in
-    // unteamed 1v1s); team = mean of enemy team.
+    // Opponent for the matrix: 1v1 = the other player; team = mean of enemy team.
     function opponentOf(sel: any, players: any[]) {
       if (players.length === 2) {
         const other = players.find((p) => p.info.player_number !== sel.info.player_number);
