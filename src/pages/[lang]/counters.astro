@@ -29,7 +29,7 @@ function hits(winner: string, loser: string): string | undefined {
 }
 const units = Object.entries(counters.units).sort(([a], [b]) => nameOf(a).localeCompare(nameOf(b)));
 ---
-<BaseLayout title={t(lang, "counters.title")} description={t(lang, "meta.counters")} canonicalPath="/counters">
+<BaseLayout title={t(lang, "title.counters")} description={t(lang, "meta.counters")} canonicalPath="/counters">
   <PageHead title={t(lang, "counters.title")} lead={t(lang, "counters.intro")} picture="charge">
     <a class="button mt-6" href={localizedPath("/units/compare", lang)}>{t(lang, "counters.compare")}</a>
   </PageHead>
@@ -64,10 +64,10 @@ const units = Object.entries(counters.units).sort(([a], [b]) => nameOf(a).locale
 
     <section data-filter-root>
       <h2 class="section-title mb-3">{t(lang, "counters.allUnits")}</h2>
-      <FilterBar lang={lang} total={units.length} />
+      <FilterBar lang={lang} hint={t(lang, "filter.hint.units")} total={units.length} />
       <ul class="counter-units">
         {units.map(([slug, unit]) => (
-          <li data-filter-item data-search={nameOf(slug).toLowerCase()}>
+          <li data-filter-item data-search={`${nameOf(slug)} ${COMBAT[slug].name.tr}`}>
             <h3>
               <img src={unitIcon(slug)} alt="" width="48" height="48" loading="lazy" />
               <a href={hrefOf(slug)}>{nameOf(slug)}</a>

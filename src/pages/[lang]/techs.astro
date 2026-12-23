@@ -1,0 +1,106 @@
+---
+import BaseLayout from "@/components/layout/BaseLayout.astro";
+import PageHead from "@/components/layout/PageHead.astro";
+import Cost from "@/components/ui/Cost.astro";
+import FilterBar from "@/components/ui/FilterBar.astro";
+import { getCollection } from "astro:content";
+import { locales, type Locale } from "@/i18n/locales";
+import { localizedPath, t } from "@/i18n/utils";
+import { crest, techIcon } from "@/lib/icons";
+import { type Tech, TECH_BUILDINGS, TECHS } from "@/lib/tech-data";
+import { AGE_KEYS } from "@/lib/unit-data";
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Locale;
+const civNames = new Map((await getCollection("civilizations")).map((c) => [c.id, c.data.name[lang]]));
+const namesOf = (slugs: string[]) => slugs.map((slug) => civNames.get(slug)!).sort((a, b) => a.localeCompare(b, lang));
+
+const total = civNames.size;
+const all = Object.entries(TECHS).map(([slug, tech]) => {
+  const owner = tech.civs.length === 1 ? tech.civs[0] : null;
+  const lacking = [...civNames.keys()].filter((civ) => !tech.civs.includes(civ));
+  // The shorter list says it faster.
+  const listOwners = tech.civs.length < lacking.length;
+  return {
+    slug,
+    tech,
+    owner,
+    listOwners,
+    listed: namesOf(listOwners ? tech.civs : lacking),
+    search: [tech.name.en, tech.name.tr, tech.effect[lang], owner && civNames.get(owner)].join(" "),
+    // A long text gets both columns, so that it leaves no hole beside it.
+    wide: tech.effect.en.length > 160,
+  };
+});
+const byAge = (a: { tech: Tech; wide: boolean }, b: { tech: Tech; wide: boolean }) =>
+  Number(b.wide) - Number(a.wide) || a.tech.age - b.tech.age;
+
+// The order in which a player meets the buildings. The technologies of one civ stand last.
+const BUILDING_ORDER = [109, 562, 68, 584, 84, 103, 12, 87, 101, 209, 104, 45, 82];
+const shared = all.filter((x) => !x.owner);
+const groups = [
+  ...BUILDING_ORDER.map((id) => ({ id: String(id), name: TECH_BUILDINGS[id][lang], items: shared.filter((x) => x.tech.building === id).sort(byAge) })),
+  {
+    id: "unique",
+    name: t(lang, "techs.unique"),
+    items: all
+      .filter((x) => x.owner)
+      .sort((a, b) => civNames.get(a.owner!)!.localeCompare(civNames.get(b.owner!)!, lang) || byAge(a, b)),
+  },
+];
+const placed = groups.reduce((n, g) => n + g.items.length, 0);
+if (placed !== all.length) throw new Error(`techs: ${all.length - placed} technologies have a building without a group`);
+
+const ages = AGE_KEYS.map((key, i) => ({ value: String(i + 1), label: t(lang, `ageFull.${key}`) }));
+const facets = [
+  { name: "group", label: t(lang, "techs.building"), options: groups.map((g) => ({ value: g.id, label: g.name })) },
+  { name: "age", label: t(lang, "techs.age"), options: ages },
+];
+---
+<BaseLayout title={t(lang, "title.techs")} description={t(lang, "meta.techs").replace("{n}", String(all.length))} canonicalPath="/techs">
+  <PageHead title={t(lang, "techs.h1")} lead={t(lang, "techs.lead").replace("{n}", String(all.length))} />
+  <div class="mx-auto max-w-6xl px-4 pt-8" data-filter-root>
+    <FilterBar lang={lang} hint={t(lang, "filter.hint.techs")} facets={facets} total={all.length} />
+    {groups.map((g) => (
+      <section class="filter-group mt-8">
+        <h2 class="section-title">{g.name}</h2>
+        <ul class="mt-3 grid gap-2 lg:grid-cols-2">
+          {g.items.map(({ slug, tech, owner, listOwners, listed, search, wide }) => (
+            <li class:list={["tech", wide && "lg:col-span-2"]} data-filter-item data-search={search} data-group={g.id} data-age={tech.age}>
+              <img src={techIcon(slug)} alt="" width="48" height="48" loading="lazy" />
+              <div>
+                {/* The search links straight to a heading with an id. */}
+                <h3 id={slug} data-pagefind-weight="10">
+                  <span lang="en">{tech.name.en}</span>
+                  {lang === "tr" && tech.name.tr !== tech.name.en && <small>{tech.name.tr}</small>}
+                </h3>
+                <p>{tech.effect[lang]}</p>
+                <p class="tech-facts">
+                  <span>{t(lang, "techs.from").replace("{age}", ages[tech.age - 1].label)}</span>
+                  <Cost cost={tech.cost} lang={lang} />
+                  <span>{t(lang, "techs.seconds").replace("{n}", String(tech.seconds))}</span>
+                  {owner && (
+                    <a href={localizedPath(`/civs/${owner}`, lang)}>
+                      <img src={crest(owner, 64)} alt="" width="22" height="22" loading="lazy" />{civNames.get(owner)}
+                    </a>
+                  )}
+                </p>
+                {!owner && listed.length > 0 && (
+                  <details class="tech-civs">
+                    <summary>{t(lang, listOwners ? "techs.onlyFor" : "techs.notFor").replace("{n}", String(listed.length)).replace("{total}", String(total))}</summary>
+                    <p>{listed.join(", ")}</p>
+                  </details>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <p data-filter-empty hidden class="mt-8 text-quiet">{t(lang, "filter.noResults")}</p>
+    <p class="section-note mt-8">{t(lang, "techs.source")}</p>
+  </div>
+  <script>import "@/scripts/list-filter.ts";</script>
+</BaseLayout>

@@ -23,6 +23,7 @@ const found = await getLocalizedEntry("beginner", slug, lang);
 if (!found) throw new Error(`learn: no chapter "${slug}"`);
 const { entry, fallback } = found;
 const { Content, headings } = await render(entry);
+const titleEn = (await getLocalizedEntry("beginner", slug, "en"))?.entry.data.title;
 
 const chapters = (await getLocalizedEntries("beginner", lang)).sort((a, b) => a.data.order - b.data.order);
 const index = chapters.findIndex((c) => canonicalSlug(c.id) === slug);
@@ -34,7 +35,7 @@ const around = [
 ---
 <BaseLayout title={entry.data.title} description={entry.data.description} canonicalPath={`/learn/${slug}`}>
   <JsonLd slot="head" data={articleLd(entry.data, lang)} />
-  <PageHead title={entry.data.title} lead={position} />
+  <PageHead title={entry.data.title} titleEn={titleEn} lead={position} />
   <ReadingLayout headings={headings} lang={lang} fallback={fallback}>
     <Content />
     <nav slot="after" class="around">

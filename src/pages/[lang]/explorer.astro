@@ -6,6 +6,7 @@ import civMeta from "@data/civ-meta.json";
 import { getCollection } from "astro:content";
 import { locales, type Locale } from "@/i18n/locales";
 import { localizedPath, t } from "@/i18n/utils";
+import { pickerText } from "@/lib/picker-text";
 import { numberLocale } from "@/lib/dates";
 import { crest } from "@/lib/icons";
 import { mapName } from "@/lib/map-names";
@@ -41,12 +42,12 @@ const payload = { text, result: t(lang, "explorer.result"), more: t(lang, "explo
     <section data-explorer>
       <div class="filter-row">
         <label class="field">{t(lang, "map.civ")}
-          <select data-x="civ" class="select-field" autocomplete="off">
+          <select data-x="civ" class="select-field" autocomplete="off" {...pickerText(lang)}>
             {civs.map((c) => <option value={c.slug} data-icon={crest(c.slug, 108)} selected={c === first}>{c.name}</option>)}
           </select>
         </label>
         <label class="field">{t(lang, "stats.map")}
-          <select data-x="map" class="select-field" autocomplete="off">
+          <select data-x="map" class="select-field" autocomplete="off" {...pickerText(lang)}>
             <option value="">{t(lang, "stats.any")}</option>
             {maps.map((m) => <option value={m.key}>{m.name}</option>)}
           </select>
@@ -107,6 +108,7 @@ const payload = { text, result: t(lang, "explorer.result"), more: t(lang, "explo
   import { percentFormat, rateRowsHtml } from "@/lib/rates";
   import { type HistoryText, type UpdatePoint, updateHistoryHtml } from "@/lib/update-history";
   import { loadCube } from "@/scripts/cube";
+  import { setPicked } from "@/scripts/picker";
 
   /** Fewer games than this say nothing about one line of a list. */
   const MIN_GAMES = 30;
@@ -191,7 +193,7 @@ const payload = { text, result: t(lang, "explorer.result"), more: t(lang, "explo
     const query = new URLSearchParams(location.search);
     for (const [name, field] of Object.entries(selects)) {
       const wanted = query.get(name) ?? (name === "civ" ? location.hash.slice(1) : "");
-      if ([...field.options].some((o) => o.value === wanted)) field.value = wanted;
+      if ([...field.options].some((o) => o.value === wanted)) setPicked(field, wanted);
       field.addEventListener("change", () => {
         const url = new URL(location.href);
         const chosen = Object.entries(selects).map(([key, { value }]) => [key, value]);

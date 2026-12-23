@@ -62,7 +62,7 @@ const analyzerLd = {
 };
 ---
 
-<BaseLayout title={t(lang, "analyzer.title")} description={t(lang, "meta.analyzer")} canonicalPath="/analyzer">
+<BaseLayout title={t(lang, "title.analyzer")} description={t(lang, "meta.analyzer")} canonicalPath="/analyzer">
   <JsonLd slot="head" data={analyzerLd} />
   <PageHead title={t(lang, "analyzer.title")} lead={t(lang, "analyzer.tagline")} picture="war-table" />
   <div class="mx-auto max-w-6xl px-4 pt-8">
@@ -124,7 +124,7 @@ const analyzerLd = {
 
     const mmss = (ms: number | null | undefined) =>
       ms == null ? "—" : `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, "0")}`;
-    const secs = (ms: number) => `${Math.round(ms / 1000)}s`;
+    const secs = (ms: number) => `${Math.round(ms / 1000)}${L["analyzer.seconds"]}`;
 
     let wasmMod: any = null;
     async function loadWasm() {
@@ -586,7 +586,7 @@ const analyzerLd = {
     const displayUnit = (u: string) => u.replace(/\b\w/g, (c) => c.toUpperCase());
     const fill = (tpl: string, vars: Record<string, string>) =>
       String(tpl ?? "").replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
-    const fmtGapS = (d: number) => (Math.abs(d) >= 90 ? mmss(Math.abs(d) * 1000) : `${Math.abs(Math.round(d))}s`);
+    const fmtGapS = (d: number) => (Math.abs(d) >= 90 ? mmss(Math.abs(d) * 1000) : `${Math.abs(Math.round(d))}${L["analyzer.seconds"]}`);
 
     // Within-match superlatives — factual comparisons between THIS game's players
     // only (no invented thresholds). Strict winners; ties get no badge.

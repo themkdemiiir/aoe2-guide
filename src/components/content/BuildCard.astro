@@ -2,38 +2,40 @@
 // BuildCard: one build order in a list, with the portrait of its main unit.
 import { t, localizedPath } from "@/i18n/utils";
 import type { Locale } from "@/i18n/locales";
-import { buildPicture } from "@/lib/build-pictures";
+import { buildIcon, buildPicture } from "@/lib/build-pictures";
 import { crest } from "@/lib/icons";
-import type { CollectionEntry } from "astro:content";
+import { type CollectionEntry, getCollection } from "astro:content";
 
 interface Props {
   build: CollectionEntry<"build-orders">;
   lang: Locale;
   /** One sentence that says what the plan does. */
   about?: string;
+  /** The card stands below the heading of its age, so it does not repeat the age. */
+  inAgeGroup?: boolean;
 }
-const { build, lang, about } = Astro.props;
+const { build, lang, about, inAgeGroup = false } = Astro.props;
 const { name, difficulty, targetAge, durationMin, steps, civsRecommended } = build.data;
-const SHOWN = 7;
+const civNames = new Map((await getCollection("civilizations")).map((c) => [c.id, c.data.name[lang]]));
 ---
 <a href={localizedPath(`/builds/${build.id}`, lang)} class="build-card group">
-  <img src={buildPicture(build.id)} alt="" width="256" height="256" loading="lazy" decoding="async" />
+  <img class="build-picture" src={buildPicture(build.id)} srcset={`${buildIcon(build.id)} 96w, ${buildPicture(build.id)} 256w`} sizes="4rem" alt="" width="256" height="256" loading="lazy" decoding="async" />
   <span class="min-w-0">
     <span class="block text-lg font-bold leading-snug text-ink group-hover:text-lapis">{name[lang]}</span>
-    {about && <span class="mt-1 block text-ink">{about}</span>}
-    <span class="mt-1 block text-sm text-quiet">
-      {t(lang, `difficulty.${difficulty}`)} · {t(lang, `age.${targetAge}`)}
+    <span class="build-facts">
+      <span>{t(lang, `difficulty.${difficulty}`)}</span>
+      {!inAgeGroup && <span>{t(lang, `age.${targetAge}`)}</span>}
+      <span>~{durationMin} {t(lang, "home.minutes")}</span>
+      {inAgeGroup && <span>{steps.length} {t(lang, "home.steps")}</span>}
     </span>
-    <span class="mt-0.5 block text-sm tabular-nums text-quiet">
-      ~{durationMin} {t(lang, "home.minutes")} · {steps.length} {t(lang, "home.steps")}
-    </span>
-    {civsRecommended.length > 0 && (
-      <span class="mt-3 flex items-center gap-1.5" aria-hidden="true">
-        {civsRecommended.slice(0, SHOWN).map((civ) => (
-          <img src={crest(civ, 64)} alt="" width="26" height="26" loading="lazy" decoding="async" />
-        ))}
-        {civsRecommended.length > SHOWN && <span class="text-sm tabular-nums text-quiet">+{civsRecommended.length - SHOWN}</span>}
+    {about && <span class="mt-1.5 block text-ink">{about}</span>}
+  </span>
+  <span class="build-civs">
+    {civsRecommended.map((civ) => (
+      <span data-filter-name>
+        <img src={crest(civ, 64)} alt="" width="22" height="22" loading="lazy" decoding="async" />{civNames.get(civ)}
       </span>
-    )}
+    ))}
+    {civsRecommended.length === 0 && t(lang, "builds.noCiv")}
   </span>
 </a>

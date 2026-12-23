@@ -58,7 +58,7 @@ const facets = [
     <a href={localizedPath("/units/compare", lang)} class="button mt-5">{t(lang, "units.compareTwo")}</a>
   </PageHead>
   <div class="mx-auto max-w-6xl px-4 pt-8" data-filter-root>
-    <FilterBar lang={lang} facets={facets} total={lines.length} />
+    <FilterBar lang={lang} hint={t(lang, "filter.hint.units")} facets={facets} total={lines.length} />
     {groups.map((g) => (
       <section class="filter-group mt-8">
         <h2 class="section-title">{g.name}</h2>

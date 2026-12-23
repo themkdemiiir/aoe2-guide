@@ -1,7 +1,10 @@
 // Paths of the game pictures.
 import iconMap from "@data/icon-map.json";
 
-const { civs, units } = iconMap as unknown as Record<"civs" | "units", Record<string, string>>;
+const { civs, units, techs } = iconMap as unknown as Record<
+  "civs" | "units" | "techs",
+  Record<string, string>
+>;
 
 function pathOf(paths: Record<string, string>, slug: string): string {
   const path = paths[slug];
@@ -18,6 +21,9 @@ const unitNumber = (slug: string) => pathOf(units, slug).replace(/^.*\/|\.png$/g
 
 /** The portrait of a unit for lists and tables, 96 x 96. */
 export const unitIcon = (slug: string) => `/images/game/units/${unitNumber(slug)}-96.webp`;
+
+/** The picture of a technology, 48 x 48. */
+export const techIcon = (slug: string) => pathOf(techs, slug);
 
 /** The large portrait of a unit, 256 x 256. */
 export const unitPortrait = (slug: string) => `/images/game/units/${unitNumber(slug)}.webp`;

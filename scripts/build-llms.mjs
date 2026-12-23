@@ -127,6 +127,9 @@ push(
   `- [Unit vs unit](${url("units/compare")}) — Pick two units and see hits to kill and time to kill, from the base stats of the game.`,
 );
 push(
+  `- [Technologies](${url("techs")}) — Every technology with its effect, cost, research time and the civilizations that cannot research it.`,
+);
+push(
   `- [Civilization comparison](${url("matchups")}) — Head-to-head win rates of two civilizations, with sample sizes.`,
 );
 push();
@@ -138,7 +141,7 @@ push(
   `- [Table of contents](${SITE}/data/index.json) — Every data file, with the address patterns of the tools below.`,
 );
 push(
-  `- [Civilizations](${SITE}/data/civs.json), [units](${SITE}/data/units.json), [maps](${SITE}/data/maps.json), [build orders](${SITE}/data/build-orders.json) — Everything that the pages show, as JSON.`,
+  `- [Civilizations](${SITE}/data/civs.json), [units](${SITE}/data/units.json), [technologies](${SITE}/data/techs.json), [maps](${SITE}/data/maps.json), [build orders](${SITE}/data/build-orders.json) — Everything that the pages show, as JSON.`,
 );
 push(
   `- Markdown: replace the last slash of a page address with \`.md\`, as in ${SITE}/en/civs/franks.md.`,

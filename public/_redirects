@@ -2,6 +2,9 @@
 # URLs that were live on aoe2guide.com and later removed; without these they
 # hard-404 and pile up in Google Search Console.
 
+# --- The front address: English is the default language (hreflang x-default) ---
+/  /en/  301
+
 # --- Civilizations removed 2026-06-21 (d45109b: 6 unsourced civs cut, 59 -> 53) ---
 /en/civs/achaemenids/  /en/civs/  301
 /tr/civs/achaemenids/  /tr/civs/  301

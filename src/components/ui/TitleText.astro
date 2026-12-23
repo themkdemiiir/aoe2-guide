@@ -1,0 +1,12 @@
+---
+// TitleText: a title in Cinzel with its English words marked (src/lib/english-words.ts).
+import { englishWords } from "@/lib/english-words";
+
+interface Props {
+  text: string;
+  /** A text that holds the English words, such as the English title or the name of a unit. */
+  english?: string;
+}
+const { text, english = "" } = Astro.props;
+---
+{englishWords(text, english).map((part) => (part.english ? <span lang="en">{part.text}</span> : part.text))}

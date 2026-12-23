@@ -3,7 +3,6 @@
 import { getCollection } from "astro:content";
 import gameLength from "@data/civ-game-length.json";
 import civMeta from "@data/civ-meta.json";
-import countersData from "@data/counters.json";
 import { type Locale, locales } from "@/i18n/locales";
 import { localizedPath } from "@/i18n/utils";
 import { bonusDamage } from "./armor-classes";
@@ -12,6 +11,8 @@ import { dedupedMetaMaps, type MapCiv, mapData } from "./data-maps";
 import { canon, mapName } from "./map-names";
 import type { Rate } from "./rates";
 import { PERIOD } from "./site-stats";
+import { TECH_BUILDINGS, TECHS } from "./tech-data";
+import { unitCounters } from "./unit-counters";
 import { AGE_KEYS, BUILDINGS, COMBAT } from "./unit-data";
 
 const SITE = "https://aoe2guide.com";
@@ -77,27 +78,42 @@ async function civs() {
 }
 
 async function units() {
-  const pages = new Set((await getCollection("units")).map((u) => u.id));
-  const counters = countersData.units as Record<string, { strongVs: string[]; weakVs: string[] }>;
-  return Object.entries(COMBAT).map(([slug, unit]) => ({
-    slug,
-    name: unit.name,
-    pages: pages.has(slug) ? pagesOf(`/units/${slug}`) : null,
-    age: AGE_KEYS[unit.age - 1],
-    building: BUILDINGS[unit.building],
-    civs: unit.civs,
-    cost: unit.cost,
-    hp: unit.hp,
-    attack: canAttack(unit) ? { melee: unit.attack[4] ?? 0, pierce: unit.attack[3] ?? 0 } : null,
-    bonusDamage: bonusDamage(unit.attack, "en"),
-    armor: { melee: unit.armor[4] ?? 0, pierce: unit.armor[3] ?? 0 },
-    range: unit.range,
-    speed: unit.speed,
-    reloadSeconds: unit.reload,
-    strongAgainst: counters[slug]?.strongVs ?? null,
-    weakAgainst: counters[slug]?.weakVs ?? null,
-  }));
+  const pages = new Map((await getCollection("units")).map((u) => [u.id, u.data]));
+  return Object.entries(COMBAT).map(([slug, unit]) => {
+    const counters = unitCounters(slug, pages.get(slug)?.description?.en);
+    return {
+      slug,
+      name: unit.name,
+      pages: pages.has(slug) ? pagesOf(`/units/${slug}`) : null,
+      age: AGE_KEYS[unit.age - 1],
+      building: BUILDINGS[unit.building],
+      civs: unit.civs,
+      cost: unit.cost,
+      hp: unit.hp,
+      attack: canAttack(unit) ? { melee: unit.attack[4] ?? 0, pierce: unit.attack[3] ?? 0 } : null,
+      bonusDamage: bonusDamage(unit.attack, "en"),
+      armor: { melee: unit.armor[4] ?? 0, pierce: unit.armor[3] ?? 0 },
+      range: unit.range,
+      speed: unit.speed,
+      reloadSeconds: unit.reload,
+      strongAgainst: counters?.strongVs ?? null,
+      weakAgainst: counters?.weakVs ?? null,
+    };
+  });
 }
+
+const techs = async () =>
+  Object.entries(TECHS).map(([slug, { age, building, seconds, civs, ...tech }]) => ({
+    slug,
+    name: tech.name,
+    pages: { en: `${pagesOf("/techs").en}#${slug}`, tr: `${pagesOf("/techs").tr}#${slug}` },
+    age: AGE_KEYS[age - 1],
+    building: TECH_BUILDINGS[building],
+    effect: tech.effect,
+    cost: tech.cost,
+    researchSeconds: seconds,
+    civs,
+  }));
 
 async function maps() {
   const written = new Map((await getCollection("maps")).map((m) => [canon(m.id), m]));
@@ -159,6 +175,12 @@ export const DATA_FILES: Record<string, DataFile> = {
       "Every unit: cost, hit points, attack, bonus damage, armor, range, speed, the civs that have it, and what it beats and loses to.",
     source: GAME_SOURCE,
     load: units,
+  },
+  techs: {
+    description:
+      "Every technology: its effect, cost, research time, age and building, and the civs that can research it.",
+    source: GAME_SOURCE,
+    load: techs,
   },
   maps: {
     description:

@@ -1,17 +1,19 @@
 ---
 import BaseLayout from "@/components/layout/BaseLayout.astro";
 import PageHead from "@/components/layout/PageHead.astro";
+import TitleText from "@/components/ui/TitleText.astro";
 import Cost from "@/components/ui/Cost.astro";
 import { getCollection, getEntry } from "astro:content";
 import { locales, type Locale } from "@/i18n/locales";
 import { localizedPath, t } from "@/i18n/utils";
-import countersData from "@data/counters.json";
 import { bonusDamage } from "@/lib/armor-classes";
 import { cardAttack, duel } from "@/lib/combat";
+import { counterReason } from "@/lib/counter-reason";
 import { numberLocale } from "@/lib/dates";
 import { crest, unitIcon, unitPortrait } from "@/lib/icons";
 import { answerRow } from "@/lib/quick-answers";
 import { AGE_KEYS, BUILDINGS, canDuel, COMBAT, RESOURCES, typicalOpponents } from "@/lib/unit-data";
+import { unitCounters } from "@/lib/unit-counters";
 import { duelCaveat } from "@/lib/unit-versus";
 
 export async function getStaticPaths() {
@@ -62,6 +64,11 @@ const listed = listLacking ? civs.filter((c) => !unit.civs.includes(c.id)) : own
 
 const cost = list.format(RESOURCES.filter((r) => unit.cost[r]).map((r) => `${unit.cost[r]} ${t(lang, `res.${r}`).toLocaleLowerCase(lang)}`));
 const fill = (text: string, values: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, key) => String(values[key]));
+const counters = unitCounters(slug, data.description?.en);
+// A duel starts with both units side by side. In a game, these counters shoot from a distance first.
+const shooters = (counters?.weakVs ?? []).filter(
+  (other) => COMBAT[other].range > unit.range && duels.some((d) => d.other === other && d.winner === "a"),
+);
 const summary = [
   fill(t(lang, "unit.summary"), { name, cost, building, age }),
   owners.length === 1
@@ -74,18 +81,26 @@ const summary = [
         lost.length > 0
           ? fill(t(lang, "unit.duelSummary"), { n: duels.filter((d) => d.winner === "a").length, total: duels.length, age, lost: list.format(lost) })
           : fill(t(lang, "unit.duelNoLoss"), { total: duels.length, age }),
+        ...(shooters.length > 0 ? [fill(t(lang, "unit.shooters"), { list: list.format(shooters.map(nameOf)) })] : []),
         ...(dear.length > 0 ? [fill(t(lang, "unit.costSummary"), { list: list.format(dear) })] : []),
       ]
     : []),
 ].join(" ");
 
 const bonuses = bonusDamage(unit.attack, lang);
-const counters = (countersData.units as Record<string, { strongVs: string[]; weakVs: string[]; note?: { en: string; tr: string } }>)[slug];
+// What people look for first comes first. A side without an answer shows no box.
+const answers = counters
+  ? [
+      { title: t(lang, "unit.beatenBy"), rows: counters.weakVs.map((s) => ({ s, reason: counterReason(s, slug, lang) })) },
+      { title: t(lang, "unit.beats"), rows: counters.strongVs.map((s) => ({ s, reason: counterReason(slug, s, lang) })) },
+    ].filter((a) => a.rows.length > 0)
+  : [];
 const builds = (await getCollection("build-orders")).filter((b) => b.data.steps.some((s) => s.icons?.includes(slug)));
 
 const help = data.description?.[lang];
-const metaLead = t(lang, "units.metaIntro").replace("{name}", name);
-let description = metaLead;
+let description = counters?.weakVs.length
+  ? fill(t(lang, "unit.metaCounters"), { name, list: list.format(counters.weakVs.map(nameOf)) })
+  : t(lang, "units.metaIntro").replace("{name}", name);
 // Whole sentences up to the length that a search result shows. "vs." does not end a sentence.
 for (const sentence of [...(help?.split(/(?<=\.)(?<!\bvs\.)\s+/) ?? []), ...summary.split(/(?<=\.)\s+/)]) {
   if (`${description} ${sentence}`.length > 160) break;
@@ -136,12 +151,13 @@ const bestCompare = duels.find((d) => d.winner === "b")?.other ?? duels[0]?.othe
 
     {counters && (
       <section>
-        <h2 class="sr-only">{t(lang, "units.counters")}</h2>
-        <div class="answers">
-          {([["unit.beats", counters.strongVs], ["unit.beatenBy", counters.weakVs]] as const).map(([label, slugs]) => (
+        <h2 class="section-title"><TitleText text={fill(t(lang, "unit.counterTitle"), { name })} english={name} /></h2>
+        {!counters.checked && <p class="section-note">{t(lang, "unit.fromGame")}</p>}
+        <div class="answers mt-4">
+          {answers.map(({ title, rows }) => (
             <section class="answer frame">
-              <h3>{t(lang, label).replace("{name}", name)}</h3>
-              <ul class="answer-body" set:html={slugs.map((s) => answerRow([nameOf(s), hrefOf(s) ?? localizedPath("/counters", lang), unitIcon(s)])).join("")} />
+              <h3>{fill(title, { name })}</h3>
+              <ul class="answer-body" set:html={rows.map(({ s, reason }) => answerRow([nameOf(s), hrefOf(s) ?? localizedPath("/counters", lang), unitIcon(s)], "", reason)).join("")} />
             </section>
           ))}
         </div>
@@ -151,7 +167,7 @@ const bestCompare = duels.find((d) => d.winner === "b")?.other ?? duels[0]?.othe
 
     {duels.length > 0 && (
       <section>
-        <h2 class="section-title">{fill(t(lang, "unit.against"), { name, age })}</h2>
+        <h2 class="section-title"><TitleText text={fill(t(lang, "unit.against"), { name, age })} english={name} /></h2>
         <p class="section-note">{t(lang, "duel.note")}</p>
         <table class="data-table mt-4">
           <thead>
@@ -248,6 +264,7 @@ const bestCompare = duels.find((d) => d.winner === "b")?.other ?? duels[0]?.othe
           <section>
             <h2 class="section-title">{t(lang, "units.upgrades")}</h2>
             <p class="first-capital mt-3">{data.upgrades[lang]}</p>
+            <a class="text-link mt-2 inline-block" href={localizedPath("/techs", lang)}>{t(lang, "unit.allTechs")}</a>
           </section>
         )}
       </div>
@@ -255,7 +272,7 @@ const bestCompare = duels.find((d) => d.winner === "b")?.other ?? duels[0]?.othe
 
     {listed.length > 0 && (
       <section>
-        <h2 class="section-title">{fill(t(lang, listLacking ? "unit.civsWithout" : "unit.civsWith"), { name })}</h2>
+        <h2 class="section-title"><TitleText text={fill(t(lang, listLacking ? "unit.civsWithout" : "unit.civsWith"), { name })} english={name} /></h2>
         <ul class="chips">
           {listed.map((c) => (
             <li>
@@ -270,7 +287,7 @@ const bestCompare = duels.find((d) => d.winner === "b")?.other ?? duels[0]?.othe
 
     {builds.length > 0 && (
       <section>
-        <h2 class="section-title">{fill(t(lang, "unit.builds"), { name })}</h2>
+        <h2 class="section-title"><TitleText text={fill(t(lang, "unit.builds"), { name })} english={name} /></h2>
         <ul class="chips">
           {builds.slice(0, 12).map((b) => <li><a class="chip" href={localizedPath(`/builds/${b.id}`, lang)}>{b.data.name[lang]}</a></li>)}
         </ul>
