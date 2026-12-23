@@ -2,19 +2,55 @@ mod ai;
 mod map;
 
 use crate::{
-    read_strings_of_length, write_len_and_string, Bool, DeString, LenString16, MyNullString,
+    read_bytes, read_strings_of_length, write_len_and_string, Bool, DeString, LenString16,
+    MyNullString,
 };
 use ai::{AIFile, AIInfo};
 use binrw::io::{BufReader, Cursor};
-use binrw::{binrw, BinReaderExt};
+use binrw::{binread, binrw, BinReaderExt, BinResult, Endian};
 use map::MapInfo;
 use serde::Serialize;
 
-pub fn decompress(header_data: Vec<u8>) -> RecHeader {
-    let (header, _) = yazi::decompress(&header_data, yazi::Format::Raw).unwrap();
-    let mut hreader = BufReader::new(Cursor::new(header));
-    let parsed_header: RecHeader = hreader.read_le().unwrap();
-    return parsed_header;
+/// Reads and decompresses the header. `header_end` is the file offset where the header stops.
+#[binrw::parser(reader, endian)]
+pub fn decompress(header_end: u32) -> BinResult<RecHeader> {
+    BufReader::new(inflate(reader, endian, (header_end,))?).read_type(endian)
+}
+
+#[binrw::parser(reader, endian)]
+fn inflate(header_end: u32) -> BinResult<Cursor<Vec<u8>>> {
+    let pos = reader.stream_position()?;
+    let compressed = read_bytes(reader, endian, (u64::from(header_end).saturating_sub(pos),))?;
+    match yazi::decompress(&compressed, yazi::Format::Raw) {
+        Ok((header, _)) => Ok(Cursor::new(header)),
+        Err(e) => Err(binrw::Error::Custom {
+            pos,
+            err: Box::new(format!("the header does not decompress ({e:?})")),
+        }),
+    }
+}
+
+/// The version fields at the start of the header. Each known format keeps them in the same place,
+/// so they name the format of a replay that the full parser rejects.
+#[binread]
+pub struct SaveVersion {
+    #[br(temp)]
+    _game: MyNullString,
+    #[br(temp)]
+    _save: f32,
+    #[br(map = |x: u16| (x as f32 / 6553.6).round() as u16)]
+    pub minor: u16,
+    pub major: u16,
+    pub build: u32,
+}
+
+impl SaveVersion {
+    /// `data` is the whole `.aoe2record` file.
+    pub fn from_bytes(data: &[u8]) -> BinResult<SaveVersion> {
+        let mut file = Cursor::new(data);
+        let [header_end, _]: [u32; 2] = file.read_le()?;
+        inflate(&mut file, Endian::Little, (header_end,))?.read_le()
+    }
 }
 
 #[binrw]
@@ -34,7 +70,7 @@ pub struct RecHeader {
     pub ai_config: AIConfig,
     pub replay: Replay,
     pub map_info: MapInfo,
-    #[br(args(replay.num_players, version_major))]
+    #[br(args(replay.num_players, version_major, version_minor))]
     pub initial: Initial,
 }
 
@@ -88,6 +124,7 @@ pub struct GameSettings {
     pub treaty_length: u32,
     pub population_limit: u32,
     // #[bw(calc(players.len().try_into().unwrap()))]
+    #[br(assert(n_players <= 8))]
     pub n_players: u32,
     pub unused_player_color: u32,
     pub unknown_field: u8,
@@ -391,16 +428,16 @@ pub struct EmptySlot {
 
 #[binrw]
 #[derive(Serialize, Debug)]
-#[br(import(num_players: u8, major: u16))]
+#[br(import(num_players: u8, major: u16, minor: u16))]
 pub struct Initial {
     pub restore_time: u32,
     pub num_particles: u32,
     #[serde(skip_serializing)]
-    #[br(count = num_particles * 27)]
+    #[br(parse_with = read_bytes, args(u64::from(num_particles) * 27))]
     pub particles: Vec<u8>,
     pub identifier: u32,
     #[serde(skip_serializing)]
-    #[br(count = 1, args { inner: (num_players,major) })]
+    #[br(count = 1, args { inner: (num_players,major,minor) })]
     pub players: Vec<PlayerInit>,
     #[serde(skip_serializing)]
     pub unknown1: [u8; 21],
@@ -409,18 +446,20 @@ pub struct Initial {
 #[derive(Serialize, Debug, Default)]
 pub struct InnerUnknownPlayerStruct2 {
     unknown_count: u16,
-    #[br(count = unknown_count * 13)]
+    #[br(count = u32::from(unknown_count) * 13)]
     unknown1: Vec<u8>,
     unknown2: u8,
 }
 
 #[binrw]
 #[derive(Serialize, Debug)]
-#[br(import(major: u16))]
+#[br(import(major: u16, minor: u16))]
 pub struct InnerUnknownPlayerStruct {
     pub unknown_type: u16,
     pub unknown1: DeString,
     pub unknown2: DeString,
+    #[br(if(major > 68 || (major == 68 && minor >= 9)))]
+    pub unknown_68_9: DeString,
     pub unknown3: [u16; 16],
     #[br(if(major >= 66))]
     pub unknown5: InnerUnknownPlayerStruct2,
@@ -434,20 +473,20 @@ pub struct InnerUnknownPlayerStruct {
 
 #[binrw]
 #[derive(Serialize, Debug)]
-#[br(import(major: u16))]
+#[br(import(major: u16, minor: u16))]
 pub struct UnknownPlayerStruct {
     pub sub_count: u16,
     pub unknown1: [u32; 2],
     pub unknown2: [u8; 5],
     #[br(if(major < 66))]
     pub unknown3: [u8; 5],
-    #[br(count=sub_count, args { inner: (major,) })]
+    #[br(count=sub_count, args { inner: (major,minor) })]
     pub unknown_inner: Vec<InnerUnknownPlayerStruct>,
 }
 
 #[binrw]
 #[derive(Serialize, Debug)]
-#[br(import(num_players: u8, major: u16))]
+#[br(import(num_players: u8, major: u16, minor: u16))]
 pub struct PlayerInit {
     pub player_type: u8,
     #[serde(skip_serializing)]
@@ -497,7 +536,7 @@ pub struct PlayerInit {
     #[br(count = 197)]
     pub unknown6: Vec<u8>,
     #[serde(skip_serializing)]
-    #[br(args(major))]
+    #[br(args(major, minor))]
     pub unknown_struct: UnknownPlayerStruct,
     pub dev: [u32; 20],  // TODO: Finish implementing
     pub dev1: [u32; 20], // TODO: Finish implementing

@@ -1,8 +1,9 @@
-//! Opportunistic regression test against a real `.aoe2record`. No fixture is committed to this
-//! repo (replay files are large binary data with unclear redistribution rights) — ignored by
-//! default, same convention as the OLD crate's `analyze::walk::tests::walks_a_real_replay`.
+//! Regression tests against real `.aoe2record` files. The committed fixture is a trimmed copy with
+//! no player names (see `fixtures/README.md`). No full replay is committed to this repo (replay
+//! files are large binary data with unclear redistribution rights), so the other tests are ignored
+//! by default, same convention as the OLD crate's `analyze::walk::tests::walks_a_real_replay`.
 //!
-//! Runs only on demand: `TEST_REPLAY=/path/to.aoe2record cargo test -p replay -- --ignored`
+//! They run only on demand: `TEST_REPLAY=/path/to.aoe2record cargo test -p replay -- --ignored`
 //!
 //! See `.superpowers/sdd/task-4b-replay-report.md` for the full row-by-row parity diff run
 //! against the OLD `replay-rs` extractor on a real fixture — this test is a lighter-weight,
@@ -10,7 +11,31 @@
 //! `extract` module and so can't be expressed as a `cargo test` in this crate).
 
 use bytes::Bytes;
+use pipeline_core::civs::load_game_civs;
 use pipeline_core::MatchId;
+
+#[test]
+fn reads_civs_map_and_winner_from_a_build_188329_replay() {
+    let replay = include_bytes!("fixtures/build-188329-1v1.aoe2record");
+    let mut parsed = replay::parse(MatchId(1), Bytes::from_static(replay)).unwrap();
+    parsed.players.sort_by_key(|p| p.player_number);
+
+    assert_eq!(parsed.build, Some(188_329));
+    assert_eq!(parsed.map_id, Some(9)); // Arabia in reference-data/maps.tsv
+    let civs = load_game_civs().unwrap();
+    let players: Vec<(i16, &str, Option<bool>)> = parsed
+        .players
+        .iter()
+        .map(|p| (p.player_number, civs.slug(p.civ_id).unwrap(), p.won))
+        .collect();
+    assert_eq!(
+        players,
+        [
+            (1, "byzantines", Some(true)),
+            (2, "ethiopians", Some(false)),
+        ]
+    );
+}
 
 #[test]
 #[ignore = "set TEST_REPLAY=/path/to.aoe2record to run"]

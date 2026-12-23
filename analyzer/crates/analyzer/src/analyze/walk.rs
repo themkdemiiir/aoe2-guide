@@ -103,6 +103,7 @@ fn pid(ad: &ActionData) -> i32 {
         | ActionData::DeUnknown131 { player_id, .. }
         | ActionData::DeUnknown135 { player_id, .. }
         | ActionData::DeUnknown140 { player_id, .. }
+        | ActionData::DeUnknown141 { player_id, .. }
         | ActionData::DeUnknown196 { player_id, .. }
         | ActionData::Achievements { player_id, .. } => *player_id,
     }) as i32
