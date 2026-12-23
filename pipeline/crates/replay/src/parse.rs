@@ -51,8 +51,8 @@ struct Decoded {
 
 /// Build action keeps a raw byte blob; the building id is int32 LE at `[12:16]`. This exact offset
 /// was verified byte-for-byte against the old Python/Rust extractors' own `[12:16]` slice (never
-/// independently re-derived here) and parity-checked against one real fixture replay in task 4b's
-/// report (`.superpowers/sdd/task-4b-replay-report.md`, local/gitignored) — re-verify this offset
+/// independently re-derived here) and parity-checked against one real fixture replay —
+/// re-verify this offset
 /// (and `pipeline/vendor/aoe2rec/VENDORED.md`'s pinned version) against a fresh fixture if a much
 /// newer game build starts producing wrong `target_id`s for `Build` actions.
 fn decode_build_id(data: &[u8]) -> Option<i64> {

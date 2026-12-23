@@ -45,7 +45,7 @@ if "DATABASE_URL" in os.environ:
 # Metadata store: the default (an ephemeral/local $DAGSTER_HOME sqlite instance) is what this
 # task's local validation uses — the M6 brief allows "our Postgres... or the default", and a
 # hobby-scale, single-operator orchestration project has no need for a shared Postgres-backed
-# Dagster instance yet. If node2 later runs a persistent daemon (schedules/sensors/multi-user),
+# Dagster instance yet. If the server later runs a persistent daemon (schedules/sensors/multi-user),
 # revisit via `dagster-postgres`'s `DAGSTER_PG_DB` storage config in `dagster.yaml`.
 defs = Definitions(
     assets=[

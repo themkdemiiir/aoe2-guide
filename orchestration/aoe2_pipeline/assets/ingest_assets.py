@@ -48,8 +48,8 @@ def dims(
 
 class AoestatsImportConfig(Config):
     archive_dir: str
-    """Directory holding `m_*.parquet`/`p_*.parquet` pairs (the aoestats historical archive —
-    see `.superpowers/sdd/task-M4a-aoestats-brief.md`; conventionally `~/aoestats` on the host
+    """Directory holding `m_*.parquet`/`p_*.parquet` pairs (the aoestats historical archive,
+    conventionally `~/aoestats` on the host
     that runs the import). Required, no default: per the pipeline's fail-loud/no-defaults rule,
     an operator must say explicitly where the archive lives rather than this asset silently
     guessing a path that may not exist on a given machine."""

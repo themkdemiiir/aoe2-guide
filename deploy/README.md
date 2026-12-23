@@ -1,8 +1,7 @@
 # Self-hosted data stack (pinned Docker Compose)
 
-The offline pipeline's infrastructure, **version-pinned** and reproducible. Runs in the privileged
-Docker LXC **`aoe2-stack` (192.168.111.8)** on the Proxmox host `botanera`, data on the NVMe
-(`/opt/pgdata`). Not part of the Cloudflare Pages build — it's the VM-side data workload.
+The offline pipeline's infrastructure, **version-pinned** and reproducible. Runs in a Docker
+container on a private server, data on the NVMe (`/opt/pgdata`). Not part of the Cloudflare Pages build — it's the VM-side data workload.
 
 ## Services (pinned)
 | Service | Image / version | Notes |
@@ -16,15 +15,16 @@ Rust pipeline tools all build from the same `pipeline/Dockerfile`, parametrized 
 build-arg — each future crate (`ingest`/`export`/`fetch`) becomes a small service block like
 `migration`'s, reusing the same image recipe.
 
-## Run (on the CT)
+## Run (on the server)
 ```
 cd /opt/aoe2-stack
 cp .env.example .env && edit POSTGRES_PASSWORD   # (generated on first bring-up)
+edit postgres/pg_hba.conf                        # the network that can connect
 docker compose up -d postgres
 docker compose ps
 ```
-`deploy/.env` holds the password and is git-ignored. The pipeline's `DATABASE_URL` is stored
-root-only at `/root/aoe2-db-url` on the CT.
+`deploy/.env` holds the password and is git-ignored. Keep the pipeline's
+`DATABASE_URL` in a file that only root can read.
 
 ### Running the migrator
 ```

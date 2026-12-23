@@ -2,8 +2,8 @@
 //! `ParsedReplay` as JSON.
 //!
 //! Not part of the crate's public API — a throwaway CLI used to diff this crate's `parse()`
-//! against the OLD `replay-rs` extractor's output on a real fixture (see
-//! `.superpowers/sdd/task-4b-replay-report.md`). `players`/`ages` are sorted before printing
+//! against the OLD `replay-rs` extractor's output on a real fixture.
+//! `players`/`ages` are sorted before printing
 //! because `parse()` builds them from a `HashMap` (iteration order is not stable across runs);
 //! `events` are already in the replay's own deterministic operation-stream order.
 //!

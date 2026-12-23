@@ -73,7 +73,7 @@
 //! Each batch's wall-clock `ingest_batch` time is logged; a batch slower than
 //! [`ImportShardsConfig::slow_batch`] triggers a [`ImportShardsConfig::pause`] sleep before the
 //! next one, as a self-contained backoff signal that the DB may be under load. This binary has no
-//! standing credential to read the Postgres host's own OS load, so the operator cross-checks CT101
+//! standing credential to read the Postgres host's own OS load, so the operator cross-checks its
 //! `/proc/loadavg` between chunks during a run (the per-chunk progress log makes that easy).
 //!
 //! A batch that fails outright (e.g. a genuine FK violation) is NOT split and retried

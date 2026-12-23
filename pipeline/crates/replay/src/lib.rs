@@ -8,7 +8,7 @@
 //!
 //! Faithful, parity-checked port of the OLD extractor at
 //! `scripts/data-pipeline/replay-rs/src/{extract.rs,postgame.rs,config.rs}` (untouched —
-//! strangler rule; see `.superpowers/sdd/task-4b-replay-report.md` for the parity gate).
+//! strangler rule).
 //!
 //! The [`derive`] function is a second, later addition (the replay-analytics enrichment):
 //! opening + age-up-completion timings (Phase A) and per-unit trained-composition totals

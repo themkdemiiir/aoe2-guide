@@ -7,8 +7,8 @@
 //! The `p_*.parquet` fixture is synthetic (written via `parquet::arrow::ArrowWriter`, same
 //! convention as `tests/aoestats_postgres.rs`), but its `replay_summary_raw` values are a REAL
 //! Python-repr blob captured from the live aoestats archive (`p_2022-08-28.parquet`, `civ =
-//! 'mayans'`, via `~/bin/duckdb -json` on `mkd@192.168.111.7` — see the task report) — not
-//! hand-written, so this exercises the real `ast.literal_eval` shape end to end.
+//! 'mayans'`, via `duckdb -json`) — not hand-written, so this exercises the real
+//! `ast.literal_eval` shape end to end.
 //!
 //! `#[ignore]`-marked so plain `cargo test` stays Docker-free (and python3-optional). Run
 //! explicitly with: `cargo test -p aoestats -- --ignored`

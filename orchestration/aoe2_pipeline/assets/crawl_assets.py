@@ -15,6 +15,8 @@ PipesDockerClient (Pipes metadata from the container log stream), cgroup resourc
 `container_kwargs`, DATABASE_URL forwarded by name.
 """
 
+from pathlib import Path
+
 from dagster import (
     AssetExecutionContext,
     Config,
@@ -53,7 +55,7 @@ class LatestCrawlConfig(Config):
     """In-flight per-match workers."""
 
     image: str = "aoe2-pipeline:latest"
-    manifest_dir: str = "/home/mkd/crawl-state"
+    manifest_dir: str = str(Path.home() / "crawl-state")
     """HOST dir bind-mounted to `/state` for the resumable SQLite manifest (must exist on the host)."""
 
     cpus: str = "1.5"

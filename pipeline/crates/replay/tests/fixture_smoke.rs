@@ -5,8 +5,8 @@
 //!
 //! They run only on demand: `TEST_REPLAY=/path/to.aoe2record cargo test -p replay -- --ignored`
 //!
-//! See `.superpowers/sdd/task-4b-replay-report.md` for the full row-by-row parity diff run
-//! against the OLD `replay-rs` extractor on a real fixture — this test is a lighter-weight,
+//! A full row-by-row parity diff ran once against the OLD `replay-rs` extractor on a real
+//! fixture — this test is a lighter-weight,
 //! repeatable regression check, not the parity gate itself (which needs the OLD crate's private
 //! `extract` module and so can't be expressed as a `cargo test` in this crate).
 

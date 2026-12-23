@@ -39,8 +39,7 @@ English-canonical across all locales. `/tr/civs/britons/` — not `/tr/uygarlikl
 
 | Path | Purpose |
 |---|---|
-| `docs/superpowers/specs/2026-05-23-aoe2-guide-design.md` | Architecture spec |
-| `docs/superpowers/plans/2026-05-23-aoe2-guide-implementation.md` | Implementation plan |
+| `ARCHITECTURE.md` | How the parts of the repo fit together |
 | `src/content/config.ts` | All collection schemas (single source of truth for content shape) |
 | `src/content/<type>/<slug>.yaml` | Bilingual content (civilizations, build-orders, units, maps, glossary) — each text field is `{ en: "...", tr: "..." }` |
 | `src/content/{beginner,articles}/{en,tr}/*.md` | Long-form MD content that remains in separate locale dirs |

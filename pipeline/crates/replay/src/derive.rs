@@ -1,8 +1,8 @@
 //! Pure per-player derivation from a [`ParsedReplay`]'s own events: opening classification +
-//! age-up-COMPLETION timings (Phase A, `.superpowers/sdd/task-enrichA-brief.md`), per-unit
-//! trained-composition totals (Phase B, `.superpowers/sdd/task-enrichB-brief.md`),
-//! commands-per-minute (Phase C, `.superpowers/sdd/task-enrichC-brief.md`), and watched-eco-tech
-//! first-research CLICK timings (Phase D, `.superpowers/sdd/task-enrichD-brief.md`) — fills
+//! age-up-COMPLETION timings (Phase A), per-unit
+//! trained-composition totals (Phase B),
+//! commands-per-minute (Phase C), and watched-eco-tech
+//! first-research CLICK timings (Phase D) — fills
 //! `match_players.opening`/`feudal_t`/`castle_t`/`imperial_t`/`apm`, `match_player_units`, and
 //! `match_player_techs`, which the replay ingest path previously left `NULL`/empty.
 //!

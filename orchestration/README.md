@@ -6,8 +6,8 @@ Conducts the whole pipeline: `fetch/replay (backfill) -> ingest (dims/aoestats) 
 DAG, [Dagster Pipes](https://docs.dagster.io/concepts/dagster-pipes) (`PipesSubprocessClient`) to
 wrap the compiled Rust binaries — no hand-rolled scheduler.
 
-**Scope of this project as it stands**: code + local validation (Task M6). The node2 deployment
-and the live Relic crawl are held operator steps — see "What's left for node2" below. Nothing here
+**Scope of this project as it stands**: code + local validation (Task M6). The server deployment
+and the live Relic crawl are held operator steps — see "What's left for the server" below. Nothing here
 executes a live crawl.
 
 ## Layout
@@ -116,7 +116,7 @@ assert result.passed, result.metadata
 
 This task's local validation uses Dagster's default (ephemeral/local, sqlite-backed `$DAGSTER_HOME`)
 instance — sufficient for a single-operator, hobby-scale project with no schedules/sensors yet. If
-node2 later runs a persistent `dagster-daemon` (schedules driving the backfill, sensors, etc.),
+the server later runs a persistent `dagster-daemon` (schedules driving the backfill, sensors, etc.),
 point `DAGSTER_HOME/dagster.yaml` at the same Postgres via `dagster-postgres`'s storage config —
 not needed for this task.
 
@@ -133,7 +133,7 @@ not needed for this task.
 `dbt-core`/`dbt-postgres` are NOT installed in this project's venv — `pipeline/dbt/.venv` (task
 M5a) already has them; see `dbt_executable` above.
 
-## What's left for node2 (held, out of scope for this task)
+## What's left for the server (held, out of scope for this task)
 
 1. **Deploy**: add a `dagster` service block to `deploy/docker-compose.yml` (the file's own comment
    already flags this as an M5/M6 follow-up) — build from `pipeline/Dockerfile` or a small
@@ -146,10 +146,10 @@ M5a) already has them; see `dbt_executable` above.
 2b. **Launch the actual backfill**: once that bin exists, launch a `replay_backfill` backfill over
    `replay_backfill_partitions` in now->old order (`DailyPartitionsDefinition` only defines the
    calendar — see the asset's module doc) — an operator action via the Dagster UI/CLI, not code.
-3. **A real `aoestats_import` run** (if the node2 box holds the full historical archive) with its
+3. **A real `aoestats_import` run** (if the server holds the full historical archive) with its
    actual `archive_dir` — this task never assumes one exists locally.
 4. Optionally: point `DAGSTER_HOME` at a persistent instance (Postgres-backed via
-   `dagster-postgres`) if node2 runs schedules/sensors continuously.
+   `dagster-postgres`) if the server runs schedules/sensors continuously.
 
 None of the above touched any Rust crate's code, `pipeline/dbt`'s SQL, the site, migrations, or
 committed JSON — this task's diff is scoped to `orchestration/**` only.
