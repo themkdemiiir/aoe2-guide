@@ -11,8 +11,7 @@
 //!    `pipeline/dbt` applied (`dbt run`) — unlike `ingest`'s/`aoestats`'s testcontainers tests, the
 //!    views this exporter reads are dbt artifacts, not something `migration::Migrator` creates, so
 //!    a from-scratch container can't stand this schema up without also invoking dbt inside the
-//!    test (out of scope for this task — see `.superpowers/sdd/task-M5a-export-report.md` for the
-//!    gate as actually run). Run explicitly: `cargo test -p export -- --ignored`.
+//!    test (out of scope here). Run explicitly: `cargo test -p export -- --ignored`.
 
 use export::model::CivMetaDoc;
 

@@ -30,7 +30,7 @@ This repo is really two things that meet only through committed JSON files:
 | `scripts/` | Site **build tooling** (icon maps, civ/unit generation from `aoe2techtree`, translation audits, validation gates) run around `pnpm build`. | JS |
 | `guide-sources/` | Raw source guides (pro build-order transcripts) used to *verify* content — not built into the site. | Markdown/text |
 | `deploy/` | Pinned Docker Compose stack for the PostgreSQL + pipeline services on the VM. | Compose |
-| `docs/` | Contributor + design docs. `docs/superpowers/` holds historical specs/plans (archives). | Markdown |
+| `docs/` | Contributor + design docs. | Markdown |
 | `tests/` | Vitest unit tests + Playwright e2e (`tests/e2e/`). | TS |
 
 ## How data flows to the site

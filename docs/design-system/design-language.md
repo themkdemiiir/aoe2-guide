@@ -62,8 +62,7 @@ text in dark is a warm neutral light, NOT gold (gold stays on links/accents).
 
 Build with these; they already encode the idiom. Not React — Astro components.
 
-- **ui/**: `Alert`, `Badge`, `Card`, `Dialog`, `FilterBar`, `Icon`, `Separator`,
-  `Skeleton`, `Stat`, `Tabs`, `Tooltip`
+- **ui/**: `Cost`, `FilterBar`, `JsonLd`, `Painting`, `SearchResults`, `TitleText`
 - **content/**: `CivCard`, `BuildOrderSteps`, `UniqueUnitBlock`, `TableOfContents`
 - **layout/**: `BaseLayout`, `Header`, `Footer`, `LanguageSwitcher`, `ThemeToggle`
 

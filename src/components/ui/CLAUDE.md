@@ -11,11 +11,9 @@ Inspired by shadcn/ui aesthetic; built from this project's design tokens
 | `Cost.astro` | Resource icons with amounts | none |
 | `FilterBar.astro` | Search box and filters above a list | tiny |
 | `JsonLd.astro` | One JSON-LD script tag | none |
-| `Separator.astro` | Horizontal or vertical divider | none |
-| `Skeleton.astro` | Animated loading placeholder | none |
-| `Tooltip.astro` | CSS-only :hover/:focus tooltip; for complex positioning use floating-ui island | none |
-| `Dialog.astro` | Wraps native `<dialog>`; backdrop styling included | none |
-| `Tabs.astro` | Radio-based tab pattern, minimal JS for panel swap | tiny |
+| `Painting.astro` | A painting in AVIF with a WebP fallback | none |
+| `SearchResults.astro` | The hits of the site search | none |
+| `TitleText.astro` | A title with its English words marked | none |
 
 ## Design rules
 
@@ -25,8 +23,7 @@ Inspired by shadcn/ui aesthetic; built from this project's design tokens
   No raw hex values.
 - Dark mode handled by token swap on `[data-theme="dark"]` — do NOT write
   `dark:` prefixes.
-- Avoid `client:*` directives unless interactivity demands it (Tabs has minimal
-  inline JS; Tooltip has none).
+- Avoid `client:*` directives unless interactivity demands it.
 - Pass a `class` prop for caller-supplied additions. Use `class:list` to merge.
 - Each component file < 80 lines including frontmatter.
 
@@ -45,8 +42,7 @@ Unit, civ and tech pictures come from `src/lib/icons.ts`, not from this package.
 ## Browser support
 
 `<dialog>` requires Safari 15.4+ / Chrome 37+ / Firefox 98+ — acceptable for
-this site's audience. Tooltip CSS uses `:has()` (Baseline 2023) for the
-purely-CSS variant; the JS-driven Tooltip in Tabs is a separate code path.
+this site's audience.
 
 View Transitions API (via `astro:transitions` ClientRouter) works in all
 evergreen browsers; degrades to instant navigation in older ones.

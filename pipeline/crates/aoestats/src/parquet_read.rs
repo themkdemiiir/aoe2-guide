@@ -1,7 +1,7 @@
 //! Reads `m_*.parquet` (matches) / `p_*.parquet` (players) into typed row vectors, via the
 //! `parquet`/`arrow` crates (library-first — no hand-rolled parquet decoding, no shelling out to
 //! duckdb). Column layout verified against a real sample, `m_2022-08-28.parquet` /
-//! `p_2022-08-28.parquet` (see `.superpowers/sdd/task-M4a-aoestats-report.md`):
+//! `p_2022-08-28.parquet`:
 //!
 //! - `m_*`: `map`(Utf8), `started_timestamp`(Timestamp(Microsecond, UTC)), `duration`(**embedded
 //!   as Arrow `Duration(Nanosecond)`** — see below), `game_id`(Utf8), `num_players`(Int64),
@@ -101,8 +101,8 @@ pub struct RawMatchRow {
     /// fabricated workaround: single-word map names (`"arabia"`) are a no-op either way.
     ///
     /// Also passed through [`canonical_aoestats_map_slug`] AFTER `slug()` — a tiny, closed alias
-    /// table for the two ranked-map spelling/article mismatches between aoestats and `maps.tsv`
-    /// (task maps-gap, `.superpowers/sdd/task-mapsgap-brief.md`): aoestats' own spelling quirks,
+    /// table for the two ranked-map spelling/article mismatches between aoestats and `maps.tsv`:
+    /// aoestats' own spelling quirks,
     /// mapped onto the existing `maps.tsv` dim ids, not new map data.
     pub map: Option<String>,
     /// Raw `leaderboard` string, unmodified — validated/mapped to `1v1`/`team` in `db.rs`'s SQL,
@@ -477,8 +477,7 @@ impl UptimeColumn<'_> {
 }
 
 /// Reconciles the two known aoestats/`maps.tsv` map-slug mismatches, applied AFTER
-/// [`pipeline_core::slug::slug`] (task maps-gap — see
-/// `.superpowers/sdd/task-mapsgap-brief.md`). `slug()` only strips non-alphanumerics and
+/// [`pipeline_core::slug::slug`]. `slug()` only strips non-alphanumerics and
 /// lowercases; it has no way to fix an outright misspelling or a dropped article, so the ~129k
 /// aoestats rows for these two ranked maps were silently excluded by [`crate::db`]'s `JOIN maps mp
 /// ON mp.slug = s.map` until this table was added. Both entries are UNAMBIGUOUS reconciliations of

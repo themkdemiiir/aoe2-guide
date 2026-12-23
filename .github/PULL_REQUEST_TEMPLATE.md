@@ -5,7 +5,7 @@
 ## Type
 
 - [ ] New content (civ, build order, unit, map, matchup, beginner chapter, glossary)
-- [ ] Translation (existing slug in TR/ES/DE)
+- [ ] Translation (existing slug in TR)
 - [ ] Site code (components, layout, scripts)
 - [ ] Documentation
 - [ ] Bug fix
@@ -19,8 +19,6 @@
 
 - [ ] EN
 - [ ] TR
-- [ ] ES
-- [ ] DE
 
 ## Checklist
 

@@ -79,7 +79,7 @@ impl MigrationTrait for Migration {
         // NOTE: the existing-aoestats-row backfill (`backfill_sql`) is DELIBERATELY NOT run here.
         // A SeaORM migration runs in one transaction, so a 15M-row `UPDATE` cannot batch-commit —
         // run as a single statement it produced ~15M dead tuples + WAL churn that compounded with
-        // residual bulk-load load to wedge the (modest 12GB/8-core) CT101 DB host (2026-07-06
+        // residual bulk-load load to wedge the (modest 12GB/8-core) DB host (2026-07-06
         // incident). The reconciliation for NEW rows is done at the ingest boundary (aoestats
         // insert_players_sql + the replay derive path), which is all the going-forward crawl
         // needs; the historical backfill of pre-existing `source='aoestats'` rows is run

@@ -2,8 +2,7 @@
 
 A minimal dbt project (`dbt-core 1.11.12` + `dbt-postgres`, matching `deploy/README.md`'s pinned
 versions) that turns `matches`/`match_players` into the views `pipeline/crates/export` reads to
-build `civ-meta.json`. Task M5a's aggregation half of the "dbt scaffold + Rust exporter" pattern —
-see `.superpowers/sdd/task-M5a-export-report.md` for the full writeup.
+build `civ-meta.json`. Task M5a's aggregation half of the "dbt scaffold + Rust exporter" pattern.
 
 ## Models
 
@@ -33,9 +32,8 @@ exception: their `HAVING count(*) >= 50` lives IN the view, matching the old `bu
 scripts they mirror (GROUPING SETS' four/three grains are only meaningfully comparable
 post-aggregation).
 
-Task M5b (`.superpowers/sdd/task-M5b-exporters-report.md`) added the `matchups_*`/`benchmark_*`
-models; `winner-refs`/`winner-comps`/`civ-cube` are deferred to M5c (see that report for why —
-short version: `replay_events`/`replay_ages` are still empty in the live corpus, and
+Task M5b added the `matchups_*`/`benchmark_*`
+models; `winner-refs`/`winner-comps`/`civ-cube` are deferred to M5c (`replay_events`/`replay_ages` are still empty in the live corpus, and
 `winner-comps.json` needs a per-unit-type breakdown column `match_ages` doesn't have yet).
 
 ## Setup

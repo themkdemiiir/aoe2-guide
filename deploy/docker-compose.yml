@@ -1,5 +1,5 @@
 # aoe2-guide self-hosted data stack — all versions PINNED (no `latest`).
-# Runs in the privileged Docker LXC `aoe2-stack` (192.168.111.8) on botanera's NVMe.
+# Runs on a private server, not on the internet.
 # Postgres now; Rust pipeline tools (migration, later ingest/export/fetch) build from
 # ../pipeline/Dockerfile, one BIN-arg image per binary; Dagster + dbt join at M5/M6.
 name: aoe2-stack
