@@ -617,7 +617,9 @@ export const ui = {
     "analyzer.row.wheelbarrow": "Wheelbarrow",
     "analyzer.row.winnersResearch": "by Castle",
     "analyzer.error.parse":
-      "The analyzer cannot read this file. Replays from the current game update (188329) do not open yet, and very old ones can fail too.",
+      "The analyzer cannot read this file. Check that it is an .aoe2record replay.",
+    "analyzer.error.version":
+      "This replay is from game build {build}. The analyzer does not support that game version yet, or the file is damaged.",
     "analyzer.dropTap": "Tap to choose your .aoe2record file",
     "analyzer.winners": "What winners build",
     "analyzer.winners.note":
@@ -1265,7 +1267,9 @@ export const ui = {
     "analyzer.row.wheelbarrow": "El Arabası",
     "analyzer.row.winnersResearch": "Kale'ye kadar",
     "analyzer.error.parse":
-      "Analiz bu dosyayı okuyamıyor. Güncel oyun sürümünün (188329) kayıtları henüz açılmıyor, çok eski kayıtlar da açılmayabilir.",
+      "Analiz bu dosyayı okuyamıyor. Dosyanın bir .aoe2record tekrar kaydı olduğundan emin ol.",
+    "analyzer.error.version":
+      "Bu tekrar kaydı oyunun {build} sürümünden. Analiz bu sürümü henüz desteklemiyor ya da dosya bozuk.",
     "analyzer.dropTap": ".aoe2record dosyanı seçmek için dokun",
     "analyzer.winners": "Kazananlar ne üretiyor",
     "analyzer.winners.note":

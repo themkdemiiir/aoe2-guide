@@ -894,7 +894,9 @@ const analyzerLd = {
         statusEl.classList.add("hidden");
         // raw parser errors carry backtraces/ANSI — log them, show a friendly line
         console.error("analyze failed:", e);
-        errMsg.textContent = L["analyzer.error.parse"];
+        // The engine names the game build when the file is a replay that it cannot read.
+        const build = /^this replay comes from game build (\d+)/.exec(e?.message ?? "")?.[1];
+        errMsg.textContent = build ? fill(L["analyzer.error.version"], { build }) : L["analyzer.error.parse"];
         errBox.classList.remove("hidden");
       }
     }
