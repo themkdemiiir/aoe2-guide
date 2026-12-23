@@ -17,12 +17,17 @@ civsRecommended:
 steps:
   - villagers: 6
     assign:
-      en: 3 → 2 houses then sheep; queue villagers non-stop at the TC
-      tr: 3 → 2 ev sonra koyunlar; TC'de köylü üretimini durdurmadan sürdür
+      en: First 3 → 2 houses, then sheep; villagers 4–6 → sheep; queue villagers non-stop at the TC
+      tr: İlk 3 köylü → 2 ev, sonra koyunlar; 4–6. köylüler → koyun; TC'de köylü üretimini durdurma
     icons:
       - food
       - house
-    resources: { food: 6, wood: 0, gold: 0, stone: 0, builder: 0 }
+    resources:
+      food: 6
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 10
     assign:
       en: 7 builds Lumber Camp; 7–10 → wood
@@ -30,15 +35,26 @@ steps:
     icons:
       - wood
       - lumber-camp
-    resources: { food: 6, wood: 4, gold: 0, stone: 0, builder: 0 }
+    resources:
+      food: 6
+      wood: 4
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 12
     assign:
-      en: 11 lures 1st boar; 12 builds house by water + Dock + 2nd house
-      tr: 11. köylü 1. domuzu çeker; 12. köylü su kenarına ev + Dock + 2. ev kurar
+      en: 11 lures the 1st boar; 12 builds a house by the water, a Dock near deep fish and a 2nd house, then goes to the sheep
+      tr: 11. köylü 1. domuzu çeker; 12. köylü su kenarına bir ev, derin balık yanına Dock ve 2. bir ev kurar, sonra koyunlara
+        gider
     icons:
       - food
       - dock
-    resources: { food: 7, wood: 4, gold: 0, stone: 0, builder: 1 }
+    resources:
+      food: 8
+      wood: 4
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 12
     assign:
       en: make 4 Fishing Ships from the Dock and send them to deep fish
@@ -46,7 +62,12 @@ steps:
     icons:
       - fishing-ship
       - food
-    resources: { food: 7, wood: 4, gold: 0, stone: 0, builder: 1 }
+    resources:
+      food: 8
+      wood: 4
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 15
     assign:
       en: 13–14 → wood; 15 lures 2nd boar
@@ -54,24 +75,56 @@ steps:
     icons:
       - wood
       - food
-    resources: { food: 8, wood: 6, gold: 0, stone: 0, builder: 1 }
+    resources:
+      food: 9
+      wood: 6
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 21
+    phase: feudal
+    time: "10:05"
     assign:
-      en: 16–21 → sheep/boar; research Loom; queue Feudal Age
-      tr: 16–21 → koyun/domuz; Loom araştır; Feudal Çağ'a tıkla
+      en: 16–21 → sheep/boar; research Loom, then click up to Feudal
+      tr: 16–21 → koyun/domuz; Loom araştır, sonra Feodal Çağ'a tıkla
     icons:
       - food
       - loom
-    resources: { food: 14, wood: 6, gold: 0, stone: 0, builder: 1 }
+    resources:
+      food: 15
+      wood: 6
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 21
-    phase: feudal
+    assign:
+      en: "While advancing: from the sheep and boar, 2 → straggler trees, 7 → a 2nd Lumber Camp, 1 → the first Lumber Camp, 4
+        → gold (Mining Camp), 1 → builds a Barracks at the front"
+      tr: "Çağ atlarken: koyun ve domuzdan 2 köylü → tek ağaçlar, 7 → 2. Lumber Camp, 1 → ilk Lumber Camp, 4 → altın (Mining
+        Camp), 1 → öne bir Barracks kurar"
+    icons:
+      - wood
+      - gold
+      - barracks
+    resources:
+      food: 0
+      wood: 16
+      gold: 4
+      stone: 0
+      builder: 1
+  - villagers: 21
     assign:
       en: "Feudal: research Double-Bit Axe; train Fire Galleys from the Dock"
-      tr: "Feudal: Double-Bit Axe araştır; Dock'tan Fire Galley üret"
+      tr: "Feodal Çağ: Double-Bit Axe araştır; Dock'tan Fire Galley üret"
     icons:
       - double-bit-axe
       - fire-galley
-    resources: { food: 14, wood: 6, gold: 0, stone: 0, builder: 1 }
+    resources:
+      food: 0
+      wood: 16
+      gold: 4
+      stone: 0
+      builder: 1
   - villagers: 21
     assign:
       en: build a house + 2 Archery Ranges next to your Barracks; train Archers
@@ -79,14 +132,24 @@ steps:
     icons:
       - archery-range
       - archer
-    resources: { food: 14, wood: 6, gold: 0, stone: 0, builder: 1 }
+    resources:
+      food: 0
+      wood: 16
+      gold: 4
+      stone: 0
+      builder: 1
   - villagers: 24
     assign:
       en: 22–24 → gold
       tr: 22–24 → altın
     icons:
       - gold
-    resources: { food: 14, wood: 6, gold: 3, stone: 0, builder: 1 }
+    resources:
+      food: 0
+      wood: 16
+      gold: 7
+      stone: 0
+      builder: 1
   - villagers: 28
     assign:
       en: 25 builds Mill next to berries; 26–28 → berries
@@ -94,16 +157,28 @@ steps:
     icons:
       - mill
       - food
-    resources: { food: 18, wood: 6, gold: 3, stone: 0, builder: 1 }
+    resources:
+      food: 4
+      wood: 16
+      gold: 7
+      stone: 0
+      builder: 1
   - villagers: 34
     assign:
-      en: 29–34 build Farms; research Fletching and Wheelbarrow
-      tr: 29–34 Tarla kurar; Fletching ve Wheelbarrow araştır
+      en: Build a Blacksmith; move 2 villagers from each Lumber Camp and the 2 on straggler trees → farms; 29–34 → farms;
+        research Fletching and Wheelbarrow
+      tr: Blacksmith kur; her Lumber Camp'ten 2 köylüyü ve tek ağaçlardaki 2 köylüyü → tarlalara al; 29–34 → tarlalar;
+        Fletching ve Wheelbarrow araştır
     icons:
       - farm
       - fletching
       - wheelbarrow
-    resources: { food: 24, wood: 6, gold: 3, stone: 0, builder: 1 }
+    resources:
+      food: 16
+      wood: 10
+      gold: 7
+      stone: 0
+      builder: 1
   - villagers: 35
     phase: castle
     assign:
@@ -112,7 +187,12 @@ steps:
     icons:
       - gold
       - fire-galley
-    resources: { food: 24, wood: 6, gold: 4, stone: 0, builder: 1 }
+    resources:
+      food: 16
+      wood: 10
+      gold: 8
+      stone: 0
+      builder: 1
 intro:
   en: >-
     **Goal:** Control the water with Fire Galleys while applying land pressure with Archers, using a Fishing Ship
@@ -122,42 +202,20 @@ intro:
   tr: >-
     **Hedef:** Fire Galley'lerle suyu kontrol ederken Archer'larla karada baskı kur; iki cepheli bu hamleyi Kale Çağı'na
     kadar finanse etmek için Fishing Ship ekonomisini kullan. **Önerilen uygarlıklar:** Italians (daha ucuz Dock
-    teknolojileri ve Fishing Ship'ler, daha ucuz Çağ atlama), Japanese (daha hızlı çalışan, çift canlı Fishing Ship'ler),
-    Vikings (daha ucuz savaş
-    gemileri), Byzantines (ucuz counter birimleri, güçlü Fire Ship hattı), Portuguese (+can gemiler, altın indirimi)
+    teknolojileri ve Fishing Ship'ler, daha ucuz Çağ atlama), Japanese (daha hızlı çalışan, çift canlı Fishing
+    Ship'ler), Vikings (daha ucuz savaş gemileri), Byzantines (ucuz counter birimleri, güçlü Fire Ship hattı),
+    Portuguese (+can gemiler, altın indirimi)
 strategy:
   en:
-    - 3 villagers build 2 houses (two on one, one on the other), then to sheep; queue villagers non-stop at the Town Center
-    - Villager 7 builds a Lumber Camp; villagers 7–10 go to wood
-    - Villager 11 lures the first boar; villager 12 builds a house by the water plus a Dock and a second house
-    - Make 4 Fishing Ships from the Dock and send them to the deep fish
-    - Villagers 13–14 to wood; villager 15 lures the second boar
-    - Villagers 16–21 on sheep/boar; research Loom, then queue Feudal Age at 21 population
-    - "Feudal: research Double-Bit Axe in the Lumber Camp and train Fire Galleys from the Dock"
-    - Build a house and 2 Archery Ranges next to your Barracks; start training Archers
-    - Villagers 22–24 to gold
-    - Villager 25 builds a Mill next to berries; villagers 26–28 collect berries
-    - Villagers 29–34 build Farms; research Fletching and Wheelbarrow
-    - Villager 35 to gold and queue Castle Age at 35 population with Fire Galleys and Archers pushing
     - >-
       **Weak against:** Dedicated Galley floods that out-mass your Fire Galleys before they tech up; heavy Skirmisher
       civs that shut down the Archer half on land; opponents who out-boom on a closed map where your navy adds little.
     - >-
       **Strong against:** Greedy Fast Castle players who skip Feudal military; pure-water builds caught without Fire
       Ship counters; land-focused civs forced to split attention between shore and front.
+    - Fishing Ships feed you while no villager works on food, so guard them. A Dock no longer shoots arrows in the Dark
+      Age.
   tr:
-    - 3 köylü 2 ev inşa eder (ikisi birine, biri diğerine), ardından koyunlara geçer; Town Center'da köylü üretimini hiç kesme
-    - 7. köylü Lumber Camp kurar; 7–10. köylüler oduna gider
-    - 11. köylü ilk domuzu çeker; 12. köylü su kenarına bir ev, bir Dock ve ikinci bir ev kurar
-    - Dock'tan 4 Fishing Ship üretip derin balıklara gönder
-    - 13–14. köylüler oduna; 15. köylü ikinci domuzu çeker
-    - 16–21. köylüler koyun/domuzda; Loom araştır, ardından 21 nüfusta Feodal Çağ'a tıkla
-    - "Feodal: Lumber Camp'te Double-Bit Axe araştır ve Dock'tan Fire Galley üret"
-    - Barracks'ın yanına bir ev ve 2 Archery Range kur; Archer üretmeye başla
-    - 22–24. köylüler altına
-    - 25. köylü çileklerin yanına Mill kurar; 26–28. köylüler çilek toplar
-    - 29–34. köylüler Tarla kurar; Fletching ve Wheelbarrow araştır
-    - 35. köylü altına gider ve Fire Galley ve Archer baskısıyla 35 nüfusta Kale Çağı'na tıkla
     - >-
       **Zayıf olduğu durumlar:** Galley seli ile Fire Galley'lerini teknik geliştirme yapamadan bastıran rakipler;
       karadaki Archer yarısını kapatan ağır Skirmisher medeniyetleri; deniz kuvvetlerinin pek katkı sunmadığı kapalı
@@ -165,3 +223,4 @@ strategy:
     - >-
       **Güçlü olduğu durumlar:** Feodal askeri atlayan açgözlü Fast Castle oyuncuları; Fire Ship counter'ı olmadan
       yakalanan saf su yapıları; sahil ve cephe arasında dikkat bölmek zorunda kalan kara odaklı medeniyetler.
+    - Hiçbir köylü yiyecekte çalışmazken seni Fishing Ship'ler besler; onları koru. Dock artık Karanlık Çağ'da ok atmaz.

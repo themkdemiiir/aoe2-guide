@@ -1,7 +1,7 @@
 slug: mongol-scouts-ca
 name:
   en: Scouts into Cavalry Archers
-  tr: Scout Cavalry'den Cavalry Archer'a
+  tr: "Scout, sonra Cavalry Archer"
 difficulty: intermediate
 targetAge: castle
 durationMin: 18
@@ -20,6 +20,12 @@ steps:
     icons:
       - food
       - town-center
+    resources:
+      food: 6
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 8
     assign:
       en: +2 → wood; build a Lumber Camp
@@ -27,12 +33,24 @@ steps:
     icons:
       - wood
       - lumber-camp
+    resources:
+      food: 6
+      wood: 2
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 9
     assign:
       en: +1 → lure the first boar
       tr: +1 → ilk yaban domuzunu çek
     icons:
       - food
+    resources:
+      food: 7
+      wood: 2
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 10
     assign:
       en: +1 → build a House, then a Mill on berries; use the Scout to push deer toward the Town Center
@@ -44,12 +62,24 @@ steps:
       - house
       - mill
       - scout-cavalry
+    resources:
+      food: 8
+      wood: 2
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 16
     assign:
       en: +6 → hunt; lure the second boar into the mix
       tr: +6 → ava; ikinci domuzu da çekip ekle
     icons:
       - food
+    resources:
+      food: 14
+      wood: 2
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 18
     assign:
       en: +2 → wood; research Loom
@@ -60,23 +90,38 @@ steps:
     icons:
       - wood
       - loom
+    resources:
+      food: 14
+      wood: 4
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 18
     phase: feudal
     time: "8:50"
     assign:
-      en: "Click Feudal Age at 18 pop (perfect landing ~8:50). In Feudal: move 5 hunt → wood + 2nd Lumber Camp, 5 → berries, 1 builds a Barracks"
-      tr: "18 nüfusta Feudal çağa tıkla (mükemmel varış ~8:50). Feudal'da: avdan 5 → odun + 2. Kereste Kampı, 5 → meyveler, 1 → Kışla kurar"
+      en: "Click Feudal Age at 18 pop. In Feudal: move 5 hunt → wood + 2nd Lumber Camp, 5 → berries, 1
+        builds a Barracks"
+      tr: "18 nüfusta Feodal Çağ'a tıkla. Feodal Çağ'da: avdan 5 → odun + 2. Kereste Kampı, 5 →
+        meyveler, 1 → Kışla kurar"
     icons:
       - wood
       - lumber-camp
       - food
       - barracks
+    resources:
+      food: 8
+      wood: 9
+      gold: 0
+      stone: 0
+      builder: 1
   - villagers: 18
     assign:
-      en: 2 villagers build a Stable; pump Scout Cavalry and harass; research Double-Bit Axe (Horse Collar on closed maps); add 1–4 Spearmen vs. enemy scouts
+      en: "2 villagers build a Stable; pump Scout Cavalry and harass; research Double-Bit Axe (Horse Collar: always on closed
+        maps, skip it if you fear aggression); add 1–4 Spearmen vs. enemy scouts"
       tr: >-
-        2 köylü Ahır kurar; sürekli Scout Cavalry üret ve taciz et; Double-Bit Axe araştır (kapalı haritalarda Horse Collar);
-        düşman Scout Cavalry'sine karşı 1–4 Spearman ekle
+        2 köylü Ahır kurar; sürekli Scout Cavalry üret ve taciz et; Double-Bit Axe araştır (Horse Collar: kapalı
+        haritalarda her zaman, baskıdan çekiniyorsan atla); düşman Scout Cavalry'sine karşı 1–4 Spearman ekle
     note:
       en: Wall the base with the two Stable builders once it is up; seed Farms as wood frees up
       tr: Ahır bitince o iki köylüyle üssü duvarla; odun arttıkça Tarla kur
@@ -85,6 +130,12 @@ steps:
       - scout-cavalry
       - double-bit-axe
       - farm
+    resources:
+      food: 7
+      wood: 9
+      gold: 0
+      stone: 0
+      builder: 2
   - assign:
       en: At ~15 Farms send 5 → gold + Mining Camp; build a Blacksmith; finish walling fully
       tr: ~15 Tarlada 5 → altın + Maden Kampı; Demirci kur; üssü tamamen duvarla
@@ -94,8 +145,11 @@ steps:
       - blacksmith
   - phase: castle
     assign:
-      en: "Click Castle Age behind a sealed wall, then build 2 Archery Ranges; research Gold Mining, Bloodlines + Fletching; start Cavalry Archers"
-      tr: "Kapalı duvarın arkasında Castle çağa tıkla, ardından 2 Okçu Menzili kur; Gold Mining, Bloodlines + Fletching araştır; Cavalry Archer üretmeye başla"
+      en: "Click Castle Age behind a sealed wall, then build 2 Archery Ranges; research Gold Mining, Bloodlines + Fletching;
+        start Cavalry Archers; move your villagers to about 12 wood / 15 food / 8 gold (35+ villagers)"
+      tr: "Kapalı duvarın arkasında Kale Çağı'na tıkla, ardından 2 Okçuluk Binası kur; Gold Mining, Bloodlines + Fletching
+        araştır; Cavalry Archer üretmeye başla; köylülerini yaklaşık 12 odun / 15 yiyecek / 8 altın olacak şekilde dağıt
+        (35+ köylü)"
     note:
       en: Bank gold and keep Scouts alive for the transition
       tr: Altın biriktir ve geçiş için Scout Cavalry birimlerini hayatta tut
@@ -103,18 +157,19 @@ steps:
       - archery-range
       - bloodlines
   - assign:
-      en: Research Bow Saw, Bodkin Arrow, Husbandry; Mongols also train Mangudai at the Castle
-      tr: Bow Saw, Bodkin Arrow, Husbandry araştır; Moğollar ayrıca Kale'de Mangudai üretir
+      en: Research Bow Saw, Bodkin Arrow, Husbandry
+      tr: Bow Saw, Bodkin Arrow, Husbandry araştır
     icons:
       - bow-saw
       - bodkin-arrow
       - husbandry
 intro:
   en: >-
-    Open with Scout Cavalry to grab map control in Feudal, wall up safely, then snowball into massed Cavalry Archers —
-    and Mangudai for Mongols — in Castle Age.
+    Open with Scout Cavalry to grab map control in Feudal, wall up safely, then snowball into massed Cavalry Archers in
+    Castle Age.
   tr: >-
-    Feudal çağda Scout Cavalry ile harita kontrolünü ele geçir, üssünü güvenle duvarla ve ardından Castle çağda yığınla Cavalry Archer'a — Moğollar için Mangudai'ye — geçiş yap.
+    Feodal Çağ'da Scout Cavalry ile harita kontrolünü ele geçir, üssünü güvenle duvarla ve ardından Kale Çağı'nda
+    yığınla Cavalry Archer'a geçiş yap.
 strategy:
   en:
     - >-
@@ -127,8 +182,7 @@ strategy:
       Roll Scout production straight into the Stable's eco upgrades, then pivot all your gold into the Archery Ranges
       the moment you hit Castle Age.
     - >-
-      For Mongols specifically, beeline the Mangudai upgrade — the faster firing rate and anti-siege bonus turn the
-      Cavalry Archer mass into a top-tier composition.
+      As Mongols, your Cavalry Archers attack 25% faster. Mangudai from a Castle are a late-game option.
     - >-
       Hard counters to respect: Skirmishers and Camels both shred the archer line, so keep moving, kite carefully, and
       add Hussars or Halberdiers (whichever your civ has) as a melee screen for the late game.
@@ -137,17 +191,17 @@ strategy:
       lead instead.
   tr:
     - >-
-      Feudal Süvariler asıl kazanma planın değil, bir perdedir: görevleri düşmanın harita kontrolünü engellemek ve sen
-      üssü tamamen duvarlarken zaman kazandırmaktır. Onları Mızrakçı veya Okçu Avcılarına (Skirmisher) karşı fazla harcama.
+      Feodal Çağ süvarileri asıl kazanma planın değil, bir perdedir: görevleri düşmanın harita kontrolünü engellemek ve
+      sen üssü tamamen duvarlarken zaman kazandırmaktır. Onları Mızrakçı veya Okçu Avcılarına (Skirmisher) karşı fazla
+      harcama.
     - >-
       Duvarlamak işin can damarıdır. Atlı Okçular yığılırken kırılgandır; kapalı bir üs, dışarı çıkmadan önce
       teknolojiye yatırım yapıp sayı toplamana imkân verir.
     - >-
-      Süvari üretimini doğrudan Ahır'ın ekonomi yükseltmelerine yönlendir, sonra Castle çağa geçtiğin an tüm altını Okçu
-      Menzillerine aktar.
+      Süvari üretimini doğrudan Ahır'ın ekonomi yükseltmelerine yönlendir, sonra Kale Çağı'na geçtiğin an tüm altını
+      Okçuluk Binalarına aktar.
     - >-
-      Özellikle Moğollar için Mangudai yükseltmesine doğrudan git — daha hızlı atış hızı ve kuşatmaya karşı bonus, Atlı
-      Okçu yığınını üst sınıf bir kompozisyona dönüştürür.
+      Mongols ile Cavalry Archer'ların %25 daha hızlı saldırır. Castle'dan çıkan Mangudai geç oyun seçeneğidir.
     - >-
       Dikkat etmen gereken sert karşı birimler var: hem Okçu Avcıları (Skirmisher) hem de Develer atlı okçu hattını
       biçer; bu yüzden sürekli hareket halinde kal, dikkatlice kite et (vur-kaç) ve geç oyun için yakın dövüş perdesi

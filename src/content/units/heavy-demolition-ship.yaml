@@ -3,8 +3,8 @@ name:
   en: Heavy Demolition Ship
   tr: Heavy Demolition Ship
 role:
-  en: naval suicide
-  tr: intihar deniz birimi
+  en: exploding ship
+  tr: patlayan gemi
 line: demolition-line
 lineRank: 3
 description:

@@ -3,8 +3,8 @@ name:
   en: Fishing Ship
   tr: Fishing Ship
 role:
-  en: economic naval
-  tr: ekonomik deniz birimi
+  en: food gatherer at sea
+  tr: denizde yiyecek toplar
 line: fishing-ship-line
 lineRank: 1
 description:

@@ -1,7 +1,7 @@
 slug: 18pop-feudal-drush
 name:
   en: 18 Pop Feudal Drush
-  tr: 18 Köylü Feudal Drush
+  tr: "18 Köylü Feodal Drush"
 difficulty: intermediate
 targetAge: feudal
 durationMin: 9
@@ -19,6 +19,12 @@ steps:
       tr: 6 → TC altında koyunda
     icons:
       - food
+    resources:
+      food: 6
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 9
     assign:
       en: +3 → wood, build lumber camp
@@ -26,12 +32,24 @@ steps:
     icons:
       - wood
       - lumber-camp
+    resources:
+      food: 6
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 10
     assign:
       en: +1 → lure first boar
       tr: +1 → ilk domuzu çek
     icons:
       - food
+    resources:
+      food: 7
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 11
     assign:
       en: +1 → build house, then back to hunt
@@ -42,12 +60,24 @@ steps:
     icons:
       - house
       - food
+    resources:
+      food: 8
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 15
     assign:
       en: +4 → hunt under TC; lure 2nd boar
       tr: +4 → TC altında ava; 2. domuzu çek
     icons:
       - food
+    resources:
+      food: 12
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 16
     assign:
       en: +1 → build Barracks at front of base, then house
@@ -55,30 +85,55 @@ steps:
     icons:
       - barracks
       - house
+    resources:
+      food: 12
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 1
   - villagers: 17
     assign:
       en: +1 → hunt
       tr: +1 → ava
     icons:
       - food
+    resources:
+      food: 13
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 1
   - villagers: 18
     phase: feudal
     time: "8:50"
     assign:
       en: +1 → wood; research Loom, then click Feudal Age
-      tr: +1 → oduna; Loom araştır, sonra Feudal Age'e tıkla
+      tr: +1 → oduna; Loom araştır, sonra Feodal Çağ'a tıkla
     note:
       en: Landing ~8:50 (4 wood / 13 food)
       tr: Geçiş ~8:50 (4 odun / 13 yemek)
     icons:
       - wood
       - loom
+    resources:
+      food: 13
+      wood: 4
+      gold: 0
+      stone: 0
+      builder: 1
   - assign:
-      en: Feudal arrives — produce 2 Militia and send them to the enemy base
-      tr: Feudal gelir — 2 Militia üret ve düşman üssüne gönder
+      en: Right after clicking up, train 2 Militia and send them to the enemy base while you age up; find the enemy with your
+        scout
+      tr: Tıklar tıklamaz 2 Militia üret ve çağ atlarken düşman üssüne gönder; scout ile rakibi bul
     icons:
       - militia
       - barracks
+    resources:
+      food: 13
+      wood: 4
+      gold: 0
+      stone: 0
+      builder: 1
   - villagers: 18
     assign:
       en: 4 vils from TC → initial lumber camp
@@ -86,10 +141,16 @@ steps:
     icons:
       - wood
       - lumber-camp
+    resources:
+      food: 9
+      wood: 8
+      gold: 0
+      stone: 0
+      builder: 1
   - villagers: 18
     assign:
-      en: +1 from TC → berries, build Mill; research Double-Bit Axe
-      tr: TC'den +1 → meyveye, mill kur; Double-Bit Axe araştır
+      en: Move 1 villager from under the TC → berries, build a Mill; research Double-Bit Axe
+      tr: TC altındaki 1 köylüyü → meyveye al, Mill kur; Double-Bit Axe araştır
     note:
       en: Horse Collar optional
       tr: Horse Collar isteğe bağlı
@@ -97,19 +158,31 @@ steps:
       - food
       - mill
       - double-bit-axe
+    resources:
+      food: 9
+      wood: 8
+      gold: 0
+      stone: 0
+      builder: 1
   - assign:
-      en: +2 → follow-up military by scouting opponent; slow-wall
-      tr: +2 → rakibi gözleyerek takip askeri; yavaş duvar çek
+      en: Scout the opponent and pick your follow-up; slowly wall up with 1-2 villagers using Houses and walls
+      tr: Rakibi gözleyip takip planını seç; 1-2 köylüyle House ve duvarlarla yavaşça duvarlan
     icons:
       - scout-cavalry
       - barracks
+    resources:
+      food: 9
+      wood: 8
+      gold: 0
+      stone: 0
+      builder: 1
 intro:
   en: >-
     Reach Feudal at 18 population, push 2 Militia plus your scout into the enemy base, and keep the pressure on while
     your economy ticks along behind a slow wall.
   tr: >-
-    18 köylüde Feudal'a yüksel, 2 Militia ile scout'unu düşman üssüne sok ve ekonomin yavaş duvarın arkasında ilerlerken
-    baskıyı sürdür.
+    18 köylüde Feodal Çağ'a yüksel, 2 Militia ile scout'unu düşman üssüne sok ve ekonomin yavaş duvarın arkasında
+    ilerlerken baskıyı sürdür.
 strategy:
   en:
     - >-
@@ -119,8 +192,9 @@ strategy:
       The scout and 2 Militia together are the threat — chase fleeing villagers, deny lumber camps, and pull workers off
       resources. Killing even 1-3 villagers banks a tempo lead.
     - >-
-      Decide your follow-up by scouting: add Scout Cavalry from a Stable if they lack Spearmen, or open an Archery Range
-      and mass Archers (strong on Britons and Vikings with their archer and economy bonuses).
+      Decide your follow-up by scouting. Against a Stable, make 1-3 Spearmen at home, go Archers and wall fully. Against
+      a Range, add Scouts for map control, or your own Range with Skirmishers while you wall. Against mass Militia,
+      match it or play Archers. For Scouts or Skirmishers add berries and farms; for Archers send 3-4 villagers to gold.
     - >-
       Take Double-Bit Axe immediately and slow-wall your base; Horse Collar is optional depending on how much you commit
       to food.
@@ -132,18 +206,20 @@ strategy:
       transition into a normal Feudal or Castle plan.
   tr:
     - >-
-      Bu hafif ve düşük riskli bir baskıdır: Militia, Dark Age'de değil Feudal geçişi sırasında yola çıkar; böylece
-      ekonomin harass için neredeyse hiçbir bedel ödemezken rakibi yine de tepki vermeye zorlarsın.
+      Bu hafif ve düşük riskli bir baskıdır: Militia, Karanlık Çağ'da değil Feodal Çağ geçişi sırasında yola çıkar;
+      böylece ekonomin harass için neredeyse hiçbir bedel ödemezken rakibi yine de tepki vermeye zorlarsın.
     - >-
       Asıl tehdit scout ile 2 Militia'nın birlikteliğidir: kaçan köylüleri kovala, lumber camp'leri engelle ve işçileri
       kaynaklardan uzaklaştır. 1-3 köylü öldürmek bile sana tempo avantajı kazandırır.
     - >-
-      Takibini rakibi gözleyerek seç: Spearmen'ları yoksa Stable'dan Scout Cavalry ekle, ya da Archery Range açıp
-      Archers yığ (archer ve ekonomi bonuslarıyla Britons ve Vikings'te güçlüdür).
+      Takibini keşfe göre seç. Stable görürsen evde 1-3 Spearman yap, Archer'a geç ve tamamen duvarlan. Range görürsen
+      harita kontrolü için Scout ekle ya da duvarlanırken kendi Range'inle Skirmisher bas. Yoğun Militia'ya karşı aynı
+      sayıda Militia yap ya da Archer oyna. Scout veya Skirmisher için meyve ve tarla ekle; Archer için altına 3-4 köylü
+      gönder.
     - Hemen Double-Bit Axe al ve üssünü yavaş duvarla; yemeğe ne kadar yüklendiğine göre Horse Collar isteğe bağlıdır.
     - >-
       Açgözlü, geç duvar çeken açılışlara karşı güçlü; hızlı duvar çeken ya da Militia'yı durdurmak için kendi
       Scout'larını üreten rakiplere karşı zayıftır.
     - >-
       Savunulan bir üsse karşı harass tıkanırsa Militia'yı içeri besleme — zamanında yükselmişsindir ve sorunsuzca
-      normal bir Feudal veya Castle planına geçebilirsin.
+      normal bir Feodal Çağ veya Kale Çağı planına geçebilirsin.

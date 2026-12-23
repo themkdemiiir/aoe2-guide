@@ -1,7 +1,7 @@
 slug: chinese-fast-feudal
 name:
   en: Chinese Fast Feudal
-  tr: Chinese Hızlı Feudal
+  tr: "Chinese Hızlı Feodal"
 difficulty: advanced
 targetAge: feudal
 durationMin: 8
@@ -11,8 +11,8 @@ civsRecommended:
 steps:
   - villagers: 6
     assign:
-      en: 6 → sheep under the Town Center; skip houses thanks to the Chinese extra start
-      tr: 6 → Town Center altında koyunda; Chinese fazladan başlangıç sayesinde ev kurmayı atla
+      en: 6 → sheep under the Town Center; no house needed yet
+      tr: 6 → Town Center altında koyunda; henüz ev gerekmez
     note:
       en: Research Loom immediately
       tr: Loom'u hemen araştır
@@ -20,12 +20,24 @@ steps:
       - food
       - town-center
       - loom
+    resources:
+      food: 6
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 7
     assign:
       en: +1 → sheep under the Town Center
       tr: +1 → Town Center altında koyunda
     icons:
       - food
+    resources:
+      food: 7
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 10
     assign:
       en: +3 → wood, drop a lumber camp
@@ -33,12 +45,24 @@ steps:
     icons:
       - wood
       - lumber-camp
+    resources:
+      food: 7
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 11
     assign:
       en: +1 → lure and eat the first boar
       tr: +1 → ilk domuzu çek ve ye
     icons:
       - food
+    resources:
+      food: 8
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 12
     assign:
       en: +1 → build 2 houses, then a mill on berries
@@ -50,12 +74,24 @@ steps:
       - house
       - mill
       - food
+    resources:
+      food: 9
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 16
     assign:
       en: +4 → hunt under the Town Center; lure the second boar
       tr: +4 → Town Center altında avda; ikinci domuzu çek
     icons:
       - food
+    resources:
+      food: 13
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 20
     phase: feudal
     time: "8:25"
@@ -64,9 +100,15 @@ steps:
       tr: +4 → meyveye, sonra çağ atlamayı araştır
     note:
       en: Feudal landing ~8:25 on 3 wood / 17 food
-      tr: Feudal'a ~8:25'te iniş, 3 odun / 17 yiyecek ile
+      tr: Feodal Çağ'a ~8:25'te iniş, 3 odun / 17 yiyecek ile
     icons:
       - food
+    resources:
+      food: 17
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 20
     assign:
       en: Move 2 from under the Town Center → 1st lumber camp (5 on wood)
@@ -74,6 +116,12 @@ steps:
     icons:
       - wood
       - lumber-camp
+    resources:
+      food: 15
+      wood: 5
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 20
     assign:
       en: Move 5 from under the Town Center → 2nd lumber camp (10 on wood total)
@@ -81,9 +129,15 @@ steps:
     icons:
       - wood
       - lumber-camp
+    resources:
+      food: 10
+      wood: 10
+      gold: 0
+      stone: 0
+      builder: 0
   - assign:
-      en: Keep the Town Center adding 2 more villagers; build a Barracks when wood allows
-      tr: Town Center'ı 2 köylü daha eklemeye devam ettir; odun yetince Barracks kur
+      en: Build a Barracks when wood allows; keep the Town Center producing
+      tr: Odun yetince Barracks kur; Town Center üretimi durmasın
     icons:
       - barracks
   - assign:
@@ -93,24 +147,27 @@ steps:
       - stable
       - scout-cavalry
   - assign:
-      en: "Archer line: move 2-3 villagers to gold under a Mining Camp, then add an Archery Range"
-      tr: "Archer hattı: 2-3 köylüyü → altına ve Mining Camp'e taşı, ardından Archery Range ekle"
+      en: "Archer line: move 2-3 villagers to gold under a Mining Camp, then add an Archery Range; get both eco upgrades"
+      tr: "Archer hattı: 2-3 köylüyü → altına ve Mining Camp'e taşı, ardından Archery Range ekle; iki eko yükseltmesini de al"
     icons:
       - gold
       - mining-camp
       - archery-range
       - archer
   - assign:
-      en: "Man-at-Arms line: make ~3 Militia, then research the Man-at-Arms upgrade and Double-Bit Axe"
-      tr: "Man-at-Arms hattı: ~3 Militia yap, sonra Man-at-Arms yükseltmesini ve Double-Bit Axe'i araştır"
+      en: "Man-at-Arms line: make 3 Militia and send them forward; research Man-at-Arms and Double-Bit Axe as soon as Feudal
+        lands"
+      tr: "Man-at-Arms hattı: 3 Militia yap ve ileri gönder; Feodal Çağ gelir gelmez Man-at-Arms ve Double-Bit Axe araştır"
     icons:
       - barracks
       - militia
       - man-at-arms
       - double-bit-axe
   - assign:
-      en: "Tower rush: send 4-5 villagers forward and build a Barracks near the enemy, then reinforce with spears and a Range for Skirmishers"
-      tr: "Tower rush: 4-5 köylüyü ileri gönder ve rakibin yakınına Barracks kur, ardından spear ve Skirmisher için Range ile destekle"
+      en: "Tower rush: send 4-5 villagers forward and build a Barracks near the enemy, then reinforce with spears and a Range
+        for Skirmishers"
+      tr: "Tower rush: 4-5 köylüyü ileri gönder ve rakibin yakınına Barracks kur, ardından spear ve Skirmisher için Range ile
+        destekle"
     note:
       en: Skip the MAA tower rush — Chinese lack the early resources to afford both
       tr: MAA tower rush'ı atla — Chinese'in ikisini birden karşılayacak erken kaynağı yok
@@ -118,16 +175,16 @@ steps:
       - watch-tower
 intro:
   en: >-
-    Exploit the Chinese extra starting villagers and house-free opening to reach Feudal Age fast and pick whichever
-    aggression your scouting demands.
+    Exploit the Chinese extra starting villagers and opening with no early house to reach Feudal Age fast and pick
+    whichever aggression your scouting demands.
   tr: >-
-    Chinese'in fazladan başlangıç köylülerinden ve evsiz açılışından yararlanarak Feudal Age'e hızlıca ulaş ve keşfinin
-    gerektirdiği saldırı hattını seç.
+    Chinese'in fazladan başlangıç köylülerinden ve başta ev gerektirmeyen açılışından yararlanarak Feodal Çağ'a hızlıca
+    ulaş ve keşfinin gerektirdiği saldırı hattını seç.
 strategy:
   en:
     - >-
-      The Chinese start with three extra villagers and no houses to build, so this opener stacks bodies onto food
-      earlier than any other civ and clicks up around 8:25 already two villagers ahead of a standard 20-pop landing.
+      The Chinese start with three extra villagers and need no house at the start, so this opener puts villagers on food
+      very early and lands in Feudal around 8:25, about two villagers ahead of the average civ.
     - >-
       Because the eco lands so far in front, the build is deliberately open-ended: scout your opponent first, then
       commit to the line their setup punishes least.
@@ -145,8 +202,8 @@ strategy:
       reinforce — devastating when they are unwalled, but only gamble on it once your scout confirms an opening.
   tr:
     - >-
-      Chinese üç fazladan köylüyle ve kurulacak ev olmadan başlar, bu yüzden bu açılış diğer tüm uygarlıklardan daha
-      erken köylüyü yiyeceğe yığar ve standart bir 20 pop inişinden iki köylü önde, yaklaşık 8:25'te çağ atlar.
+      Chinese üç fazladan köylüyle başlar ve başlangıçta ev gerektirmez; bu yüzden köylüler çok erken yiyeceğe geçer ve
+      yaklaşık 8:25'te, ortalama bir uygarlıktan iki köylü önde Feodal Çağ'a varırsın.
     - >-
       Ekonomi bu kadar önde indiği için build bilinçli olarak uçları açık bırakılmıştır: önce rakibini scout et, sonra
       onun kurulumunun en az cezalandıracağı hatta yönel.

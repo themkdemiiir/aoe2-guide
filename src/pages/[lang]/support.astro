@@ -14,7 +14,7 @@ const channels = [
 ] as const;
 ---
 <BaseLayout title={t(lang, "nav.support")} description={t(lang, "meta.support")} canonicalPath="/support">
-  <PageHead title={t(lang, "support.title")} lead={t(lang, "support.intro")} scene="camp" />
+  <PageHead title={t(lang, "support.title")} lead={t(lang, "support.intro")} />
   <div class="two-columns mx-auto max-w-6xl px-4 pt-8">
     {channels.map(({ name, href, key }) => (
       <section>

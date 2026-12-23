@@ -6,6 +6,7 @@ import techTree from "@data/civ-tech-tree.json";
 import iconMap from "@data/icon-map.json";
 import unitCombat from "@data/unit-combat.json";
 import BaseLayout from "@/components/layout/BaseLayout.astro";
+import PageHead from "@/components/layout/PageHead.astro";
 import { getCollection } from "astro:content";
 import { Icon as UIIcon } from "astro-icon/components";
 import { locales, type Locale } from "@/i18n/locales";
@@ -13,6 +14,8 @@ import { localizedPath, t } from "@/i18n/utils";
 import { bodyHtml, headline, pairOf, type CompareCiv, type CompareText, type TreeNode } from "@/lib/compare-view";
 import { cardAttack, type Combatant } from "@/lib/combat";
 import { longDate, numberLocale } from "@/lib/dates";
+import { civDrawing } from "@/lib/game-art";
+import { crest, unitIcon } from "@/lib/icons";
 import { mapName } from "@/lib/map-names";
 import { MATCHUPS as data } from "@/lib/matchup-file";
 import type { Rate } from "@/lib/rates";
@@ -22,7 +25,7 @@ export function getStaticPaths() {
 }
 const lang = Astro.params.lang as Locale;
 
-const icons = iconMap as unknown as Record<"civs" | "units" | "techs", Record<string, string>>;
+const icons = iconMap as unknown as Record<"techs", Record<string, string>>;
 const slugify = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 const units = new Map((await getCollection("units")).map((u) => [u.id, u.data.name[lang]]));
@@ -33,7 +36,7 @@ const nodes: TreeNode[] = techTree.nodes.map(({ kind, name }) => {
   return {
     // Unit and technology names are English in both languages of the site.
     name: name.en,
-    icon: icons[kind === "unit" ? "units" : "techs"][slug],
+    icon: kind === "unit" ? unitIcon(slug) : icons.techs[slug],
     href: kind === "unit" ? unitHref(slug) : undefined,
   };
 });
@@ -74,7 +77,8 @@ const civs: Record<string, CompareCiv> = Object.fromEntries(
       {
         name: d.name[lang],
         href: localizedPath(`/civs/${id}`, lang),
-        icon: icons.civs[id],
+        icon: crest(id, 108),
+        drawing: civDrawing(id),
         tagline: d.tagline[lang],
         tier: meta[id]["1v1"].tier,
         solo: rate(meta[id]["1v1"]),
@@ -84,7 +88,7 @@ const civs: Record<string, CompareCiv> = Object.fromEntries(
         teamBonus: d.teamBonus[lang],
         units: facts.get(id)!.uniqueUnits.map((slug: string) => ({
           name: units.get(slug) ?? combat[slug].name.en,
-          icon: icons.units[slug],
+          icon: unitIcon(slug),
           href: unitHref(slug),
           stats: statLine(slug),
         })),
@@ -133,38 +137,38 @@ const sides = [
 ] as const;
 ---
 <BaseLayout title={t(lang, "compare.metaTitle")} description={t(lang, "meta.matchups")} canonicalPath="/matchups">
-  <div class="keep versus" data-compare style={`--split:${head.split}%`}>
-    <div class="versus-title">
-      <div class="mx-auto max-w-6xl px-4 pb-6 pt-8">
-        <h1 class="font-display text-3xl leading-tight sm:text-4xl">{t(lang, "compare.title")}</h1>
-        <p class="keep-lead mt-2">{t(lang, "compare.lead")}</p>
-      </div>
-    </div>
-    <div class="versus-field">
-      <div class="versus-grid mx-auto max-w-6xl px-4">
-        {sides.map(({ id, side, slug, rate, label }) => (
-          <div class="versus-side" data-side={side}>
-            <img data-shield src={civs[slug].icon} alt="" width="104" height="104" class="versus-shield" fetchpriority="high" />
-            <div class="min-w-0">
-              <label for={id} class="text-sm text-on-side-quiet">{label}</label>
-              <select id={id} class="versus-select" lang="en" autocomplete="off">
-                {Object.entries(civs).map(([s, civ]) => (
-                  <option value={s} selected={s === slug}>{civ.name}</option>
-                ))}
-              </select>
-              <p data-rate class="versus-rate">{rate}</p>
-            </div>
-          </div>
+  <div class="versus" data-compare>
+    <PageHead title={t(lang, "compare.title")} lead={t(lang, "compare.lead")} picture="duel">
+      <div class="versus-pick">
+        {sides.map(({ id, side, slug, label }) => (
+          <label for={id} data-side={side}>
+            <span>{label}</span>
+            <select id={id} class="versus-select" lang="en" autocomplete="off">
+              {Object.entries(civs).map(([s, civ]) => (
+                <option value={s} selected={s === slug}>{civ.name}</option>
+              ))}
+            </select>
+          </label>
         ))}
         <button type="button" data-swap class="versus-swap" aria-label={t(lang, "compare.swap")} title={t(lang, "compare.swap")}>
           <UIIcon name="lucide:arrow-left-right" class="h-5 w-5" />
         </button>
       </div>
-    </div>
-    <div class="versus-verdict" aria-live="polite">
-      <div class="mx-auto max-w-6xl px-4 pb-8 pt-5">
+    </PageHead>
+    <div class="versus-result frame" aria-live="polite" style={`--split:${head.split}%`}>
+      {sides.map(({ side, slug, rate }) => (
+        <div class="versus-side" data-side={side}>
+          <img data-drawing src={civs[slug].drawing} alt="" width="900" height="477" class="versus-drawing" />
+          <div class="versus-name">
+            <img data-shield src={civs[slug].icon} alt="" width="104" height="104" class="versus-shield" />
+            <p><a data-name href={civs[slug].href} lang="en">{civs[slug].name}</a> <b data-rate>{rate}</b></p>
+          </div>
+        </div>
+      ))}
+      <div class="versus-verdict">
+        <div class="versus-bar"></div>
         <p data-lead class="text-lg font-bold sm:text-xl">{head.lead}</p>
-        <p data-detail class="mt-1 max-w-[75ch] text-on-side-quiet">{head.detail}</p>
+        <p data-detail class="mt-1 text-quiet">{head.detail}</p>
       </div>
     </div>
   </div>
@@ -180,17 +184,7 @@ const sides = [
 
 <script>
   import { bodyHtml, headline, pairOf, type CompareCiv, type CompareText, type MatchupData, type TreeNode } from "@/lib/compare-view";
-
-  let request: Promise<MatchupData> | null = null;
-  function loadData() {
-    request ??= fetch("/matchup-data.json").then((response) => {
-      if (!response.ok) throw new Error(`matchup-data.json ${response.status}`);
-      return response.json();
-    });
-    // A failed load must not block the next choice.
-    request.catch(() => { request = null; });
-    return request;
-  }
+  import { loadJson } from "@/scripts/load-json";
 
   document.addEventListener("astro:page-load", () => {
     const root = document.querySelector<HTMLElement>("[data-compare]");
@@ -206,7 +200,13 @@ const sides = [
     async function show() {
       const [a, b] = [selectA.value, selectB.value];
       for (const [side, slug] of [["a", a], ["b", b]]) {
-        root!.querySelector<HTMLImageElement>(`[data-side="${side}"] [data-shield]`)!.src = civs[slug].icon;
+        const field = root!.querySelector(`.versus-side[data-side="${side}"]`)!;
+        const { name, href, icon, drawing } = civs[slug];
+        field.querySelector<HTMLImageElement>("[data-shield]")!.src = icon;
+        field.querySelector<HTMLImageElement>("[data-drawing]")!.src = drawing;
+        const link = field.querySelector<HTMLAnchorElement>("[data-name]")!;
+        link.textContent = name;
+        link.href = href;
       }
       const url = new URL(location.href);
       url.search = new URLSearchParams({ a, b }).toString();
@@ -214,19 +214,20 @@ const sides = [
       history.replaceState(history.state, "", url);
 
       const paint = (split: number, rateA: string, rateB: string, first: string, second: string) => {
-        root!.style.setProperty("--split", `${split}%`);
+        root!.querySelector<HTMLElement>(".versus-result")!.style.setProperty("--split", `${split}%`);
         root!.querySelector('[data-side="a"] [data-rate]')!.textContent = rateA;
         root!.querySelector('[data-side="b"] [data-rate]')!.textContent = rateB;
         lead.textContent = first;
         detail.textContent = second;
       };
+      root!.toggleAttribute("data-same", a === b);
       if (a === b) {
         paint(50, "–", "–", text.strings.mirror, "");
         body.replaceChildren();
         return;
       }
       try {
-        const data = await loadData();
+        const data = await loadJson<MatchupData>("/matchup-data.json");
         if (selectA.value !== a || selectB.value !== b) return;
         const pair = pairOf(data, a, b);
         const head = headline(civs[a], civs[b], pair, text);

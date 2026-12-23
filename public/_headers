@@ -26,6 +26,19 @@
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+# The copies for AI tools. The page itself stays the address for search engines.
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://aoe2guide.com/:splat/>; rel="canonical"
+  Access-Control-Allow-Origin: *
+/llms.txt
+  Access-Control-Allow-Origin: *
+/data/*
+  Access-Control-Allow-Origin: *
+/matchup-data.json
+  Access-Control-Allow-Origin: *
+/civ-cube.json
+  Access-Control-Allow-Origin: *
 # Not content-hashed, so no immutable: a changed icon must reach returning visitors.
 /favicon.svg
   Cache-Control: public, max-age=2592000

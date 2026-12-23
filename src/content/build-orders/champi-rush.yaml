@@ -1,0 +1,171 @@
+slug: champi-rush
+name:
+  en: 18 Pop Champi Rush
+  tr: 18 Köylü Champi Rush
+difficulty: intermediate
+targetAge: feudal
+durationMin: 9
+checkedPatch: "188329"
+civsRecommended:
+  - incas
+  - mapuche
+  - muisca
+  - tupi
+steps:
+  - villagers: 6
+    assign:
+      en: 6 → sheep under the TC; the first ones build 2 Houses
+      tr: 6 → TC altındaki koyunlara; ilk gelenler 2 ev kurar
+    icons:
+      - food
+      - house
+    resources:
+      food: 6
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 9
+    assign:
+      en: +3 → wood, build a Settlement next to the trees
+      tr: +3 → oduna, ağaçların yanına bir Settlement kur
+    note:
+      en: These civs have no Mill, Lumber Camp or Mining Camp. The Settlement does the work of all three
+      tr: Bu uygarlıklarda Mill, Lumber Camp ve Mining Camp yoktur. Üçünün işini Settlement yapar
+    icons:
+      - wood
+      - settlement
+    resources:
+      food: 6
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 11
+    assign:
+      en: +2 → food under the TC; lure the first boar
+      tr: +2 → TC altındaki yiyeceğe; ilk domuzu çek
+    icons:
+      - food
+    resources:
+      food: 8
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 12
+    assign:
+      en: +1 → wood; this villager then builds a Barracks
+      tr: +1 → oduna; bu köylü sonra bir Barracks kurar
+    icons:
+      - wood
+      - barracks
+    resources:
+      food: 8
+      wood: 4
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 13
+    assign:
+      en: +1 → lure the second boar
+      tr: +1 → ikinci domuzu çek
+    icons:
+      - food
+    resources:
+      food: 9
+      wood: 4
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 18
+    phase: feudal
+    time: "8:50"
+    assign:
+      en: +5 → berries, build a Settlement there; research Loom, then click Feudal Age
+      tr: +5 → böğürtlene, oraya bir Settlement kur; Loom araştır, sonra Feodal Çağ'a tıkla
+    icons:
+      - food
+      - settlement
+      - loom
+    resources:
+      food: 14
+      wood: 4
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 18
+    assign:
+      en: "While you age up: 3 food villagers → gold; train 3 Champi Scouts and send them to the enemy"
+      tr: "Çağ atlarken: yiyecekten 3 köylü → altına; 3 Champi Scout üret ve rakibe gönder"
+    icons:
+      - gold
+      - champi-scout
+    resources:
+      food: 11
+      wood: 4
+      gold: 3
+      stone: 0
+      builder: 0
+  - villagers: 18
+    assign:
+      en: 5 food villagers → wood
+      tr: Yiyecekten 5 köylü → oduna
+    icons:
+      - wood
+    resources:
+      food: 6
+      wood: 9
+      gold: 3
+      stone: 0
+      builder: 0
+  - villagers: 18
+    assign:
+      en: "Feudal: upgrade to Champi Runner and keep the attack going"
+      tr: "Feodal Çağ: Champi Runner yükseltmesini yap ve saldırıyı sürdür"
+    icons:
+      - champi-runner
+    resources:
+      food: 6
+      wood: 9
+      gold: 3
+      stone: 0
+      builder: 0
+  - villagers: 25
+    assign:
+      en: +7 → farms
+      tr: +7 → tarlalara
+    icons:
+      - farm
+    resources:
+      food: 13
+      wood: 9
+      gold: 3
+      stone: 0
+      builder: 0
+  - assign:
+      en: "Choose: a second Barracks for more Champi, or an Archery Range with Double-Bit Axe for ranged units behind them"
+      tr: "Seç: daha çok Champi için ikinci bir Barracks ya da arkalarına menzilli birim için Archery Range ve Double-Bit Axe"
+    icons:
+      - barracks
+      - archery-range
+      - double-bit-axe
+intro:
+  en: "**Goal:** Send three Champi Scouts to the enemy before Feudal Age begins, then upgrade them to Champi Runners.
+    **Recommended civs:** only Incas, Mapuche, Muisca and Tupi have the Champi."
+  tr: "**Hedef:** Feodal Çağ başlamadan rakibe üç Champi Scout gönder, sonra onları Champi Runner'a yükselt. **Önerilen
+    uygarlıklar:** Champi yalnızca Incas, Mapuche, Muisca ve Tupi'de vardır."
+strategy:
+  en:
+    - This is the Man-at-Arms rush of the four South American civs. The Champi Scout comes from the Barracks in Dark
+      Age, so the first three leave while you age up.
+    - Your target is villagers on wood and gold. Every villager who runs away is lost work for the enemy.
+    - Do not fight under the enemy Town Center. Move to the next group of villagers when their army is bigger.
+    - Mapuche can also train Spearmen and Skirmishers at a Settlement, so they answer Scouts and Archers with no extra
+      building.
+  tr:
+    - Bu, dört Güney Amerika uygarlığının Man-at-Arms rush'ıdır. Champi Scout Karanlık Çağ'da Barracks'tan çıkar; ilk
+      üçü sen çağ atlarken yola çıkar.
+    - Hedefin odun ve altındaki köylüler. Kaçan her köylü rakip için boşa giden iştir.
+    - Rakibin Town Center'ının altında dövüşme. Ordusu seninkinden büyükse başka bir köylü grubuna geç.
+    - Mapuche, Settlement'ta Spearman ve Skirmisher da üretir; Scout ve Archer'a ek bina kurmadan karşılık verir.

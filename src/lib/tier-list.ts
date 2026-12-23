@@ -29,7 +29,7 @@ const MAX_TIER_MARGIN = 3;
 export const hasTier = (rate: Rate) =>
   rate[1] >= MIN_TIER_GAMES && !(verdict(rate) === "even" && margin(rate) > MAX_TIER_MARGIN);
 
-export function tierListHtml(civs: TierCiv[], text: TierListText, compact = false): string {
+export function tierListHtml(civs: TierCiv[], text: TierListText): string {
   const percent = percentFormat(text.locale);
   const points = new Intl.NumberFormat(text.locale, { maximumFractionDigits: 0 });
   const byRate = [...civs].sort((a, b) => (b.rate?.[0] ?? 0) - (a.rate?.[0] ?? 0));
@@ -54,7 +54,7 @@ export function tierListHtml(civs: TierCiv[], text: TierListText, compact = fals
       rated.filter(({ rate }) => tierOf(rate?.[0] ?? 0) === letter),
     ),
   );
-  return `<div class="tier-list"${compact ? " data-compact" : ""}>${rows.join("")}${row(
+  return `<div class="tier-list">${rows.join("")}${row(
     "?",
     text.few,
     byRate.filter((c) => !isRated(c)),

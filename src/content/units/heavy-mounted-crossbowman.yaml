@@ -3,8 +3,8 @@ name:
   en: Heavy Mounted Crossbowman
   tr: Heavy Mounted Crossbowman
 role:
-  en: mounted archer
-  tr: atlı okçu
+  en: mounted crossbow
+  tr: atlı arbaletçi
 line: mounted-crossbowman-line
 lineRank: 2
 description:

@@ -2,7 +2,7 @@
 
 ## Folders
 
-- `layout/` — page chrome (BaseLayout, Header, Footer, LanguageSwitcher, ThemeToggle), PageHead (the dark title band of every page), ReadingLayout (text column with a table of contents)
+- `layout/` — page chrome (BaseLayout, Header, Footer, LanguageSwitcher, ThemeToggle), PageHead (the title band of every page: slate, a painting or parchment), ReadingLayout (text column with a table of contents)
 - `content/` — domain-specific content rendering (CivStats, BuildOrderSteps, MapCivRankings, …)
 - `ui/` — generic primitives (Cost, FilterBar, JsonLd)
 - `islands/` — interactive React/Svelte/Vue widgets that hydrate client-side (e.g. future CivComparator)
@@ -28,14 +28,23 @@ Use the Tailwind utility classes that map to our `@theme {}` tokens:
 | `--color-gold`, `--color-gold-ink` | `bg-gold`, `text-gold-ink` | First place, focus on dark ground. `gold-ink` for text |
 | `--color-keep`, `--color-on-side` | `bg-keep`, `text-on-side` | Dark bands and the text on them |
 | `--color-res-{food,wood,gold,stone}` | `text-res-food` etc. | Resource indicators |
-| `--font-display` | `font-display` | Cinzel, only for the `h1` and the site name |
+| `--font-display` | `font-display` | Cinzel, for the `h1`, section titles (`.section-title`) and the site name |
 | `--font-body` | `font-body` | Inter, everything else. Numbers in columns use `tabular-nums` |
 
 Dark mode swaps the same tokens via `[data-theme="dark"]` — never write `dark:bg-foo` overrides; let the tokens do the work.
 
+## Look
+
+The look follows the interface of the game: parchment or slate ground, thin gold frames with corner pieces, red buttons.
+
+- `.frame` draws the gold frame. `.button` is the red button and `.button-quiet` the plain one.
+- `.answers` with `.answer` cards show short answers. `answerRow` in `src/lib/quick-answers.ts` writes their rows.
+- `PageHead` takes `picture` (a painting from `src/lib/paintings.ts`) or `parchment`.
+- Pictures of maps, minimaps and civs come from `src/lib/game-art.ts`. Never draw your own shapes in their place.
+
 ## Icons
 
-- Domain icons (units, civs, techs): `unitIcon(slug)` and `crest(slug, size)` from `src/lib/icons.ts`. Both throw on an unknown slug.
+- Domain icons: `unitIcon(slug)` (96 px), `unitPortrait(slug)` (256 px) and `crest(slug, size)` from `src/lib/icons.ts`. Both throw on an unknown slug.
 - UI icons (search, menu, theme toggle): inline SVG or `lucide` (when needed).
 
 ## Naming

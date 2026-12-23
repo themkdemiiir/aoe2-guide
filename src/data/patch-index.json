@@ -1,10 +1,11 @@
 {
-  "_source": "Official AoE2:DE update posts (ageofempires.com) cross-checked against the Steam news API (app 813780) and the Fandom patch-chain; verified 2026-07-02. Builds 185872 and 188329 are from their official posts, checked 2026-12-22. Hotfix builds without a standalone official post are dated from the Fandom wiki.",
+  "_source": "Official AoE2:DE update posts (ageofempires.com) cross-checked against the Steam news API (app 813780) and the Fandom patch-chain; verified 2026-07-02. Builds 185872 and 188329 are from their official posts, checked 2026-12-22. Hotfix builds without a standalone official post are dated from the Fandom wiki. Build 180059 and the builds before 133431 were added on 2026-12-23. The Steam news API announces builds 125283, 107882 and 95810 one day before the release date of the wiki.",
   "_gamemodNote": "The Relic API exposes no build number, only gamemod_id (the data-mod version, bumped once per game update). June 2026 pairs are PROVEN by joining crawl match_ids to replay-file headers (1794→177723, 1796→178524, 1797→179158); earlier pairs follow the same 1:1 order-preserving sequence, with each gamemod's first-seen date matching its build's release day (1749: 2026-02-23 = Update 169652's release; 1791: 2026-04-23 = 174992; 1792: 2026-04-28 = 175278). Gamemods 1703/1742/1744 only cover archive-owned months and are never consulted by the pipeline.",
   "_ignoreNote": "ignoreGamemods are sub-0.01% anomalies on the ranked ladder (1782: 1 match on 2026-03-31; 1800: 8 matches on 2026-06-25) — likely preview/event lobbies misreported as ranked. Excluded consciously rather than guessed at.",
   "builds": [
     { "build": 188329, "label": "Update 188329", "released": "2026-10-27", "source": "https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-188329/" },
     { "build": 185872, "label": "Update 185872", "released": "2026-09-22", "note": "The Viking Sagas DLC", "source": "https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-185872/" },
+    { "build": 180059, "label": "Update 180059", "released": "2026-07-07", "source": "https://ageofempires.fandom.com/wiki/Update_180059" },
     { "build": 179158, "label": "Update 179158", "released": "2026-06-16", "note": "hotfix", "source": "https://ageofempires.fandom.com/wiki/Update_179158" },
     { "build": 178524, "label": "Update 178524", "released": "2026-06-09", "note": "hotfix", "source": "https://ageofempires.fandom.com/wiki/Update_178524" },
     { "build": 177723, "label": "Update 177723", "released": "2026-06-02", "source": "https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-177723/" },
@@ -26,7 +27,13 @@
     { "build": 143421, "label": "Update 143421", "released": "2025-05-06", "note": "The Three Kingdoms DLC", "source": "https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-143421/" },
     { "build": 143191, "label": "Update 143191", "released": "2025-04-28", "source": "https://ageofempires.fandom.com/wiki/Update_143191" },
     { "build": 141935, "label": "Update 141935", "released": "2025-04-10", "source": "https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-141935/" },
-    { "build": 133431, "label": "Update 133431", "released": "2025-01-30", "source": "https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-minor-update-133431/" }
+    { "build": 133431, "label": "Update 133431", "released": "2025-01-30", "source": "https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-minor-update-133431/" },
+    { "build": 125283, "label": "Update 125283", "released": "2024-10-15", "source": "https://ageofempires.fandom.com/wiki/Update_125283" },
+    { "build": 111772, "label": "Update 111772", "released": "2024-04-30", "source": "https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-111772/" },
+    { "build": 107882, "label": "Update 107882", "released": "2024-03-14", "source": "https://ageofempires.fandom.com/wiki/Update_107882" },
+    { "build": 104954, "label": "Update 104954", "released": "2024-02-22", "source": "https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-104954/" },
+    { "build": 99311, "label": "Update 99311", "released": "2023-12-11", "source": "https://www.ageofempires.com/news/age-of-empires-ii-definitive-edition-update-99311/" },
+    { "build": 95810, "label": "Update 95810", "released": "2023-10-31", "source": "https://ageofempires.fandom.com/wiki/Update_95810" }
   ],
   "gamemodToBuild": {
     "1703": 162286,

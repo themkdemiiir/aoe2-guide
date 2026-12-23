@@ -4,8 +4,9 @@
 import iconMapJson from "@data/icon-map.json";
 import type { Locale } from "@/i18n/locales";
 import { t } from "@/i18n/utils";
-import { feudalClick } from "@/lib/build-times";
+import { ageUpClick } from "@/lib/build-times";
 import { displayName } from "@/lib/display";
+import { unitIcon } from "@/lib/icons";
 
 interface Resources { food: number; wood: number; gold: number; stone: number; builder: number; }
 interface Step {
@@ -17,8 +18,8 @@ interface Step {
   icons?: string[];
   resources?: Resources;
 }
-interface Props { steps: Step[]; lang: Locale; slug: string; }
-const { steps, lang, slug } = Astro.props;
+interface Props { steps: Step[]; lang: Locale; slug: string; civs: string[]; }
+const { steps, lang, slug, civs } = Astro.props;
 
 const iconMap = iconMapJson as Record<string, Record<string, string>>;
 
@@ -31,7 +32,8 @@ const RESOURCE_ICONS: Record<string, string> = {
 
 function resolveIcon(slug: string): string | null {
   if (RESOURCE_ICONS[slug]) return RESOURCE_ICONS[slug];
-  for (const bucket of ["units", "techs", "civs", "buildings"]) {
+  if (slug in iconMap.units) return unitIcon(slug);
+  for (const bucket of ["techs", "civs", "buildings"]) {
     const path = iconMap[bucket]?.[slug];
     if (path) return path;
   }
@@ -40,14 +42,15 @@ function resolveIcon(slug: string): string | null {
 
 // Prefer the structured `phase` field; fall back to a STRICT "<Age> click/arrives"
 // pattern so prose like "wall before Castle" doesn't trigger a false section break.
+// The English text decides for both languages, so both pages get the same sections.
 function phaseFromAssign(assign: string): "feudal" | "castle" | "imperial" | null {
-  if (/\b(Imperial|Emperyal|İmparatorluk)\b/i.test(assign)) return "imperial";
-  if (/\b(Castle|Kale)\b/i.test(assign)) return "castle";
-  if (/\b(Feudal|Feodal)\b/i.test(assign)) return "feudal";
+  if (/\bImperial\b/i.test(assign)) return "imperial";
+  if (/\bCastle\b/i.test(assign)) return "castle";
+  if (/\bFeudal\b/i.test(assign)) return "feudal";
   return null;
 }
 function isTransitionAssign(assign: string): boolean {
-  return /\b(Feudal|Castle|Imperial|Kale|Feodal|Emperyal|İmparatorluk)\s+(arrives?|click|hit|reach|tıkla|geç|geçiş|ulaş)/i.test(assign);
+  return /\b(Feudal|Castle|Imperial)\s+(arrives?|click|hit|reach)/i.test(assign);
 }
 
 // The villager count on the left finds the place, and the columns on the right show the split.
@@ -68,8 +71,8 @@ interface RowStep extends Step {
   index: number;
   isTransition: boolean;
   popChanged: boolean;
-  click?: string; // the click time, when the source gives the landing
-  popShown?: number; // running Vil-Pop, carried forward so any row answers "how many vils now?"
+  click?: string; // `time` is the landing of the age, so the row adds the time of the click
+  popShown?: number; // the count of this step, or the last count while the split is known
   resChanged: Partial<Record<ResKey, boolean>>;
 }
 interface PhaseSection { id: string; label: string; emblem: string; steps: RowStep[]; }
@@ -80,7 +83,7 @@ let lastPop: number | undefined;
 let lastRes: Resources | undefined;
 for (const [index, step] of steps.entries()) {
   const phaseKey =
-    step.phase ?? (isTransitionAssign(step.assign[lang]) ? phaseFromAssign(step.assign[lang]) : null);
+    step.phase ?? (isTransitionAssign(step.assign.en) ? phaseFromAssign(step.assign.en) : null);
   const isTransition = phaseKey != null;
   if (phaseKey) {
     const label = t(lang, `ageFull.${phaseKey}`);
@@ -95,14 +98,18 @@ for (const [index, step] of steps.entries()) {
     for (const k of RES_KEYS) resChanged[k] = lastRes == null || step.resources[k] !== lastRes[k];
     lastRes = step.resources;
   }
-  sections[sections.length - 1].steps.push({ ...step, index, isTransition, popChanged, popShown: lastPop, resChanged, click: (step.time && lastPop && feudalClick(lastPop, step.time)) || undefined });
+  // Without a count and without a split, new villagers arrived and the source gives no number.
+  const popShown = step.villagers ?? (step.resources ? lastPop : undefined);
+  if (step.time && !step.phase) throw new Error(`${slug}: step ${index + 1} has a time and no phase`);
+  const click = step.time && step.phase ? ageUpClick(step.phase, step.time, civs) : undefined;
+  sections[sections.length - 1].steps.push({ ...step, index, isTransition, popChanged, popShown, resChanged, click });
 }
 ---
 <div data-trainer data-slug={slug} data-lang={lang} tabindex="-1" class="trainer">
   <div class="trainer-bar">
     <button type="button" data-action="timer" data-start={t(lang, "builds.start")} data-pause={t(lang, "builds.pause")} class="button">{t(lang, "builds.start")}</button>
     <span data-clock class="trainer-clock">0:00</span>
-    <label class="trainer-speed"><span class="sr-only">{t(lang, "builds.speed")}</span>
+    <label class="trainer-speed"><span>{t(lang, "builds.speed")}</span>
       <select data-speed autocomplete="off">
         <option value="1">1.0×</option><option value="1.5">1.5×</option><option value="1.7" selected>1.7×</option><option value="2">2.0×</option>
       </select>
@@ -136,7 +143,7 @@ for (const [index, step] of steps.entries()) {
             id={`step-${s.index}`}
             class="step"
             data-step={s.index}
-            data-time={s.click ?? s.time ?? ""}
+            data-time={s.click ?? ""}
             data-pop={s.villagers ?? ""}
             data-assign={s.assign[lang]}
             data-click={s.isTransition || undefined}
@@ -152,9 +159,7 @@ for (const [index, step] of steps.entries()) {
                   return src && <img src={src} alt="" title={displayName(slug)} width="24" height="24" loading="lazy" />;
                 })}
                 <span>{s.assign[lang]}</span>
-                {s.click
-                  ? <span class="step-time">{t(lang, "build.clickAt").replace("{click}", s.click).replace("{landing}", s.time!)}</span>
-                  : s.time && <span class="step-time">{s.time}</span>}
+                {s.click && s.time && <span class="step-time">{t(lang, "build.clickAt").replace("{click}", s.click).replace("{landing}", s.time)}</span>}
               </p>
               {s.note && <p class="step-note">{s.note[lang]}</p>}
             </div>

@@ -13,7 +13,7 @@ En büyük acemi hatası, Karanlık Çağ'da "garanti olsun" diye duvar örmekti
 
 ## Askeri binalarını duvar olarak kullan
 
-**Kışla (Barracks), Okçu Menzili (Range) ve Ahır (Stable)** büyük ve sağlam binalardır — bunları duvar parçaları olarak kullan. Ağaçların, kayalıkların ve mevcut duvarlarının arasındaki boşluklara koy ki delikleri bedavaya kapatsınlar. Daha da iyisi, bunları **ileriye**, ordunun savaşacağı yere yakın inşa et. Birimler binanın yanında doğar, dolayısıyla ileri bir Menzil ya da Ahır, okçularının ve şövalyelerinin cepheye daha hızlı ulaşıp savaş kaybedilmeden takviye getirmesi demektir.
+**Kışla (Barracks), Okçuluk Binası (Range) ve Ahır (Stable)** büyük ve sağlam binalardır — bunları duvar parçaları olarak kullan. Ağaçların, kayalıkların ve mevcut duvarlarının arasındaki boşluklara koy ki delikleri bedavaya kapatsınlar. Daha da iyisi, bunları **ileriye**, ordunun savaşacağı yere yakın inşa et. Birimler binanın yanında doğar, dolayısıyla ileri bir Menzil ya da Ahır, okçularının ve şövalyelerinin cepheye daha hızlı ulaşıp savaş kaybedilmeden takviye getirmesi demektir.
 
 ## Ekonomi binası yerleşimi
 
@@ -33,7 +33,7 @@ Akıllı yerleşim, oyun boyunca hem odun hem de yürüme süresi kazandırır.
 Her duvar aynı işi görmez. Duvarı durumuna göre seç:
 
 - **Kaynak duvarları** — açıkta kalan bir ekonominin etrafına örülen küçük duvarlar: Oduncu Kampı, çalılar ya da altın köylülerin. Ucuz, hızlıdır ve birkaç baskıncı atlının veya okçunun köylülerini tek tek avlamasını engeller.
-- **Küçük duvarlar** — takım oyunlarında yaygındır. Tüm haritayı örmezsin, sadece **altınını ve önemli toplayıcılarını düşman okçu menzilinin dışında** tutacak kadar örersin. Hızlı kurulur, köylü maliyeti düşüktür.
+- **Küçük duvarlar** — takım oyunlarında yaygındır. Tüm haritayı örmezsin, sadece **altınını ve önemli toplayıcılarını düşman Okçuluk Binası'nın dışında** tutacak kadar örersin. Hızlı kurulur, köylü maliyeti düşüktür.
 - **Büyük duvarlar** — üssünü tamamen çevreleyen ya da uzun bir duvarla harita kontrolü iddia eden duvarlar. Bu, erken saldırganlığını güvenlikle takas eder: düşmanı dürtmekten vazgeçip sert bir kabuğun arkasında ekonomi büyütürsün (boom). Kapalı haritalarda ve açgözlü bir ekonomi istediğinde güçlüdür.
 
 _ptee'nin AoE2 Noob Rehberi'nden uyarlanmıştır._

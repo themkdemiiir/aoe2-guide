@@ -3,8 +3,8 @@ name:
   en: Elite Skirmisher
   tr: Elite Skirmisher
 role:
-  en: anti-archer ranged
-  tr: okçu avcısı menzilli birim
+  en: ranged unit against archers
+  tr: okçulara karşı menzilli birim
 line: skirmisher-line
 lineRank: 2
 description:

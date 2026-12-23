@@ -3,8 +3,8 @@ name:
   en: Heavy Scorpion
   tr: Heavy Scorpion
 role:
-  en: siege
-  tr: kuşatma
+  en: siege with piercing bolts
+  tr: delip geçen oklu kuşatma
 line: scorpion-line
 lineRank: 2
 description:

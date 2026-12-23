@@ -1,27 +1,33 @@
 ---
-// PageHead: the dark band with the title of a page. The slot `icon` stands before the title, and the
-// default slot below the lead.
-import Scene, { type SceneName } from "@/components/content/Scene.astro";
+// PageHead: the band with the title of a page. The slot `icon` stands before the title, the default
+// slot below the lead, and the slot `art` on the right side.
+import Painting from "@/components/ui/Painting.astro";
 import { englishWords } from "@/lib/english-words";
+import type { Painting as PaintingName } from "@/lib/paintings";
 
 interface Props {
   title: string;
   /** The English title. A Turkish page finds its English words with it (src/lib/english-words.ts). */
   titleEn?: string;
   lead?: string;
-  /** The landscape on the right side of the band. */
-  scene?: SceneName;
+  /** The painting behind the text. */
+  picture?: PaintingName;
+  /** Parchment in place of slate, for a page with an ink drawing. */
+  parchment?: boolean;
 }
-const { title, titleEn = "", lead, scene } = Astro.props;
+const { title, titleEn = "", lead, picture, parchment = false } = Astro.props;
 ---
-<div class="keep">
-  {scene && <div class="keep-scene"><Scene name={scene} /></div>}
-  <div class="mx-auto max-w-6xl px-4 pb-10 pt-8 sm:pb-12 sm:pt-10">
-    <div class="flex items-center gap-4 sm:gap-6">
-      <slot name="icon" />
-      <h1 class="min-w-0 text-balance font-display text-3xl leading-tight sm:text-5xl">{englishWords(title, titleEn).map(({ text, english }) => (english ? <span lang="en">{text}</span> : text))}</h1>
+<div class="keep" data-picture={picture} data-parchment={parchment || undefined}>
+  {picture && <Painting name={picture} sizes="100vw" first class="keep-picture" />}
+  <div class="keep-body">
+    <div class="keep-text">
+      <div class="flex items-center gap-4 sm:gap-6">
+        <slot name="icon" />
+        <h1 class="min-w-0 text-balance font-display text-4xl leading-tight sm:text-5xl">{englishWords(title, titleEn).map(({ text, english }) => (english ? <span lang="en">{text}</span> : text))}</h1>
+      </div>
+      {lead && <p class="keep-lead mt-3">{lead}</p>}
+      <slot />
     </div>
-    {lead && <p class="keep-lead mt-3">{lead}</p>}
-    <slot />
+    <slot name="art" />
   </div>
 </div>

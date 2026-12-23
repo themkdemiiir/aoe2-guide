@@ -1,143 +1,281 @@
 ---
-import BaseLayout from "@/components/layout/BaseLayout.astro";
-import BattleScene from "@/components/content/BattleScene.astro";
-import Scene from "@/components/content/Scene.astro";
 import BuildCard from "@/components/content/BuildCard.astro";
+import BaseLayout from "@/components/layout/BaseLayout.astro";
+import Painting from "@/components/ui/Painting.astro";
 import { getCollection } from "astro:content";
 import civMeta from "@data/civ-meta.json";
-import iconMap from "@data/icon-map.json";
+import counters from "@data/counters.json";
 import { locales, type Locale } from "@/i18n/locales";
 import { t, localizedPath } from "@/i18n/utils";
+import { buildPicture, PLANS, type Starter, STARTERS } from "@/lib/build-pictures";
+import { dedupedMetaMaps, leaders, mapData } from "@/lib/data-maps";
 import { numberLocale } from "@/lib/dates";
-import { dedupedMetaMaps } from "@/lib/data-maps";
-import { canon } from "@/lib/map-names";
-import type { Rate } from "@/lib/rates";
-import { GAMES_1V1, gamesText, PERIOD, periodText } from "@/lib/site-stats";
+import { displayName } from "@/lib/display";
 import { englishWords } from "@/lib/english-words";
-import { mapScene } from "@/lib/map-scenes";
-import { tierListHtml } from "@/lib/tier-list";
+import { mapPicture } from "@/lib/game-art";
+import { counterReason } from "@/lib/counter-reason";
+import { crest, unitPortrait } from "@/lib/icons";
+import { canon, mapName } from "@/lib/map-names";
+import { MATCHUPS } from "@/lib/matchup-file";
+import type { Painting as PaintingName } from "@/lib/paintings";
+import { answerHtml, type Question, type QuickData } from "@/lib/quick-answers";
+import { percentFormat, type Rate } from "@/lib/rates";
+import { GAMES_1V1, gamesText, PERIOD, periodText } from "@/lib/site-stats";
+import { hasTier, tierListHtml } from "@/lib/tier-list";
 
 export function getStaticPaths() {
   return locales.map((lang) => ({ params: { lang } }));
 }
 const lang = Astro.params.lang as Locale;
-const crests = iconMap.civs as Record<string, string>;
-const units = iconMap.units as Record<string, string>;
+const percent = percentFormat(numberLocale(lang));
+const url = (path: string) => localizedPath(path, lang);
 
 const civs = (await getCollection("civilizations")).sort((a, b) => a.data.name[lang].localeCompare(b.data.name[lang], lang));
+const unitNames = new Map((await getCollection("units")).map((u) => [u.id, u.data.name[lang]]));
 const builds = await getCollection("build-orders");
-const maps = await getCollection("maps");
+const guides = new Map((await getCollection("maps")).map((m) => [canon(m.id), m]));
 
-const meta = civMeta.civs as unknown as Record<string, { "1v1": { winRate: number; games: number } | null }>;
-const tiers = tierListHtml(
-  civs.map(({ id, data }) => {
-    const solo = meta[id]["1v1"];
-    return {
-      name: data.name[lang],
-      href: localizedPath(`/civs/${id}`, lang),
-      crest: crests[id].replace(".png", "-108.webp"),
-      rate: solo ? ([solo.winRate, solo.games] as Rate) : null,
-    };
-  }),
-  {
-    locale: numberLocale(lang),
-    tiers: Object.fromEntries((["S", "A", "B", "C", "D"] as const).map((l) => [l, t(lang, `tier.${l}`)])),
-    few: t(lang, "tier.few"),
-  },
-  true,
-);
-
-// One build for each of the first plans that a new player meets: economy, knights, scouts.
-const firstBuilds = ["fast-castle-boom", "25pop-knight-rush", "18pop-scouts"].map((slug) => {
+const buildOf = (slug: string) => {
   const build = builds.find((b) => b.id === slug);
   if (!build) throw new Error(`home: no build order "${slug}"`);
   return build;
-});
+};
+const buildThing = (slug: Starter): [string, string, string, string] => {
+  const build = buildOf(slug);
+  return [
+    build.data.name[lang],
+    url(`/builds/${slug}`),
+    buildPicture(slug),
+    `${t(lang, `builds.about.${slug}`)} ~${build.data.durationMin} ${t(lang, "home.minutes")}.`,
+  ];
+};
 
-// The guides of the maps that people play most.
-const guideByCanon = new Map(maps.map((m) => [canon(m.id), m]));
-const popularMaps = dedupedMetaMaps().flatMap((m) => guideByCanon.get(canon(m.slug)) ?? []).slice(0, 8);
+// The maps of the current week that have a civ with a proven lead.
+const maps = dedupedMetaMaps()
+  .filter(({ period }) => period !== null)
+  .flatMap(({ key, slug }) => {
+    const { "1v1": solo, team } = mapData(key);
+    const best = leaders((solo ?? team)?.all).slice(0, 3);
+    const guide = guides.get(canon(slug));
+    const id = guide?.id ?? slug;
+    return best.length > 0
+      ? [{ id, name: guide?.data.name[lang] ?? mapName(slug), solo: solo !== null, best: best.map(({ civ, winRate }) => [civ, winRate] as [string, number]) }]
+      : [];
+  });
 
-const tools = [
-  { path: "/units/compare", icon: units.knight, title: "home.tool.units", text: "home.tool.unitsText" },
-  { path: "/counters", icon: units.halberdier, title: "home.tool.counters", text: "home.tool.countersText" },
-  { path: "/analyzer", icon: units.trebuchet, title: "home.tool.analyzer", text: "home.tool.analyzerText" },
-  { path: "/learn", icon: units.villager ?? units.militia, title: "home.tool.learn", text: "home.tool.learnText" },
-] as const;
-const sides = [
-  { name: "a", label: t(lang, "compare.pickA"), chosen: "britons" },
-  { name: "b", label: t(lang, "compare.pickB"), chosen: "franks" },
+const beats = Object.fromEntries(
+  Object.entries(counters.units).map(([slug, { weakVs }]) => [slug, weakVs.map((w) => [w, counterReason(w, slug, lang)] as [string, string])]),
+);
+const nameOf = (slug: string) => unitNames.get(slug) ?? displayName(slug);
+const asked = [...new Set([...Object.keys(beats), ...Object.values(beats).flat().map(([slug]) => slug)])];
+const quick: QuickData = {
+  locale: numberLocale(lang),
+  text: {
+    more: t(lang, "ask.more"),
+    games: t(lang, "ask.games"),
+    even: t(lang, "ask.even"),
+    builds: t(lang, "home.buildsAll").replace("{n}", String(builds.length)),
+    same: t(lang, "compare.mirror"),
+    few: t(lang, "compare.noPair"),
+    archive: periodText(null, lang),
+    current: periodText(PERIOD, lang),
+  },
+  units: Object.fromEntries(asked.map((slug) => [slug, [nameOf(slug), url(unitNames.has(slug) ? `/units/${slug}` : "/counters"), unitPortrait(slug)]])),
+  civs: Object.fromEntries(civs.map(({ id, data }) => [id, [data.name[lang], url(`/civs/${id}`), crest(id, 108)]])),
+  builds: Object.fromEntries(Object.values(STARTERS).flat().map((slug) => [slug, buildThing(slug)])),
+  beats,
+  maps: Object.fromEntries(maps.map(({ id, best, solo }) => [id, { href: url(`/maps/${id}`), note: t(lang, solo ? "ask.solo" : "ask.team").replace("{period}", `${periodText(PERIOD, lang)}.`), best }])),
+  levels: Object.fromEntries(Object.entries(STARTERS).map(([level, plans]) => [level, [...plans]])),
+  pairs: Object.fromEntries(
+    Object.entries(MATCHUPS.pairs).flatMap(([pair, { all, now }]) => {
+      const rate = all ?? now;
+      return rate ? [[pair, [...rate, all ? "archive" : "current"] as QuickData["pairs"][string]]] : [];
+    }),
+  ),
+  pages: { compare: url("/matchups"), builds: url("/builds") },
+};
+
+type Choice = { value: string; label: string };
+const byLabel = (a: Choice, b: Choice) => a.label.localeCompare(b.label, lang);
+const civChoices = civs.map(({ id, data }) => ({ value: id, label: data.name[lang] }));
+const questions: { ask: Question; text: string; selects: { label: string; choices: Choice[]; chosen: string; english: boolean }[] }[] = [
+  {
+    ask: "beats",
+    text: t(lang, "ask.beats"),
+    selects: [{ label: t(lang, "ask.unit"), choices: Object.keys(beats).map((value) => ({ value, label: nameOf(value) })).sort(byLabel), chosen: "knight", english: true }],
+  },
+  {
+    ask: "versus",
+    text: t(lang, "ask.versus"),
+    selects: [
+      { label: t(lang, "compare.pickA"), choices: civChoices, chosen: "britons", english: true },
+      { label: t(lang, "compare.pickB"), choices: civChoices, chosen: "franks", english: true },
+    ],
+  },
+  {
+    ask: "map",
+    text: t(lang, "ask.map"),
+    selects: [{ label: t(lang, "ask.mapLabel"), choices: maps.map(({ id, name }) => ({ value: id, label: name })), chosen: maps[0].id, english: true }],
+  },
+  {
+    ask: "build",
+    text: t(lang, "ask.build"),
+    selects: [{ label: t(lang, "ask.level"), choices: (Object.keys(STARTERS) as (keyof typeof STARTERS)[]).map((value) => ({ value, label: t(lang, `ask.level.${value}`) })), chosen: "new", english: false }],
+  },
 ];
+/** "What beats {a}?" as text and selects in the order of the language. */
+const parts = (text: string) => text.split(/\{([ab])\}/).map((part, i) => (i % 2 ? { select: part === "a" ? 0 : 1 } : { text: part }));
+
+const features: { path: string; picture: PaintingName; key: "civs" | "units" | "maps" | "learn" }[] = [
+  { path: "/matchups", picture: "duel", key: "civs" },
+  { path: "/units/compare", picture: "clash", key: "units" },
+  { path: "/maps", picture: "lands", key: "maps" },
+  { path: "/learn", picture: "wall", key: "learn" },
+];
+
+const fill = (text: string, values: Record<string, string>) => text.replace(/\{(\w+)\}/g, (_, key) => values[key]);
+// The advice that the Analyzer gives for one player of a real game of update 188329.
+const EXAMPLE = { you: "25:02", ref: "23:01", bank: "1104", when: "19:30", refDesc: fill(t(lang, "analyzer.fixref.exact"), { bucket: "1200-1399", map: "Arabia" }) };
+const advice = (["castle_slow", "floating_res", "never_scouted"] as const).map((code) => ({
+  title: t(lang, `analyzer.fix.${code}`),
+  text: fill(t(lang, `analyzer.fixnote.${code}`), EXAMPLE),
+}));
+
+const meta = civMeta.civs as unknown as Record<string, { "1v1": { winRate: number; games: number } | null }>;
+const GOOD_TIERS = ["S", "A"] as const;
+const tiers = tierListHtml(
+  civs.flatMap(({ id, data }) => {
+    const solo = meta[id]["1v1"];
+    const rate: Rate | null = solo && [solo.winRate, solo.games];
+    return rate && hasTier(rate) ? [{ name: data.name[lang], href: url(`/civs/${id}`), crest: crest(id, 108), rate }] : [];
+  }),
+  {
+    locale: numberLocale(lang),
+    tiers: Object.fromEntries(GOOD_TIERS.map((l) => [l, t(lang, `tier.${l}`)])),
+    few: t(lang, "tier.few"),
+  },
+);
 ---
 <BaseLayout title={t(lang, "home.title")} description={t(lang, "meta.home")} canonicalPath="/">
-  <div class="keep home-hero">
-    <div class="home-hero-text">
-      <h1 class="font-display text-4xl leading-tight sm:text-5xl">{englishWords(t(lang, "home.h1"), t("en", "home.h1")).map(({ text, english }) => (english ? <span lang="en">{text}</span> : text))}</h1>
-      <p class="keep-lead mx-auto mt-3">{t(lang, "home.lead").replace("{patch}", PERIOD.patch)}</p>
-      <form action={localizedPath("/matchups", lang)} method="get" class="home-versus">
-        {sides.map(({ name, label, chosen }) => (
-          <label data-side={name}>
-            <span>{label}</span>
-            <select name={name}>
-              {civs.map((c) => <option value={c.id} selected={c.id === chosen}>{c.data.name[lang]}</option>)}
-            </select>
-          </label>
-        ))}
-        <button type="submit">{t(lang, "home.compare")}</button>
-      </form>
+  <div class="keep home-hero" data-picture="town">
+    <Painting name="town" sizes="100vw" first class="keep-picture" />
+    <div class="keep-body">
+      <div class="keep-text">
+        <h1 class="font-display text-4xl leading-tight sm:text-6xl">{englishWords(t(lang, "home.h1"), t("en", "home.h1")).map(({ text, english }) => (english ? <span lang="en">{text}</span> : text))}</h1>
+        <p class="keep-lead mt-4">{t(lang, "home.lead").replace("{patch}", PERIOD.patch)}</p>
+        <p class="mt-6 flex flex-wrap gap-3">
+          <a class="button" href={url("/learn")}>{t(lang, "home.start")}</a>
+          <a class="button button-quiet" href={url("/builds")}>{t(lang, "home.builds")}</a>
+          <a class="button button-quiet" href={url("/analyzer")}>{t(lang, "nav.analyzer")}</a>
+        </p>
+      </div>
     </div>
-    <BattleScene />
   </div>
 
   <div class="mx-auto max-w-6xl px-4">
-    <section class="pt-10">
+    <section id="ask" class="ask-section">
+      <h2 class="section-title">{t(lang, "ask.title")}</h2>
+      <div class="answers" data-pairs>
+        {questions.map(({ ask, text, selects }) => (
+          <section class="answer frame" data-ask={ask}>
+            <h3>
+              {parts(text).map((part) => {
+                if (part.select === undefined) return part.text;
+                const { label, choices, chosen, english } = selects[part.select];
+                return (
+                  <select class="ask-select" aria-label={label} lang={english ? "en" : undefined} autocomplete="off">
+                    {choices.map(({ value, label }) => <option value={value} selected={value === chosen}>{label}</option>)}
+                  </select>
+                );
+              })}
+            </h3>
+            <div data-answer class="answer-body" aria-live="polite" set:html={answerHtml(ask, selects.map(({ chosen }) => chosen), quick)} />
+          </section>
+        ))}
+      </div>
+    </section>
+
+    <section class="pt-16">
       <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
         <div>
-          <h2 class="section-title">{t(lang, "home.tiers")}</h2>
-          <p class="section-note">{periodText(PERIOD, lang)}. {gamesText(GAMES_1V1, lang)}.</p>
+          <h2 class="section-title">{t(lang, "home.builds")}</h2>
+          <p class="section-note">{t(lang, "home.buildsNote")}</p>
         </div>
-        <a class="text-link" href={localizedPath("/civs", lang)}>{t(lang, "home.tiersAll")}</a>
-      </div>
-      <div class="mt-4" set:html={tiers} />
-    </section>
-
-    <section class="pt-14">
-      <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-        <h2 class="section-title">{t(lang, "home.builds")}</h2>
-        <a class="text-link" href={localizedPath("/builds", lang)}>{t(lang, "home.buildsAll").replace("{n}", String(builds.length))}</a>
+        <a class="text-link" href={url("/builds")}>{quick.text.builds}</a>
       </div>
       <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {firstBuilds.map((b) => <li><BuildCard build={b} lang={lang} /></li>)}
+        {PLANS.map((slug) => <li><BuildCard build={buildOf(slug)} lang={lang} about={t(lang, `builds.about.${slug}`)} /></li>)}
       </ul>
     </section>
+  </div>
 
-    <section class="pt-14">
-      <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-        <h2 class="section-title">{t(lang, "home.maps")}</h2>
-        <a class="text-link" href={localizedPath("/maps", lang)}>{t(lang, "home.mapsAll")}</a>
+  <section class="keep analyzer-band" data-picture="war-table">
+    <Painting name="war-table" sizes="100vw" class="keep-picture" />
+    <div class="keep-body">
+      <div>
+        <h2 class="font-display text-3xl leading-tight sm:text-4xl">{t(lang, "home.analyzer")}</h2>
+        <p class="keep-lead mt-4">{t(lang, "home.analyzerText")}</p>
+        <p class="mt-6"><a class="button" href={url("/analyzer")}>{t(lang, "nav.analyzer")}</a></p>
       </div>
-      <ul class="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {popularMaps.map((m) => (
+      <figure>
+        <figcaption>{t(lang, "home.analyzerExample")}</figcaption>
+        <ul class="fix-list frame">
+          {advice.map(({ title, text }) => (
+            <li>
+              <span class="bg-gold text-keep">{t(lang, "analyzer.sev.med")}</span>
+              <p><b>{title}</b>{text}</p>
+            </li>
+          ))}
+        </ul>
+      </figure>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-6xl px-4">
+    <section class="pt-16">
+      <h2 class="section-title">{t(lang, "home.tools")}</h2>
+      <ul class="feature-grid">
+        {features.map(({ path, picture, key }) => (
           <li>
-            <a href={localizedPath(`/maps/${m.id}`, lang)} class="map-card" data-type={m.data.type}>
-              <Scene name={mapScene(m.id, m.data.type)} />
-              <span><b>{m.data.name[lang]}</b>{t(lang, `mapType.${m.data.type}`)}</span>
+            <a href={url(path)} class="picture-card feature-card">
+              <Painting name={picture} sizes="(width < 40rem) 100vw, 24rem" />
+              <span>
+                <b>{t(lang, `home.do.${key}`)}</b>
+                {t(lang, `home.do.${key}Text`)}
+              </span>
             </a>
           </li>
         ))}
       </ul>
     </section>
 
-    <section class="pt-14">
-      <h2 class="section-title">{t(lang, "home.tools")}</h2>
-      <ul class="mt-4 grid gap-x-8 gap-y-5 sm:grid-cols-2">
-        {tools.map(({ path, icon, title, text }) => (
+    <section class="pt-16">
+      <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+        <div>
+          <h2 class="section-title">{t(lang, "home.tiers")}</h2>
+          <p class="section-note">{periodText(PERIOD, lang)}. {gamesText(GAMES_1V1, lang)}.</p>
+        </div>
+        <a class="text-link" href={url("/civs")}>{t(lang, "home.tiersAll")}</a>
+      </div>
+      <div class="mt-4" set:html={tiers} />
+    </section>
+
+    <section class="pt-16">
+      <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+        <div>
+          <h2 class="section-title">{t(lang, "home.maps")}</h2>
+          <p class="section-note">{t(lang, "home.mapsNote")}</p>
+        </div>
+        <a class="text-link" href={url("/maps")}>{t(lang, "home.mapsAll")}</a>
+      </div>
+      <ul class="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {maps.slice(0, 8).map(({ id, name, best, solo }) => (
           <li>
-            <a href={localizedPath(path, lang)} class="group flex items-start gap-4">
-              <img src={icon} alt="" width="48" height="48" loading="lazy" class="rounded-sm" />
+            <a href={url(`/maps/${id}`)} class="picture-card map-card">
+              <img src={mapPicture(id)} alt="" width="540" height="330" loading="lazy" decoding="async" />
               <span>
-                <b class="text-lg group-hover:text-lapis group-hover:underline group-hover:underline-offset-4">{t(lang, title)}</b>
-                <span class="block text-quiet">{t(lang, text)}</span>
+                <span><b>{name}</b>{solo ? "" : `${t(lang, "maps.team")} `}{quick.civs[best[0][0]][0]} {percent(best[0][1])}</span>
+                <img src={crest(best[0][0], 64)} alt="" width="36" height="36" loading="lazy" />
               </span>
             </a>
           </li>
@@ -145,89 +283,80 @@ const sides = [
       </ul>
     </section>
   </div>
+  <script type="application/json" data-quick-data is:inline set:html={JSON.stringify(quick).replace(/</g, "\\u003c")} />
 </BaseLayout>
+<script>import "@/scripts/quick-answers.ts";</script>
 
 <style is:global>
-  .home-hero {
-    padding-bottom: 0;
+  .home-hero.keep[data-picture] .keep-body {
+    min-height: clamp(24rem, 40vw, 34rem);
+    padding-bottom: 6rem;
   }
-  .home-hero-text {
+  /* The answers start on the painting, so a visitor sees them without a scroll. */
+  .ask-section {
     position: relative;
-    z-index: 1;
-    max-width: 46rem;
-    margin-inline: auto;
-    padding: 3.5rem 1rem 0;
-    text-align: center;
+    margin-top: -4.5rem;
+    scroll-margin-top: 5rem;
   }
-  .home-versus {
-    display: grid;
-    grid-template-columns: 1fr 1fr auto;
-    margin-top: 1.75rem;
-    border-radius: var(--radius);
+  .ask-section > h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
     overflow: hidden;
-    text-align: left;
-    box-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
+    clip-path: inset(50%);
   }
-  .home-versus label {
+  .analyzer-band {
+    margin-top: 4rem;
+    border-top: 3px solid var(--color-gold);
+  }
+  .analyzer-band .keep-body {
     display: grid;
-    padding: 0.75rem 1rem;
-    font-size: 0.875rem;
-    color: var(--color-on-side-quiet);
-    background: var(--color-side-a);
+    gap: 2rem 3rem;
+    padding-block: 3rem;
   }
-  .home-versus label[data-side="b"] {
-    background: var(--color-side-b);
+  .analyzer-band figure {
+    min-width: 0;
+    text-shadow: none;
   }
-  .home-versus label:focus-within {
-    box-shadow: inset 0 0 0 3px var(--color-gold);
+  .analyzer-band figcaption {
+    margin-bottom: 0.625rem;
+    text-shadow: 0 1px 12px rgb(0 0 0 / 0.7);
   }
-  .home-versus select {
-    min-height: 2rem;
+  .feature-grid {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1rem;
+  }
+  .feature-card > img {
+    aspect-ratio: 2 / 1;
+    object-position: 85% 50%;
+  }
+  .feature-card > span {
+    padding: 0.875rem 1.125rem 1.125rem;
+    color: var(--color-quiet);
+  }
+  .feature-card b {
+    display: block;
+    margin-bottom: 0.125rem;
+    font-family: var(--font-display);
     font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--color-on-side);
-    background: transparent;
-    outline: none;
-    cursor: pointer;
-  }
-  .home-versus option {
-    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
     color: var(--color-ink);
-    background: var(--color-surface);
   }
-  .home-versus button {
-    padding-inline: 1.75rem;
-    font-weight: 700;
-    color: oklch(0.24 0.03 262);
-    background: oklch(0.985 0.003 255);
-    cursor: pointer;
-  }
-  .home-versus button:hover {
-    background: oklch(0.9 0.02 255);
-  }
-  .home-hero .battle-scene {
-    margin-top: -5.5rem;
-  }
-  @media (width < 64rem) {
-    .home-hero .battle-scene {
-      width: 150%;
-      margin: -1rem 0 0 -25%;
-    }
-  }
-  @media (width < 40rem) {
-    .home-hero-text {
-      padding-top: 2rem;
-    }
-    .home-versus {
+  @media (width >= 40rem) {
+    .feature-grid {
       grid-template-columns: 1fr 1fr;
     }
-    .home-versus select {
-      width: 100%;
-      font-size: 1.0625rem;
+  }
+  @media (width >= 56rem) {
+    .analyzer-band .keep-body {
+      grid-template-columns: 1fr 1fr;
     }
-    .home-versus button {
-      grid-column: 1 / 3;
-      min-height: 3rem;
+  }
+  @media (width >= 64rem) {
+    .feature-grid {
+      grid-template-columns: repeat(4, 1fr);
     }
   }
 </style>

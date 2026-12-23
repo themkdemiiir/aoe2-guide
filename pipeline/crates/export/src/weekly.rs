@@ -18,8 +18,8 @@ use crate::civ_cube::build_civ_cube;
 use crate::civ_meta::{build_doc, CivMetaInputs, MAX_PATCHES, MIN_PATCH_TOTAL_MATCHES};
 use crate::error::{ExportError, Result};
 use crate::model::{
-    CivCubeDimsDoc, CivCubeDoc, CivMatchupsCurrentDoc, CivMetaDoc, EloWinRateGames, MapCivRow,
-    MapLadder, MapMetaDoc, MapMetaEntry, StatsPeriod,
+    CivCubeDimsDoc, CivCubeDoc, CivGameLengthDoc, CivMatchupsCurrentDoc, CivMetaDoc,
+    EloWinRateGames, MapCivRow, MapLadder, MapMetaDoc, MapMetaEntry, StatsPeriod,
 };
 use crate::query::{ByMapRow, ByPatchRow, CivCubeRow, CivMetaRow, PatchAxisRow};
 use crate::stats::pct;
@@ -31,6 +31,19 @@ pub const MIN_MAP_CIV_GAMES: u64 = 100;
 pub const MIN_MAP_BUCKET_GAMES: u64 = 60;
 /// Minimum games of a civ pair before `civ-matchups-current.json` lists it.
 pub const MIN_PAIR_GAMES: u64 = 50;
+/// Minimum games of a civ in one length bracket before `civ-game-length.json` lists it.
+pub const MIN_LENGTH_GAMES: u64 = 100;
+
+/// Length brackets in minutes on the game clock: the first minute of each and its name. The first
+/// one starts at 5 minutes, as on aoestats: its FAQ counts games of 5 to 180 minutes.
+const LENGTH_BRACKETS: [(f64, &str); 6] = [
+    (5.0, "5-20"),
+    (20.0, "20-30"),
+    (30.0, "30-40"),
+    (40.0, "40-50"),
+    (50.0, "50-60"),
+    (60.0, "60+"),
+];
 
 const SOURCE: &str = "aoestats.io weekly dump (ranked random map). Elo brackets use the average \
                       rating of the match.";
@@ -59,6 +72,7 @@ pub struct WeeklyDocs {
     pub cube: CivCubeDoc,
     pub cube_dims: CivCubeDimsDoc,
     pub pairs: CivMatchupsCurrentDoc,
+    pub lengths: CivGameLengthDoc,
 }
 
 /// The files of the previous run, which supply the history.
@@ -80,6 +94,7 @@ pub fn build_weekly_docs(games: &[WeeklyGame], previous: PreviousDocs) -> Result
     );
     let (cube, cube_dims) = merge_cube(&games, &previous.cube, &civ_meta, &period);
     let map_meta = merge_map_meta(&games, previous.map_meta, &civ_meta.generated, &period);
+    let lengths = build_lengths(&games, &civ_meta.generated, period.clone());
     let pairs = build_pairs(&games, &civ_meta.generated, period);
     Ok(WeeklyDocs {
         civ_meta,
@@ -87,6 +102,7 @@ pub fn build_weekly_docs(games: &[WeeklyGame], previous: PreviousDocs) -> Result
         cube,
         cube_dims,
         pairs,
+        lengths,
     })
 }
 
@@ -416,16 +432,56 @@ fn build_pairs(
         min_games: MIN_PAIR_GAMES,
         civs: pairs
             .into_iter()
-            .map(|(civ, opponents)| {
-                let kept: BTreeMap<String, EloWinRateGames> = opponents
-                    .into_iter()
-                    .filter(|(_, tally)| tally.games >= MIN_PAIR_GAMES)
-                    .map(|(opponent, tally)| (opponent.to_owned(), (tally.win_rate(), tally.games)))
-                    .collect();
-                (civ.to_owned(), kept)
-            })
+            .map(|(civ, opponents)| (civ.to_owned(), listed(opponents, MIN_PAIR_GAMES)))
             .collect(),
     }
+}
+
+fn length_bracket(duration_s: f64) -> Option<&'static str> {
+    LENGTH_BRACKETS
+        .iter()
+        .rev()
+        .find(|&&(from_min, _)| duration_s >= from_min * 60.0)
+        .map(|&(_, name)| name)
+}
+
+fn build_lengths(games: &[&WeeklyGame], generated: &str, period: StatsPeriod) -> CivGameLengthDoc {
+    let mut civs: BTreeMap<&str, BTreeMap<&str, Tally>> = BTreeMap::new();
+    for game in games.iter().filter(|g| g.ladder == Ladder::OneVsOne) {
+        let Some(bracket) = length_bracket(game.duration_s) else {
+            continue;
+        };
+        for player in &game.players {
+            civs.entry(&player.civ)
+                .or_default()
+                .entry(bracket)
+                .or_default()
+                .add(player.won);
+        }
+    }
+    CivGameLengthDoc {
+        source: SOURCE.to_owned(),
+        generated: generated.to_owned(),
+        period,
+        min_games: MIN_LENGTH_GAMES,
+        brackets: LENGTH_BRACKETS
+            .iter()
+            .map(|&(_, name)| name.to_owned())
+            .collect(),
+        civs: civs
+            .into_iter()
+            .map(|(civ, brackets)| (civ.to_owned(), listed(brackets, MIN_LENGTH_GAMES)))
+            .collect(),
+    }
+}
+
+/// The tallies with enough games, as `[winRate, games]`.
+fn listed(tallies: BTreeMap<&str, Tally>, min_games: u64) -> BTreeMap<String, EloWinRateGames> {
+    tallies
+        .into_iter()
+        .filter(|(_, tally)| tally.games >= min_games)
+        .map(|(name, tally)| (name.to_owned(), (tally.win_rate(), tally.games)))
+        .collect()
 }
 
 #[cfg(test)]
@@ -447,6 +503,7 @@ mod tests {
             build,
             started: Utc.with_ymd_and_hms(2026, 12, 15, 12, 0, 0).unwrap(),
             avg_elo,
+            duration_s: 2400.0,
             players: players
                 .iter()
                 .map(|&(civ, won)| WeeklyPlayer {
@@ -671,6 +728,26 @@ mod tests {
         assert_eq!(
             pairs["danes"],
             BTreeMap::from([("franks".to_owned(), (40.0, 3000))])
+        );
+    }
+
+    #[test]
+    fn game_length_brackets_start_at_their_first_minute_and_skip_games_under_5_minutes() {
+        let mut games = week();
+        for (i, minutes) in [(0, 4.99), (1, 60.0), (2, 90.0)] {
+            games[i].duration_s = minutes * 60.0;
+        }
+        for game in &mut games[3..303] {
+            game.duration_s = 29.99 * 60.0;
+        }
+        let lengths = build_weekly_docs(&games, previous()).expect("docs").lengths;
+        assert_eq!(
+            lengths.civs["franks"],
+            BTreeMap::from([
+                ("20-30".to_owned(), (60.0, 300)),
+                ("40-50".to_owned(), (59.96, 2697)),
+            ]),
+            "two games of 60 minutes or more are below the minimum"
         );
     }
 }

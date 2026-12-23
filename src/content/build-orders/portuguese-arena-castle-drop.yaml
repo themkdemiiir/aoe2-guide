@@ -1,0 +1,213 @@
+slug: portuguese-arena-castle-drop
+name:
+  en: Portuguese Castle Drop — Arena
+  tr: Portuguese Castle Drop — Arena
+difficulty: advanced
+targetAge: castle
+durationMin: 14
+checkedPatch: "188329"
+civsRecommended:
+  - portuguese
+steps:
+  - villagers: 6
+    assign:
+      en: 6 → sheep under the TC; the first ones build 2 Houses
+      tr: 6 → TC altındaki koyunlara; ilk gelenler 2 ev kurar
+    icons:
+      - food
+      - house
+    resources:
+      food: 6
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 9
+    assign:
+      en: +3 → wood
+      tr: +3 → oduna
+    icons:
+      - wood
+    resources:
+      food: 6
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 10
+    assign:
+      en: +1 → lure the first boar
+      tr: +1 → ilk domuzu çek
+    icons:
+      - food
+    resources:
+      food: 7
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 11
+    assign:
+      en: +1 → wood, build a House
+      tr: +1 → oduna, bir ev kur
+    icons:
+      - wood
+      - house
+    resources:
+      food: 7
+      wood: 4
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 12
+    assign:
+      en: +1 → berries, build a Mill
+      tr: +1 → böğürtlene, bir Mill kur
+    icons:
+      - mill
+      - food
+    resources:
+      food: 8
+      wood: 4
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 13
+    assign:
+      en: +1 → lure the second boar
+      tr: +1 → ikinci domuzu çek
+    icons:
+      - food
+    resources:
+      food: 9
+      wood: 4
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 17
+    assign:
+      en: +3 → berries, +1 → food under the TC
+      tr: +3 → böğürtlene, +1 → TC altındaki yiyeceğe
+    icons:
+      - food
+    resources:
+      food: 13
+      wood: 4
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 20
+    assign:
+      en: +3 → wood; build a Lumber Camp and a House
+      tr: +3 → oduna; bir Lumber Camp ve bir ev kur
+    icons:
+      - wood
+      - lumber-camp
+      - house
+    resources:
+      food: 13
+      wood: 7
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 23
+    phase: feudal
+    time: "10:30"
+    assign:
+      en: +3 → gold; click Feudal Age without Loom
+      tr: +3 → altına; Loom almadan Feodal Çağ'a tıkla
+    icons:
+      - gold
+    resources:
+      food: 13
+      wood: 7
+      gold: 3
+      stone: 0
+      builder: 0
+  - villagers: 23
+    assign:
+      en: "While you age up: 3 wood villagers → berries, 9 villagers from the TC → stone"
+      tr: "Çağ atlarken: odundan 3 köylü → böğürtlene, TC'den 9 köylü → taşa"
+    note:
+      en: Foragers of the Portuguese also bring wood, so the berries pay for your buildings
+      tr: Portuguese toplayıcıları odun da getirir; binalarının parası böğürtlenden çıkar
+    icons:
+      - food
+      - stone
+    resources:
+      food: 7
+      wood: 4
+      gold: 3
+      stone: 9
+      builder: 0
+  - villagers: 23
+    assign:
+      en: "Feudal: 2 wood villagers build a Market, 1 food villager builds a Blacksmith"
+      tr: "Feodal Çağ: odundan 2 köylü bir Market, yiyecekten 1 köylü bir Blacksmith kurar"
+    icons:
+      - market
+      - blacksmith
+    resources:
+      food: 6
+      wood: 2
+      gold: 3
+      stone: 9
+      builder: 3
+  - villagers: 25
+    phase: castle
+    time: "14:00"
+    assign:
+      en: The 3 builders → wood; +1 → gold, +1 → stone; click Castle Age
+      tr: 3 inşaatçı → oduna; +1 → altına, +1 → taşa; Kale Çağı'na tıkla
+    icons:
+      - wood
+      - gold
+      - stone
+    resources:
+      food: 6
+      wood: 5
+      gold: 4
+      stone: 10
+      builder: 0
+  - villagers: 25
+    assign:
+      en: While you age up, walk 9 stone villagers to the enemy. In Castle Age they build a Castle next to the enemy base
+      tr: Çağ atlarken taştaki 9 köylüyü rakibe yürüt. Kale Çağı'nda rakip üssünün yanına bir Castle kursunlar
+    icons:
+      - castle
+    resources:
+      food: 6
+      wood: 5
+      gold: 4
+      stone: 1
+      builder: 9
+  - villagers: 25
+    assign:
+      en: The 9 builders → gold; train units from the Castle and press the attack
+      tr: 9 inşaatçı → altına; Castle'dan birim üret ve baskıyı sürdür
+    icons:
+      - gold
+      - organ-gun
+    resources:
+      food: 6
+      wood: 5
+      gold: 13
+      stone: 1
+      builder: 0
+intro:
+  en: "**Goal:** Reach Castle Age at 14:00 with enough stone and build a Castle next to the enemy base. **Recommended
+    civs:** Portuguese, on Arena."
+  tr: "**Hedef:** 14:00'te yeterli taşla Kale Çağı'na var ve rakip üssünün yanına bir Castle kur. **Önerilen
+    uygarlıklar:** Arena'da Portuguese."
+strategy:
+  en:
+    - Everything goes into one Castle. Send your scout first and choose a place that covers enemy gold or wood.
+    - You have no army until the Castle stands. If the enemy sees your villagers and comes out to fight, build the
+      Castle farther back.
+    - All Portuguese units cost 20% less gold, so 13 villagers on gold keep the attack going.
+    - If the drop fails, stop the attack early. Add Town Centers at home and use the Castle to hold the middle.
+  tr:
+    - Her şey tek bir Castle'a gider. Önce scout'unu gönder ve rakibin altınını ya da odununu kapsayan bir yer seç.
+    - Castle bitene kadar ordun yoktur. Rakip köylülerini görüp dışarı çıkarsa Castle'ı daha geriye kur.
+    - Portuguese birimlerinin hepsi %20 daha az altın ister; altındaki 13 köylü saldırıyı besler.
+    - Drop tutmazsa saldırıyı erken bırak. Evde Town Center ekle ve Castle'ı ortayı tutmak için kullan.

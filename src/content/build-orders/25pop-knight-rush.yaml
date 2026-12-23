@@ -21,6 +21,12 @@ steps:
       - house
       - food
       - town-center
+    resources:
+      food: 6
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 9
     assign:
       en: +3 → build Lumber Camp, then chop wood
@@ -28,12 +34,24 @@ steps:
     icons:
       - lumber-camp
       - wood
+    resources:
+      food: 6
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 10
     assign:
       en: +1 → lure and shoot the first boar
       tr: +1 → ilk yaban domuzunu çek ve vur
     icons:
       - food
+    resources:
+      food: 7
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 11
     assign:
       en: +1 → build 2 Houses, then a Mill on the berries and start gathering
@@ -42,18 +60,36 @@ steps:
       - house
       - mill
       - food
+    resources:
+      food: 8
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 13
     assign:
-      en: "+2 → 12th hunts deer/stragglers, 13th lures the 2nd boar"
-      tr: "+2 → 12. köylü geyik/artık avlar, 13. köylü 2. yaban domuzunu çeker"
+      en: "+2 → 12th villager to the hunt under the TC, 13th lures the 2nd boar"
+      tr: "+2 → 12. köylü TC altındaki ava, 13. köylü 2. yaban domuzunu çeker"
     icons:
       - food
+    resources:
+      food: 10
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 17
     assign:
       en: +4 → berries
       tr: +4 → meyveler
     icons:
       - food
+    resources:
+      food: 14
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 22
     assign:
       en: +5 → wood, building a House when housed
@@ -61,12 +97,18 @@ steps:
     icons:
       - wood
       - house
+    resources:
+      food: 14
+      wood: 8
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 25
     phase: feudal
     time: "11:45"
     assign:
       en: +3 → build Mining Camp and mine gold, then research Loom and click Feudal
-      tr: +3 → Maden Kampı dik ve altın çıkar, ardından Loom araştır ve Feudal'a tıkla
+      tr: +3 → Maden Kampı dik ve altın çıkar, ardından Loom araştır ve Feodal Çağ'a tıkla
     note:
       en: "Perfect landing 11:45 — distribution: 8 wood, 14 food, 3 gold"
       tr: "İdeal varış 11:45 — dağılım: 8 odun, 14 yiyecek, 3 altın"
@@ -74,9 +116,17 @@ steps:
       - mining-camp
       - gold
       - loom
+    resources:
+      food: 14
+      wood: 8
+      gold: 3
+      stone: 0
+      builder: 0
   - assign:
-      en: "In Feudal: build Barracks + House, optionally wall; shift depleted food vils to Farms and wood, then 2 vils → Stable and Market"
-      tr: "Feudal'da: Kışla + Ev dik, istersen duvar ör; tükenen yiyecek köylülerini Tarlalara ve oduna kaydır, sonra 2 köylüyle Ahır ve Pazar dik"
+      en: "In Feudal: build Barracks + House, optionally wall; shift depleted food vils to Farms and wood, then 2 vils →
+        Stable and Market"
+      tr: "Feodal Çağ'da: Kışla + Ev dik, istersen duvar ör; tükenen yiyecek köylülerini Tarlalara ve oduna kaydır, sonra 2
+        köylüyle Ahır ve Pazar dik"
     icons:
       - barracks
       - house
@@ -87,11 +137,12 @@ steps:
     phase: castle
     time: "16:05"
     assign:
-      en: +4 → gold; research Double-Bit Axe and Horse Collar; click Castle Age
-      tr: +4 → altın; Double-Bit Axe ve Horse Collar araştır; Castle çağını tıkla
+      en: +4 → gold; click Castle Age, then research Double-Bit Axe and Horse Collar
+      tr: +4 → altın; Kale Çağı'nı tıkla, ardından Double-Bit Axe ve Horse Collar araştır
     note:
-      en: "Perfect Castle landing 16:05; add a 2nd Stable as you advance, then research Bow Saw and pump Knights from both Stables"
-      tr: "İdeal Castle varışı 16:05; çağ atlarken 2. Ahırı dik, ardından Bow Saw araştır ve iki Ahırdan da Knight bas"
+      en: "Perfect Castle landing 16:05; add a 2nd Stable as you advance, then research Bow Saw and pump Knights from both
+        Stables"
+      tr: "İdeal Kale Çağı varışı 16:05; çağ atlarken 2. Ahırı dik, ardından Bow Saw araştır ve iki Ahırdan da Knight bas"
     icons:
       - gold
       - double-bit-axe
@@ -100,7 +151,7 @@ steps:
       - knight
 intro:
   en: Reach Castle Age on a clean economy and flood Knights from two Stables for a forgiving, high-impact attack.
-  tr: Temiz bir ekonomiyle Castle çağına geç ve iki Ahırdan Knight yağdırarak affedici, yüksek etkili bir saldırı kur.
+  tr: Temiz bir ekonomiyle Kale Çağı'na geç ve iki Ahırdan Knight yağdırarak affedici, yüksek etkili bir saldırı kur.
 strategy:
   en:
     - >-
@@ -120,11 +171,12 @@ strategy:
       Knights and mix in Skirmishers, a Siege Workshop, or a second Town Center to out-boom instead.
     - >-
       Magyars, Slavs, Berbers, and Huns each sweeten the plan (free melee attack upgrades, faster farmers, cheaper
-      Stable units, no need for Houses), but the order is identical for all five.
+      Stable units, no need for Houses), but the order is the same for all five, except that Huns skip the house steps.
+    - "Upgrade your Knights when you can afford it: Bloodlines, Husbandry and Blacksmith upgrades."
   tr:
     - >-
       Bu, yeni başlayanlar için en uygun saldırı açılışıdır: ekonomin düzenli bir koyun-domuz-meyve-sonra-tarla
-      döngüsünde döner, böylece Castle çağına para biriktirirken mikro yerine makroya odaklanabilirsin.
+      döngüsünde döner, böylece Kale Çağı'na para biriktirirken mikro yerine makroya odaklanabilirsin.
     - >-
       İki Ahır, Şövalyelerin durmadan gelmesini sağlar. Şövalyeler dayanıklı ve hızlıdır; duvarsız kereste kamplarını ve
       altın madencilerini cezalandırır, bu yüzden ilk Şövalye çıkar çıkmaz baskına git.
@@ -140,6 +192,8 @@ strategy:
       ikinci bir Ana Bina ile booma geçerek üstünlük kur.
     - >-
       Magyars, Slavs, Berbers ve Huns'un her biri planı tatlandırır (bedava yakın dövüş saldırı geliştirmeleri, daha
-      hızlı çiftçiler, daha ucuz Ahır birimleri, Ev ihtiyacının olmaması), ama düzen beşinde de aynıdır.
+      hızlı çiftçiler, daha ucuz Ahır birimleri, Ev ihtiyacının olmaması), ama düzen beşinde de aynıdır; yalnızca Huns
+      ev adımlarını atlar.
+    - "Gücün yettikçe Knight'larını geliştir: Bloodlines, Husbandry ve Blacksmith yükseltmeleri."
 source:
   author: Hera

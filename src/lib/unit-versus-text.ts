@@ -9,6 +9,8 @@ const STRINGS = [
   "wins",
   "even",
   "won",
+  "wonSolo",
+  "wonCost",
   "lost",
   "tie",
   "needs",
@@ -23,6 +25,7 @@ const STRINGS = [
   "attack",
   "meleeArmor",
   "pierceArmor",
+  "range",
   "minRange",
   "speed",
   "reload",
@@ -33,6 +36,10 @@ const STRINGS = [
   "value",
 ] as const;
 
+type DuelString = (typeof STRINGS)[number] | (typeof RESOURCES)[number] | (typeof AGE_KEYS)[number];
+/** Typed keys, so the type check finds a word that the table uses and this list lacks. */
+export type DuelStrings = Record<DuelString, string>;
+
 export const unitVersusText = (lang: Locale): UnitVersusText => ({
   lang,
   locale: numberLocale(lang),
@@ -40,5 +47,5 @@ export const unitVersusText = (lang: Locale): UnitVersusText => ({
     ...Object.fromEntries(STRINGS.map((key) => [key, t(lang, `duel.${key}`)])),
     ...Object.fromEntries(RESOURCES.map((r) => [r, t(lang, `res.${r}`)])),
     ...Object.fromEntries(AGE_KEYS.map((age) => [age, t(lang, `ageFull.${age}`)])),
-  },
+  } as DuelStrings,
 });

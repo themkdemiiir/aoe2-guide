@@ -1,0 +1,26 @@
+---
+// Painting: one of the header paintings. It decorates, so a screen reader skips it.
+import { type Painting, paintingSet, paintingSrc } from "@/lib/paintings";
+
+interface Props {
+  name: Painting;
+  /** The width of the picture on the page, as in the `sizes` attribute. */
+  sizes: string;
+  /** Set it for a picture at the top of a page, which loads first. */
+  first?: boolean;
+  class?: string;
+}
+const { name, sizes, first = false, class: className } = Astro.props;
+---
+<img
+  src={paintingSrc(name, 1400)}
+  srcset={paintingSet(name)}
+  sizes={sizes}
+  width="2100"
+  height="900"
+  alt=""
+  class={className}
+  loading={first ? "eager" : "lazy"}
+  fetchpriority={first ? "high" : undefined}
+  decoding="async"
+/>

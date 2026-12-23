@@ -197,6 +197,20 @@ pub struct CivMatchupsCurrentDoc {
     pub civs: BTreeMap<String, BTreeMap<String, EloWinRateGames>>,
 }
 
+/// `civ-game-length.json`: `civs.<slug>.<bracket> = [winRate, games]` in 1v1 on the current build.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CivGameLengthDoc {
+    pub source: String,
+    pub generated: String,
+    pub period: StatsPeriod,
+    #[serde(rename = "minGames")]
+    pub min_games: u64,
+    /// Minutes on the game clock, shortest first.
+    pub brackets: Vec<String>,
+    pub civs: BTreeMap<String, BTreeMap<String, EloWinRateGames>>,
+}
+
 // --- matchups (task M5b) — typed mirrors of `civ-matchups*.json` -------------------------------
 //
 // Field order matches each committed file exactly, same "serde_json::to_string_pretty

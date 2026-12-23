@@ -1,7 +1,7 @@
 slug: maa-into-skirms
 name:
   en: Man-at-Arms Into Skirms
-  tr: Man-at-Arms'tan Skirmiş'e
+  tr: "Man-at-Arms, sonra Skirmisher"
 difficulty: intermediate
 targetAge: feudal
 durationMin: 9
@@ -15,6 +15,12 @@ steps:
     icons:
       - food
       - town-center
+    resources:
+      food: 6
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 9
     assign:
       en: +3 → wood, drop a Lumber Camp
@@ -22,6 +28,12 @@ steps:
     icons:
       - wood
       - lumber-camp
+    resources:
+      food: 6
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 10
     assign:
       en: +1 → lure and eat the first boar; lure one or two deer in with your Scout if available
@@ -32,6 +44,12 @@ steps:
     icons:
       - food
       - scout-cavalry
+    resources:
+      food: 7
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 11
     assign:
       en: +1 → build a House, then a Mill on the chickens or berries
@@ -40,6 +58,12 @@ steps:
       - house
       - mill
       - food
+    resources:
+      food: 8
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 13
     assign:
       en: +2 → Mill (berries)
@@ -47,6 +71,12 @@ steps:
     icons:
       - mill
       - food
+    resources:
+      food: 10
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 14
     assign:
       en: +1 → lure and eat the second boar
@@ -56,6 +86,12 @@ steps:
       tr: İlk domuz azalmaya başlayınca ikincisini getir
     icons:
       - food
+    resources:
+      food: 11
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 16
     assign:
       en: +2 → hunt under the TC
@@ -63,6 +99,12 @@ steps:
     icons:
       - food
       - town-center
+    resources:
+      food: 13
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 17
     assign:
       en: +1 → build a Barracks and then a House at the front of your base
@@ -70,18 +112,30 @@ steps:
     icons:
       - barracks
       - house
+    resources:
+      food: 13
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 1
   - villagers: 19
     phase: feudal
     time: "9:15"
     assign:
       en: +2 → hunt, research Loom, then click up to Feudal
-      tr: +2 → av, Loom araştır, sonra Feudal'a tıkla
+      tr: +2 → av, Loom araştır, sonra Feodal Çağ'a tıkla
     note:
       en: Land with roughly 3 on wood and 15 on food
       tr: Çağ atladığında yaklaşık 3 odunda, 15 yiyecekte ol
     icons:
       - food
       - loom
+    resources:
+      food: 15
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 1
   - villagers: 19
     assign:
       en: Move 2 off food → gold and drop a Mining Camp; get 3 Militia out
@@ -90,18 +144,34 @@ steps:
       - gold
       - mining-camp
       - militia
+    resources:
+      food: 13
+      wood: 3
+      gold: 2
+      stone: 0
+      builder: 1
   - villagers: 19
     assign:
-      en: Send 5 off the hunt → wood and 3 off the hunt → berries; research Man-at-Arms, then Double-Bit Axe (Horse Collar optional)
-      tr: Avdan 5 kişiyi → oduna, 3 kişiyi → çalılara gönder; Man-at-Arms, ardından Double-Bit Axe araştır (Horse Collar opsiyonel)
+      en: Send 5 off the hunt → wood and 3 off the hunt → berries; research Man-at-Arms, then Double-Bit Axe (Horse Collar
+        optional)
+      tr: Avdan 5 kişiyi → oduna, 3 kişiyi → çalılara gönder; Man-at-Arms, ardından Double-Bit Axe araştır (Horse Collar
+        opsiyonel)
     icons:
       - wood
       - man-at-arms
       - double-bit-axe
+    resources:
+      food: 8
+      wood: 8
+      gold: 2
+      stone: 0
+      builder: 1
   - assign:
-      en: Build an Archery Range at the front and start Skirmishers; put new and straggler-tree Villagers onto farms; add a Blacksmith with Fletching, keep adding Man-at-Arms, take Arson at 7-8 Man-at-Arms, then Infantry and Skirmisher armor and Wheelbarrow at 14-16 farms
+      en: Build an Archery Range at the front and start Skirmishers; put new and straggler-tree Villagers onto farms; add a
+        Blacksmith with Fletching, keep adding Man-at-Arms, take Arson at 7-8 Man-at-Arms, then Infantry and Skirmisher
+        armor and Wheelbarrow at 14-16 farms
       tr: >-
-        Ön tarafa bir Okçu Menzili kur ve Skirmisher üretmeye başla; yeni köylüleri ve tek tük ağaçtan kesenleri
+        Ön tarafa bir Okçuluk Binası kur ve Skirmisher üretmeye başla; yeni köylüleri ve tek tük ağaçtan kesenleri
         tarlalara al; Fletching ile bir Demirci ekle, Man-at-Arms eklemeye devam et, 7-8 Man-at-Arms olunca Arson al,
         sonra Piyade ve Skirmisher zırhı ve 14-16 tarlada Wheelbarrow
     icons:
@@ -117,8 +187,8 @@ intro:
     Hit Feudal Age around 9:15 with Militia already walking out, upgrade to Man-at-Arms, and back them with Skirmishers
     for a full-Feudal composition that beats most early army mixes.
   tr: >-
-    Feudal Çağı'na 9:15 civarında Militia'lar çıkmış halde gir, onları Man-at-Arms'a yükselt ve Skirmişlerle destekleyerek
-    erken ordu karışımlarının çoğunu yenen tam Feudal bir kompozisyon kur.
+    Feodal Çağ'a 9:15 civarında Militia'lar çıkmış halde gir, onları Man-at-Arms'a yükselt ve Skirmisher'larla
+    destekleyerek erken ordu karışımlarının çoğunu yenen tam bir Feodal Çağ kompozisyonu kur.
 strategy:
   en:
     - >-
@@ -141,13 +211,14 @@ strategy:
       army and farm economy into Crossbows, Pikemen, or a Knight switch depending on the matchup.
   tr:
     - >-
-      Bu saf bir Feudal Çağı güç hamlesidir: Hasarı Man-at-Arms verir, Skirmişler ise onları düşman Okçularından korur;
-      böylece elinde, rakibin Kale Çağı'ndan önce ortaya koyabileceği hemen her şeye cevap verebilen bir ordu olur.
+      Bu saf bir Feodal Çağ güç hamlesidir: Hasarı Man-at-Arms verir, Skirmisher'lar ise onları düşman Okçularından
+      korur; böylece elinde, rakibin Kale Çağı'ndan önce ortaya koyabileceği hemen her şeye cevap verebilen bir ordu
+      olur.
     - >-
       Çağ atlar atlamaz ilk üç Milis'i çıkar ve rakibin Köylülerini ve odun hatlarını dürtmeye başla — erken baskı onu
       savunmaya iter ve agresif açılıştan sonra ekonominin toparlanması için zaman kazandırır.
     - >-
-      Önce Man-at-Arms ve Double-Bit Axe ile başla, Okçu görür görmez Skirmiş ekle; iki birim birbirinin zayıf yönünü
+      Önce Man-at-Arms ve Double-Bit Axe ile başla, Okçu görür görmez Skirmisher ekle; iki birim birbirinin zayıf yönünü
       kapatır, bu yüzden yakın dövüş hattını menzilli desteğin önünde tut.
     - >-
       Demirci'de istikrarlı tech çek — önce Fletching, sonra Piyade ve Skirmisher zırhı — ve yedi sekiz Man-at-Arms'a
@@ -156,5 +227,5 @@ strategy:
       Savaşın arkasındaki ekonomiyi unutma: Azalan avdan tarlalar kur, 14-16 tarlada Wheelbarrow al ve sürekli birim
       üretimi yiyecek ya da odununu tıkamasın diye duvar örmeye devam et.
     - >-
-      Kazanan bir Feudal konumdan Feudal'da öğütmeye devam edebilir ya da orduyu ve tarla ekonomisini eşleşmeye göre
-      Crossbow, Pikeman veya bir Knight geçişine katarak akıcı bir şekilde Kale Çağı'na geçebilirsin.
+      Kazanan bir Feodal Çağ konumundan Feodal Çağ'da öğütmeye devam edebilir ya da orduyu ve tarla ekonomisini
+      eşleşmeye göre Crossbow, Pikeman veya bir Knight geçişine katarak akıcı bir şekilde Kale Çağı'na geçebilirsin.

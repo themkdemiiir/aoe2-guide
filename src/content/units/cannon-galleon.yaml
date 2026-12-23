@@ -3,8 +3,8 @@ name:
   en: Cannon Galleon
   tr: Cannon Galleon
 role:
-  en: naval siege
-  tr: deniz kuşatma birimi
+  en: siege ship
+  tr: kuşatma gemisi
 line: cannon-galleon-line
 lineRank: 1
 description:

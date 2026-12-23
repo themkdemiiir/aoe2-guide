@@ -1,0 +1,203 @@
+slug: 2range-archers-crossbows
+name:
+  en: 2-Range Archers into Crossbows
+  tr: 2 Okçuluk Binası Archer, sonra Crossbow
+difficulty: intermediate
+targetAge: castle
+durationMin: 19
+checkedPatch: "188329"
+civsRecommended:
+  - britons
+  - ethiopians
+  - mayans
+  - vietnamese
+steps:
+  - villagers: 6
+    assign:
+      en: 6 → sheep under the TC; the first ones build 2 Houses
+      tr: 6 → TC altındaki koyunlara; ilk gelenler 2 ev kurar
+    icons:
+      - food
+      - house
+    resources:
+      food: 6
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 10
+    assign:
+      en: +4 → wood, build a Lumber Camp
+      tr: +4 → oduna, Lumber Camp kur
+    icons:
+      - wood
+      - lumber-camp
+    resources:
+      food: 6
+      wood: 4
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 11
+    assign:
+      en: +1 → lure the first boar
+      tr: +1 → ilk domuzu çek
+    icons:
+      - food
+    resources:
+      food: 7
+      wood: 4
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 14
+    assign:
+      en: +3 → berries; build 2 Houses and a Mill
+      tr: +3 → böğürtlene; 2 ev ve bir Mill kur
+    icons:
+      - house
+      - mill
+      - food
+    resources:
+      food: 10
+      wood: 4
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 15
+    assign:
+      en: +1 → lure the second boar
+      tr: +1 → ikinci domuzu çek
+    icons:
+      - food
+    resources:
+      food: 11
+      wood: 4
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 18
+    assign:
+      en: +1 → berries, +2 → food under the TC
+      tr: +1 → böğürtlene, +2 → TC altındaki yiyeceğe
+    icons:
+      - food
+    resources:
+      food: 14
+      wood: 4
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 21
+    phase: feudal
+    time: "10:05"
+    assign:
+      en: +3 → wood; research Loom, then click Feudal Age
+      tr: +3 → oduna; Loom araştır, sonra Feodal Çağ'a tıkla
+    icons:
+      - wood
+      - loom
+    resources:
+      food: 14
+      wood: 7
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 21
+    assign:
+      en: "While you age up: 3 food villagers → wood, 3 → gold; build a Barracks"
+      tr: "Çağ atlarken: yiyecekten 3 köylü → oduna, 3 köylü → altına; bir Barracks kur"
+    icons:
+      - wood
+      - gold
+      - barracks
+    resources:
+      food: 8
+      wood: 10
+      gold: 3
+      stone: 0
+      builder: 0
+  - villagers: 25
+    assign:
+      en: "Feudal: build 2 Archery Ranges and train Archers without a pause; research Double-Bit Axe; +4 → gold"
+      tr: "Feodal Çağ: 2 Archery Range kur ve durmadan Archer üret; Double-Bit Axe araştır; +4 → altına"
+    icons:
+      - archery-range
+      - archer
+      - double-bit-axe
+    resources:
+      food: 8
+      wood: 10
+      gold: 7
+      stone: 0
+      builder: 0
+  - villagers: 35
+    assign:
+      en: Build a Blacksmith and research Fletching; +10 → farms
+      tr: Bir Blacksmith kur ve Fletching araştır; +10 → tarlalara
+    icons:
+      - blacksmith
+      - fletching
+      - farm
+    resources:
+      food: 18
+      wood: 10
+      gold: 7
+      stone: 0
+      builder: 0
+  - villagers: 36
+    phase: castle
+    time: "19:00"
+    assign:
+      en: +1 → gold; research Wheelbarrow, then click Castle Age
+      tr: +1 → altına; Wheelbarrow araştır, sonra Kale Çağı'na tıkla
+    icons:
+      - gold
+      - wheelbarrow
+    resources:
+      food: 18
+      wood: 10
+      gold: 8
+      stone: 0
+      builder: 0
+  - villagers: 36
+    assign:
+      en: "While you age up: research Horse Collar, Padded Archer Armor and Gold Mining"
+      tr: "Çağ atlarken: Horse Collar, Padded Archer Armor ve Gold Mining araştır"
+    icons:
+      - horse-collar
+      - padded-archer-armor
+      - gold-mining
+    resources:
+      food: 18
+      wood: 10
+      gold: 8
+      stone: 0
+      builder: 0
+  - assign:
+      en: "Castle: research Crossbowman, Bodkin Arrow and Bow Saw, then attack"
+      tr: "Kale Çağı: Crossbowman, Bodkin Arrow ve Bow Saw araştır, sonra saldır"
+    icons:
+      - crossbowman
+      - bodkin-arrow
+      - bow-saw
+intro:
+  en: "**Goal:** Train Archers from two Ranges at once in Feudal Age and turn all of them into Crossbowmen near minute 19.
+    **Recommended civs:** Britons, Ethiopians, Mayans and Vietnamese."
+  tr: "**Hedef:** Feodal Çağ'da aynı anda iki Archery Range'den Archer üret ve 19. dakika civarında hepsini Crossbowman'a
+    yükselt. **Önerilen uygarlıklar:** Britons, Ethiopians, Mayans ve Vietnamese."
+strategy:
+  en:
+    - Keep your Archers alive. The upgrade to Crossbowman counts for every Archer that you still have, so a big living
+      group matters more than an early trade.
+    - Two Ranges eat wood and gold. Take Double-Bit Axe at once, and let Horse Collar wait until you click Castle Age.
+    - If the enemy opens with Scouts, add a few Spearmen and close your base with Houses and Palisade Walls.
+    - "Civ notes: Ethiopians' Archers attack 18% faster, Mayans' cost less, Vietnamese ones have 20% more HP, and
+      Britons' gain range from Castle Age."
+  tr:
+    - Archer'larını hayatta tut. Crossbowman yükseltmesi elindeki her Archer'a işler; bu yüzden büyük ve sağ bir grup,
+      erken bir takastan daha değerlidir.
+    - İki Range odun ve altın yer. Double-Bit Axe'i hemen al, Horse Collar'ı Kale Çağı'na tıklayana kadar beklet.
+    - Rakip Scout ile açarsa birkaç Spearman ekle ve üssünü House ve Palisade Wall ile kapat.
+    - "Uygarlık notları: Ethiopians'ın Archer'ları %18 daha hızlı saldırır, Mayans'ınkiler daha ucuzdur,
+      Vietnamese'inkilerin canı %20 fazladır, Britons'ınkiler Kale Çağı'ndan itibaren menzil kazanır."

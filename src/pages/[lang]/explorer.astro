@@ -10,7 +10,7 @@ import { numberLocale } from "@/lib/dates";
 import { crest } from "@/lib/icons";
 import { mapName } from "@/lib/map-names";
 import { type RateRow, rateRowsHtml } from "@/lib/rates";
-import { PATCHES, patchName, PERIOD, periodText } from "@/lib/site-stats";
+import { historyText, PATCHES, patchName, PERIOD, periodText, UPDATES } from "@/lib/site-stats";
 
 export function getStaticPaths() {
   return locales.map((lang) => ({ params: { lang } }));
@@ -31,16 +31,18 @@ const everyCiv: RateRow[] = civs
   })
   .sort((a, b) => b.rate[0] - a.rate[0])
   .map((row, i) => ({ ...row, rank: i + 1 }));
-const payload = { text, result: t(lang, "explorer.result") };
+/** The explorer opens on the civ that most players pick. */
+const first = civs.reduce((a, b) => ((meta[b.slug]["1v1"]?.games ?? 0) > (meta[a.slug]["1v1"]?.games ?? 0) ? b : a));
+const payload = { text, result: t(lang, "explorer.result"), more: t(lang, "explorer.moreMaps"), history: historyText(lang), updates: UPDATES };
 ---
 <BaseLayout title={t(lang, "explorer.title")} description={t(lang, "meta.explorer")} canonicalPath="/explorer">
-  <PageHead title={t(lang, "explorer.title")} lead={t(lang, "explorer.intro")} scene="hills" />
+  <PageHead title={t(lang, "explorer.title")} lead={t(lang, "explorer.intro")} picture="war-table" />
   <div class="stack mx-auto max-w-6xl px-4 pt-8">
     <section data-explorer>
       <div class="filter-row">
         <label class="field">{t(lang, "map.civ")}
           <select data-x="civ" class="select-field" autocomplete="off">
-            {civs.map((c) => <option value={c.slug} data-icon={crest(c.slug, 108)}>{c.name}</option>)}
+            {civs.map((c) => <option value={c.slug} data-icon={crest(c.slug, 108)} selected={c === first}>{c.name}</option>)}
           </select>
         </label>
         <label class="field">{t(lang, "stats.map")}
@@ -65,7 +67,7 @@ const payload = { text, result: t(lang, "explorer.result") };
       </div>
 
       <div class="explorer-result" data-result hidden aria-live="polite">
-        <img data-crest src={crest(civs[0].slug, 108)} alt="" width="64" height="64" />
+        <img data-crest src={crest(first.slug, 108)} alt="" width="64" height="64" />
         <p data-answer></p>
       </div>
       <p data-none hidden class="mt-6 text-quiet">{t(lang, "explorer.noData")}</p>
@@ -78,11 +80,15 @@ const payload = { text, result: t(lang, "explorer.result") };
         </div>
         <div data-list="patch">
           <h2 class="font-bold">{t(lang, "explorer.byPatch")}</h2>
-          <ul class="rate-list"></ul>
+          <div data-history></div>
         </div>
         <div data-list="map" class="explorer-maps">
-          <h2 class="font-bold">{t(lang, "civ.byMap")}</h2>
+          <h2 class="font-bold">{t(lang, "explorer.byMap")}</h2>
           <ul class="rate-list map-ranking"></ul>
+          <details data-more hidden class="mt-2">
+            <summary class="text-link inline-flex min-h-11 cursor-pointer items-center" />
+            <ul class="rate-list map-ranking"></ul>
+          </details>
         </div>
       </div>
     </section>
@@ -99,17 +105,27 @@ const payload = { text, result: t(lang, "explorer.result") };
 <script>
   import { breakdown, type Cube, sliceWinRate } from "@/lib/cube-query";
   import { percentFormat, rateRowsHtml } from "@/lib/rates";
+  import { type HistoryText, type UpdatePoint, updateHistoryHtml } from "@/lib/update-history";
   import { loadCube } from "@/scripts/cube";
 
   /** Fewer games than this say nothing about one line of a list. */
   const MIN_GAMES = 30;
+  /** The maps that show without a click. The archive holds about 60, most of them rare. */
+  const TOP_MAPS = 12;
   const DIMENSIONS = ["elo", "map", "patch"] as const;
 
   document.addEventListener("astro:page-load", () => {
     const root = document.querySelector<HTMLElement>("[data-explorer]");
     const source = document.querySelector("[data-explorer-text]")?.textContent;
     if (!root || !source) return;
-    const { text, result }: { text: { locale: string; gamesWord: string }; result: string } = JSON.parse(source);
+    interface Payload {
+      text: { locale: string; gamesWord: string };
+      result: string;
+      more: string;
+      history: HistoryText;
+      updates: Omit<UpdatePoint, "rate">[];
+    }
+    const { text, result, more, history, updates }: Payload = JSON.parse(source);
     const select = (name: string) => root.querySelector<HTMLSelectElement>(`[data-x="${name}"]`)!;
     const selects = { civ: select("civ"), map: select("map"), elo: select("elo"), patch: select("patch") };
     const part = (name: string) => root.querySelector<HTMLElement>(`[data-${name}]`)!;
@@ -136,14 +152,28 @@ const payload = { text, result: t(lang, "explorer.result") };
         const rows = breakdown(cube, choice, dimension)
           .filter((row) => row.games >= MIN_GAMES)
           .map(({ label, key, wr: rate, games: n }) => ({
-            label:
-              dimension === "map" ? nameIn(selects.map, label)
-              : dimension === "patch" ? cube.months[Number(key)].patch
-              : label,
+            key,
+            label: dimension === "map" ? nameIn(selects.map, label) : label,
             rate: [rate, n] as [number, number],
           }));
         box.hidden = choice[dimension] !== "" || rows.length === 0;
-        box.querySelector(".rate-list")!.innerHTML = rateRowsHtml(rows, text);
+        if (dimension === "patch") {
+          const points = updates.flatMap((update) => {
+            const row = rows.find(({ key }) => cube.months[Number(key)].patch === update.patch);
+            return row ? [{ ...update, rate: row.rate }] : [];
+          });
+          box.querySelector("[data-history]")!.innerHTML = points.length > 0 ? updateHistoryHtml(points, history) : "";
+        } else if (dimension === "elo") {
+          box.querySelector(".rate-list")!.innerHTML = rateRowsHtml(rows, text);
+        } else {
+          rows.sort((a, b) => b.rate[1] - a.rate[1]);
+          const [top, rest] = box.querySelectorAll(".rate-list");
+          top.innerHTML = rateRowsHtml(rows.slice(0, TOP_MAPS), text);
+          rest.innerHTML = rateRowsHtml(rows.slice(TOP_MAPS), text);
+          const details = box.querySelector<HTMLDetailsElement>("[data-more]")!;
+          details.hidden = rows.length <= TOP_MAPS;
+          details.querySelector("summary")!.textContent = more.replace("{n}", String(rows.length - TOP_MAPS));
+        }
       }
     }
     async function show() {
@@ -157,10 +187,20 @@ const payload = { text, result: t(lang, "explorer.result") };
       }
     }
 
-    // Links from the civ pages name the civ in the fragment (#britons).
-    const wanted = location.hash.slice(1);
-    if ([...selects.civ.options].some((o) => o.value === wanted)) selects.civ.value = wanted;
-    for (const field of Object.values(selects)) field.addEventListener("change", show);
+    // The address holds the choice (?civ=franks&map=arabia). Links from the civ pages use #franks.
+    const query = new URLSearchParams(location.search);
+    for (const [name, field] of Object.entries(selects)) {
+      const wanted = query.get(name) ?? (name === "civ" ? location.hash.slice(1) : "");
+      if ([...field.options].some((o) => o.value === wanted)) field.value = wanted;
+      field.addEventListener("change", () => {
+        const url = new URL(location.href);
+        const chosen = Object.entries(selects).map(([key, { value }]) => [key, value]);
+        url.search = new URLSearchParams(chosen.filter(([, value]) => value)).toString();
+        url.hash = "";
+        window.history.replaceState(window.history.state, "", url);
+        show();
+      });
+    }
     show();
   });
 </script>

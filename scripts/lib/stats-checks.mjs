@@ -31,6 +31,20 @@ export function currentMatchupIssues({ civs, minGames }) {
   return [...issues, ...mirrorIssues(civs)];
 }
 
+/** civ-game-length.json: `civs[civ][bracket] = [winRate, games]`, with known brackets and minimum games. */
+export function gameLengthIssues({ civs, brackets, minGames }) {
+  const issues = [];
+  for (const [civ, row] of Object.entries(civs)) {
+    for (const [bracket, [rate, games]] of Object.entries(row)) {
+      const cell = `${civ} at ${bracket} minutes`;
+      if (!brackets.includes(bracket)) issues.push(`${cell}: unknown bracket`);
+      if (!(rate >= 0 && rate <= 100)) issues.push(`${cell}: winRate ${rate} out of [0,100]`);
+      if (!(games >= minGames)) issues.push(`${cell}: ${games} games, below ${minGames}`);
+    }
+  }
+  return issues;
+}
+
 /** civ-matchups-by-elo.json: `civs[a][b][elo] = [winRate, games]`. */
 export function eloMatchupIssues({ civs, eloBuckets }) {
   return eloBuckets.flatMap((elo) => {

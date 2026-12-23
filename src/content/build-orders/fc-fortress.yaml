@@ -1,7 +1,7 @@
 slug: fc-fortress
 name:
   en: Fast Castle on Fortress
-  tr: Fortress'ta Hızlı Kale (Fast Castle)
+  tr: "Fortress'ta Fast Castle"
 difficulty: intermediate
 targetAge: castle
 durationMin: 11
@@ -39,8 +39,8 @@ steps:
       en: Lure the first boar with the scout; eat it under the TC
       tr: İlk yaban domuzunu scout ile çek; ŞM altında ye
     note:
-      en: Send the first 1-2 trained villagers onto farms as it runs out
-      tr: Domuz biterken üretilen ilk 1-2 köylüyü tarlalara gönder
+      en: Send the first 1-2 trained villagers onto farms while you wait for the boar
+      tr: Domuz gelene kadar üretilen ilk 1-2 köylüyü tarlalara gönder
     icons:
       - food
     resources: { food: 7, wood: 3, gold: 0, stone: 0, builder: 0 }
@@ -81,17 +81,17 @@ steps:
     time: "7:10"
     assign:
       en: "+2 → gold, then click Feudal Age (7 wood, 13 food, 2 gold)"
-      tr: "+2 → altına, sonra Feudal Çağ'a tıkla (7 odun, 13 yiyecek, 2 altın)"
+      tr: "+2 → altına, sonra Feodal Çağ'a tıkla (7 odun, 13 yiyecek, 2 altın)"
     note:
       en: Spend as little time in Feudal as possible
-      tr: Feudal'da olabildiğince az vakit harca
+      tr: Feodal Çağ'da olabildiğince az vakit harca
     icons:
       - gold
     resources: { food: 13, wood: 7, gold: 2, stone: 0, builder: 0 }
   - villagers: 24
     assign:
       en: "Feudal: heal the scout, then scout relics and the opponent; move +2 → wood"
-      tr: "Feudal: scout'u iyileştir, sonra kalıntıları ve rakibi keşfet; +2 → oduna kaydır"
+      tr: "Feodal Çağ: scout'u iyileştir, sonra kalıntıları ve rakibi keşfet; +2 → oduna kaydır"
     icons:
       - scout-cavalry
       - wood
@@ -103,7 +103,8 @@ steps:
       - market
       - blacksmith
     resources: { food: 13, wood: 6, gold: 2, stone: 0, builder: 3 }
-  - phase: castle
+  - villagers: 24
+    phase: castle
     time: "10:40"
     assign:
       en: Click Castle Age; research Double-Bit Axe and Horse Collar
@@ -118,7 +119,6 @@ steps:
     icons:
       - town-center
       - farm
-    resources: { food: 9, wood: 6, gold: 2, stone: 0, builder: 7 }
 intro:
   en: >-
     Reach Castle Age around 10:40 from the Fortress map's pre-built start, using its free walls and towers as cover
@@ -147,6 +147,7 @@ strategy:
     - >-
       From here, lean into your civ's Castle-Age power spike — knights for Franks or Persians, monks and relics behind
       the walls, or extra Town Centers into Imperial if the game goes long.
+    - This order is for civs with a standard start. Cumans, Mayans and Chinese need a different approach.
   tr:
     - >-
       Fortress haritası sana hazır bir üs verir — 10 köylü, bir scout, beş tarla, bir kışla, bir kale, dört ev, dört
@@ -154,16 +155,17 @@ strategy:
       odaklan.
     - >-
       Yaban domuzunu ve geyikleri sürekli Şehir Merkezi'ne akıt: sıkı yiyecek yönetimi, bu build'in oduna sadece yedi
-      köylü koyarak Feudal'a 7:10 civarında ulaşmasını sağlayan şeydir.
+      köylü koyarak Feodal Çağ'a 7:10 civarında ulaşmasını sağlayan şeydir.
     - >-
-      Feudal sadece bir geçiş çağıdır. Üç odun köylüsüyle Pazar ve Demirci kur, scout'unu iyileştir ve hemen Kale'ye
-      tıkla — Double-Bit Axe ve Horse Collar geldiğin an araştırılır.
+      Feodal Çağ sadece bir geçiş çağıdır. Üç odun köylüsüyle Pazar ve Demirci kur, scout'unu iyileştir ve hemen Kale
+      Çağı'na tıkla — Double-Bit Axe ve Horse Collar geldiğin an araştırılır.
     - Kale Çağı'nda meyve tükenirken o köylüleri doğrudan ilk ek Şehir Merkezi noktasına yürüt ki boom'un asla durmasın.
     - >-
       Bedava kale ve kuleleri akınları caydırmak için kullanırken rakibi ekonomide geç; erken saldırganlığı, Kale
       Çağı'nda paraya çevirmen gereken bir avantajla takas ediyorsun.
     - >-
       Buradan sonra uygarlığının Kale Çağı güç patlamasına yüklen — Franks veya Persians için şövalyeler (knight),
-      surların ardında keşişler ve kalıntılar, ya da oyun uzarsa Imperial'a doğru ek Şehir Merkezleri.
+      surların ardında keşişler ve kalıntılar, ya da oyun uzarsa İmparatorluk Çağı'na doğru ek Şehir Merkezleri.
+    - Bu düzen standart başlangıçlı uygarlıklar içindir. Cumans, Mayans ve Chinese farklı bir yaklaşım ister.
 source:
   author: "Hera — Strategy Guide (December 2025)"

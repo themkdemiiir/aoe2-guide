@@ -1,7 +1,7 @@
 slug: georgians-healing-scouts
 name:
   en: Georgians Healing Scout Rush
-  tr: Georgians İyileştiren Scout Rush
+  tr: "Georgians İyileşen Scout Rush"
 difficulty: advanced
 targetAge: feudal
 durationMin: 8
@@ -16,6 +16,12 @@ steps:
     icons:
       - food
       - town-center
+    resources:
+      food: 7
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 8
     assign:
       en: +1 → lure and kill the first boar
@@ -25,6 +31,12 @@ steps:
       tr: Koyunlar bitmeden domuzu ye
     icons:
       - food
+    resources:
+      food: 8
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 11
     assign:
       en: +3 → join the boar under the TC
@@ -32,6 +44,12 @@ steps:
     icons:
       - food
       - town-center
+    resources:
+      food: 11
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
   - assign:
       en: Lure deer with the scout while the Mule Cart keeps exploring
       tr: Scout ile geyikleri çek; Mule Cart keşfe devam etsin
@@ -40,6 +58,12 @@ steps:
       tr: Yeni köylü yok — TC yemekte kalsın
     icons:
       - food
+    resources:
+      food: 11
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 12
     assign:
       en: +1 → build a house, then a mill on berries
@@ -47,40 +71,72 @@ steps:
     icons:
       - house
       - mill
+    resources:
+      food: 12
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 13
     assign:
       en: +1 → lure and eat the second boar
       tr: +1 → ikinci domuzu çek ve ye
     icons:
       - food
+    resources:
+      food: 13
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 16
     assign:
       en: +3 → hunt under the TC
       tr: +3 → TC altında ava
     icons:
       - food
+    resources:
+      food: 16
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 16
     phase: feudal
     time: "8:00"
     assign:
-      en: Research Loom (or add one more villager), then click up to Feudal
-      tr: Loom araştır (ya da bir köylü daha ekle), sonra Feudal'e tıkla
+      en: Research Loom, or make one more villager and get Loom first thing in Feudal; then click up to Feudal
+      tr: Loom araştır, ya da bir köylü daha üretip Loom'u Feodal Çağ'da ilk iş olarak al; sonra Feodal Çağ'a tıkla
     note:
       en: Land at 16 pop on a pure 0-wood / 16-food split
       tr: 16 nüfusta saf 0 odun / 16 yemek dağılımıyla geç
     icons:
       - loom
+    resources:
+      food: 16
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 16
     assign:
       en: "Feudal: send 8 off hunt to a woodline with the Mule Cart; move 3 to berries (4 total)"
-      tr: "Feudal: avdan 8 köylüyü Mule Cart ile bir odun hattına gönder; 3 köylüyü meyvelere taşı (toplam 4)"
+      tr: "Feodal Çağ: avdan 8 köylüyü Mule Cart ile bir odun hattına gönder; 3 köylüyü meyvelere taşı (toplam 4)"
     icons:
       - wood
       - mule-cart
       - food
+    resources:
+      food: 8
+      wood: 8
+      gold: 0
+      stone: 0
+      builder: 0
   - assign:
-      en: Send 2 to a barracks at ~50–60% age-up, build a stable, research Double-Bit Axe, then wall both sides of your base
-      tr: Çağ atlamanın ~%50–60'ında 2 köylüyü kışlaya gönder, ahır yap, Double-Bit Axe araştır, sonra üssünün iki tarafını da duvarla
+      en: Send 2 villagers to build a Barracks at ~50–60% of the age-up; then build a Stable, research Double-Bit Axe and wall
+        both sides of your base
+      tr: Çağ atlamanın ~%50–60'ında 2 köylüyle bir Kışla kur; sonra Ahır yap, Double-Bit Axe araştır ve üssünün iki tarafını
+        da duvarla
     icons:
       - barracks
       - stable
@@ -103,8 +159,8 @@ intro:
     Land in Feudal at 16 pop around 8:00 and abuse the Georgian self-healing cavalry — 2 HP per minute in Feudal, 8 in
     Castle — to harass relentlessly without ever paying for repairs.
   tr: >-
-    Yaklaşık 8:00'de 16 nüfusla Feudal'e geç ve Georgians'ın kendini iyileştiren süvarisini — Feudal'da dakikada 2,
-    Castle'da 8 HP — kullanarak hiç tamir maliyeti ödemeden durmak bilmeyen bir taciz uygula.
+    Yaklaşık 8:00'de 16 nüfusla Feodal Çağ'a geç ve Georgians'ın kendini iyileştiren süvarisini — Feodal Çağ'da dakikada
+    2, Kale Çağı'nda 8 HP — kullanarak hiç tamir maliyeti ödemeden durmak bilmeyen bir taciz uygula.
 strategy:
   en:
     - >-
@@ -135,7 +191,7 @@ strategy:
       Süvarin döndükçe teknolojini geliştir: Forging, Scale Barding Armor ve Bloodlines içeren bir demirci her scout'u
       daha sert vurdurur ve daha uzun yaşatır; bu da iyileştirme avantajını katlar.
     - >-
-      Ekonomi izin verir vermez Castle çağını hedefle. İki temiz devam yolu var: sürekli harita kontrolü için 2 ahırdan
+      Ekonomi izin verir vermez Kale Çağı'nı hedefle. İki temiz devam yolu var: sürekli harita kontrolü için 2 ahırdan
       Knight, ya da daha ağır bir benzersiz birim baskısı istiyorsan Monaspa için bir Castle.
     - >-
       İşler oturunca Bow Saw ve altın madenciliğini ekle, bir Fortified Church kur ve relic toplamak için keşişler

@@ -5,14 +5,14 @@ description: "AoE2 kaynakları ve köylüler: dört kaynağın kullanımı, kesi
 order: 1
 ---
 
-Age of Empires II'de dört kaynak vardır: **Yemek, Odun, Altın ve Taş**. Köylüler bunları toplar ve köylüler Şehir Merkezi'nden kesintisiz üretildiğinde ekonominiz katlanarak büyür.
+Age of Empires II'de dört kaynak vardır: **Yemek, Odun, Altın ve Taş**. Bunları köylüler toplar. Şehir Merkezi hiç durmadan yeni köylü ürettiğinde ekonominiz en hızlı şekilde büyür.
 
 ## Dört kaynak
 
 | Kaynak | Nereden | Ne için kullanılır |
 |---|---|---|
 | Yemek | Koyun, yaban domuzu, geyik, çalı, tarla, balık | Köylüler, piyade, süvari, çağ atlama |
-| Odun | Ağaçlar, dağınık ağaçlar | Binalar, gemiler, okçular, tarlalar |
+| Odun | Ormanlar ve Şehir Merkezi yakınındaki tek ağaçlar | Binalar, gemiler, okçular, tarlalar |
 | Altın | Altın madenleri, ticaret, market satışı, kalıntılar | Kale Çağı birimleri, Şövalyeler, barut, çağ atlama |
 | Taş | Taş madenleri | Şehir Merkezleri, duvarlar, kaleler, kuleler |
 
@@ -31,20 +31,20 @@ Erken oyun dağılımı kabaca şöyledir:
 - **2–4 köylü** odunda (bir Oduncu Kampı gerekir)
 - **1 köylü** yaban domuzunu çeker
 - **3–6 köylü** çalılarda / ikinci domuzda / geyikte
-- **2 köylü** Feudal Çağ'a tıkladığınızda altına geçiş yapar
+- **2 köylü** Feodal Çağ'a tıkladığınızda altına geçiş yapar
 
 Kesin dağılımlar yapım sırasına bağlıdır — ama köylü sayısı ve Şehir Merkezi boşta kalma süresi, iyi oyuncuları yeni başlayanlardan ayıran iki ölçüttür.
 
 ## Boşta kalma süresi
 
-Boşta kalma süresi sessiz katildir. 30 saniye boşta kalan bir Şehir Merkezi = 1 kaçırılmış köylü = ~10 kaçırılmış kaynak = 5 dakika sonra sahada 1 eksik birim. Şehir Merkezi'nizi izleyin ve ekonominiz tamamen büyüyene kadar **her zaman köylü üretin**.
+Boşta kalma süresi sessiz katildir. Bir köylünün üretimi 25 saniye sürer. Şehir Merkezi bu kadar beklerse bir köylünüz eksik kalır. O köylü saniyede yaklaşık 0,4 kaynak toplar, yani beş dakika sonra yaklaşık 120 kaynak eksiğiniz olur. İstediğiniz sayıya ulaşana kadar **köylü üretmeye devam edin**.
 
-## 50/200 kuralı
+## Kaç köylü gerekir?
 
-- Tipik bir 1v1'de köylü üretimini **~120–140** civarında durdurun (küçük haritalarda daha erken).
-- Varsayılan nüfus sınırı 200'dür — yani köylüler VE birimler VE ev karşılığı her şey dahil.
-- Nüfus sınırının ~60–80'ini askeri birimler için ayırın.
+- Tipik bir 1v1'de köylü üretimini yaklaşık **120–140** köylüde durdurun (küçük haritalarda daha erken).
+- Varsayılan nüfus sınırı 200'dür. Köylüler ve ordu bu sınırı paylaşır. Evler bu sınıra kadar yer açar.
+- Yaklaşık 60–80 kişilik yeri ordunuza ayırın.
 
 ## Sonraki bölüm
 
-Kesintisiz köylü üretimini içselleştirdikten sonra **yapım sıralarına** geçin — köylülerinizin doğru kaynaklara gitmesini garantileyen, ilk 8–10 dakikanın yapılandırılmış dizileri.
+Şehir Merkezi'ni düşünmeden çalışır tutabildiğinizde **yapım sıralarına** geçin — köylülerinizin doğru kaynaklara gitmesini garantileyen, ilk 8–10 dakikanın yapılandırılmış dizileri.

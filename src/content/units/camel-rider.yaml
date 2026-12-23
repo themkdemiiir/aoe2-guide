@@ -3,8 +3,8 @@ name:
   en: Camel Rider
   tr: Camel Rider
 role:
-  en: anti-cavalry cavalry
-  tr: süvari avcısı süvari
+  en: cavalry against cavalry
+  tr: süvariye karşı süvari
 line: camel-line
 lineRank: 1
 description:

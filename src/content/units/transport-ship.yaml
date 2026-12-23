@@ -3,8 +3,8 @@ name:
   en: Transport Ship
   tr: Transport Ship
 role:
-  en: utility naval
-  tr: yardımcı deniz birimi
+  en: carries units over water
+  tr: birimleri suda taşır
 line: transport-ship-line
 lineRank: 1
 description:

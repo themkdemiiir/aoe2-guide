@@ -8,10 +8,11 @@ import { locales, type Locale } from "@/i18n/locales";
 import { localizedPath, t } from "@/i18n/utils";
 import { dedupedMetaMaps, leaders, type MapCiv, mapData, metaKeyOf } from "@/lib/data-maps";
 import { numberLocale } from "@/lib/dates";
+import { mapPicture, minimap } from "@/lib/game-art";
 import { crest } from "@/lib/icons";
 import { canon, mapName } from "@/lib/map-names";
-import { mapScene } from "@/lib/map-scenes";
-import { percentFormat } from "@/lib/rates";
+import { answerRow } from "@/lib/quick-answers";
+import { percentFormat, verdict } from "@/lib/rates";
 import { gamesText, periodText } from "@/lib/site-stats";
 import { marked } from "marked";
 
@@ -60,10 +61,16 @@ const byRating = mapMeta.eloBuckets.flatMap((bucket) => {
   return [{ bucket, top }];
 });
 
-const figures = [
-  { label: t(lang, "map.bestSolo"), row: leaders(solo)[0] },
-  { label: t(lang, "map.bestInTeam"), row: leaders(team)[0] },
-];
+const rowsOf = (rows: MapCiv[]) =>
+  rows
+    .slice(0, 3)
+    .map(({ civ, winRate }) => answerRow([civNames.get(civ)!, localizedPath(`/civs/${civ}`, lang), crest(civ, 108)], percent(winRate)))
+    .join("");
+const answers = [
+  { title: t(lang, "map.bestSolo"), rows: rowsOf(leaders(solo)) },
+  { title: t(lang, "map.bestInTeam"), rows: rowsOf(leaders(team)) },
+  { title: t(lang, "map.avoid"), rows: rowsOf(main.filter(({ winRate, games }) => verdict([winRate, games]) === "behind").reverse()) },
+].filter(({ rows }) => rows);
 const description = [
   entry
     ? fill(t(lang, "maps.metaCurated"), { name, type: t(lang, `mapType.${entry.data.type}`).toLocaleLowerCase(lang) })
@@ -73,21 +80,24 @@ const description = [
 const body = entry?.data.body?.[lang] ? (marked.parse(entry.data.body[lang]) as string) : "";
 ---
 <BaseLayout title={`${name} — ${t(lang, "maps.seoTitle")}`} breadcrumbName={name} description={description} canonicalPath={`/maps/${slug}`}>
-  <PageHead title={name} lead={entry && t(lang, `mapType.${entry.data.type}`)} scene={mapScene(slug, entry?.data.type)} titleEn={name}>
-    <dl class="figures">
-      {figures.map(({ label, row }) => row && (
-        <div>
-          <dt>{label}</dt>
-          <dd>
-            <img src={crest(row.civ, 64)} alt="" width="36" height="36" />
-            <a class="hover:underline" href={localizedPath(`/civs/${row.civ}`, lang)}>{civNames.get(row.civ)}</a> {percent(row.winRate)}
-          </dd>
-        </div>
-      ))}
-    </dl>
+  <PageHead title={name} lead={entry && t(lang, `mapType.${entry.data.type}`)} titleEn={name}>
+    <p class="mt-5"><a class="button" href="#ranking">{t(lang, "map.ranking")}</a></p>
+    <div slot="art" class="head-map">
+      <img src={mapPicture(slug)} alt="" width="540" height="330" class="frame" fetchpriority="high" />
+      <img src={minimap(slug)} alt={t(lang, "map.minimap").replace("{map}", name)} width="420" height="420" />
+    </div>
   </PageHead>
 
   <article class="stack mx-auto max-w-6xl px-4 pt-8">
+    <div class="answers">
+      {answers.map(({ title, rows }) => (
+        <section class="answer frame">
+          <h2>{title}</h2>
+          <ul class="answer-body" set:html={rows} />
+        </section>
+      ))}
+    </div>
+
     <div class="max-w-prose">
       <p class="text-lg">{summary}</p>
       <p class="mt-2 text-sm text-quiet">

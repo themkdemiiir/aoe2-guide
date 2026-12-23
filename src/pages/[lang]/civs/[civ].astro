@@ -9,10 +9,15 @@ import { locales, type Locale } from "@/i18n/locales";
 import { localizedPath, t } from "@/i18n/utils";
 import civMeta from "@data/civ-meta.json";
 import techTree from "@data/civ-tech-tree.json";
+import { buildPicture } from "@/lib/build-pictures";
+import { opponentsOf } from "@/lib/civ-opponents";
+import { mapSlug } from "@/lib/data-maps";
 import { numberLocale } from "@/lib/dates";
+import { civDrawing, mapPicture } from "@/lib/game-art";
 import { crest } from "@/lib/icons";
 import { mapName } from "@/lib/map-names";
-import { percentFormat } from "@/lib/rates";
+import { answerRow } from "@/lib/quick-answers";
+import { percentFormat, verdict } from "@/lib/rates";
 import { gamesText, PERIOD, periodText } from "@/lib/site-stats";
 import { marked } from "marked";
 
@@ -35,12 +40,13 @@ const ranking = Object.entries(meta)
   .flatMap(([id, m]) => (m["1v1"] ? [{ id, rate: m["1v1"].winRate }] : []))
   .sort((a, b) => b.rate - a.rate);
 const [bestMap] = Object.entries(solo?.byMap ?? {}).sort((a, b) => b[1].winRate - a[1].winRate);
+const rank = ranking.findIndex((r) => r.id === slug) + 1;
 const summary = solo && bestMap
   ? t(lang, "civ.summary")
       .replace("{civ}", name)
       .replace("{rate}", percent(solo.winRate))
       .replace("{games}", gamesText(solo.games, lang))
-      .replace("{rank}", String(ranking.findIndex((r) => r.id === slug) + 1))
+      .replace("{rank}", String(rank))
       .replace("{n}", String(ranking.length))
       .replace("{map}", mapName(bestMap[0]))
       .replace("{mapRate}", percent(bestMap[1].winRate))
@@ -57,7 +63,46 @@ const lacks = [
   { title: t(lang, "civ.lacksTechs"), names: missing.filter((n) => n.kind === "tech").map((n) => n.name.en) },
 ].filter((l) => l.names.length > 0);
 
-const builds = (await getCollection("build-orders")).filter((b) => b.data.civsRecommended.includes(slug));
+const LEVELS = ["beginner", "intermediate", "advanced"];
+// The strategy text names one build. The page shows it first, so that both places give the same answer.
+const recommended = data.strategy?.en.match(/\/builds\/([\w-]+)\//)?.[1];
+if (data.strategy && !recommended) throw new Error(`The strategy of "${slug}" links no build order`);
+const builds = (await getCollection("build-orders"))
+  .filter((b) => b.id === recommended || b.data.civsRecommended.includes(slug))
+  // Then a plan for this civ alone comes before a plan that suits many civs.
+  .sort((a, b) =>
+    Number(b.id === recommended) - Number(a.id === recommended) ||
+    Number(a.data.civsRecommended.length > 1) - Number(b.data.civsRecommended.length > 1) ||
+    LEVELS.indexOf(a.data.difficulty) - LEVELS.indexOf(b.data.difficulty));
+
+// The questions that most visitors have about a civ, before the details.
+const civNames = new Map((await getCollection("civilizations")).map((c) => [c.id, c.data.name[lang]]));
+const { rows: opponents, source } = opponentsOf(slug, [...civNames.keys()]);
+const opponentsPeriod = periodText(source === "all" ? null : PERIOD, lang);
+const opponentRow = ({ other, rate }: (typeof opponents)[number]) =>
+  answerRow([civNames.get(other)!, `${localizedPath("/matchups", lang)}#${slug}-vs-${other}`, crest(other, 108)], percent(rate[0]));
+const answers = [
+  {
+    title: t(lang, "civ.bestMaps"),
+    note: periodText(PERIOD, lang),
+    rows: Object.entries(solo?.byMap ?? {})
+      .filter(([, { winRate, games }]) => verdict([winRate, games]) === "ahead")
+      .sort((a, b) => b[1].winRate - a[1].winRate)
+      .slice(0, 3)
+      .map(([key, { winRate }]) => {
+        const map = mapSlug(key);
+        return answerRow([mapName(key), localizedPath(map ? `/maps/${map}` : "/maps", lang), mapPicture(key)], percent(winRate));
+      }),
+  },
+  { title: t(lang, "civ.beats"), note: opponentsPeriod, rows: opponents.filter(({ rate }) => verdict(rate) === "ahead").slice(0, 3).map(opponentRow) },
+  { title: t(lang, "civ.losesTo"), note: opponentsPeriod, rows: opponents.filter(({ rate }) => verdict(rate) === "behind").slice(-3).reverse().map(opponentRow) },
+  {
+    title: t(lang, "civ.buildFirst"),
+    note: "",
+    rows: builds.slice(0, 3).map(({ id, data: build }) =>
+      answerRow([build.name[lang], localizedPath(`/builds/${id}`, lang), buildPicture(id)], "", t(lang, `difficulty.${build.difficulty}`))),
+  },
+];
 const strategy = data.strategy?.[lang] ? (marked.parse(data.strategy[lang]) as string) : "";
 const description = [
   t(lang, "civ.metaIntro").replace("{tagline}", data.tagline[lang]),
@@ -66,7 +111,7 @@ const description = [
 ].join(" ");
 ---
 <BaseLayout title={`${name} — ${t(lang, "civs.seoTitle")}`} breadcrumbName={name} description={description} canonicalPath={`/civs/${slug}`}>
-  <PageHead title={name} lead={data.tagline[lang]} scene="castle" titleEn={name}>
+  <PageHead title={name} lead={data.tagline[lang]} parchment titleEn={name}>
     <img slot="icon" src={crest(slug, 108)} alt="" width="104" height="104" class="head-crest" fetchpriority="high" />
     <dl class="figures">
       {solo && (
@@ -83,20 +128,31 @@ const description = [
       )}
       {solo && (
         <div>
-          <dt>{t(lang, "civ.played")}</dt>
-          <dd>{percent(solo.playRate)}</dd>
+          <dt>{t(lang, "civ.rank")}</dt>
+          <dd>{rank} / {ranking.length}</dd>
         </div>
       )}
     </dl>
+    <p class="mt-6"><a class="button" href={`${localizedPath("/matchups", lang)}#${slug}`}>{t(lang, "civ.compare").replace("{civ}", name)}</a></p>
+    <img slot="art" src={civDrawing(slug)} alt="" width="900" height="477" class="head-drawing" fetchpriority="high" />
   </PageHead>
 
   <article class="stack mx-auto max-w-6xl px-4 pt-8">
+    <div class="answers" data-pairs>
+      {answers.map(({ title, note, rows }) => (
+        <section class="answer frame">
+          <h2>{title}</h2>
+          {rows.length > 0 ? <ul class="answer-body" set:html={rows.join("")} /> : <p class="answer-none">{t(lang, "civ.noneYet")}</p>}
+          {rows.length > 0 && note && <p class="answer-note">{note}</p>}
+        </section>
+      ))}
+    </div>
+
     <div class="max-w-prose">
       {summary && <p class="text-lg">{summary}</p>}
       <p class="mt-2 text-sm text-quiet">
         {periodText(PERIOD, lang)}. {t(lang, "data.source")} <a class="text-link" href="https://aoestats.io">aoestats.io</a>
       </p>
-      <a class="button mt-5" href={`${localizedPath("/matchups", lang)}#${slug}`}>{t(lang, "civ.compare").replace("{civ}", name)}</a>
     </div>
 
     <div class="two-columns">

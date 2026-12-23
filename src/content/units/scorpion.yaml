@@ -3,8 +3,8 @@ name:
   en: Scorpion
   tr: Scorpion
 role:
-  en: siege
-  tr: kuşatma
+  en: siege with piercing bolts
+  tr: delip geçen oklu kuşatma
 line: scorpion-line
 lineRank: 1
 description:

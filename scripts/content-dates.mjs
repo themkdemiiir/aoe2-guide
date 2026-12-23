@@ -82,6 +82,7 @@ function collectPages() {
   const glossary = loadYaml("glossary");
 
   const civMeta = readJson(data("civ-meta"));
+  const gameLength = readJson(data("civ-game-length"));
   const mapMeta = readJson(data("map-meta"));
   const pairs = readJson(PAIRS).pairs;
   const combat = readJson(data("unit-combat")).units;
@@ -111,8 +112,15 @@ function collectPages() {
   for (const [slug, { file, doc }] of civs) {
     add(
       `/civs/${slug}/`,
-      [doc, civMeta.civs[slug], civMeta.period, techTree.civs[slug], pairsOf(slug)],
-      [file, data("civ-meta"), data("civ-tech-tree"), PAIRS],
+      [
+        doc,
+        civMeta.civs[slug],
+        civMeta.period,
+        gameLength.civs[slug],
+        techTree.civs[slug],
+        pairsOf(slug),
+      ],
+      [file, ...["civ-meta", "civ-game-length", "civ-tech-tree"].map(data), PAIRS],
     );
   }
   for (const [slug, { file, doc }] of units) {

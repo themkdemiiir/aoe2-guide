@@ -1,7 +1,7 @@
 slug: khmer-fast-scouts
 name:
   en: Khmer Super Fast Scouts
-  tr: Khmer Süper Hızlı Scout Cavalry
+  tr: "Khmer Çok Hızlı Scout Rush"
 difficulty: advanced
 targetAge: feudal
 durationMin: 8
@@ -16,6 +16,12 @@ steps:
     icons:
       - food
       - town-center
+    resources:
+      food: 6
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 7
     assign:
       en: +1 → lure and kill the first boar
@@ -25,18 +31,36 @@ steps:
       tr: Koyunlar bitmeden domuzları yiyip bitir
     icons:
       - food
+    resources:
+      food: 7
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 9
     assign:
       en: +2 → the same boar, dragged under the TC
       tr: +2 → TC altına çekilen aynı domuza
     icons:
       - food
+    resources:
+      food: 9
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 10
     assign:
       en: +1 → lure the second boar
       tr: +1 → ikinci domuzu çek
     icons:
       - food
+    resources:
+      food: 10
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 11
     assign:
       en: +1 → build a house, then return to the boar
@@ -44,25 +68,43 @@ steps:
     icons:
       - house
       - food
+    resources:
+      food: 11
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 16
     phase: feudal
     time: "7:35"
     assign:
       en: +5 → hunt under the TC, then click up to Feudal at 16 pop on pure food
-      tr: +5 → TC altında avlanma, sonra 16 nüfusta tamamen yiyecekle Feudal'a tıkla
+      tr: +5 → TC altında avlanma, sonra 16 nüfusta tamamen yiyecekle Feodal Çağ'a tıkla
     note:
       en: Keep only 2 dead animals at once (unless luring deer)
       tr: Aynı anda yalnızca 2 ölü hayvan tut (geyik çekmiyorsan)
     icons:
       - food
+    resources:
+      food: 16
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 16
     assign:
       en: "Feudal: send 8 vils to a fresh woodline, build a lumber camp, and drop 1 house to protect it"
-      tr: "Feudal: 8 köylüyü yeni bir ormana gönder, bir kereste kampı kur ve onu korumak için 1 ev bırak"
+      tr: "Feodal Çağ: 8 köylüyü yeni bir ormana gönder, bir kereste kampı kur ve onu korumak için 1 ev bırak"
     icons:
       - wood
       - lumber-camp
       - house
+    resources:
+      food: 8
+      wood: 8
+      gold: 0
+      stone: 0
+      builder: 0
   - assign:
       en: Build a stable with 2 vils; start Scout Cavalry the moment it finishes
       tr: 2 köylüyle ahır kur; biter bitmez Scout Cavalry üretmeye başla
@@ -80,15 +122,21 @@ steps:
   - villagers: 22
     assign:
       en: +6 new villagers → berries to fund continuous scout production
-      tr: +6 yeni köylü → sürekli keşifçi üretimini beslemek için çileğe
+      tr: +6 yeni köylü → sürekli Scout üretimini beslemek için çileğe
     icons:
       - food
+    resources:
+      food: 14
+      wood: 8
+      gold: 0
+      stone: 0
+      builder: 0
   - assign:
       en: Once you bank 60 wood, seed farms with hunt vils; put leftovers on straggler trees
       tr: 60 odun biriktirince av köylüleriyle tarla ek; kalanları seyrek ağaçlara koy
     note:
       en: Make farms as soon as you have 60 wood; keep scouts flowing
-      tr: 60 odunun olur olmaz tarla yap; keşifçileri akıtmaya devam et
+      tr: 60 odunun olur olmaz tarla yap; Scout'ları akıtmaya devam et
     icons:
       - farm
       - scout-cavalry
@@ -97,7 +145,7 @@ intro:
     Abuse the Khmer no-buildings-required age-up bonus to reach Feudal at 16 pop around 7:35 and flood the map with
     Scout Cavalry before your opponent can react.
   tr: >-
-    Khmer'in yapı gerektirmeden çağ atlama bonusunu sömürerek 7:35 civarında 16 nüfusla Feudal'a geç ve rakip tepki
+    Khmer'in yapı gerektirmeden çağ atlama bonusunu sömürerek 7:35 civarında 16 nüfusla Feodal Çağ'a geç ve rakip tepki
     veremeden haritayı Scout Cavalry ile doldur.
 strategy:
   en:
@@ -119,18 +167,19 @@ strategy:
   tr:
     - >-
       Mesele tamamen hızdır: 16 nüfuslu, tamamen yiyecekle yapılan geçiş, standart 18 nüfuslu açılışın çok önünde
-      keşifçileri haritaya çıkarır; bu yüzden Feudal'ın ilk dakikalarını evde beklemek yerine köylü avlamaya harca.
+      Scout'ları haritaya çıkarır; bu yüzden Feodal Çağ'ın ilk dakikalarını evde beklemek yerine köylü avlamaya harca.
     - >-
-      Khmer ihtiyaç duymadığı Feudal yapılarını atlar. Burada kışla yok ve refleksle sur örme yok — köylüler garnizon
-      bonusu sayesinde yakındaki evlere sığınır, o yüzden evleri en çok korumak istediğin kaynakların üzerine yerleştir.
+      Khmer ihtiyaç duymadığı Feodal Çağ yapılarını atlar. Burada kışla yok ve refleksle sur örme yok — köylüler
+      garnizon bonusu sayesinde yakındaki evlere sığınır, o yüzden evleri en çok korumak istediğin kaynakların üzerine
+      yerleştir.
     - >-
       Ahır ile TC'yi aynı anda üretimde tut. Odun önce kereste kampına, 60 biriktikten sonra tarlalara gider; +6 çilek
-      köylüsü ise Atlı Keşifçi üretimini hiç durdurmayacak kadar yiyecek akıtmaya devam eder.
+      köylüsü ise Atlı Scout üretimini hiç durdurmayacak kadar yiyecek akıtmaya devam eder.
     - >-
-      Keşfine göre tepki ver. Rakip kendi keşifçilerine yüklenirse ancak o zaman mızraklı ekle; okçulara karşı süvarini
-      kötü bir takasa zorlamak yerine bir okçu menzili ve sıyırıcılara (skirmisher) yönel.
+      Keşfine göre tepki ver. Rakip kendi Scout'larına yüklenirse ancak o zaman mızraklı ekle; okçulara karşı süvarini
+      kötü bir takasa zorlamak yerine bir Okçuluk Binası ve Skirmisher'lara yönel.
     - >-
-      Tempoyu Castle çağına taşı. Khmer Kışla'yı ve diğer çağ atlama yapılarını atladığı için biriken kaynaklar, erken
+      Tempoyu Kale Çağı'na taşı. Khmer Kışla'yı ve diğer çağ atlama yapılarını atladığı için biriken kaynaklar, erken
       tacizin tutarsa Şövalyelere ya da hızlı bir teknoloji sıçramasına dönüşebilir.
 source:
   author: "Hera — Strategy Guide (December 2025)"

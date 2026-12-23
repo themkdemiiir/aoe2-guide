@@ -3,8 +3,8 @@ name:
   en: Fire Ship
   tr: Fire Ship
 role:
-  en: anti-ship naval
-  tr: gemi avcısı deniz birimi
+  en: close-range warship
+  tr: yakın mesafe savaş gemisi
 line: fire-ship-line
 lineRank: 2
 description:

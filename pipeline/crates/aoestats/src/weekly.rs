@@ -55,6 +55,8 @@ pub struct WeeklyGame {
     pub started: DateTime<Utc>,
     /// Mean rating of all players before the match.
     pub avg_elo: f64,
+    /// Length on the game clock, not in real time.
+    pub duration_s: f64,
     pub players: Vec<WeeklyPlayer>,
 }
 
@@ -65,6 +67,7 @@ const MATCH_COLUMNS: &[&str] = &[
     "patch",
     "started_timestamp",
     "avg_elo",
+    "duration_seconds",
     "num_players",
 ];
 const PLAYER_COLUMNS: &[&str] = &["game_id", "civ", "winner"];
@@ -81,6 +84,7 @@ pub fn read_week(dir: &Path) -> Result<Vec<WeeklyGame>> {
         let map = required::<StringArray>(batch, &path, "map")?;
         let build = required::<Int32Array>(batch, &path, "patch")?;
         let avg_elo = required::<Float64Array>(batch, &path, "avg_elo")?;
+        let duration_s = required::<Float64Array>(batch, &path, "duration_seconds")?;
         let num_players = required::<Int32Array>(batch, &path, "num_players")?;
         let started_name = "started_timestamp";
         let started_column = column(batch, &path, started_name)?;
@@ -106,6 +110,7 @@ pub fn read_week(dir: &Path) -> Result<Vec<WeeklyGame>> {
                 build: build.value(i),
                 started: started.value_utc(i, &path, started_name)?,
                 avg_elo: avg_elo.value(i),
+                duration_s: duration_s.value(i),
                 players: game_players,
             });
         }
@@ -205,6 +210,10 @@ mod tests {
                     Arc::new(Float64Array::from(vec![1019.0, 1500.0])),
                 ),
                 (
+                    "duration_seconds",
+                    Arc::new(Float64Array::from(vec![1538.5, 900.0])),
+                ),
+                (
                     "num_players",
                     Arc::new(Int32Array::from(vec![num_players, 2])),
                 ),
@@ -235,6 +244,7 @@ mod tests {
                 build: 188_329,
                 started: Utc.with_ymd_and_hms(2026, 12, 15, 21, 19, 10).unwrap(),
                 avg_elo: 1019.0,
+                duration_s: 1538.5,
                 players: vec![
                     WeeklyPlayer {
                         civ: "franks".to_owned(),

@@ -143,6 +143,8 @@ const crumbs: { label: string; href?: string }[] | null =
       <link rel="alternate" hreflang={l} href={withSlash(`${site}${path}`)} />
     ))}
     {!noindex && <link rel="alternate" hreflang="x-default" href={withSlash(`${site}/en${canonicalPath}`)} />}
+    {/* scripts/lib/markdown-copies.mjs writes the copy after the build. */}
+    {!noindex && <link rel="alternate" type="text/markdown" href={canonical.replace(/\/$/, ".md")} />}
     <ClientRouter />
     <script is:inline>
       // Set the theme before the first paint, and again when the router swaps in the next page.
@@ -161,7 +163,7 @@ const crumbs: { label: string; href?: string }[] | null =
     <Header />
     {crumbs && (
       <nav aria-label="Breadcrumb" class="bg-keep text-on-side-quiet">
-        <ol class="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-1.5 px-4 pt-4 text-sm">
+        <ol class="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-1.5 px-4 pt-3 pb-1 text-sm">
           {crumbs.map((c, i) => (
             <li class="flex items-center gap-1.5">
               {i > 0 && <span aria-hidden="true">›</span>}
@@ -175,9 +177,14 @@ const crumbs: { label: string; href?: string }[] | null =
         </ol>
       </nav>
     )}
-    <main class="flex-1" data-pagefind-body>
+    <main class="flex-1" data-pagefind-body data-pagefind-meta={pathParts.length > 1 && sectionKey ? `section:${t(locale, sectionKey)}` : undefined}>
       <slot />
     </main>
     <Footer />
+    <script>
+      // A browser with an AI agent gets the tools of this site (WebMCP). Other browsers load nothing.
+      const agent = (document as Document & { modelContext?: { registerTool: (tool: object) => Promise<unknown> } }).modelContext;
+      if (agent) import("@/scripts/agent-tools").then(({ registerAgentTools }) => registerAgentTools(agent));
+    </script>
   </body>
 </html>

@@ -1,7 +1,7 @@
 slug: 25pop-fast-castle-unique-unit
 name:
   en: Fast Castle into Unique Unit
-  tr: Özel Birime Hızlı Castle
+  tr: "Fast Castle ile Özgün Birim"
 difficulty: intermediate
 targetAge: castle
 durationMin: 15
@@ -46,11 +46,11 @@ steps:
       - food
     resources: { food: 8, wood: 3, gold: 0, stone: 0, builder: 0 }
   - assign:
-      en: Re-task an idle villager to lure the deer
-      tr: Boştaki bir köylüyü geyiği çekmeye yönlendir
+      en: Lure any nearby deer to the Town Center with your Scout
+      tr: Yakında geyik varsa Scout ile Town Center'a sür
     note:
-      en: No new pop — uses an existing villager
-      tr: Yeni pop yok — mevcut bir köylü kullanılır
+      en: No new villager
+      tr: Yeni köylü yok
     icons:
       - food
     resources: { food: 8, wood: 3, gold: 0, stone: 0, builder: 0 }
@@ -80,8 +80,8 @@ steps:
     resources: { food: 15, wood: 3, gold: 0, stone: 0, builder: 0 }
   - villagers: 23
     assign:
-      en: +5 → wood (single Lumber Camp covers both woodlines)
-      tr: +5 → oduna (tek Lumber Camp iki ağaçlığı da kapsar)
+      en: +5 → wood (only 1 Lumber Camp)
+      tr: +5 → oduna (yalnızca 1 Lumber Camp)
     icons:
       - wood
       - lumber-camp
@@ -91,7 +91,7 @@ steps:
     time: "11:20"
     assign:
       en: +2 → gold (build a Gold Mining Camp), then click Feudal at 25 pop
-      tr: +2 → altına (Gold Mining Camp kur), sonra 25 popta Feudal'a tıkla
+      tr: +2 → altına (Gold Mining Camp kur), sonra 25 popta Feodal Çağ'a tıkla
     note:
       en: "Eco at age-up: 8 wood / 15 food / 2 gold"
       tr: "Çağ atlarken ekonomi: 8 odun / 15 yiyecek / 2 altın"
@@ -105,11 +105,8 @@ steps:
         Feudal — when sheep run out, send 4 villagers to stone and build a Mining Camp. Move the other 3 to straggler
         trees, then have 1 build a Blacksmith and 2 build a Market. Add +2 to stone (now 27).
       tr: >-
-        Feudal — koyunlar bitince 4 köylüyü taşa gönderip Mining Camp kur. Diğer 3'ünü straggler ağaçlarına al, sonra
-        1'i Blacksmith, 2'si Market kursun. +2 köylüyü taşa ekle (artık 27).
-    note:
-      en: Research Double-Bit Axe and Horse Collar
-      tr: Double-Bit Axe ve Horse Collar araştır
+        Feodal Çağ — koyunlar bitince 4 köylüyü taşa gönderip Mining Camp kur. Diğer 3'ünü straggler ağaçlarına al,
+        sonra 1'i Blacksmith, 2'si Market kursun. +2 köylüyü taşa ekle (artık 27).
     icons:
       - stone
       - mining-camp
@@ -118,15 +115,28 @@ steps:
       - double-bit-axe
       - horse-collar
     resources: { food: 8, wood: 11, gold: 2, stone: 6, builder: 0 }
-  - phase: castle
+  - villagers: 27
+    phase: castle
     time: "14:50"
     assign:
+      en: Click Castle Age, then research Double-Bit Axe and Horse Collar
+      tr: Kale Çağı'na tıkla, sonra Double-Bit Axe ve Horse Collar araştır
+    icons:
+      - double-bit-axe
+      - horse-collar
+    resources:
+      food: 8
+      wood: 11
+      gold: 2
+      stone: 6
+      builder: 0
+  - assign:
       en: >-
-        Castle Age lands ~14:50. Drop a Castle with the stone villagers and start massing Unique Units. Research Bow Saw,
-        and send idle berry villagers to whatever resource you need.
+        Castle Age: drop a Castle with the stone villagers and start massing Unique Units. Research Bow Saw, and send
+        idle berry villagers to whatever resource you need.
       tr: >-
-        Castle Age ~14:50'de gelir. Taş köylüleriyle bir Castle kur ve Özel Birimleri yığmaya başla. Bow Saw araştır ve
-        boşa çıkan meyve köylülerini ihtiyacın olan kaynağa gönder.
+        Kale Çağı: taş köylüleriyle bir Castle kur ve Özel Birimleri yığmaya başla. Bow Saw araştır ve boşa çıkan meyve
+        köylülerini ihtiyacın olan kaynağa gönder.
     icons:
       - stone
       - castle
@@ -136,7 +146,7 @@ intro:
   en: >-
     Rush to Castle Age at 25 pop, immediately drop a Castle, and flood Unique Units while the opponent is still
     scrambling for an answer.
-  tr: 25 popta Castle Age'e koş, hemen bir Castle kur ve rakip henüz cevap ararken Özel Birimleri akıt.
+  tr: 25 popta Kale Çağı'na koş, hemen bir Castle kur ve rakip henüz cevap ararken Özel Birimleri akıt.
 strategy:
   en:
     - >-
@@ -149,8 +159,9 @@ strategy:
       Bank stone aggressively in Feudal. The whole plan collapses if you reach Castle Age and cannot afford the Castle
       right away, so protect those stone miners.
     - >-
-      Once the first Castle is producing, decide between a forward Castle to apply pressure or a defensive one at home
-      that lets you add Town Centers behind it.
+      Once the first Castle is producing, pick one path: add Town Centers (send 2-3 villagers back to stone, the rest to
+      farms and wood); keep mining stone and drop a second, forward Castle 2-3 minutes later; or leave stone and push
+      from one Town Center with Unique Units and siege.
     - >-
       You are light on military until the Castle finishes, so wall your stone and gold and keep the scout alive to spot
       any early Feudal aggression.
@@ -166,14 +177,15 @@ strategy:
       ister — Conquistador, Janissary, Plumed Archer, Coustillier veya Mangudai, Castle dikilir dikilmez sert bir baskı
       yaratır.
     - >-
-      Feudal'de taşı agresif biriktir. Castle Age'e ulaşıp Castle'ı hemen karşılayamazsan tüm plan çöker; bu yüzden taş
-      köylülerini koru.
+      Feodal Çağ'da taşı agresif biriktir. Kale Çağı'na ulaşıp Castle'ı hemen karşılayamazsan tüm plan çöker; bu yüzden
+      taş köylülerini koru.
     - >-
-      İlk Castle üretime geçince ya baskı için ileri bir Castle, ya da arkasında Town Center ekleyebileceğin savunma
-      amaçlı bir Castle arasında karar ver.
+      İlk Castle üretime geçince bir yol seç: Town Center ekle (2-3 köylüyü taşa geri yolla, kalanını tarla ve oduna);
+      taş kazmaya devam edip 2-3 dakika sonra ileriye ikinci bir Castle dik; ya da taşı bırakıp tek Town Center'dan Özel
+      Birim ve kuşatma ile bas.
     - >-
       Castle bitene kadar askeri açıdan zayıfsın; bu yüzden taşını ve altınını duvarla, scout'unu hayatta tut ve erken
-      Feudal saldırılarını gözle.
+      Feodal Çağ saldırılarını gözle.
     - >-
       Rakip de Hızlı Kale yapıyorsa avantajın Özel Birimin kendisidir — pasifçe boom yapmak yerine ondan daha fazla üret
       ve dövüşleri kendi şartlarında zorla.

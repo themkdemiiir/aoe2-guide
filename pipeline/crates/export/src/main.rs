@@ -407,6 +407,7 @@ fn run_weekly(week: &Path, site: &Path) -> anyhow::Result<()> {
     write_json_pretty(&data, "map-meta.json", &docs.map_meta)?;
     write_json_pretty(&data, "civ-cube-dims.json", &docs.cube_dims)?;
     write_json_pretty(&data, "civ-matchups-current.json", &docs.pairs)?;
+    write_json_pretty(&data, "civ-game-length.json", &docs.lengths)?;
     // The browser downloads the cube, and indentation makes it three times larger.
     let cube = public.join("civ-cube.json");
     fs::write(&cube, serde_json::to_string(&docs.cube)?)

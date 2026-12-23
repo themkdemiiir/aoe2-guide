@@ -4,21 +4,22 @@ import PageHead from "@/components/layout/PageHead.astro";
 import iconMap from "@data/icon-map.json";
 import { locales, type Locale } from "@/i18n/locales";
 import { localizedPath, t } from "@/i18n/utils";
+import { unitIcon } from "@/lib/icons";
 import { canonicalSlug, getLocalizedEntries } from "@/lib/content";
 
 export function getStaticPaths() {
   return locales.map((lang) => ({ params: { lang } }));
 }
 const lang = Astro.params.lang as Locale;
-const { units, techs, buildings } = iconMap;
+const { techs, buildings } = iconMap;
 const PICTURES: Record<string, string> = {
-  "01-resources": units.villager,
+  "01-resources": unitIcon("villager"),
   "02-build-orders": buildings["town-center"],
-  "03-scouting": units["scout-cavalry"],
+  "03-scouting": unitIcon("scout-cavalry"),
   "04-economy-upgrades": techs["double-bit-axe"],
   "05-walling-and-placement": buildings["palisade-wall"],
   "06-continuous-production": buildings.barracks,
-  "07-using-your-army": units.knight,
+  "07-using-your-army": unitIcon("knight"),
   "08-uptimes-and-timings": techs.wheelbarrow,
 };
 const chapters = (await getLocalizedEntries("beginner", lang))
@@ -36,13 +37,13 @@ const more = [
 ] as const;
 ---
 <BaseLayout title={t(lang, "learn.title")} description={t(lang, "meta.learn")} canonicalPath="/learn">
-  <PageHead title={t(lang, "learn.title")} lead={t(lang, "learn.intro")} scene="village" />
+  <PageHead title={t(lang, "learn.title")} lead={t(lang, "learn.intro")} picture="wall" />
   <div class="stack mx-auto max-w-6xl px-4 pt-8">
     <ol class="chapters">
       {chapters.map((chapter) => (
         <li>
           <a href={localizedPath(`/learn/${chapter.slug}`, lang)}>
-            <img src={chapter.picture} alt="" width="56" height="56" />
+            <img src={chapter.picture} alt="" width="72" height="72" />
             <span>
               <b>{chapter.order}. {chapter.title}</b>
               <span>{chapter.description}</span>
@@ -72,13 +73,13 @@ const more = [
     height: 100%;
     padding: 1rem;
     background: var(--color-surface);
-    border-radius: var(--radius);
+    outline: 1px solid var(--color-line);
+    box-shadow: 0 2px 6px rgb(40 25 10 / 0.25);
   }
   .chapters img {
     flex: none;
-    width: 56px;
-    height: 56px;
-    border-radius: var(--radius-sm);
+    width: 72px;
+    height: 72px;
   }
   .chapters b {
     display: block;

@@ -9,7 +9,8 @@ import countersData from "@data/counters.json";
 import { bonusDamage } from "@/lib/armor-classes";
 import { cardAttack, duel } from "@/lib/combat";
 import { numberLocale } from "@/lib/dates";
-import { crest, unitIcon } from "@/lib/icons";
+import { crest, unitIcon, unitPortrait } from "@/lib/icons";
+import { answerRow } from "@/lib/quick-answers";
 import { AGE_KEYS, BUILDINGS, canDuel, COMBAT, RESOURCES, typicalOpponents } from "@/lib/unit-data";
 import { duelCaveat } from "@/lib/unit-versus";
 
@@ -106,8 +107,8 @@ const bestCompare = duels.find((d) => d.winner === "b")?.other ?? duels[0]?.othe
   description={description}
   canonicalPath={`/units/${slug}`}
 >
-  <PageHead title={name} lead={[gameName, data.role[lang], age, building].filter(Boolean).join(" · ")} scene="camp" titleEn={name}>
-    <img slot="icon" src={unitIcon(slug)} alt="" width="72" height="72" class="head-unit" fetchpriority="high" />
+  <PageHead title={name} lead={[gameName, data.role[lang], age, building].filter(Boolean).join(" · ")} titleEn={name}>
+    <img slot="icon" src={unitPortrait(slug)} alt="" width="256" height="256" class="head-unit frame" fetchpriority="high" />
     <dl class="figures">
       {figures.map((f) => (
         <div>
@@ -132,6 +133,21 @@ const bestCompare = duels.find((d) => d.winner === "b")?.other ?? duels[0]?.othe
         </a>
       )}
     </div>
+
+    {counters && (
+      <section>
+        <h2 class="sr-only">{t(lang, "units.counters")}</h2>
+        <div class="answers">
+          {([["unit.beats", counters.strongVs], ["unit.beatenBy", counters.weakVs]] as const).map(([label, slugs]) => (
+            <section class="answer frame">
+              <h3>{t(lang, label).replace("{name}", name)}</h3>
+              <ul class="answer-body" set:html={slugs.map((s) => answerRow([nameOf(s), hrefOf(s) ?? localizedPath("/counters", lang), unitIcon(s)])).join("")} />
+            </section>
+          ))}
+        </div>
+        {counters.note && <p class="mt-4 max-w-prose">{counters.note[lang]} <a class="text-link" href={localizedPath("/counters", lang)}>{t(lang, "counters.title")}</a></p>}
+      </section>
+    )}
 
     {duels.length > 0 && (
       <section>
@@ -235,30 +251,6 @@ const bestCompare = duels.find((d) => d.winner === "b")?.other ?? duels[0]?.othe
           </section>
         )}
       </div>
-    )}
-
-    {counters && (
-      <section>
-        <h2 class="section-title">{t(lang, "units.counters")}</h2>
-        {counters.note && <p class="mt-2 max-w-prose">{counters.note[lang]}</p>}
-        <div class="two-columns mt-4">
-          {([["counters.strongVs", counters.strongVs], ["counters.weakVs", counters.weakVs]] as const).map(([label, slugs]) => (
-            <div>
-              <h3 class="font-bold">{t(lang, label)}</h3>
-              <ul class="chips">
-                {slugs.map((s) => (
-                  <li>
-                    <a class="chip" href={hrefOf(s)}>
-                      <img src={unitIcon(s)} alt="" width="32" height="32" loading="lazy" class="rounded-sm" />{nameOf(s)}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-        <p class="mt-4"><a class="text-link" href={localizedPath("/counters", lang)}>{t(lang, "counters.title")}</a></p>
-      </section>
     )}
 
     {listed.length > 0 && (

@@ -11,7 +11,12 @@
 // the gate targets gross regressions, not exhaustive per-cell validation.
 
 import { existsSync, readFileSync } from "node:fs";
-import { civSlugsIn, currentMatchupIssues, eloMatchupIssues } from "./lib/stats-checks.mjs";
+import {
+  civSlugsIn,
+  currentMatchupIssues,
+  eloMatchupIssues,
+  gameLengthIssues,
+} from "./lib/stats-checks.mjs";
 
 const FILES = [
   "src/data/civ-meta.json",
@@ -21,7 +26,13 @@ const FILES = [
   "src/data/civ-matchups-by-elo.json",
   "src/data/civ-matchups-team.json",
   "src/data/civ-matchups-current.json",
+  "src/data/civ-game-length.json",
 ];
+const CELL_CHECKS = {
+  "src/data/civ-matchups-by-elo.json": eloMatchupIssues,
+  "src/data/civ-matchups-current.json": currentMatchupIssues,
+  "src/data/civ-game-length.json": gameLengthIssues,
+};
 const PAIR_KEYED = new Set([
   "src/data/civ-matchups-by-elo.json",
   "src/data/civ-matchups-current.json",
@@ -81,12 +92,7 @@ for (const file of FILES) {
   if (rates.length && rates.every((r) => r <= 1))
     fail(file, "winRate looks like a 0-1 fraction, expected 0-100 percent");
   unknownCivs(file, o, { pairKeys: PAIR_KEYED.has(file) });
-  const pairIssues = file.endsWith("-current.json")
-    ? currentMatchupIssues(o)
-    : file.endsWith("-by-elo.json")
-      ? eloMatchupIssues(o)
-      : [];
-  for (const issue of pairIssues) fail(file, issue);
+  for (const issue of CELL_CHECKS[file]?.(o) ?? []) fail(file, issue);
 }
 
 // public/civ-cube.json — packed integer tuples [civ,elo,map,month,games,wins].

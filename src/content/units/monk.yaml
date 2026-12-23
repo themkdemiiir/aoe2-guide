@@ -3,8 +3,8 @@ name:
   en: Monk
   tr: Monk
 role:
-  en: support / conversion
-  tr: destek / din değiştirme
+  en: heals and converts
+  tr: iyileştirir ve din değiştirtir
 line: monk-line
 lineRank: 1
 description:

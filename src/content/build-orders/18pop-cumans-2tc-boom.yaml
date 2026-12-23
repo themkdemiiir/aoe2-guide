@@ -1,7 +1,7 @@
 slug: 18pop-cumans-2tc-boom
 name:
   en: 18 Pop Cumans 2 TC Boom
-  tr: 18 Nüfus Cumans 2 Şehir Merkezi Boom
+  tr: "18 Köylü Cumans 2 Şehir Merkezi Boom"
 difficulty: intermediate
 targetAge: castle
 durationMin: 20
@@ -65,9 +65,10 @@ steps:
     resources: { food: 13, wood: 2, gold: 0, stone: 0, builder: 0 }
   - villagers: 18
     phase: feudal
+    time: "8:50"
     assign:
-      en: +3 → berries, then click up to Feudal (~8:50, 2 wood / 16 food)
-      tr: +3 → çalılar, sonra Feodal Çağ'a tıkla (~8:50, 2 odun / 16 yiyecek)
+      en: +3 → berries; research Loom, then click up to Feudal
+      tr: +3 → çalılar; Loom araştır, sonra Feodal Çağ'a tıkla
     note:
       en: On closed maps you can skip Loom and click up early
       tr: Kapalı haritalarda Loom'u atlayıp erken çıkabilirsin
@@ -83,11 +84,11 @@ steps:
       - lumber-camp
     resources: { food: 10, wood: 8, gold: 0, stone: 0, builder: 0 }
   - assign:
-      en: Build your 2nd Town Center on the wood line (or on gold/stone if you prefer)
-      tr: 2. Şehir Merkezi'ni odun hattına kur (istersen altın/taşa da olur)
+      en: Build your 2nd Town Center on another woodline (if that is not possible, on gold/stone)
+      tr: 2. Şehir Merkezi'ni başka bir odun hattına kur (mümkün değilse altın/taşa)
     note:
       en: The Cuman Feudal 2nd TC is the whole point of this build
-      tr: Cuman'ların Feodal 2. Şehir Merkezi'i bu build'in tüm amacıdır
+      tr: Cuman'ların Feodal 2. Şehir Merkezi bu build'in tüm amacıdır
     icons:
       - town-center
     resources: { food: 10, wood: 8, gold: 0, stone: 0, builder: 0 }
@@ -104,18 +105,16 @@ steps:
     icons:
       - wood
       - farm
-    resources: { food: 10, wood: 8, gold: 0, stone: 0, builder: 0 }
   - time: "19:30"
     phase: castle
     assign:
-      en: Once both TCs are stable, add farms and gold, then click up to Castle Age
-      tr: İki merkez de oturunca tarla ve altın ekle, sonra Kale Çağı'na tıkla
+      en: Once both TCs are stable, add farms and gold, build a Market and a Blacksmith, then click up to Castle Age
+      tr: İki merkez de oturunca tarla ve altın ekle, Market ve Blacksmith kur, sonra Kale Çağı'na tıkla
     note:
       en: Undisturbed, you land in Castle Age around 19–20 minutes
       tr: Rahatsız edilmezsen yaklaşık 19–20. dakikada Kale Çağı'na ulaşırsın
     icons:
       - town-center
-    resources: { food: 10, wood: 8, gold: 0, stone: 0, builder: 0 }
 intro:
   en: >-
     Drop a second Town Center the moment you hit Feudal so your villager count snowballs ahead of any opponent who is
@@ -141,10 +140,12 @@ strategy:
       Undisturbed, you reach Castle Age around 19–20 minutes with a villager count nobody on one TC can match. From
       there you can flood Knights, transition into whatever the matchup demands, or simply keep booming on the back of
       your eco lead.
+    - "Exception: if the opponent fast castles or castle-drops on an open map, add Archers or Scouts as soon as you
+      know; if you are tower rushed, secure stone and build towers."
   tr:
     - >-
-      Bu build'in kalbi Feodal'deki ikinci Şehir Merkezi — yalnızca Cumans'ın yapabildiği bir numara. İki merkezi de tek
-      bir saniye boşta kalmadan köylü üretir tutman gerekir; her boşluk, açtığın ekonomi farkını siler.
+      Bu build'in kalbi Feodal Çağ'daki ikinci Şehir Merkezi — yalnızca Cumans'ın yapabildiği bir numara. İki merkezi de
+      tek bir saniye boşta kalmadan köylü üretir tutman gerekir; her boşluk, açtığın ekonomi farkını siler.
     - >-
       Erken askeri birim ya da fazladan bina yapma dürtüsüne kapılma. Bu saf bir boom: yeni köylüleri oduna, dağınık
       ağaçlara ve tarlalara akıt, başka bir şeye harcamadan önce iki merkezin üretimini oturt.
@@ -159,5 +160,7 @@ strategy:
       Rahatsız edilmezsen yaklaşık 19–20. dakikada, tek merkezdeki hiç kimsenin yakalayamayacağı bir köylü sayısıyla
       Kale Çağı'na ulaşırsın. Oradan Şövalye yağdırabilir, eşleşmenin gerektirdiği yöne geçebilir ya da ekonomi farkına
       yaslanıp boom'a devam edebilirsin.
+    - "İstisna: rakip açık haritada Fast Castle yapıyor ya da castle drop'a geliyorsa, bunu öğrenir öğrenmez Archer ya
+      da Scout ekle; kule baskını yiyorsan taşı güvene al ve kule kur."
 source:
   author: Hera

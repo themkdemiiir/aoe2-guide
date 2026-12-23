@@ -1,7 +1,7 @@
 slug: anti-lame-dark-age
 name:
   en: Anti-Lame Fast Up Dark Age
-  tr: Lame'e Karşı Hızlı Geçiş Dark Age
+  tr: "Lame'e Karşı Hızlı Karanlık Çağ"
 difficulty: advanced
 targetAge: feudal
 durationMin: 8
@@ -15,12 +15,24 @@ steps:
     icons:
       - food
       - town-center
+    resources:
+      food: 6
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 7
     assign:
       en: +1 → lure the first boar
       tr: +1 → ilk yaban domuzunu çek
     icons:
       - food
+    resources:
+      food: 7
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 9
     assign:
       en: +2 → wood, build lumber camp
@@ -28,6 +40,12 @@ steps:
     icons:
       - wood
       - lumber-camp
+    resources:
+      food: 7
+      wood: 2
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 10
     assign:
       en: +1 → eat the boar under the TC
@@ -35,6 +53,12 @@ steps:
     icons:
       - food
       - town-center
+    resources:
+      food: 8
+      wood: 2
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 11
     assign:
       en: +1 → lure the second boar under the TC
@@ -42,6 +66,12 @@ steps:
     icons:
       - food
       - town-center
+    resources:
+      food: 9
+      wood: 2
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 12
     assign:
       en: +1 → build a house, then mill on berries
@@ -50,39 +80,69 @@ steps:
       - house
       - mill
       - food
+    resources:
+      food: 10
+      wood: 2
+      gold: 0
+      stone: 0
+      builder: 0
   - assign:
       en: "Scout: lure at least 2 deer to the TC"
-      tr: "Keşifçi: en az 2 geyiği TC'ye çek"
+      tr: "Scout: en az 2 geyiği TC'ye çek"
     note:
       en: Mandatory — this is the core of the build
       tr: Zorunlu — bu, build'in özüdür
     icons:
       - food
+    resources:
+      food: 10
+      wood: 2
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 17
     phase: feudal
     time: "8:25"
     assign:
       en: +5 → food under TC; research Loom (or send +1 to wood), then click Feudal
-      tr: +5 → TC altında yemeğe; Loom araştır (ya da +1'i oduna gönder), sonra Feudal'a tıkla
+      tr: +5 → TC altında yemeğe; Loom araştır (ya da +1'i oduna gönder), sonra Feodal Çağ'a tıkla
     note:
       en: Landing ~8:25 (2 wood / 15 food)
       tr: Yaklaşık 8:25'te geçiş (2 odun / 15 yemek)
     icons:
       - food
       - loom
+    resources:
+      food: 15
+      wood: 2
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 17
     assign:
       en: Feudal arrives — pull villagers off the hunt onto wood until 8 are on one lumber camp
-      tr: Feudal geldi — köylüleri avdan çekip 8 köylü tek bir kütük kampında olana dek oduna al
+      tr: Feodal Çağ geldi — köylüleri avdan çekip 8 köylü tek bir kütük kampında olana dek oduna al
     icons:
       - wood
       - lumber-camp
+    resources:
+      food: 9
+      wood: 8
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 17
     assign:
       en: 2 → straggler trees near the TC
       tr: 2 → TC yakınındaki dağınık ağaçlara
     icons:
       - wood
+    resources:
+      food: 7
+      wood: 10
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 17
     assign:
       en: 2 → build Barracks plus a house
@@ -90,6 +150,12 @@ steps:
     icons:
       - barracks
       - house
+    resources:
+      food: 5
+      wood: 10
+      gold: 0
+      stone: 0
+      builder: 2
   - assign:
       en: "Archer opening: send 4 villagers to gold; or run Scouts/Spears/Skirmishers and keep villagers on food and wood"
       tr: "Archer açılışı: 4 köylüyü altına gönder; ya da Scout/Spearman/Skirmisher yap ve köylüleri yemek ve odunda tut"
@@ -102,7 +168,7 @@ intro:
     can lame you out of a reliable, civ-agnostic fast Feudal.
   tr: >-
     Kendi yemeğinin her kırıntısını güvene al — iki yaban domuzunu da Şehir Merkezi altında, geyikleri de zorunlu olarak
-    çekerek — ki hiçbir rakip seni lame'leyip güvenilir, uygarlıktan bağımsız hızlı Feudal'ından edemesin.
+    çekerek — ki hiçbir rakip seni lame'leyip güvenilir, uygarlıktan bağımsız hızlı Feodal Çağ'dan edemesin.
 strategy:
   en:
     - >-
@@ -124,23 +190,26 @@ strategy:
     - >-
       Strongest as an insurance opener against aggressive scouting and laming; if the game goes quiet, you have aged up
       on time and can transition smoothly into a standard Feudal or Castle plan.
+    - In Feudal get both eco upgrades, or skip Horse Collar if you want to play aggressively or reach Castle Age faster.
   tr:
     - >-
       Bütün mesele ekonomini engellenemez kılmak: iki yaban domuzunu da TC altında yemek ve geyikleri çekmek, yemeğini
-      düşman keşifçilerinin ve köylülerinin çalamayacağı ya da iteleyemeyeceği bir yere biriktirir; böylece seni kim
+      düşman Scout'larının ve köylülerinin çalamayacağı ya da iteleyemeyeceği bir yere biriktirir; böylece seni kim
       lame'lemeye kalkarsa kalksın geçiş zamanın tutarlı kalır.
     - >-
-      Burada hiçbir şey bir uygarlık bonusuna bağlı olmadığı için, bu açılış her uygarlıkta güvenilirdir — Feudal'a
+      Burada hiçbir şey bir uygarlık bonusuna bağlı olmadığı için, bu açılış her uygarlıkta güvenilirdir — Feodal Çağ'a
       yaklaşık 8:25'te temiz bir 19-pop (Loom'suz) ya da 18-pop (Loom'lu) varış bekle.
     - >-
-      Build bilinçli olarak yalın çalışır: Feudal'a kısa, yemek ağırlıklı bir itiş olduğundan, Dark Age'de fazladan
-      şeylere aşırı yatırım yapma. Avı topla, çık ve oyunu devamının belirlemesine izin ver.
+      Build bilinçli olarak yalın çalışır: Feodal Çağ'a kısa, yemek ağırlıklı bir itiş olduğundan, Karanlık Çağ'da
+      fazladan şeylere aşırı yatırım yapma. Avı topla, çık ve oyunu devamının belirlemesine izin ver.
     - >-
-      Feudal'da av köylülerini tek bir kütük kampına kaydır, 8 köylü odun kesene dek; sonra 2'sini dağınık ağaçlara,
+      Feodal Çağ'da av köylülerini tek bir kütük kampına kaydır, 8 köylü odun kesene dek; sonra 2'sini dağınık ağaçlara,
       2'sini de Kışla ve eve ayır — bu, her birim seçimi için sana odun ve bina temelini verir.
     - >-
-      Devamını keşifte gördüğüne göre belirle: bir Okçu Menzili açılışı 4 köylüyü doğrudan altına ister, oysa Scout,
+      Devamını keşifte gördüğüne göre belirle: bir Okçuluk Binası açılışı 4 köylüyü doğrudan altına ister, oysa Scout,
       Mızraklı ya da Skirmisher planı köylülerini bunun yerine yemek ve odunda tutar.
     - >-
       Saldırgan keşfe ve lame'lemeye karşı bir sigorta açılışı olarak en güçlüsüdür; oyun sessizleşirse zamanında çıkmış
-      olursun ve standart bir Feudal ya da Castle planına sorunsuzca geçebilirsin.
+      olursun ve standart bir Feodal Çağ ya da Kale Çağı planına sorunsuzca geçebilirsin.
+    - Feodal Çağ'da iki eko yükseltmesini de al; agresif oynamak ya da Kale Çağı'na daha hızlı çıkmak istiyorsan Horse
+      Collar'ı atla.

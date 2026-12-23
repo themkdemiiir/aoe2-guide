@@ -1,0 +1,214 @@
+slug: scouts-into-knights
+name:
+  en: Scouts into 2-Stable Knights
+  tr: Scout, sonra 2 Ahır Knight
+difficulty: intermediate
+targetAge: castle
+durationMin: 18
+checkedPatch: "188329"
+civsRecommended:
+  - franks
+  - lithuanians
+  - magyars
+  - huns
+  - persians
+  - mongols
+steps:
+  - villagers: 6
+    assign:
+      en: 6 → sheep under the TC; the first ones build 2 Houses
+      tr: 6 → TC altındaki koyunlara; ilk gelenler 2 ev kurar
+    icons:
+      - food
+      - house
+    resources:
+      food: 6
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 9
+    assign:
+      en: +3 → wood, build a Lumber Camp
+      tr: +3 → oduna, Lumber Camp kur
+    icons:
+      - wood
+      - lumber-camp
+    resources:
+      food: 6
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 10
+    assign:
+      en: +1 → lure the first boar
+      tr: +1 → ilk domuzu çek
+    icons:
+      - food
+    resources:
+      food: 7
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 14
+    assign:
+      en: +4 → berries; the first one builds a House and a Mill
+      tr: +4 → böğürtlene; ilki bir ev ve bir Mill kurar
+    icons:
+      - house
+      - mill
+      - food
+    resources:
+      food: 11
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 15
+    assign:
+      en: +1 → lure the second boar
+      tr: +1 → ikinci domuzu çek
+    icons:
+      - food
+    resources:
+      food: 12
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 18
+    assign:
+      en: +3 → food under the TC
+      tr: +3 → TC altındaki yiyeceğe
+    icons:
+      - food
+    resources:
+      food: 15
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 19
+    phase: feudal
+    time: "9:15"
+    assign:
+      en: +1 → wood; research Loom, then click Feudal Age
+      tr: +1 → oduna; Loom araştır, sonra Feodal Çağ'a tıkla
+    icons:
+      - wood
+      - loom
+    resources:
+      food: 15
+      wood: 4
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 19
+    assign:
+      en: "While you age up: 6 food villagers → wood; build a Barracks and a House"
+      tr: "Çağ atlarken: yiyecekten 6 köylü → oduna; bir Barracks ve bir ev kur"
+    icons:
+      - wood
+      - barracks
+      - house
+    resources:
+      food: 9
+      wood: 10
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 19
+    assign:
+      en: "Feudal: build a Stable and train 3 Scout Cavalry; research Double-Bit Axe and Horse Collar"
+      tr: "Feodal Çağ: bir Stable kur ve 3 Scout Cavalry üret; Double-Bit Axe ve Horse Collar araştır"
+    icons:
+      - stable
+      - scout-cavalry
+      - double-bit-axe
+    resources:
+      food: 9
+      wood: 10
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 29
+    assign:
+      en: +10 → trees next to the TC, then move these 10 to farms; build a Blacksmith
+      tr: +10 → TC yanındaki ağaçlara, sonra bu 10 köylüyü tarlalara al; bir Blacksmith kur
+    icons:
+      - wood
+      - farm
+      - blacksmith
+    resources:
+      food: 19
+      wood: 10
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 33
+    phase: castle
+    time: "17:45"
+    assign:
+      en: +4 → gold; research Wheelbarrow, then click Castle Age
+      tr: +4 → altına; Wheelbarrow araştır, sonra Kale Çağı'na tıkla
+    icons:
+      - gold
+      - wheelbarrow
+    resources:
+      food: 19
+      wood: 10
+      gold: 4
+      stone: 0
+      builder: 0
+  - villagers: 33
+    assign:
+      en: "While you age up: build a second Stable; research Gold Mining, Bloodlines and Scale Barding Armor"
+      tr: "Çağ atlarken: ikinci bir Stable kur; Gold Mining, Bloodlines ve Scale Barding Armor araştır"
+    icons:
+      - stable
+      - gold-mining
+      - bloodlines
+    resources:
+      food: 19
+      wood: 10
+      gold: 4
+      stone: 0
+      builder: 0
+  - villagers: 37
+    assign:
+      en: "Castle: train Knights without a pause from both Stables; +4 → gold; research Bow Saw"
+      tr: "Kale Çağı: iki Stable'dan durmadan Knight üret; +4 → altına; Bow Saw araştır"
+    icons:
+      - knight
+      - gold
+      - bow-saw
+    resources:
+      food: 19
+      wood: 10
+      gold: 8
+      stone: 0
+      builder: 0
+intro:
+  en: "**Goal:** Slow the enemy with a few Scouts in Feudal Age, then attack with Knights from two Stables soon after
+    minute 18. **Recommended civs:** Franks, Lithuanians, Magyars, Huns, Persians and Mongols."
+  tr: "**Hedef:** Feodal Çağ'da birkaç Scout ile rakibi yavaşlat, 18. dakikadan hemen sonra iki Stable'dan Knight ile
+    saldır. **Önerilen uygarlıklar:** Franks, Lithuanians, Magyars, Huns, Persians ve Mongols."
+strategy:
+  en:
+    - Three Scouts are enough. Use them to see the enemy plan and to chase villagers who work alone. Every other bit of
+      food goes to Castle Age.
+    - If the enemy makes many Spearmen, bring the Scouts home. They did their job when the enemy spent on defence.
+    - Farms decide this build. A Knight costs 60 food and 75 gold, so keep about 19 villagers on food and 8 on gold when
+      you land.
+    - "Civ notes: Franks have no Bloodlines, but their mounted units get +20% HP from Feudal Age. Magyars get the melee
+      attack upgrades for free. Huns need no Houses."
+  tr:
+    - Üç Scout yeter. Onlarla rakibin planını gör ve yalnız çalışan köylüleri kovala. Kalan bütün yiyecek Kale Çağı'na
+      gider.
+    - Rakip çok Spearman yaparsa Scout'ları eve çek. Rakip savunmaya harcadıysa işlerini yaptılar.
+    - Bu düzeni tarlalar belirler. Bir Knight 60 yiyecek ve 75 altın ister; Kale Çağı'na vardığında yaklaşık 19 köylü
+      yiyecekte, 8 köylü altında olsun.
+    - "Uygarlık notları: Franks'te Bloodlines yoktur, ama binekli birimleri Feodal Çağ'dan itibaren +%20 can alır.
+      Magyars yakın dövüş saldırı geliştirmelerini bedava alır. Huns'a ev gerekmez."

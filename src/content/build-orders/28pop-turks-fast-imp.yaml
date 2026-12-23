@@ -1,7 +1,7 @@
 slug: 28pop-turks-fast-imp
 name:
   en: 28 Pop Turks Fast Imperial
-  tr: 28 Köylü Türkler Erken İmparatorluk
+  tr: "28 Köylü Turks Fast Imperial"
 difficulty: advanced
 targetAge: imperial
 durationMin: 20
@@ -16,6 +16,12 @@ steps:
     icons:
       - food
       - town-center
+    resources:
+      food: 6
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 10
     assign:
       en: +4 → wood, build Lumber Camp
@@ -23,80 +29,131 @@ steps:
     icons:
       - wood
       - lumber-camp
-  - villagers: 18
+    resources:
+      food: 6
+      wood: 4
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 15
     assign:
-      en: +8 → food; lure both boars, push deer, eat through sheep
-      tr: +8 → yiyeceğe; iki domuzu da çek, geyiği it, koyunu tüket
+      en: +5 → food; lure the boars and 3 deer (required), build a House then a Mill
+      tr: +5 → yiyeceğe; domuzları ve 3 geyiği (zorunlu) çek, House sonra Mill kur
     note:
-      en: Build a House then a Mill before the first boar
-      tr: İlk domuzdan önce House sonra Mill kur
+      en: Lure the first boar, then build a House and a Mill
+      tr: İlk domuzu çek, sonra House ve Mill kur
     icons:
       - food
       - mill
-  - villagers: 22
+    resources:
+      food: 11
+      wood: 4
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 19
     assign:
       en: +4 → berries
       tr: +4 → meyveye
     icons:
       - food
-  - villagers: 27
+    resources:
+      food: 15
+      wood: 4
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 28
     assign:
-      en: +5 → gold
-      tr: +5 → altına
+      en: +4 → wood (8 total), then +5 → gold
+      tr: +4 → oduna (toplam 8), sonra +5 → altına
     icons:
       - gold
+    resources:
+      food: 15
+      wood: 8
+      gold: 5
+      stone: 0
+      builder: 0
   - villagers: 28
     phase: feudal
-    time: "12:30"
+    time: "12:35"
     assign:
-      en: +1 → wood, click Feudal Age
-      tr: +1 → oduna, Feudal Age'e tıkla
-    note:
-      en: Reach Feudal ~12:30
-      tr: ~12:30'da Feudal'a geç
+      en: Click Feudal Age at 28 villagers
+      tr: 28 köylüyle Feodal Çağ'a tıkla
     icons:
       - wood
       - feudal-age
+    resources:
+      food: 15
+      wood: 8
+      gold: 5
+      stone: 0
+      builder: 0
   - villagers: 30
     assign:
       en: "Feudal: 1 → Blacksmith, 2 → Market; +2 → gold"
-      tr: "Feudal: 1 → Blacksmith, 2 → Market; +2 → altına"
+      tr: "Feodal Çağ: 1 → Blacksmith, 2 → Market; +2 → altına"
     note:
-      en: "Totals: 7 gold / 8 wood / 11 food"
-      tr: "Toplam: 7 altın / 8 odun / 11 yiyecek"
+      en: "As the hunt ends, 1 → berries and 3 → straggler trees. Totals: 7 gold / 8 wood / 12 food plus 3 builders; send the
+        builders to farms afterwards (15 food)"
+      tr: "Av bitince 1 → meyveye, 3 → dağınık ağaçlara. Toplam: 7 altın / 8 odun / 12 yiyecek ve 3 inşaatçı; sonra
+        inşaatçıları tarlaya gönder (15 yiyecek)"
     icons:
       - blacksmith
       - market
       - gold
-  - phase: castle
-    time: "16:00"
+    resources:
+      food: 12
+      wood: 8
+      gold: 7
+      stone: 0
+      builder: 3
+  - villagers: 30
+    phase: castle
+    time: "16:05"
     assign:
-      en: Click Castle Age ~16:00
-      tr: ~16:00'da Castle Age'e tıkla
+      en: Click Castle Age
+      tr: Kale Çağı'na tıkla
     icons:
       - castle-age
+    resources:
+      food: 15
+      wood: 8
+      gold: 7
+      stone: 0
+      builder: 0
   - villagers: 32
     assign:
-      en: "Castle: 2 → Siege Workshop, 1 → Monastery; +2 → gold; sell stone"
-      tr: "Castle: 2 → Siege Workshop, 1 → Manastır; +2 → altına; taşı sat"
+      en: "Castle: 2 → Siege Workshop, 1 → Monastery; +2 → gold; sell stone; research Double-Bit Axe and Gold Mining"
+      tr: "Kale Çağı: 2 → Siege Workshop, 1 → Manastır; +2 → altına; taşı sat; Double-Bit Axe ve Gold Mining araştır"
     icons:
       - siege-workshop
       - monastery
       - gold
-  - phase: imperial
-    time: "20:00"
+  - villagers: 32
+    phase: imperial
+    time: "20:05"
     assign:
-      en: Click Imperial Age ~20:00
-      tr: ~20:00'da Imperial Age'e tıkla
+      en: Click Imperial Age
+      tr: İmparatorluk Çağı'na tıkla
     icons:
       - imperial-age
   - assign:
-      en: "Imperial: 11 → Farms, 8 → wood, 13 → gold; mass Hand Cannoneers + Bombard Cannons"
-      tr: "Imperial: 11 → Farm, 8 → odun, 13 → altın; Hand Cannoneer + Bombard Cannon yığ"
+      en: "Imperial: move berry villagers to a second mining camp; use the Market for wood, build a Barracks and 2 Archery
+        Ranges, research the first archer armor; mass Hand Cannoneers and 1-2 Bombard Cannons"
+      tr: "İmparatorluk Çağı: meyve köylülerini ikinci bir mining camp'e al; Market'ten odun sağla, bir Barracks ve 2 Archery
+        Range kur, ilk okçu zırhını araştır; Hand Cannoneer yığ ve 1-2 Bombard Cannon yap"
     icons:
       - hand-cannoneer
       - bombard-cannon
       - farm
+    resources:
+      food: 11
+      wood: 8
+      gold: 13
+      stone: 0
+      builder: 0
 intro:
   en: Rush to Imperial Age around the 20-minute mark and flood the field with instant gunpowder.
   tr: Yaklaşık 20. dakikada İmparatorluk Çağı'na koş ve sahayı anında barutlu birliklerle doldur.
@@ -120,20 +177,22 @@ strategy:
       that punish clumped Hand Cannoneers. Spread your gunpowder and add Light Cavalry to snipe enemy siege.
   tr:
     - >-
-      Bu açgözlü, ekonomi öncelikli bir plandır: Feudal veya Castle'da asker yoktur, sadece taş satışı ve hızlı altın
-      geçişiyle desteklenen temiz bir İmparatorluk tırmanışı vardır. Pasif ekonominin cezalandırılmasının zor olduğu
-      güvenli veya duvarlı bir üs ister.
+      Bu açgözlü, ekonomi öncelikli bir plandır: Feodal Çağ veya Kale Çağı'nda asker yoktur, sadece taş satışı ve hızlı
+      altın geçişiyle desteklenen temiz bir İmparatorluk tırmanışı vardır. Pasif ekonominin cezalandırılmasının zor
+      olduğu güvenli veya duvarlı bir üs ister.
     - >-
       Türkler Chemistry'yi ücretsiz aldığı için, İmparatorluk'a basar basmaz El Topçusu ve Bombard Cannon hazır gelir —
-      barut araştırması için sıkıntılı bir bekleme yoktur. El Topçusu bas, kuşatma için bir veya iki Bombard Cannon ekle.
+      barut araştırması için sıkıntılı bir bekleme yoktur. El Topçusu bas, kuşatma için bir veya iki Bombard Cannon
+      ekle.
     - >-
-      Geçiş boyunca odun almaya ve Farm ekmeye devam et; darboğazın yiyecek değil, üretim binaları için odundur.
-      Daha hızlı altın madenciliği, ağır barut ordusunu karşılanabilir kılar.
+      Geçiş boyunca odun almaya ve Farm ekmeye devam et; darboğazın yiyecek değil, üretim binaları için odundur. Daha
+      hızlı altın madenciliği, ağır barut ordusunu karşılanabilir kılar.
     - >-
       Hasarlı El Topçularını iyileştirmek için Manastır'ı kullan ve damlama altın için bir iki kalıntı topla. Bombard
       Cannon'ları ne pahasına olursa olsun koru — onları kaybetmek kuşatma cevabını durdurur.
     - >-
-      Duvarsız ekonomiyi kıran erken Feudal veya Castle saldırılarına ve kümelenmiş El Topçularını cezalandıran toplu
-      Mangonel veya Siege Onager'a karşı zayıftır. Barutunu yay ve düşman kuşatmasını avlamak için Light Cavalry ekle.
+      Duvarsız ekonomiyi kıran erken Feodal Çağ veya Kale Çağı saldırılarına ve kümelenmiş El Topçularını cezalandıran
+      toplu Mangonel veya Siege Onager'a karşı zayıftır. Barutunu yay ve düşman kuşatmasını avlamak için Light Cavalry
+      ekle.
 source:
   author: Hera
