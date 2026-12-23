@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "@/components/layout/BaseLayout.astro";
 import PageHead from "@/components/layout/PageHead.astro";
+import TitleText from "@/components/ui/TitleText.astro";
 import BuildCard from "@/components/content/BuildCard.astro";
 import BuildOrderSteps from "@/components/content/BuildOrderSteps.astro";
 import JsonLd from "@/components/ui/JsonLd.astro";
@@ -61,7 +62,7 @@ const howToLd = {
 ---
 <BaseLayout title={`${name} — ${t(lang, "build.titleSuffix")}`} breadcrumbName={name} description={summary} canonicalPath={`/builds/${build.id}`}>
   <JsonLd slot="head" data={howToLd} />
-  <PageHead title={name} titleEn={data.name.en} lead={`${t(lang, `difficulty.${data.difficulty}`)} · ${age}`} picture="settlement">
+  <PageHead title={name} titleEn={[data.name.en, ...civNames.values(), ...units.values()].join(" ")} lead={`${t(lang, `difficulty.${data.difficulty}`)} · ${age}`} picture="settlement">
     <img slot="icon" src={buildPicture(build.id)} alt="" width="256" height="256" class="head-unit frame" fetchpriority="high" />
     <dl class="figures">
       <div>
@@ -88,7 +89,7 @@ const howToLd = {
 
     {data.civsRecommended.length > 0 && (
       <section>
-        <h2 class="section-title">{t(lang, "build.civs")}</h2>
+        <h2 class="section-title"><TitleText text={t(lang, "build.civs")} /></h2>
         <ul class="chips">
           {data.civsRecommended.map((civ) => (
             <li>
@@ -140,7 +141,7 @@ const howToLd = {
     )}
 
     <section class="print:hidden">
-      <h2 class="section-title">{fill(t(lang, "build.more"), { age })}</h2>
+      <h2 class="section-title"><TitleText text={fill(t(lang, "build.more"), { age })} /></h2>
       <ul class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {others.map((b) => <li><BuildCard build={b} lang={lang} /></li>)}
       </ul>

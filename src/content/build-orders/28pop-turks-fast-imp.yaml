@@ -12,7 +12,7 @@ steps:
   - villagers: 6
     assign:
       en: 6 → sheep under the TC
-      tr: 6 → TC altında koyunlara
+      tr: 6 → TC altındaki koyunlara
     icons:
       - food
       - town-center
@@ -38,10 +38,10 @@ steps:
   - villagers: 15
     assign:
       en: +5 → food; lure the boars and 3 deer (required), build a House then a Mill
-      tr: +5 → yiyeceğe; domuzları ve 3 geyiği (zorunlu) çek, House sonra Mill kur
+      tr: "+5 → yiyeceğe; domuzları ve 3 geyiği (şart) çek, ev sonra Mill kur"
     note:
       en: Lure the first boar, then build a House and a Mill
-      tr: İlk domuzu çek, sonra House ve Mill kur
+      tr: İlk domuzu çek, sonra ev ve Mill kur
     icons:
       - food
       - mill
@@ -95,10 +95,8 @@ steps:
       en: "Feudal: 1 → Blacksmith, 2 → Market; +2 → gold"
       tr: "Feodal Çağ: 1 → Blacksmith, 2 → Market; +2 → altına"
     note:
-      en: "As the hunt ends, 1 → berries and 3 → straggler trees. Totals: 7 gold / 8 wood / 12 food plus 3 builders; send the
-        builders to farms afterwards (15 food)"
-      tr: "Av bitince 1 → meyveye, 3 → dağınık ağaçlara. Toplam: 7 altın / 8 odun / 12 yiyecek ve 3 inşaatçı; sonra
-        inşaatçıları tarlaya gönder (15 yiyecek)"
+      en: When the hunt ends, 1 → berries and 3 → straggler trees. The 3 builders go to farms afterwards
+      tr: Av bitince 1 → meyveye, 3 → tek ağaçlara. 3 inşaatçı işi bitince tarlaya geçer
     icons:
       - blacksmith
       - market
@@ -118,15 +116,15 @@ steps:
     icons:
       - castle-age
     resources:
-      food: 15
-      wood: 8
+      food: 12
+      wood: 11
       gold: 7
       stone: 0
       builder: 0
   - villagers: 32
     assign:
       en: "Castle: 2 → Siege Workshop, 1 → Monastery; +2 → gold; sell stone; research Double-Bit Axe and Gold Mining"
-      tr: "Kale Çağı: 2 → Siege Workshop, 1 → Manastır; +2 → altına; taşı sat; Double-Bit Axe ve Gold Mining araştır"
+      tr: "Kale Çağı: 2 → Siege Workshop, 1 → Monastery; +2 → altına; taş sat; Double-Bit Axe ve Gold Mining'i araştır"
     icons:
       - siege-workshop
       - monastery
@@ -142,8 +140,8 @@ steps:
   - assign:
       en: "Imperial: move berry villagers to a second mining camp; use the Market for wood, build a Barracks and 2 Archery
         Ranges, research the first archer armor; mass Hand Cannoneers and 1-2 Bombard Cannons"
-      tr: "İmparatorluk Çağı: meyve köylülerini ikinci bir mining camp'e al; Market'ten odun sağla, bir Barracks ve 2 Archery
-        Range kur, ilk okçu zırhını araştır; Hand Cannoneer yığ ve 1-2 Bombard Cannon yap"
+      tr: "İmparatorluk Çağı: meyvedeki köylüleri ikinci bir Mining Camp'e al; odunu Market'ten al, bir Barracks ve 2
+        Archery Range kur, ilk okçu zırhını araştır; çok sayıda Hand Cannoneer ve 1-2 Bombard Cannon yap"
     icons:
       - hand-cannoneer
       - bombard-cannon
@@ -156,7 +154,7 @@ steps:
       builder: 0
 intro:
   en: Rush to Imperial Age around the 20-minute mark and flood the field with instant gunpowder.
-  tr: Yaklaşık 20. dakikada İmparatorluk Çağı'na koş ve sahayı anında barutlu birliklerle doldur.
+  tr: Yaklaşık 20. dakikada İmparatorluk Çağı'na koş ve sahayı bir anda barutlu birliklerle doldur.
 strategy:
   en:
     - >-
@@ -177,22 +175,22 @@ strategy:
       that punish clumped Hand Cannoneers. Spread your gunpowder and add Light Cavalry to snipe enemy siege.
   tr:
     - >-
-      Bu açgözlü, ekonomi öncelikli bir plandır: Feodal Çağ veya Kale Çağı'nda asker yoktur, sadece taş satışı ve hızlı
-      altın geçişiyle desteklenen temiz bir İmparatorluk tırmanışı vardır. Pasif ekonominin cezalandırılmasının zor
-      olduğu güvenli veya duvarlı bir üs ister.
+      Açgözlü, ekonomiyi öne koyan bir plan bu: Feodal Çağ'da da Kale Çağı'nda da asker yok, yalnızca taş
+      satışı ve hızlı altın geçişiyle doğrudan İmparatorluk Çağı'na çıkarsın. Pasif ekonomini cezalandırmanın
+      zor olduğu güvenli ya da duvarlı bir üste işe yarar.
     - >-
-      Türkler Chemistry'yi ücretsiz aldığı için, İmparatorluk'a basar basmaz El Topçusu ve Bombard Cannon hazır gelir —
-      barut araştırması için sıkıntılı bir bekleme yoktur. El Topçusu bas, kuşatma için bir veya iki Bombard Cannon
-      ekle.
+      Turks Chemistry'yi bedava alır, bu yüzden Hand Cannoneer ve Bombard Cannon, İmparatorluk Çağı'na
+      geçer geçmez hazırdır; barut araştırmasını beklemek gibi bir dert yok. Hand Cannoneer bas, siege
+      için bir iki Bombard Cannon ekle.
     - >-
-      Geçiş boyunca odun almaya ve Farm ekmeye devam et; darboğazın yiyecek değil, üretim binaları için odundur. Daha
-      hızlı altın madenciliği, ağır barut ordusunu karşılanabilir kılar.
+      Geçiş boyunca odun satın almaya ve tarla ekmeye devam et; darboğazın yiyecek değil, üretim binaları
+      için gereken odun. Daha hızlı altın toplama, kalabalık bir barutlu orduyu karşılamanı sağlar.
     - >-
-      Hasarlı El Topçularını iyileştirmek için Manastır'ı kullan ve damlama altın için bir iki kalıntı topla. Bombard
-      Cannon'ları ne pahasına olursa olsun koru — onları kaybetmek kuşatma cevabını durdurur.
+      Hasar alan Hand Cannoneer'lerı Monastery ile iyileştir ve damla damla altın için bir iki relic
+      topla. Bombard Cannon'ları ne pahasına olursa olsun koru; onları kaybedersen siege cevabın kalmaz.
     - >-
-      Duvarsız ekonomiyi kıran erken Feodal Çağ veya Kale Çağı saldırılarına ve kümelenmiş El Topçularını cezalandıran
-      toplu Mangonel veya Siege Onager'a karşı zayıftır. Barutunu yay ve düşman kuşatmasını avlamak için Light Cavalry
-      ekle.
+      Duvarsız ekonomine dalan erken Feodal Çağ ya da Kale Çağı saldırılarına ve toplu duran Hand
+      Cannoneer'lerı cezalandıran çok sayıda Mangonel ya da Siege Onager'a karşı zayıftır. Barutlu
+      birliklerini yay ve rakibin siege'ini avlamak için Light Cavalry ekle.
 source:
   author: Hera

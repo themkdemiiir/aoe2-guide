@@ -2,19 +2,19 @@
 import BuildCard from "@/components/content/BuildCard.astro";
 import BaseLayout from "@/components/layout/BaseLayout.astro";
 import Painting from "@/components/ui/Painting.astro";
+import TitleText from "@/components/ui/TitleText.astro";
 import { getCollection } from "astro:content";
 import civMeta from "@data/civ-meta.json";
-import counters from "@data/counters.json";
 import { locales, type Locale } from "@/i18n/locales";
 import { t, localizedPath } from "@/i18n/utils";
-import { buildPicture, PLANS, type Starter, STARTERS } from "@/lib/build-pictures";
+import { pickerText } from "@/lib/picker-text";
+import { buildIcon, PLANS, type Starter, STARTERS } from "@/lib/build-pictures";
 import { dedupedMetaMaps, leaders, mapData } from "@/lib/data-maps";
 import { numberLocale } from "@/lib/dates";
 import { displayName } from "@/lib/display";
-import { englishWords } from "@/lib/english-words";
-import { mapPicture } from "@/lib/game-art";
+import { mapPicture, minimap } from "@/lib/game-art";
 import { counterReason } from "@/lib/counter-reason";
-import { crest, unitPortrait } from "@/lib/icons";
+import { crest, unitIcon } from "@/lib/icons";
 import { canon, mapName } from "@/lib/map-names";
 import { MATCHUPS } from "@/lib/matchup-file";
 import type { Painting as PaintingName } from "@/lib/paintings";
@@ -22,6 +22,8 @@ import { answerHtml, type Question, type QuickData } from "@/lib/quick-answers";
 import { percentFormat, type Rate } from "@/lib/rates";
 import { GAMES_1V1, gamesText, PERIOD, periodText } from "@/lib/site-stats";
 import { hasTier, tierListHtml } from "@/lib/tier-list";
+import { unitCounters } from "@/lib/unit-counters";
+import { COMBAT } from "@/lib/unit-data";
 
 export function getStaticPaths() {
   return locales.map((lang) => ({ params: { lang } }));
@@ -31,7 +33,8 @@ const percent = percentFormat(numberLocale(lang));
 const url = (path: string) => localizedPath(path, lang);
 
 const civs = (await getCollection("civilizations")).sort((a, b) => a.data.name[lang].localeCompare(b.data.name[lang], lang));
-const unitNames = new Map((await getCollection("units")).map((u) => [u.id, u.data.name[lang]]));
+const units = await getCollection("units");
+const unitNames = new Map(units.map((u) => [u.id, u.data.name[lang]]));
 const builds = await getCollection("build-orders");
 const guides = new Map((await getCollection("maps")).map((m) => [canon(m.id), m]));
 
@@ -45,7 +48,7 @@ const buildThing = (slug: Starter): [string, string, string, string] => {
   return [
     build.data.name[lang],
     url(`/builds/${slug}`),
-    buildPicture(slug),
+    buildIcon(slug),
     `${t(lang, `builds.about.${slug}`)} ~${build.data.durationMin} ${t(lang, "home.minutes")}.`,
   ];
 };
@@ -64,7 +67,10 @@ const maps = dedupedMetaMaps()
   });
 
 const beats = Object.fromEntries(
-  Object.entries(counters.units).map(([slug, { weakVs }]) => [slug, weakVs.map((w) => [w, counterReason(w, slug, lang)] as [string, string])]),
+  units.flatMap(({ id, data }) => {
+    const weakVs = unitCounters(id, data.description?.en)?.weakVs ?? [];
+    return weakVs.length > 0 ? [[id, weakVs.map((w) => [w, counterReason(w, id, lang)] as [string, string])]] : [];
+  }),
 );
 const nameOf = (slug: string) => unitNames.get(slug) ?? displayName(slug);
 const asked = [...new Set([...Object.keys(beats), ...Object.values(beats).flat().map(([slug]) => slug)])];
@@ -80,7 +86,7 @@ const quick: QuickData = {
     archive: periodText(null, lang),
     current: periodText(PERIOD, lang),
   },
-  units: Object.fromEntries(asked.map((slug) => [slug, [nameOf(slug), url(unitNames.has(slug) ? `/units/${slug}` : "/counters"), unitPortrait(slug)]])),
+  units: Object.fromEntries(asked.map((slug) => [slug, [nameOf(slug), url(unitNames.has(slug) ? `/units/${slug}` : "/counters"), unitIcon(slug)]])),
   civs: Object.fromEntries(civs.map(({ id, data }) => [id, [data.name[lang], url(`/civs/${id}`), crest(id, 108)]])),
   builds: Object.fromEntries(Object.values(STARTERS).flat().map((slug) => [slug, buildThing(slug)])),
   beats,
@@ -95,14 +101,14 @@ const quick: QuickData = {
   pages: { compare: url("/matchups"), builds: url("/builds") },
 };
 
-type Choice = { value: string; label: string };
+type Choice = { value: string; label: string; icon?: string; also?: string };
 const byLabel = (a: Choice, b: Choice) => a.label.localeCompare(b.label, lang);
-const civChoices = civs.map(({ id, data }) => ({ value: id, label: data.name[lang] }));
+const civChoices = civs.map(({ id, data }) => ({ value: id, label: data.name[lang], icon: crest(id, 64) }));
 const questions: { ask: Question; text: string; selects: { label: string; choices: Choice[]; chosen: string; english: boolean }[] }[] = [
   {
     ask: "beats",
     text: t(lang, "ask.beats"),
-    selects: [{ label: t(lang, "ask.unit"), choices: Object.keys(beats).map((value) => ({ value, label: nameOf(value) })).sort(byLabel), chosen: "knight", english: true }],
+    selects: [{ label: t(lang, "ask.unit"), choices: Object.keys(beats).map((value) => ({ value, label: nameOf(value), icon: unitIcon(value), also: COMBAT[value].name.tr })).sort(byLabel), chosen: "knight", english: true }],
   },
   {
     ask: "versus",
@@ -115,7 +121,7 @@ const questions: { ask: Question; text: string; selects: { label: string; choice
   {
     ask: "map",
     text: t(lang, "ask.map"),
-    selects: [{ label: t(lang, "ask.mapLabel"), choices: maps.map(({ id, name }) => ({ value: id, label: name })), chosen: maps[0].id, english: true }],
+    selects: [{ label: t(lang, "ask.mapLabel"), choices: maps.map(({ id, name }) => ({ value: id, label: name, icon: minimap(id) })), chosen: maps[0].id, english: true }],
   },
   {
     ask: "build",
@@ -161,7 +167,7 @@ const tiers = tierListHtml(
     <Painting name="town" sizes="100vw" first class="keep-picture" />
     <div class="keep-body">
       <div class="keep-text">
-        <h1 class="font-display text-4xl leading-tight sm:text-6xl">{englishWords(t(lang, "home.h1"), t("en", "home.h1")).map(({ text, english }) => (english ? <span lang="en">{text}</span> : text))}</h1>
+        <h1 class="font-display text-4xl leading-tight sm:text-6xl"><TitleText text={t(lang, "home.h1")} english={t("en", "home.h1")} /></h1>
         <p class="keep-lead mt-4">{t(lang, "home.lead").replace("{patch}", PERIOD.patch)}</p>
         <p class="mt-6 flex flex-wrap gap-3">
           <a class="button" href={url("/learn")}>{t(lang, "home.start")}</a>
@@ -183,8 +189,8 @@ const tiers = tierListHtml(
                 if (part.select === undefined) return part.text;
                 const { label, choices, chosen, english } = selects[part.select];
                 return (
-                  <select class="ask-select" aria-label={label} lang={english ? "en" : undefined} autocomplete="off">
-                    {choices.map(({ value, label }) => <option value={value} selected={value === chosen}>{label}</option>)}
+                  <select class="ask-select" aria-label={label} lang={english ? "en" : undefined} autocomplete="off" {...(english && pickerText(lang))}>
+                    {choices.map(({ value, label, icon, also }) => <option value={value} selected={value === chosen} data-icon={icon} data-also={also}>{label}</option>)}
                   </select>
                 );
               })}
@@ -285,7 +291,9 @@ const tiers = tierListHtml(
   </div>
   <script type="application/json" data-quick-data is:inline set:html={JSON.stringify(quick).replace(/</g, "\\u003c")} />
 </BaseLayout>
-<script>import "@/scripts/quick-answers.ts";</script>
+<script>
+  import "@/scripts/quick-answers.ts";
+</script>
 
 <style is:global>
   .home-hero.keep[data-picture] .keep-body {

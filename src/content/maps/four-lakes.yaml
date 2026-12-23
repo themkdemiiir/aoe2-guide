@@ -17,9 +17,9 @@ teamComps:
           Navy flank controls the lake and denies the enemy its fish. Viking warships are cheaper, Portuguese ships have
           more HP, Italian Fishing Ships are cheaper and Byzantine Fire Ships attack 25% faster.
         tr: >-
-          Donanma flank'ı gölü kontrol eder ve düşmanı balıktan mahrum bırakır. Vikings savaş gemileri daha ucuzdur,
-          Portuguese gemileri daha fazla cana sahiptir, Italians Fishing Ship'leri daha ucuzdur ve Byzantines Fire
-          Ship'leri %25 daha hızlı saldırır.
+          Flank donanmayla gölü tutar ve düşmana balık yedirmez. Vikings'in savaş gemileri daha ucuzdur,
+          Portuguese'in gemileri daha fazla cana sahiptir, Italians'ın Fishing Ship'leri daha ucuzdur ve
+          Byzantines'ın Fire Ship'leri %25 daha hızlı saldırır.
     pocket:
       civs:
         - franks
@@ -32,9 +32,9 @@ teamComps:
           HP, Malian cavalry gets +5 attack with Farimba, Lithuanian Knights gain attack from relics and Berber Stable
           units are cheaper.
         tr: >-
-          Kara pocket'ı boom yapar ve su güvene alınınca Knight'larla merkeze baskı kurar. Franks atlı birimleri +%20
-          cana sahiptir, Malians süvarisi Farimba ile +5 saldırı alır, Lithuanians Knight'ları relic'lerden saldırı
-          kazanır ve Berbers Stable birimleri daha ucuzdur.
+          Pocket karada boom yapar, su güvene girince de Knight'larla ortaya yüklenir. Franks'ın atlı birimlerinde
+          %20 fazla can vardır, Malians'ın süvarisi Farimba ile +5 saldırı alır, Lithuanians'ın Knight'ları
+          relic'lerden saldırı kazanır ve Berbers'ın Stable birimleri daha ucuzdur.
   4v4:
     flank:
       civs:
@@ -48,9 +48,9 @@ teamComps:
           warships are cheaper, Portuguese ships have more HP, Italian Fishing Ships are cheaper and Byzantine Fire
           Ships attack faster.
         tr: >-
-          Her su flank'ı kendi gölü için savaşır, sonra Galley ve Fire Ship'lerle bir sonrakine yardım eder. Vikings
-          savaş gemileri daha ucuzdur, Portuguese gemileri daha fazla cana sahiptir, Italians Fishing Ship'leri daha
-          ucuzdur ve Byzantines Fire Ship'leri daha hızlı saldırır.
+          Sudaki her flank kendi gölü için savaşır, sonra Galley ve Fire Ship'lerle yandaki göle yardıma gider.
+          Vikings'in savaş gemileri daha ucuzdur, Portuguese'in gemileri daha fazla cana sahiptir, Italians'ın
+          Fishing Ship'leri daha ucuzdur ve Byzantines'ın Fire Ship'leri daha hızlı saldırır.
     pocket:
       civs:
         - franks
@@ -62,9 +62,9 @@ teamComps:
           Land pockets boom and then push the centre with Knights and siege. Frank mounted units have +20% HP, Malians
           have Farimba, Lithuanian Knights gain attack from relics and Berber Stable units are cheaper.
         tr: >-
-          Kara pocket'ları boom yapar, sonra Knight ve kuşatmayla merkeze yüklenir. Franks atlı birimleri +%20 cana
-          sahiptir, Malians'ta Farimba vardır, Lithuanians Knight'ları relic'lerden saldırı kazanır ve Berbers Stable
-          birimleri daha ucuzdur.
+          Pocket'lar karada boom yapar, sonra Knight ve kuşatmayla ortaya yüklenir. Franks'ın atlı birimlerinde %20
+          fazla can vardır, Malians'ta Farimba vardır, Lithuanians'ın Knight'ları relic'lerden saldırı kazanır ve
+          Berbers'ın Stable birimleri daha ucuzdur.
 body:
   en: >-
     Four Lakes is a hybrid map with a lake towards each of its four corners. The lakes hold the most fish, so the game
@@ -95,23 +95,23 @@ body:
 
     - **No coordination** — agree early who takes the water and who takes the land.
   tr: >-
-    Four Lakes, dört köşesine doğru birer göl bulunan hibrit bir haritadır. Balığın çoğu bu göllerdedir; bu yüzden oyun
-    gölleri kontrol etme yarışıyla başlar. Ardından göller arasındaki karada savaşı kara orduları belirler.
+    Four Lakes, dört köşesine doğru birer göl bulunan hibrit bir haritadır. Balığın çoğu bu göllerdedir; bu yüzden
+    oyun gölleri kontrol etme yarışıyla başlar. Sonrasında göllerin arasındaki karada sonucu kara orduları belirler.
 
 
     ## Açılış
 
 
-    İki açılış vardır. Su açılışında Dock kurulur, yiyecek için Fishing Ship, sonra göl kontrolü için Galley üretilir.
-    Kara açılışında su yok sayılır, Feodal veya Kale Çağı'na geçilir ve kıyıdaki düşman köylülerine saldırılır. Takım
-    oyunlarında bu görevleri oyuncular arasında paylaşın.
+    İki açılış vardır. Su açılışında Dock kurar, yiyecek için Fishing Ship, sonra gölü almak için Galley basarsın.
+    Kara açılışında suyu boş verir, Feodal ya da Kale Çağı'na geçip kıyıdaki düşman köylülerine saldırırsın. Takım
+    oyununda bu işleri aranızda paylaş.
 
 
     ## Orta Oyun
 
 
-    Daha çok göle sahip takım daha çok balık alır ve köylülerini başka işlere ayırabilir. Kale Çağı'nda karada Knight,
-    Crossbowman ve kuşatma savaşır. Kuşatma baskısı başlayınca su birimlerinin önemi azalır.
+    Daha çok gölü olan takım daha çok balık tutar ve köylülerini başka işlere ayırabilir. Kale Çağı'nda karada
+    Knight, Crossbowman ve kuşatma savaşır. Kuşatma baskısı başlayınca su birimlerinin önemi azalır.
 
 
     ## Dikkat Edilmesi Gerekenler
@@ -119,6 +119,6 @@ body:
 
     - **Dock'unu kaybetmek** — suyu geri alana kadar balığı yitirirsin.
 
-    - **Suya fazla yatırım** — ağır bir donanma açılışı, kıyı köylülerine yapılan kara saldırısıyla cezalandırılır.
+    - **Suya fazla yatırım** — ağır bir su açılışı yaparsan rakip karadan kıyıdaki köylülerine saldırıp bunu ödetir.
 
-    - **Koordinasyonsuzluk** — suyu ve karayı kimin alacağını erkenden kararlaştırın.
+    - **Koordinasyonsuzluk** — suyu kimin, karayı kimin alacağını erkenden konuş.

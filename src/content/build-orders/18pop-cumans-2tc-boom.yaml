@@ -1,7 +1,7 @@
 slug: 18pop-cumans-2tc-boom
 name:
   en: 18 Pop Cumans 2 TC Boom
-  tr: "18 Köylü Cumans 2 Şehir Merkezi Boom"
+  tr: "18 Köylü Cumans 2 Town Center Boom"
 difficulty: intermediate
 targetAge: castle
 durationMin: 20
@@ -12,7 +12,7 @@ steps:
   - villagers: 6
     assign:
       en: 6 → sheep under the TC
-      tr: 6 → Şehir Merkezi'nin altındaki koyunlar
+      tr: 6 → TC altındaki koyunlara
     icons:
       - food
       - town-center
@@ -20,7 +20,7 @@ steps:
   - villagers: 8
     assign:
       en: +2 → wood; build the first lumber camp
-      tr: +2 → odun; ilk kereste kampını kur
+      tr: "+2 → oduna; ilk Lumber Camp'i kur"
     icons:
       - wood
       - lumber-camp
@@ -28,30 +28,30 @@ steps:
   - villagers: 9
     assign:
       en: +1 → lure and eat the first boar
-      tr: +1 → ilk yaban domuzunu çek ve ye
+      tr: "+1 → ilk domuzu çek ve ye"
     icons:
       - food
     resources: { food: 7, wood: 2, gold: 0, stone: 0, builder: 0 }
   - assign:
       en: Lure the deer in with your scout to stretch the food
-      tr: Yiyeceği uzatmak için scout ile geyikleri içeri çek
+      tr: Yiyecek uzun yetsin diye scout ile geyikleri TC'ye sür
     note:
       en: No new villager — keep the TC producing
-      tr: Yeni köylü yok — Şehir Merkezi üretimi durmasın
+      tr: Yeni köylü yok, TC üretimi durmasın
     icons:
       - food
     resources: { food: 7, wood: 2, gold: 0, stone: 0, builder: 0 }
   - villagers: 11
     assign:
       en: +2 → hunt; lure the second boar
-      tr: +2 → av eti; ikinci yaban domuzunu çek
+      tr: "+2 → ava; ikinci domuzu çek"
     icons:
       - food
     resources: { food: 9, wood: 2, gold: 0, stone: 0, builder: 0 }
   - villagers: 12
     assign:
       en: +1 → build a house, then a mill on the berries
-      tr: +1 → bir ev, ardından çalıların yanına değirmen kur
+      tr: "+1 → ev kur, sonra meyveye Mill"
     icons:
       - house
       - mill
@@ -59,7 +59,7 @@ steps:
   - villagers: 15
     assign:
       en: +3 → hunt
-      tr: +3 → av eti
+      tr: "+3 → ava"
     icons:
       - food
     resources: { food: 13, wood: 2, gold: 0, stone: 0, builder: 0 }
@@ -68,40 +68,40 @@ steps:
     time: "8:50"
     assign:
       en: +3 → berries; research Loom, then click up to Feudal
-      tr: +3 → çalılar; Loom araştır, sonra Feodal Çağ'a tıkla
+      tr: "+3 → meyveye; Loom'u araştır, sonra Feodal Çağ'a tıkla"
     note:
       en: On closed maps you can skip Loom and click up early
-      tr: Kapalı haritalarda Loom'u atlayıp erken çıkabilirsin
+      tr: Kapalı haritalarda Loom'u atlayıp erken tıklayabilirsin
     icons:
       - food
     resources: { food: 16, wood: 2, gold: 0, stone: 0, builder: 0 }
   - villagers: 18
     assign:
       en: "Feudal: move 6 villagers off hunt → wood on the single lumber camp"
-      tr: "Feodal: 6 köylüyü avdan al → tek kereste kampında odun"
+      tr: "Feodal: 6 köylüyü avdan al → tek Lumber Camp'te oduna"
     icons:
       - wood
       - lumber-camp
     resources: { food: 10, wood: 8, gold: 0, stone: 0, builder: 0 }
   - assign:
       en: Build your 2nd Town Center on another woodline (if that is not possible, on gold/stone)
-      tr: 2. Şehir Merkezi'ni başka bir odun hattına kur (mümkün değilse altın/taşa)
+      tr: 2. Town Center'ı başka bir ormanın yanına kur (olmuyorsa altın/taş yanına)
     note:
       en: The Cuman Feudal 2nd TC is the whole point of this build
-      tr: Cuman'ların Feodal 2. Şehir Merkezi bu build'in tüm amacıdır
+      tr: Bu build'in bütün olayı Cumans'ın Feodal Çağ'daki 2. TC'si
     icons:
       - town-center
     resources: { food: 10, wood: 8, gold: 0, stone: 0, builder: 0 }
   - assign:
       en: Research Double-Bit Axe; add Horse Collar (skip it on open maps if you feel unsafe)
-      tr: Double-Bit Axe'i araştır; Horse Collar ekle (açık haritada tedirginsen atla)
+      tr: Double-Bit Axe'ı araştır; Horse Collar'ı ekle (açık haritada kendini güvende hissetmiyorsan atla)
     icons:
       - double-bit-axe
       - horse-collar
     resources: { food: 10, wood: 8, gold: 0, stone: 0, builder: 0 }
   - assign:
       en: Send fresh TC villagers to wood, the straggler trees, and farms; stabilize non-stop 2-TC production first
-      tr: Yeni köylüleri oduna, dağınık ağaçlara ve tarlalara gönder; önce iki merkezde kesintisiz üretimi oturt
+      tr: TC'lerden yeni çıkan köylüleri oduna, tek ağaçlara ve tarlalara gönder; önce 2 TC'de kesintisiz üretimi oturt
     icons:
       - wood
       - farm
@@ -109,10 +109,10 @@ steps:
     phase: castle
     assign:
       en: Once both TCs are stable, add farms and gold, build a Market and a Blacksmith, then click up to Castle Age
-      tr: İki merkez de oturunca tarla ve altın ekle, Market ve Blacksmith kur, sonra Kale Çağı'na tıkla
+      tr: İki TC de oturunca tarla ve altın ekle, Market ile Blacksmith kur, sonra Kale Çağı'na tıkla
     note:
       en: Undisturbed, you land in Castle Age around 19–20 minutes
-      tr: Rahatsız edilmezsen yaklaşık 19–20. dakikada Kale Çağı'na ulaşırsın
+      tr: Kimse bulaşmazsa yaklaşık 19–20. dakikada Kale Çağı'na geçersin
     icons:
       - town-center
 intro:
@@ -120,8 +120,8 @@ intro:
     Drop a second Town Center the moment you hit Feudal so your villager count snowballs ahead of any opponent who is
     still on one TC.
   tr: >-
-    Feodal Çağ'a basar basmaz ikinci bir Şehir Merkezi dik; böylece köylü sayın tek merkezde kalan rakibin önüne hızla
-    geçer.
+    Feodal Çağ'a geçer geçmez ikinci Town Center'ı dik; köylü sayın hâlâ tek TC'de olan rakibi hızla
+    geçsin.
 strategy:
   en:
     - >-
@@ -144,23 +144,23 @@ strategy:
       know; if you are tower rushed, secure stone and build towers."
   tr:
     - >-
-      Bu build'in kalbi Feodal Çağ'daki ikinci Şehir Merkezi — yalnızca Cumans'ın yapabildiği bir numara. İki merkezi de
-      tek bir saniye boşta kalmadan köylü üretir tutman gerekir; her boşluk, açtığın ekonomi farkını siler.
+      Build'in olayı Feodal Çağ'daki ikinci TC; bunu yalnızca Cumans yapabiliyor. İki Town Center da bir
+      saniye bile boş kalmadan köylü basmalı, çünkü her boşluk peşinde olduğun ekonomi farkını siler.
     - >-
-      Erken askeri birim ya da fazladan bina yapma dürtüsüne kapılma. Bu saf bir boom: yeni köylüleri oduna, dağınık
-      ağaçlara ve tarlalara akıt, başka bir şeye harcamadan önce iki merkezin üretimini oturt.
+      Erkenden asker ya da fazladan bina yapma hevesine kapılma. Bu saf boom: yeni köylüleri oduna, tek
+      ağaçlara ve tarlalara akıt, başka şeye kaynak harcamadan önce 2 TC üretimini oturt.
     - >-
-      Build'i ekonomi yükseltmeleri taşır. Double-Bit Axe zorunlu; harita güvenli hissettiğinde Horse Collar'ı da al,
-      yalnızca açık haritada bir baskından gerçekten korkuyorsan atla.
+      Build'i ekonomi yükseltmeleri taşır. Double-Bit Axe şart; harita güvenliyse Horse Collar'ı da al,
+      yalnızca açık haritada baskından gerçekten çekiniyorsan atla.
     - >-
-      Tek zayıf nokta, ikinci merkezin kendini ödediği ana kadarki süredir. Feodal bir scout ya da man-at-arms baskını
-      açıktaki köylüleri cezalandırabilir; bu yüzden açık haritalarda odun ve yiyecek hattını erkenden duvarla ve
-      scout'unla rakibi izlemeyi sürdür.
+      Tek zayıf anın, ikinci TC kendini amorti edene kadarki süre. Feodal Çağ'da gelen bir Scout ya da
+      Man-at-Arms rush açıktaki köylüleri fena cezalandırır; açık haritada odun ve yiyecek alanını
+      erkenden duvarla çevir ve scout'unla rakibi izle.
     - >-
-      Rahatsız edilmezsen yaklaşık 19–20. dakikada, tek merkezdeki hiç kimsenin yakalayamayacağı bir köylü sayısıyla
-      Kale Çağı'na ulaşırsın. Oradan Şövalye yağdırabilir, eşleşmenin gerektirdiği yöne geçebilir ya da ekonomi farkına
-      yaslanıp boom'a devam edebilirsin.
-    - "İstisna: rakip açık haritada Fast Castle yapıyor ya da castle drop'a geliyorsa, bunu öğrenir öğrenmez Archer ya
-      da Scout ekle; kule baskını yiyorsan taşı güvene al ve kule kur."
+      Kimse bulaşmazsa yaklaşık 19–20. dakikada, tek TC'li hiç kimsenin yetişemeyeceği bir köylü sayısıyla
+      Kale Çağı'na geçersin. Oradan Knight yağdırabilir, eşleşme ne istiyorsa ona dönebilir ya da ekonomi
+      farkına yaslanıp boom'a devam edebilirsin.
+    - "İstisna: rakip açık haritada Fast Castle yapıyor ya da Castle dikmeye geliyorsa, görür görmez Archer ya da Scout
+      ekle; kule rush yiyorsan taşını sağlama al ve kule dik."
 source:
   author: Hera

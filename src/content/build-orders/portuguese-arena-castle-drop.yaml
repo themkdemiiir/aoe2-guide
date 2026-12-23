@@ -62,7 +62,7 @@ steps:
   - villagers: 12
     assign:
       en: +1 → berries, build a Mill
-      tr: +1 → böğürtlene, bir Mill kur
+      tr: +1 → çileklere, bir Mill kur
     icons:
       - mill
       - food
@@ -87,7 +87,7 @@ steps:
   - villagers: 17
     assign:
       en: +3 → berries, +1 → food under the TC
-      tr: +3 → böğürtlene, +1 → TC altındaki yiyeceğe
+      tr: +3 → çileklere, +1 → TC altındaki yiyeceğe
     icons:
       - food
     resources:
@@ -127,10 +127,10 @@ steps:
   - villagers: 23
     assign:
       en: "While you age up: 3 wood villagers → berries, 9 villagers from the TC → stone"
-      tr: "Çağ atlarken: odundan 3 köylü → böğürtlene, TC'den 9 köylü → taşa"
+      tr: "Çağ atlarken: odundan 3 köylü → çileklere, TC'den 9 köylü → taşa"
     note:
       en: Foragers of the Portuguese also bring wood, so the berries pay for your buildings
-      tr: Portuguese toplayıcıları odun da getirir; binalarının parası böğürtlenden çıkar
+      tr: Portuguese çilek toplayıcıları odun da getirir; binalarının parası çileklerden çıkar
     icons:
       - food
       - stone
@@ -172,7 +172,7 @@ steps:
   - villagers: 25
     assign:
       en: While you age up, walk 9 stone villagers to the enemy. In Castle Age they build a Castle next to the enemy base
-      tr: Çağ atlarken taştaki 9 köylüyü rakibe yürüt. Kale Çağı'nda rakip üssünün yanına bir Castle kursunlar
+      tr: Çağ atlarken taştaki 9 köylüyü rakibe yürüt. Kale Çağı'nda rakip üssünün yanına bir Castle diksinler
     icons:
       - castle
     resources:
@@ -197,8 +197,9 @@ steps:
 intro:
   en: "**Goal:** Reach Castle Age at 14:00 with enough stone and build a Castle next to the enemy base. **Recommended
     civs:** Portuguese, on Arena."
-  tr: "**Hedef:** 14:00'te yeterli taşla Kale Çağı'na var ve rakip üssünün yanına bir Castle kur. **Önerilen
-    uygarlıklar:** Arena'da Portuguese."
+  tr: >-
+    **Hedef:** 14:00'te yeterli taşla Kale Çağı'na geç ve rakip üssünün yanına bir Castle dik. **Önerilen uygarlıklar:**
+    Arena'da Portuguese.
 strategy:
   en:
     - Everything goes into one Castle. Send your scout first and choose a place that covers enemy gold or wood.
@@ -207,7 +208,7 @@ strategy:
     - All Portuguese units cost 20% less gold, so 13 villagers on gold keep the attack going.
     - If the drop fails, stop the attack early. Add Town Centers at home and use the Castle to hold the middle.
   tr:
-    - Her şey tek bir Castle'a gider. Önce scout'unu gönder ve rakibin altınını ya da odununu kapsayan bir yer seç.
-    - Castle bitene kadar ordun yoktur. Rakip köylülerini görüp dışarı çıkarsa Castle'ı daha geriye kur.
-    - Portuguese birimlerinin hepsi %20 daha az altın ister; altındaki 13 köylü saldırıyı besler.
-    - Drop tutmazsa saldırıyı erken bırak. Evde Town Center ekle ve Castle'ı ortayı tutmak için kullan.
+    - Her şey tek bir Castle'a gidiyor. Önce scout'unu gönder ve rakibin altınını ya da odununu kapsayan bir yer seç.
+    - Castle bitene kadar ordun yok. Rakip köylülerini görüp üstüne gelirse Castle'ı daha geriye dik.
+    - Portuguese birimlerinin hepsi %20 daha az altın ister; altındaki 13 köylü saldırıyı beslemeye yeter.
+    - Castle drop tutmazsa saldırıyı erken bırak. Evde Town Center ekle ve Castle'ı ortayı tutmak için kullan.

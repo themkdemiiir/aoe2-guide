@@ -11,7 +11,7 @@ steps:
   - villagers: 6
     assign:
       en: 6 → sheep under the Town Center
-      tr: 6 → Şehir Merkezi altındaki koyunlar
+      tr: 6 → Town Center altındaki koyunlara
     icons:
       - food
       - town-center
@@ -24,7 +24,7 @@ steps:
   - villagers: 9
     assign:
       en: +3 → wood, drop a Lumber Camp; use Houses to start a wall
-      tr: +3 → odun, bir Kereste Kampı kur; Evlerle duvar örmeye başla
+      tr: +3 → oduna, bir Lumber Camp kur; evlerle duvar örmeye başla
     icons:
       - wood
       - lumber-camp
@@ -38,10 +38,10 @@ steps:
   - villagers: 10
     assign:
       en: +1 → lure the first boar, then lure at least 2 deer once both boars are found
-      tr: +1 → ilk yaban domuzunu çek, ardından iki yaban domuzunu da bulunca en az 2 geyik çek
+      tr: +1 → ilk yaban domuzunu çek, iki domuzu da bulduktan sonra en az 2 geyik sür
     note:
       en: The deer lure is mandatory — this build leans on the extra hunt food
-      tr: Geyik çekmek zorunlu — bu açılış fazladan av etine dayanıyor
+      tr: Geyik sürmek zorunlu — bu build fazladan av yiyeceğine dayanıyor
     icons:
       - food
     resources:
@@ -53,7 +53,7 @@ steps:
   - villagers: 15
     assign:
       en: +5 → hunt under the Town Center (eat through the second boar when needed)
-      tr: +5 → Şehir Merkezi altında av (gerektiğinde ikinci yaban domuzunu bitir)
+      tr: +5 → Town Center altında ava (gerekince ikinci yaban domuzunu da ye)
     icons:
       - food
     resources:
@@ -68,11 +68,12 @@ steps:
     assign:
       en: +1 → build a Barracks then a front House; +2 → hunt; find your sheep, scout the enemy, research Loom, then click up
         to Feudal
-      tr: +1 → bir Kışla, sonra cephede bir Ev kur; +2 → av; koyunlarını bul, rakibi keşfet, Loom araştır, sonra Feodal Çağ'a
-        tıkla
+      tr: >-
+        +1 → bir Barracks, sonra öne bir ev kur; +2 → ava; koyunlarını bul, rakibi keşfet, Loom araştır, sonra Feodal
+        Çağ'a tıkla
     note:
       en: Land around 8:50 with roughly 3 on wood and 14 on food
-      tr: Yaklaşık 8:50'de, 3 köylü odunda ve 14 köylü yiyecekte iken Feodal Çağ'a in
+      tr: Yaklaşık 8:50'de, odunda 3 ve yiyecekte 14 köylüyle geç
     icons:
       - food
       - barracks
@@ -86,7 +87,7 @@ steps:
   - villagers: 18
     assign:
       en: "Feudal: move 5 from the hunt → wood (now 8 on wood, 9 on food)"
-      tr: "Feodal Çağ: avdan 5 köylüyü → oduna kaydır (artık 8 odunda, 9 yiyecekte)"
+      tr: "Feodal Çağ: avdan 5 köylüyü → oduna kaydır (artık odunda 8, yiyecekte 9)"
     icons:
       - wood
       - lumber-camp
@@ -99,7 +100,9 @@ steps:
   - villagers: 18
     assign:
       en: 2 from the hunt → gold, drop a Mining Camp (now 8 wood, 7 food, 2 gold); pump 3 Militia out and research Man-at-Arms
-      tr: Avdan 2 köylü → altın, bir Maden Kampı kur (artık 8 odun, 7 yiyecek, 2 altın); 3 Militia bas ve Man-at-Arms araştır
+      tr: >-
+        Avdan 2 köylü → altına, bir Mining Camp kur (artık 8 odun, 7 yiyecek, 2 altın); 3 Militia bas ve Man-at-Arms
+        araştır
     icons:
       - gold
       - mining-camp
@@ -113,7 +116,7 @@ steps:
   - villagers: 18
     assign:
       en: 1 → build a Mill at the berries; research Double-Bit Axe
-      tr: 1 köylü → çilekte bir Değirmen kur; Double-Bit Axe araştır
+      tr: 1 köylü → çileklere bir Mill kursun; Double-Bit Axe araştır
     icons:
       - mill
       - double-bit-axe
@@ -126,7 +129,7 @@ steps:
   - villagers: 23
     assign:
       en: +5 → berries, then seed Farms as the hunt runs out
-      tr: +5 → çilek, av bitince Tarla ek
+      tr: +5 → çileklere, sonra av bittikçe tarla kur
     icons:
       - food
       - farm
@@ -139,7 +142,7 @@ steps:
   - villagers: 25
     assign:
       en: Build an Archery Range once you can afford it; +2 → gold
-      tr: Gücün yetince bir Okçuluk Binası kur; +2 → altın
+      tr: Gücün yetince bir Archery Range kur; +2 → altına
     icons:
       - archery-range
       - gold
@@ -152,8 +155,9 @@ steps:
   - assign:
       en: Wall up while adding Archers, Spearmen, or a tower as needed; add a Blacksmith and research Fletching, then send
         Archers in to attack
-      tr: Gerektiğinde Archer, Spearman veya kule ekleyerek duvar ör; bir Demirci ekle ve Fletching araştır, sonra Archer'ları
-        saldırıya gönder
+      tr: >-
+        Gerektiğinde Archer, Spearman ya da kule ekleyip duvar ör; bir Blacksmith kur ve Fletching araştır, sonra
+        Archer'larla saldır
     icons:
       - archer
       - blacksmith
@@ -169,8 +173,8 @@ intro:
     Hit Feudal Age around 8:50 on any civilization and open with 3 Militia upgraded into Man-at-Arms, then snowball the
     pressure into a wave of Archers.
   tr: >-
-    Herhangi bir uygarlıkla yaklaşık 8:50'de Feodal Çağ'a çık; 3 Militia'yı Man-at-Arms'a yükselterek aç, ardından
-    baskıyı bir Archer dalgasıyla büyüt.
+    Hangi uygarlıkla oynarsan oyna, yaklaşık 8:50'de Feodal Çağ'a geç; 3 Militia'yı Man-at-Arms'a yükselterek başla,
+    sonra baskıyı bir Archer dalgasıyla büyüt.
 strategy:
   en:
     - >-
@@ -193,20 +197,20 @@ strategy:
       and Bodkin Arrow rather than overcommitting Militia.
   tr:
     - >-
-      Bu, her duruma uygun Man-at-Arms açılışıdır — uygarlığından özel bir şey istemez, bu yüzden rakibinin ne
-      yaptığından emin değilken varsayılan seçenek olarak işe yarar.
+      Bu, her uygarlıkla işe yarayan Man-at-Arms açılışı: uygarlığından özel bir şey istemez, o yüzden rakibin ne yapacağından emin
+      değilsen rahatça oynayabilirsin.
     - >-
-      Geyik çekme bu açılışın motorudur: Feodal Çağ'a zamanında tıklamanı sağlayan ve hâlâ hem Man-at-Arms yükseltmesine
-      hem de erken Milis'e gücün yetmesini sağlayan fazladan yiyeceği biriktirir.
+      Geyik sürmek bu build'in motoru: biriken fazladan yiyecek sayesinde Feodal Çağ'a zamanında tıklarsın, üstüne hem
+      Man-at-Arms yükseltmesine hem erken Militia'ya gücün yeter.
     - >-
-      Feodal Çağ'a ulaşır ulaşmaz 3 Militia'yı dışarı gönder ve Man-at-Arms'a yükselt; görevleri köylüleri köşeye
-      sıkıştırmak ve ekonomin duvarın arkasında toparlanırken rakibi Mızrakçı yapmaya zorlamaktır.
+      Feodal Çağ'a varır varmaz 3 Militia'yı yola çıkar ve Man-at-Arms'a yükselt; işleri rakip köylüleri sıkıştırmak ve
+      ekonomin duvarın arkasında toparlanırken rakibi Spearman yapmaya zorlamak.
     - >-
-      Okçuluk Binası, Double-Bit Axe ve altın akmaya başladığında devreye girer — Fletching'li Okçular asıl hasar
-      kaynağıdır; Man-at-Arms ise önlerinde kalkan görevi görür.
+      Double-Bit Axe alınıp altın akmaya başlayınca Archery Range devreye girer — asıl hasarı Fletching'li Archer'lar
+      verir, Man-at-Arms de önlerinde kalkan olur.
     - >-
-      İlerledikçe duvar ör; Hızlı Süvari (Scout) görürsen Mızrakçı veya kule ekle; erken baskı sana zaman kazandırır;
-      tek başına kazanmak için değildir.
+      Bir yandan duvar ör, rakip Scout getirirse Spearman ya da kule ekle; erken saldırı sana zaman kazandırır, oyunu
+      tek başına bitirmesi beklenmez.
     - >-
-      Temiz devam Kale Çağı Crossbow'larıdır: Feodal Çağ kavgası yatıştığında, Milis'e fazla yüklenmek yerine Okçularını
-      Crossbowman ve Bodkin Arrow'a taşı.
+      En temiz devam Kale Çağı'nda Crossbow: Feodal kavgası yatışınca Militia'ya fazla yüklenme, Archer'larını
+      Crossbowman'a yükselt ve Bodkin Arrow al.

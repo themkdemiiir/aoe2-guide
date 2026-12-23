@@ -21,7 +21,7 @@ Smart placement saves wood and walking time across the whole game.
 
 | Building | Where to place it |
 |---|---|
-| **Lumber Camp** | Touching the largest cluster of trees, so you mine the wood line for as long as possible |
+| **Lumber Camp** | Touching the largest cluster of trees, so you chop the wood line for as long as possible |
 | **Mill** | On the berries (max adjacency), or near farms |
 | **Mining Camp** | Leave a **1-tile gap** from the gold/stone — the pile lasts long enough that you'll station more than 4 villagers, and a gap fits them all |
 | **Farms** | Tucked close to the Mill or Town Center so farmers walk a short distance |

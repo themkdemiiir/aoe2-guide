@@ -28,7 +28,7 @@ uniqueTechs:
       tr: Svan Towers
     effect:
       en: Fortifications +2 attack; Watch Tower-line deals pass through damage
-      tr: Surlar +2 saldırı kazanır; Gözcü Kulesi türleri delici hasar verir
+      tr: Surlar +2 saldırı kazanır; Gözcü Kulesi türleri delip geçen hasar verir
   imperial:
     name:
       en: Aznauri Cavalry
@@ -41,21 +41,20 @@ strategy:
     ## How to Play Georgians
 
 
-    **Ideal opening (Dark → Castle):** Open with a Scout Rush, leaning on the civ's quick uptime. Your self-healing
-    Scouts excel at hit-and-run raids — poke at enemy villagers, retreat to recover, and repeat without bleeding
-    resources on repairs. Transition into massed Monaspa once you reach the Castle Age while your economy snowballs
-    behind your Mule Cart and extra Town Centers.
+    **Opening (Dark Age to Castle Age):** Go for a Scout Rush and use the civ's quick move to the next Age. Your
+    self-healing Scouts excel at hit-and-run raids — poke at enemy villagers, retreat to recover, and repeat. Switch to
+    massed Monaspa once you reach the Castle Age while your economy grows behind your Mule Cart and extra Town Centers.
 
 
-    **Recommended build:** [Georgians Healing Scouts](/en/builds/georgians-healing-scouts/)
+    **Build order to use:** [Georgians Healing Scouts](/en/builds/georgians-healing-scouts/)
   tr: >-
     ## Georgians Nasıl Oynanır
 
 
-    **İdeal açılış (Karanlık → Kale):** Scout Rush ile aç ve uygarlığın hızlı geçiş potansiyelinden yararlan.
-    Kendiliğinden iyileşen Scout'ların vur-kaç baskısında mükemmeldir — düşman köylülerine saldır, geri çekil, kaynak
-    harcamadan iyileş ve tekrarla. Mule Cart ve ek Town Center'larla ekonomin büyürken Kale Çağı'na ulaşınca kitlesel
-    Monaspa'ya geç.
+    **Açılış (Karanlık Çağ - Kale Çağı):** Scout Rush ile başla ve Georgians'ın hızlı çağ atlamasından yararlan.
+    Scout'ların kendi kendine iyileştiği için vur-kaç akınlarında çok iyidir. Düşman köylülerine saldır, geri çekil,
+    canın dolsun ve tekrar git. Bu sırada Mule Cart ve ek Town Center'larla ekonomin büyür. Kale Çağı'na gelince bol bol
+    Monaspa basmaya geç.
 
 
-    **Önerilen build:** [Georgians Healing Scouts](/tr/builds/georgians-healing-scouts/)
+    **Önerilen build order:** [Georgians Healing Scouts](/tr/builds/georgians-healing-scouts/)

@@ -12,7 +12,7 @@ steps:
   - villagers: 6
     assign:
       en: 6 → sheep under the Town Center
-      tr: 6 → Şehir Merkezi altındaki koyunlar
+      tr: 6 → Town Center altındaki koyunlara
     icons:
       - food
       - town-center
@@ -25,7 +25,7 @@ steps:
   - villagers: 9
     assign:
       en: +3 → wood, drop a Lumber Camp
-      tr: +3 → oduna git, Kereste Kampı kur
+      tr: +3 → oduna, bir Lumber Camp kur
     icons:
       - wood
       - lumber-camp
@@ -41,7 +41,7 @@ steps:
       tr: +2 → ilk yaban domuzunu çek ve ye
     note:
       en: Bring the second boar in when the first is about half eaten
-      tr: İlk domuz yarılanınca ikinci domuzu içeri al
+      tr: İlk domuz yarılanınca ikinci domuzu getir
     icons:
       - food
     resources:
@@ -53,7 +53,7 @@ steps:
   - villagers: 12
     assign:
       en: +1 → build a House, then a Mill on berries
-      tr: +1 → bir Ev yap, ardından çileklere Değirmen kur
+      tr: +1 → bir ev kur, ardından çileklere bir Mill
     icons:
       - house
       - mill
@@ -67,7 +67,7 @@ steps:
   - villagers: 16
     assign:
       en: +4 → berries
-      tr: +4 → çilekler
+      tr: +4 → çileklere
     icons:
       - food
     resources:
@@ -79,7 +79,7 @@ steps:
   - villagers: 17
     assign:
       en: +1 → build a Barracks and a House at the front of your base
-      tr: +1 → üssünün ön tarafına bir Kışla ve bir Ev kur
+      tr: +1 → üssünün önüne bir Barracks ve bir ev kur
     icons:
       - barracks
       - house
@@ -94,10 +94,10 @@ steps:
     time: "9:15"
     assign:
       en: +2 → wood, research Loom, then click up to Feudal
-      tr: +2 → oduna git, Loom'u araştır, sonra Feodal Çağ'a tıkla
+      tr: +2 → oduna, Loom araştır, sonra Feodal Çağ'a tıkla
     note:
       en: Land with roughly 5 on wood and 13 on food
-      tr: Yaklaşık 5 odunda, 13 yiyecekte iken çağ atla
+      tr: Geçtiğinde yaklaşık 5 köylün odunda, 13 köylün yiyecekte olsun
     icons:
       - wood
       - loom
@@ -111,7 +111,9 @@ steps:
     phase: feudal
     assign:
       en: Move 2 off food → gold, then 2 more off food → wood (ends ~7 wood, 9 food, 2 gold)
-      tr: Yiyecekten 2 kişiyi → altına, ardından 2 kişiyi daha yiyecekten → oduna kaydır (yaklaşık 7 odun, 9 yiyecek, 2 altın)
+      tr: >-
+        Yiyecekten 2 köylüyü → altına, ardından 2 köylü daha yiyecekten → oduna kaydır (sonuç yaklaşık 7 odun, 9
+        yiyecek, 2 altın)
     icons:
       - gold
       - wood
@@ -123,11 +125,11 @@ steps:
       builder: 1
   - assign:
       en: Pump Militia up to 5 and walk them at the opponent
-      tr: Militia sayısını 5'e çıkar ve rakibe doğru yürüt
+      tr: Militia sayısını 5'e çıkar ve rakibe yürüt
     note:
       en: These 5 are the core of the push — keep them alive; as the hunt runs out, send those Villagers to the straggler
         trees and seed 5 farms
-      tr: Bu 5 birim baskının çekirdeği — onları hayatta tut; av tükenince o Köylüleri tek ağaçlara gönder ve 5 tarla ek
+      tr: Bu 5 asker baskının çekirdeği — onları hayatta tut; av bitince o köylüleri tek ağaçlara gönder ve 5 tarla kur
     icons:
       - militia
       - farm
@@ -139,16 +141,16 @@ steps:
       - double-bit-axe
   - assign:
       en: Send new Villagers to the straggler trees; build a Blacksmith once 5 farms are down and research Infantry armor (+2)
-      tr: Yeni Köylüleri tek ağaçlara gönder; 5 tarla kurulunca bir Demirci kur ve Piyade zırhını (+2) araştır
+      tr: Yeni köylüleri tek ağaçlara gönder; 5 tarla kurulunca bir Blacksmith kur ve piyade zırhını (+2) araştır
     note:
       en: Roman infantry armor makes this push extremely resilient
-      tr: Roma piyade zırhı bu baskıyı çok dayanıklı yapar
+      tr: Romans'ın piyade zırhı bu baskıyı çok dayanıklı yapar
     icons:
       - blacksmith
       - wood
   - assign:
       en: Pressure with your Scout plus the Man-at-Arms together; pick fights you win
-      tr: Scout ile Man-at-Arms'ı birlikte kullanarak baskı yap; sadece kazanacağın savaşlara gir
+      tr: Scout ve Man-at-Arms ile birlikte baskı yap; kazanacağın kavgaları seç
     icons:
       - scout-cavalry
       - man-at-arms
@@ -157,8 +159,8 @@ intro:
     Reach Feudal Age around 9:15 with five Militia ready, then convert them to Man-at-Arms and lean on the Roman
     infantry armor bonus to grind down the opponent.
   tr: >-
-    Yaklaşık 9:15'te Feodal Çağ'a ulaş, beş Militia hazır olsun; ardından onları Man-at-Arms'a dönüştür ve Roma piyade
-    zırhı bonusuna yaslanarak rakibi aşındır.
+    Yaklaşık 9:15'te beş Militia hazırken Feodal Çağ'a ulaş; sonra onları Man-at-Arms'a yükselt ve Romans'ın piyade
+    zırhı bonusuna yaslanıp rakibi yıprat.
 strategy:
   en:
     - >-
@@ -179,19 +181,18 @@ strategy:
       bought you the lead.
   tr:
     - >-
-      Tüm açılış, Roma +2 piyade zırhıyla desteklenen beş Man-at-Arms üzerine kuruludur — bu ekstra zırh her birimi çok
-      daha dayanıklı yapar, böylece grubun okçulara, Scout'lara ve diğer erken piyadelere karşı avantajlı takaslar
-      yapar.
+      Bütün açılış, Romans'ın +2 piyade zırhıyla güçlenen beş Man-at-Arms üzerine kurulu — bu fazladan zırh her birini
+      çok daha dayanıklı yapar; grubun Archer'lara, Scout'lara ve diğer erken piyadelere karşı kârlı takas yapar.
     - >-
-      Milisleri erkenden çıkar ve beşini de hayatta tut; korumasız Köylülere ve Evlere verdikleri hasar, ekonominin
-      toparlanması için sana zaman kazandıran şeydir.
+      Militia'ları erkenden çıkar ve beşini de hayatta tut; savunmasız köylülere ve evlere verdikleri hasar, ekonomine
+      yetişmesi için zaman kazandırır.
     - >-
-      Man-at-Arms'ı Scout'unla eşleştir ki dağılmış birimleri kovalayabilesin ve Demirci yükseltmelerini bitirirken
-      düşmanı üssüne sıkıştırasın.
+      Man-at-Arms'ın yanına Scout'unu kat; Blacksmith yükseltmelerini bitirirken kaçanları kovalar, rakibi de üssüne
+      sıkıştırırsın.
     - >-
-      Rakibin yaptığına göre tepki ver: okçuya giderse Okçuluk Binası ve Skirmisher ekle, baskının arkasında duvar
-      örmeyi ve tarla kurmayı sürdür ki ekonomik olarak tıkanmayasın.
+      Ne kurduklarına göre tepki ver: Archer'a giderlerse Archery Range ve Skirmisher ekle; baskının arkasında duvar
+      örmeyi ve tarla kurmayı bırakma ki tıkanmayasın.
     - >-
-      Bu açılış Kale Çağı'na esnek geçer — tarlaları bir Market ve duvarın arkasında hızlı bir Kale Çağı geçişine
-      dönüştür, sonra Long Swordsman ve Scorpion ile devam et, Knight'a geç ya da baskı seni öne geçirdiyse sadece boom
-      yapıp Relic topla.
+      Bu açılış Kale Çağı'na da esnek geçer — Market ve duvarın arkasında tarlaları hızlı bir Kale Çağı'na çevir, sonra
+      Long Swordsman ve Scorpion ile devam et, Knight'a dön ya da rush seni öne geçirdiyse sadece boom yapıp relic
+      topla.

@@ -13,14 +13,16 @@ interface Facet {
 interface Props {
   lang: Locale;
   facets?: Facet[];
+  /** What a visitor can type, with an example. */
+  hint: string;
   total: number;
 }
-const { lang, facets = [], total } = Astro.props;
+const { lang, facets = [], hint, total } = Astro.props;
 ---
 <div class="filter-bar">
   <label class="field grow">
     {t(lang, "filter.search")}
-    <input data-filter-search type="search" autocomplete="off" class="text-field" />
+    <input id="filter-search" data-filter-search type="search" autocomplete="off" class="text-field" placeholder={hint} />
   </label>
   {facets.map((f) => (
     <label class="field">
@@ -31,7 +33,7 @@ const { lang, facets = [], total } = Astro.props;
       </select>
     </label>
   ))}
-  <button type="button" data-filter-reset class="button button-quiet">{t(lang, "filter.reset")}</button>
+  <button type="button" data-filter-reset hidden class="text-link">{t(lang, "filter.reset")}</button>
   <p class="filter-count" aria-live="polite">
     <span data-filter-count>{total}</span> {t(lang, "filter.results")}
   </p>

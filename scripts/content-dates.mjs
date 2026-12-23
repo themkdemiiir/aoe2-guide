@@ -89,6 +89,7 @@ function collectPages() {
   const unitLines = readJson(data("unit-lines"));
   const counters = readJson(data("counters"));
   const techTree = readJson(data("civ-tech-tree"));
+  const { techs } = readJson(data("techs"));
 
   const pages = {};
   const add = (url, content, sources) => {
@@ -168,6 +169,7 @@ function collectPages() {
   );
   add("/units/", [unitNames, unitLines], [...files(units), data("unit-lines")]);
   add("/units/compare/", [unitNames, combat], [...files(units), data("unit-combat")]);
+  add("/techs/", [civNames, techs], [data("techs")]);
   add("/builds/", buildCards, files(builds));
   add(
     "/maps/",

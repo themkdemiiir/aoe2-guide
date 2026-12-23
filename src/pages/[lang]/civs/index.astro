@@ -6,6 +6,7 @@ import cubeDims from "@data/civ-cube-dims.json";
 import { getCollection } from "astro:content";
 import { locales, type Locale } from "@/i18n/locales";
 import { localizedPath, t } from "@/i18n/utils";
+import { pickerText } from "@/lib/picker-text";
 import { numberLocale } from "@/lib/dates";
 import { crest } from "@/lib/icons";
 import { mapName } from "@/lib/map-names";
@@ -52,14 +53,14 @@ const payload = {
   empty: t(lang, "stats.noRows"),
 };
 ---
-<BaseLayout title={t(lang, "title.civs")} description={t(lang, "meta.civs").replace("{n}", String(count))} canonicalPath="/civs">
+<BaseLayout title={t(lang, "title.civs").replace("{n}", String(count))} description={t(lang, "meta.civs").replace("{n}", String(count))} canonicalPath="/civs">
   <PageHead title={t(lang, "civs.h1")} lead={t(lang, "civs.lead").replace("{n}", String(count))} picture="leaders" />
 
   <div class="mx-auto max-w-6xl px-4 pb-4 pt-8" data-tiers>
     <form class="filter-bar" data-tier-form autocomplete="off">
       <label class="field grow">
         {t(lang, "stats.map")}
-        <select name="map" class="select-field">
+        <select name="map" class="select-field" {...pickerText(lang)}>
           <option value="">{t(lang, "stats.any")}</option>
           {maps.map((m) => <option value={m.key}>{m.name}</option>)}
         </select>
@@ -103,6 +104,7 @@ const payload = {
   import { rankCivs } from "@/lib/rank-civs";
   import { type TierListText, tierListHtml } from "@/lib/tier-list";
   import { loadCube } from "@/scripts/cube";
+  import "@/scripts/picker";
 
   interface Payload {
     civs: Record<string, { name: string; href: string; crest: string }>;

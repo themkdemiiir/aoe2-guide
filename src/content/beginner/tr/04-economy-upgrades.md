@@ -1,45 +1,45 @@
 ---
 slug: 04-economy-upgrades
 title: "Ekonomi Yükseltmeleri"
-description: "AoE2 ekonomi yükseltmeleri: Kereste Kampı hattı neden önce gelir, tarla yükseltmeleri nasıl odun kazandırır, Wheelbarrow ve Hand Cart ne zaman alınır."
+description: "AoE2 ekonomi yükseltmeleri: neden önce Lumber Camp, tarla yükseltmeleri nasıl odun kazandırır, Wheelbarrow ve Hand Cart ne zaman alınır."
 order: 4
 ---
 
-Ekonomi yükseltmeleri mevcut köylülerinin daha hızlı kaynak toplamasını sağlar. Yeni bir köylünün aksine, bunlar **hiç Şehir Merkezi (TC) zamanı** harcamaz ve nüfus yeri kaplamaz — yani kesintisiz köylü üretimiyle asla yarışmazlar. Bu yüzden altın kural çok basit: **ekonomi yükseltmelerini asla atlama**. Şimdi harcanan birkaç yüz kaynak, ilerleyen dakikalarda toplanan binlerce kaynağa dönüşür.
+Ekonomi yükseltmeleri elindeki köylülerin daha hızlı toplamasını sağlar. Yeni bir köylünün aksine **Town Center (TC) zamanı harcamaz** ve nüfusta yer kaplamaz, yani köylü üretimiyle asla çakışmaz. O yüzden altın kural basit: **ekonomi yükseltmelerini asla atlama**. Şimdi harcadığın birkaç yüz kaynak, ileride toplanan binlerce kaynak olarak geri döner.
 
 ## Neden bu kadar güçlüler
 
-Bir araştırma kaynağa yalnızca bir kez mal olur, ama etkilediği her köylü oyunun geri kalanında daha hızlı toplar. İlk Kereste Kampı (Lumber Camp) yükseltmesi olan **Double-Bit Axe** her oduncuyu hızlandırır. Odunda yaklaşık **10 köylüyle, kabaca 2 ekstra köylü** kadar odun geliri demektir — hem çok daha ucuza, hem de sıfır TC zamanıyla. İşte oyun kazandıran getiri budur.
+Araştırmanın parasını bir kez ödersin, ama etkilediği her köylü oyunun sonuna kadar daha hızlı toplar. İlk Lumber Camp yükseltmesi **Double-Bit Axe** bütün oduncuları hızlandırır. Odunda **10 köylü** civarındayken kabaca **2 ekstra köylü** kadar odun geliri demektir; hem çok daha ucuza, hem de sıfır TC zamanıyla. Bu kazanç maçı kazandırır.
 
-## Kereste Kampı yükseltmeleri — en yüksek öncelik
+## Lumber Camp yükseltmeleri — en öncelikliler
 
-Odun, erken oyunda neredeyse her şeyi besler: tarlalar, evler, binalar ve menzilli birlikler. Kereste Kampı hattı (**Double-Bit Axe → Bow Saw → Two-Man Saw**) oyundaki **en yüksek öncelikli ekonomi yükseltme grubudur**. Feodal Çağ'da paran yeter yetmez Double-Bit Axe'i araştır ve çağ atlarken hattı sürdürmeye devam et.
+Oyun başında neredeyse her şey odunla döner: tarlalar, evler, binalar ve menzilli birimler. Lumber Camp serisi (**Double-Bit Axe → Bow Saw → Two-Man Saw**) oyundaki **en öncelikli ekonomi yükseltmeleridir**. Feodal Çağ'da paran yeter yetmez Double-Bit Axe'ı araştır, çağ atladıkça da serinin devamını al.
 
-## Tarla yükseltmeleri — odun tasarrufu, hız değil
+## Tarla yükseltmeleri — hız değil, odun tasarrufu
 
-Değirmen (Mill) yükseltmeleri — **Horse Collar, Heavy Plow ve Crop Rotation** — çiftçileri daha hızlı toplatmaz. Bunun yerine her biri, **bir tarlanın tükenmeden önce ne kadar yiyecek tuttuğunu** artırır. Tarla başına daha fazla yiyecek, **daha az yenileme** demektir; ve her tarla yenilemesi **60 oduna** mal olur.
+Mill yükseltmeleri (**Horse Collar, Heavy Plow ve Crop Rotation**) çiftçileri hızlandırmaz. Her biri **bir tarlanın tükenene kadar verdiği yiyeceği** artırır. Tarladan daha çok yiyecek çıkınca **daha az yenilersin** ve her yenileme **60 odun** tutar.
 
-Yani tarla yükseltmeleri aslında birer **odun tasarrufu** yükseltmesidir. Ne kadar çok tarlan varsa o kadar değer kazanırlar; bu yüzden tarla sayın yükselene ya da odunun rahatlayana kadar **çoğu zaman ertelenirler**.
+Yani tarla yükseltmeleri aslında **odun tasarrufu** yükseltmeleridir. Tarlan ne kadar çoksa o kadar değerlidirler. Bu yüzden tarla sayın artana ya da odunun rahatlayana kadar **çoğu zaman ertelenirler**.
 
 ## Wheelbarrow ve Hand Cart
 
-Bu ikisi **Şehir Merkezi'nde** araştırılır ve köylülerin hareket hızını ve taşıma kapasitesini artırır.
+Bu ikisi **Town Center'da** araştırılır; köylüler daha hızlı yürür ve daha çok taşır.
 
-| Yükseltme | Nerede | Maliyet | Ne zaman |
+| Yükseltme | Nerede | Maliyet ya da süre | Ne zaman |
 |---|---|---|---|
-| Wheelbarrow | Şehir Merkezi | ~75 sn araştırma (≈ 3 köylü süresi) | Yaklaşık 14–16 tarlada |
-| Hand Cart | Şehir Merkezi | 500 kaynak | Genelde İmparatorluk'a ertelenir |
+| Wheelbarrow | Town Center | ~75 sn araştırma (≈ 3 köylü süresi) | 14–16 tarla civarında |
+| Hand Cart | Town Center | 500 kaynak | Genelde İmparatorluk Çağı'na kalır |
 
-**Wheelbarrow** araştırması yaklaşık 75 saniye sürer — bu da kabaca **3 köylü** üretme süresi kadardır — bu yüzden açıldığı an tıklama. Asıl getirisi, yaklaşık **14–16 tarlan** olduğunda ortaya çıkar; çünkü o noktada tarla ile bırakma noktası arasındaki daha hızlı yürüyüş gerçek zaman kazandırır.
+**Wheelbarrow** yaklaşık 75 saniyede araştırılır. Bu kabaca **3 köylü** çıkaracağın süre demek, o yüzden açılır açılmaz tıklama. **14–16 tarlan** olduğunda karşılığını verir, çünkü artık tarlayla depo noktası arasında daha hızlı yürümek ciddi zaman kazandırır.
 
-**Hand Cart** ise bunun büyük sürümüdür. **500 kaynakla** pahalı olduğundan, ekonominin bu maliyeti kaldırabildiği **İmparatorluk Çağı'na kadar genelde ertelenir**.
+**Hand Cart** bunun büyüğüdür. **500 kaynak** tuttuğu için pahalıdır, bu yüzden ekonomin bunu kaldırabileceği **İmparatorluk Çağı'na kadar genelde bekler**.
 
-## Maden Kampı yükseltmeleri
+## Mining Camp yükseltmeleri
 
-Altın ve taş madeni yükseltmeleri (**Gold Mining, Stone Mining**, ardından Shaft Mining kademesi) oduna benzer bir mantık izler, ama bu kaynaklarda genelde daha az köylün olur. Zaten çoğu zaman **çağ atlarken bırakılırlar**; bir sonraki çağın tamamlanmasını beklerken araştır, hiçbir şey kaybetmezsin.
+Altın ve taş yükseltmeleri (**Gold Mining, Stone Mining**, sonra Shaft Mining kademesi) odundakiyle aynı mantıkla çalışır, ama bu kaynaklarda genelde daha az köylün olur. Çoğu zaman **çağ atlarken alınırlar**: yeni çağın gelmesini beklerken araştır, hiçbir şey kaybetmezsin.
 
-## Özetle
+## Kısacası
 
-Ekonomi yükseltmeleri, erken oyunda önemli olan tek para biriminde — TC zamanında — bedavadır. Önce **Kereste Kampı'na** öncelik ver, tarla sayın arttıkça **tarla yükseltmelerini** araya sok, **Wheelbarrow**'u 14–16 tarla civarında zamanla, **Hand Cart** ile maden yükseltmelerini de ekonomin kaldırdıkça al.
+Ekonomi yükseltmeleri, oyun başında asıl önemli olan şeyden, yani TC zamanından hiç yemez. Önce **Lumber Camp'e** öncelik ver, tarlan arttıkça **tarla yükseltmelerini** araya sok, **Wheelbarrow**'u 14–16 tarla civarında al, maden yükseltmelerini ve **Hand Cart**'ı da ekonomin kaldırdıkça ekle. Her birinin maliyeti, süresi ve etkisi [Teknolojiler sayfasında](/tr/techs/).
 
 _ptee'nin AoE2 Noob Rehberi'nden uyarlanmıştır._

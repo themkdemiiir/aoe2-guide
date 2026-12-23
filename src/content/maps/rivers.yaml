@@ -15,9 +15,9 @@ teamComps:
           Ranged flank holds a crossing with units and towers, then pushes over. Italian Foot Archers have extra armor,
           Japanese Watch Towers fire extra arrows with Yasama and Mongol Cavalry Archers attack 25% faster.
         tr: >-
-          Menzilli flank bir geçidi birimler ve tower'larla tutar, sonra karşıya geçer. Italians Foot Archer'ları ek
-          zırha sahiptir, Japanese Watch Tower'ları Yasama ile ek ok atar ve Mongols Cavalry Archer'ları %25 daha hızlı
-          saldırır.
+          Menzilli flank bir geçidi birimler ve tower'larla tutar, sonra karşıya yüklenir. Italians'ın Foot
+          Archer'ları ek zırha sahiptir, Japanese'in Watch Tower'ları Yasama teknolojisiyle ek ok atar ve Mongols'un Cavalry
+          Archer'ları %25 daha hızlı saldırır.
     pocket:
       civs:
         - franks
@@ -29,9 +29,9 @@ teamComps:
           units have +20% HP, the Huns team bonus speeds up Stables and Persian Knights get +2 attack against ranged
           soldiers.
         tr: >-
-          Süvari pocket'ı birkaç geçidi kullanır ve takım diğerlerini tutarken yandan akın eder. Franks atlı birimleri
-          +%20 cana sahiptir, Huns takım bonusu Stable'ları hızlandırır ve Persians Knight'ları menzilli askerlere karşı
-          +2 saldırı alır.
+          Süvari pocket'ı birden fazla geçidi kullanır; takım öbür geçitleri tutarken o yandan akın eder. Franks'ın
+          atlı birimlerinde %20 fazla can vardır, Huns'ın takım bonusu Stable'ları hızlandırır ve Persians'ın
+          Knight'ları menzilli askerlere karşı +2 saldırı alır.
   4v4:
     flank:
       civs:
@@ -43,8 +43,9 @@ teamComps:
           Flanks lock their crossings with ranged units and towers. Italian Foot Archers have extra armor, Japanese
           towers fire extra arrows with Yasama and Mongol Cavalry Archers attack faster.
         tr: >-
-          Flank'lar geçitlerini menzilli birimler ve tower'larla kilitler. Italians Foot Archer'ları ek zırha sahiptir,
-          Japanese tower'ları Yasama ile ek ok atar ve Mongols Cavalry Archer'ları daha hızlı saldırır.
+          Flank'lar geçitlerini menzilli birimler ve tower'larla kilitler. Italians'ın Foot Archer'ları ek zırha
+          sahiptir, Japanese'in tower'ları Yasama teknolojisiyle ek ok atar ve Mongols'un Cavalry Archer'ları daha hızlı
+          saldırır.
     pocket:
       civs:
         - franks
@@ -55,9 +56,9 @@ teamComps:
           Pockets boom and send Knights across the least defended crossing. Frank mounted units have +20% HP, the Huns
           team bonus speeds up Stables and Persian Knights are stronger against ranged soldiers.
         tr: >-
-          Pocket'lar boom yapar ve Knight'ları en az savunulan geçitten karşıya yollar. Franks atlı birimleri +%20 cana
-          sahiptir, Huns takım bonusu Stable'ları hızlandırır ve Persians Knight'ları menzilli askerlere karşı daha
-          güçlüdür.
+          Pocket'lar boom yapar ve Knight'ları en az savunulan geçitten karşıya yollar. Franks'ın atlı birimlerinde
+          %20 fazla can vardır, Huns'ın takım bonusu Stable'ları hızlandırır ve Persians'ın Knight'ları menzilli
+          askerlere karşı daha güçlüdür.
 body:
   en: >-
     Rivers separates the players with narrow rivers. Land units cross at the shallows, so those crossings must be
@@ -88,30 +89,30 @@ body:
 
     - **A side attack** — while the armies fight, light cavalry can cross elsewhere and hit your economy.
   tr: >-
-    Rivers, oyuncuları dar nehirlerle ayırır. Kara birimleri sığ geçitlerden karşıya geçer; bu yüzden geçitler
-    korunmalıdır.
+    Rivers, oyuncuları dar nehirlerle ayırır. Kara birimleri sığ yerlerden karşıya geçer; o yüzden bu geçitleri
+    koruman gerekir.
 
 
     ## Açılış
 
 
-    Karanlık Çağ'da nehirleri keşfet ve her sığ geçidi not et. Scout veya Men-at-Arms ile saldırgan bir Feodal Çağ,
-    geçitler için erkenden savaşır. Geçidin yanındaki duvarlar zaman kazandırır, arkalarındaki Archer'lar geçişi pahalı
-    hale getirir.
+    Karanlık Çağ'da nehirleri keşfet ve her sığ geçidi not et. Feodal Çağ'da Scout ya da Men-at-Arms ile saldırgan
+    oynarsan geçitler için erkenden dövüşürsün. Geçidin yanına örülen duvar zaman kazandırır, arkasındaki Archer'lar
+    da geçmeyi pahalıya patlatır.
 
 
     ## Orta Oyun
 
 
-    Kale Çağı geçitler üzerinedir. Dar bir geçitten geçen ordunun karşı tarafta az yeri olur ve oradaki Mangonel'ler çok
-    hasar verir. Ram'ler geçitteki savunmalara karşı yardımcı olur. Hızlı süvari, düşman birinci geçidi izlerken
-    ikincisini kullanabilir.
+    Kale Çağı'nda bütün mesele geçitlerdir. Dar bir geçitten geçen ordunun karşı tarafta az yeri olur ve oradaki
+    Mangonel'ler çok hasar verir. Geçitteki savunmaya karşı Ram işe yarar. Hızlı süvari, düşman birinci geçidi
+    izlerken ikincisini kullanabilir.
 
 
     ## Dikkat Edilecekler
 
 
-    - **Savunulan geçit** — süvariyi tek başına duvar ve kuşatmanın üstüne yollama.
+    - **Savunulan geçit** — duvar ve kuşatmanın üstüne süvariyi tek başına yollama.
 
     - **Keşfetmediğin geçit** — düşman onu kullanır.
 

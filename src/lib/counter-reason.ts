@@ -19,7 +19,16 @@ function bonusOn(attacker: string, target: string): number {
 export function counterReason(winner: string, loser: string, lang: Locale): string {
   const [a, b] = [COMBAT[winner], COMBAT[loser]];
   const say = (
-    key: "converts" | "bonus" | "oneHit" | "range" | "faster" | "cheaper" | "tougher" | "harder",
+    key:
+      | "converts"
+      | "bonus"
+      | "oneHit"
+      | "range"
+      | "faster"
+      | "cheaper"
+      | "tougher"
+      | "harder"
+      | "quicker",
     n = 0,
   ) => t(lang, `reason.${key}`).replace("{n}", String(n));
   if (winner === "monk") return say("converts", a.range);
@@ -32,6 +41,7 @@ export function counterReason(winner: string, loser: string, lang: Locale): stri
     ...(totalCost(a) < totalCost(b) ? [say("cheaper")] : []),
     ...(a.hp > b.hp ? [say("tougher")] : []),
     ...(damagePerHit(a, b) > damagePerHit(b, a) ? [say("harder")] : []),
+    ...(a.reload < b.reload ? [say("quicker")] : []),
   ].slice(0, 2);
   if (reasons.length === 0)
     throw new Error(`counter-reason: no reason why ${winner} beats ${loser}`);

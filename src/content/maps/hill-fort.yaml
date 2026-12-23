@@ -15,9 +15,9 @@ teamComps:
           Archer flank uses the hill. Units that fight from higher ground deal more damage. Ethiopian Foot Archers
           attack faster, Mayan Foot Archers cost less and Shu pay less for archery upgrades.
         tr: >-
-          Archer flank'ı tepeyi kullanır. Yüksek zeminden savaşan birimler daha çok hasar verir. Ethiopians Foot
-          Archer'ları daha hızlı saldırır, Mayans Foot Archer'ları daha ucuzdur ve Shu Archer yükseltmelerine daha az
-          öder.
+          Archer flank tepeyi kullanır. Yukarıdan dövüşen birimler daha çok hasar verir. Ethiopians'ın Foot
+          Archer'ları daha hızlı saldırır, Mayans'ın Foot Archer'ları daha ucuzdur ve Shu, Archer yükseltmelerine
+          daha az kaynak öder.
     pocket:
       civs:
         - franks
@@ -28,8 +28,8 @@ teamComps:
           Pocket booms on the hill and pushes with Knights. Frank mounted units have +20% HP, Lithuanian Knights gain
           attack from relics and Berber Stable units are cheaper.
         tr: >-
-          Pocket tepede boom yapar ve Knight'larla baskı kurar. Franks atlı birimleri +%20 cana sahiptir, Lithuanians
-          Knight'ları relic'lerden saldırı kazanır ve Berbers Stable birimleri daha ucuzdur.
+          Pocket tepede boom yapar ve Knight'larla bastırır. Franks'ın atlı birimlerinde %20 fazla can vardır,
+          Lithuanians'ın Knight'ları relic'lerden saldırı kazanır ve Berbers'ın Stable birimleri daha ucuzdur.
   4v4:
     flank:
       civs:
@@ -41,8 +41,8 @@ teamComps:
           Flanks hold the high ground with massed archers and towers. Ethiopian archers attack faster, Mayan archers
           cost less and Shu archery upgrades are cheaper.
         tr: >-
-          Flank'lar yüksek zemini toplu Archer ve tower'larla tutar. Ethiopians Archer'ları daha hızlı saldırır, Mayans
-          Archer'ları daha ucuzdur ve Shu Archer yükseltmeleri daha ucuzdur.
+          Flank'lar yüksek araziyi kalabalık Archer ve tower'larla tutar. Ethiopians'ın Archer'ları daha hızlı
+          saldırır, Mayans'ın Archer'ları daha ucuzdur ve Shu'nun Archer yükseltmeleri daha ucuzdur.
     pocket:
       civs:
         - franks
@@ -53,9 +53,9 @@ teamComps:
           Pockets boom on the hill and turn the lead into Knights or Imperial Age gunpowder. Frank mounted units have
           +20% HP, Lithuanian Knights gain attack from relics and Burgundian gunpowder units have +25% attack.
         tr: >-
-          Pocket'lar tepede boom yapar ve üstünlüğü Knight'lara veya İmparatorluk Çağı barutuna çevirir. Franks atlı
-          birimleri +%20 cana sahiptir, Lithuanians Knight'ları relic'lerden saldırı kazanır ve Burgundians barut
-          birimleri +%25 saldırıya sahiptir.
+          Pocket'lar tepede boom yapar ve bu üstünlüğü Knight'lara ya da İmparatorluk Çağı'nda barutlu birimlere
+          çevirir. Franks'ın atlı birimlerinde %20 fazla can vardır, Lithuanians'ın Knight'ları relic'lerden saldırı
+          kazanır ve Burgundians'ın barut birimlerinde %25 fazla saldırı vardır.
 body:
   en: >-
     Hill Fort puts each player on a hill inside Fortified Palisade Walls. Players cannot build this wall type, so a
@@ -89,24 +89,24 @@ body:
 
     - **Ignoring the relics** — they are outside your walls and need Monks.
   tr: >-
-    Hill Fort her oyuncuyu Fortified Palisade Wall'larla çevrili bir tepeye yerleştirir. Oyuncular bu duvar tipini inşa
-    edemez; yıkılan bir bölüm aynı şekilde yeniden yapılamaz. Yüksek zemindeki birimler saldırı bonusu alır. Duvarın
+    Hill Fort her oyuncuyu Fortified Palisade Wall'larla çevrili bir tepeye yerleştirir. Oyuncular bu duvar tipini
+    inşa edemez; yıkılan bir bölüm aynı şekilde yeniden yapılamaz. Yüksekteki birimler saldırı bonusu alır. Duvarın
     arkasında boom yapabilir ya da Archer ve Men-at-Arms ile erken saldırabilirsin.
 
 
     ## Açılış
 
 
-    Duvar, Fast Castle için zaman verir. Erken saldıranlar onu Feodal Çağ'da kırabilir; savunan o zaman gediği başka
-    duvarlarla kapatmak zorundadır. Düşmanın ordu mu yoksa yalnızca ekonomi mi kurduğunu keşfet. Tepenin dışındaki
-    relic'leri ve altını bul.
+    Duvar, Fast Castle için zaman verir. Erken saldıranlar onu Feodal Çağ'da kırabilir; o zaman savunan tarafın
+    gediği başka duvarla kapatması gerekir. Düşmanın ordu mu yoksa yalnızca ekonomi mi kurduğunu keşfet. Tepenin
+    dışındaki relic'leri ve altını bul.
 
 
     ## Orta Oyun
 
 
-    Alçak arazideki kaynaklar için Knight'larla aşağıya akın yap. Tepenin kenarındaki bir Castle gediği koruyabilir.
-    İmparatorluk Çağı'nda Trebuchet'ler ana saldırı aracıdır.
+    Aşağıdaki kaynaklar için Knight'larla ovaya akın yap. Tepenin kenarına kurduğun bir Castle gediği koruyabilir.
+    İmparatorluk Çağı'nda asıl saldırı silahı Trebuchet'tir.
 
 
     ## Dikkat Edilmesi Gerekenler
@@ -114,8 +114,8 @@ body:
 
     - **Savunulmayan gedik** — Fortified Palisade Wall yeniden inşa edilemez.
 
-    - **Aşağıdan yukarıya savaşmak** — yüksek zemin bonusunu düşmana verirsin.
+    - **Aşağıdan yukarıya savaşmak** — yüksek arazi bonusunu düşmana verirsin.
 
     - **Alçak araziyi kaybetmek** — oradaki düşman sana yakın Trebuchet kurabilir.
 
-    - **Relic'leri boş vermek** — duvarlarının dışındadırlar ve Monk gerektirir.
+    - **Relic'leri boş vermek** — duvarının dışındadırlar ve almak için Monk gerekir.

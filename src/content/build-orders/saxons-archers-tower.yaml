@@ -65,7 +65,7 @@ steps:
   - villagers: 16
     assign:
       en: +4 → berries; the first one builds a House and a Mill; lure the second boar
-      tr: +4 → böğürtlene; ilki bir ev ve bir Mill kurar; ikinci domuzu çek
+      tr: +4 → çileklere; ilki bir ev ve bir Mill kurar; ikinci domuzu çek
     icons:
       - house
       - mill
@@ -107,7 +107,7 @@ steps:
   - villagers: 18
     assign:
       en: 1 wood and 1 food villager build a Barracks and a House, then an Archery Range
-      tr: Odundan 1 ve yiyecekten 1 köylü Barracks ve ev, sonra bir Archery Range kurar
+      tr: 1 odun ve 1 yiyecek köylüsü bir Barracks ve bir ev, sonra bir Archery Range kurar
     icons:
       - barracks
       - house
@@ -156,8 +156,9 @@ steps:
 intro:
   en: "**Goal:** Use the free stone of the Saxon camps for a tower, press with Archers, then grow on three Town Centers.
     **Recommended civs:** Saxons."
-  tr: "**Hedef:** Saxons kamplarının bedava taşını bir kuleye harca, Archer ile baskı kur, sonra üç Town Center ile büyü.
-    **Önerilen uygarlıklar:** Saxons."
+  tr: >-
+    **Hedef:** Saxons kamplarından gelen bedava taşla bir kule dik, Archer'larla bastır, sonra üç Town Center ile büyü.
+    **Önerilen uygarlıklar:** Saxons.
 strategy:
   en:
     - The tower protects your gold, so all Archers can leave the base. Do not use it to attack.
@@ -167,6 +168,6 @@ strategy:
     - Three Archers are enough to stop work on wood or gold. Go home when the enemy brings Skirmishers or Scouts.
   tr:
     - Kule altınını korur, böylece bütün Archer'lar üsten çıkabilir. Onu saldırı için kullanma.
-    - Her kamp yiyecek ve taş getirir. Ağaçlar uzaklaşınca yenisini kur.
+    - Her kamp sana yiyecek ve taş geri verir. Ağaçlar uzaklaşınca yenisini kur.
     - Her yeni Town Center piyadeni %5 ucuzlatır, en fazla %20. Plan bu yüzden üç Town Center ile biter.
-    - Üç Archer odunda ya da altında işi durdurmaya yeter. Rakip Skirmisher ya da Scout getirirse eve dön.
+    - Odun ya da altındaki işi durdurmaya üç Archer yeter. Rakip Skirmisher ya da Scout getirirse eve dön.

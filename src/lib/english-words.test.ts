@@ -7,4 +7,9 @@ describe("englishWords", () => {
     expect(parts.filter((p) => p.english).map((p) => p.text)).toEqual(["Knight", "Skirmisher"]);
     expect(parts.map((p) => p.text).join("")).toBe("Knight'a karşı Skirmisher");
   });
+
+  it("marks build order without an English text", () => {
+    const parts = englishWords("49 build order'ın tümü", "");
+    expect(parts.filter((p) => p.english).map((p) => p.text)).toEqual(["build", "order"]);
+  });
 });

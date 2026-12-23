@@ -2,7 +2,7 @@
 // PageHead: the band with the title of a page. The slot `icon` stands before the title, the default
 // slot below the lead, and the slot `art` on the right side.
 import Painting from "@/components/ui/Painting.astro";
-import { englishWords } from "@/lib/english-words";
+import TitleText from "@/components/ui/TitleText.astro";
 import type { Painting as PaintingName } from "@/lib/paintings";
 
 interface Props {
@@ -23,7 +23,7 @@ const { title, titleEn = "", lead, picture, parchment = false } = Astro.props;
     <div class="keep-text">
       <div class="flex items-center gap-4 sm:gap-6">
         <slot name="icon" />
-        <h1 class="min-w-0 text-balance font-display text-4xl leading-tight sm:text-5xl">{englishWords(title, titleEn).map(({ text, english }) => (english ? <span lang="en">{text}</span> : text))}</h1>
+        <h1 class="min-w-0 text-balance font-display text-4xl leading-tight sm:text-5xl"><TitleText text={title} english={titleEn} /></h1>
       </div>
       {lead && <p class="keep-lead mt-3">{lead}</p>}
       <slot />

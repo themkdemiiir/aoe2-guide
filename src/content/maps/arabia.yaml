@@ -16,9 +16,9 @@ teamComps:
           Archers get more range in Castle and Imperial Age. Ethiopian Foot Archers attack 18% faster. Mayan Foot
           Archers cost less.
         tr: >-
-          Feodal Çağ'da baskı kuran ve pocket'ı duvar ve Skirmisher'larla koruyan Archer flank. Britons Foot Archer'ları
-          Kale ve İmparatorluk Çağı'nda ek menzil kazanır. Ethiopians Foot Archer'ları %18 daha hızlı saldırır. Mayans
-          Foot Archer'ları daha ucuzdur.
+          Flank Archer oynar: Feodal Çağ'da baskı kurar, pocket'ı da duvar ve Skirmisher'larla korur. Britons'ın
+          Foot Archer'ları Kale ve İmparatorluk Çağı'nda ek menzil kazanır. Ethiopians'ın Foot Archer'ları %18 daha
+          hızlı saldırır. Mayans'ın Foot Archer'ları daha ucuzdur.
     pocket:
       civs:
         - franks
@@ -30,9 +30,9 @@ teamComps:
           makes Stables work faster and Huns need no houses. Magyars get free melee attack upgrades and cheaper Scout
           Cavalry.
         tr: >-
-          Fast Castle yapıp boom'ladıktan sonra Knight yığan pocket. Franks atlı birimleri +%20 cana sahiptir. Huns
-          takım bonusu Stable'ları hızlandırır ve Huns eve ihtiyaç duymaz. Magyars yakın dövüş saldırı yükseltmelerini
-          bedava alır ve Scout Cavalry'leri daha ucuzdur.
+          Pocket Fast Castle yapar, boom'lar, sonra Knight yığar. Franks'ın atlı birimlerinde %20 fazla can vardır.
+          Huns'ın takım bonusu Stable'ları hızlandırır ve Huns eve ihtiyaç duymaz. Magyars yakın dövüş saldırı
+          yükseltmelerini bedava alır ve Scout Cavalry'leri daha ucuzdur.
   4v4:
     flank:
       civs:
@@ -46,9 +46,9 @@ teamComps:
           range, Ethiopian Foot Archers attack faster, Mayan Foot Archers cost less and Mongol Cavalry Archers attack
           25% faster.
         tr: >-
-          Menzilli flank. İki flank da düşmanın bir kanadına erken baskı için Archer açılışı yapar. Britons Foot Archer
-          menzili kazanır, Ethiopians Foot Archer'ları daha hızlı saldırır, Mayans Foot Archer'ları daha ucuzdur ve
-          Mongols Cavalry Archer'ları %25 daha hızlı saldırır.
+          Menzilli flank. İki flank da Archer açar ve düşmanın bir kanadına erkenden yüklenir. Britons'ın Foot
+          Archer'ları daha uzun menzil kazanır, Ethiopians'ın Foot Archer'ları daha hızlı saldırır, Mayans'ın Foot
+          Archer'ları daha ucuzdur ve Mongols'un Cavalry Archer'ları %25 daha hızlı saldırır.
     pocket:
       civs:
         - franks
@@ -59,8 +59,8 @@ teamComps:
           Cavalry pocket that booms and pushes with massed Knights. Frank mounted units have +20% HP, Magyars get free
           melee attack upgrades and the Huns team bonus makes Stables work faster.
         tr: >-
-          Boom'layıp yığın Knight ile baskı kuran süvari pocket'ı. Franks atlı birimleri +%20 cana sahiptir, Magyars
-          yakın dövüş saldırı yükseltmelerini bedava alır ve Huns takım bonusu Stable'ları hızlandırır.
+          Süvari pocket'ı: boom'lar, sonra Knight yığıp bastırır. Franks'ın atlı birimlerinde %20 fazla can vardır,
+          Magyars yakın dövüş saldırı yükseltmelerini bedava alır ve Huns'ın takım bonusu Stable'ları hızlandırır.
 body:
   en: >-
     Arabia is an open land map. Starting positions and resources are randomised. There are no starting walls, so early
@@ -98,31 +98,31 @@ body:
 
     - **Ignoring relics** — the enemy keeps the gold income.
   tr: >-
-    Arabia açık bir kara haritasıdır. Başlangıç konumları ve kaynaklar rastgeledir. Başlangıç duvarı olmadığı için erken
-    askerler düşman ekonomisine ulaşabilir.
+    Arabia açık bir kara haritasıdır. Başlangıç yerleri ve kaynaklar rastgele dağılır. Hazır duvar olmadığı için
+    ilk askerlerin düşmanın ekonomisine ulaşabilir.
 
 
     ## Açılış
 
 
-    Yaygın bir başlangıç, yaklaşık 18–19 nüfusta Feodal Çağ'a geçip Scout veya Archer açmaktır (build order'lara bak).
-    Men-at-Arms'tan Archer'a geçmek de saldırgan bir açılıştır. Altın ve taşını ucuza duvarlayabildiğin yerde duvarla,
-    ama ağır duvar askerini geciktirir. Erken öldürdüğün köylüler seni ekonomide öne geçirir.
+    Sık görülen başlangıç, yaklaşık 18–19 nüfusta Feodal Çağ'a geçip Scout ya da Archer açmaktır (build order'lara
+    bak). Men-at-Arms ile başlayıp Archer'a dönmek de saldırgan bir açılıştır. Altın ve taşını az masrafla
+    kapatabiliyorsan duvarla, ama fazla duvar ordunu geciktirir. Erken öldürdüğün köylüler seni ekonomide öne
+    geçirir.
 
 
     ## Orta Oyun
 
 
-    Kale Çağı'nda genellikle Knight'lar ya da Archer ve Skirmisher baskısının devamı gelir. Britons, Mayans ve
+    Kale Çağı'nda genellikle ya Knight'lar gelir ya da Archer ve Skirmisher baskısı sürer. Britons, Mayans ve
     Ethiopians gibi Archer uygarlıkları Feodal Çağ'da Archer ile baskı kurup Kale Çağı'nda Crossbowman ve kuşatma
-    ekleyebilir. En önemlisi altın madenlerinin kontrolüdür. Relic'lerin verdiği altın geliri uzun oyunlarda önem
-    kazanır.
+    ekleyebilir. En önemlisi altın madenlerini tutmaktır. Uzun oyunlarda Relic'lerden gelen altın çok işe yarar.
 
 
     ## Dikkat Edilecekler
 
 
-    - **Laming** — koyununu veya domuzunu çalan bir düşman Scout'u seni Karanlık Çağ'da yiyeceksiz bırakır.
+    - **Laming** — koyununu veya domuzunu çalan bir düşman Scout'u seni Karanlık Çağ'da aç bırakır.
 
     - **İleri Tower'lar** — erken Feodal Çağ'da altın madeninin yanına kurulan bir Watch Tower.
 
@@ -132,4 +132,4 @@ body:
 
     - **Geç Kale Çağı** — düşman seni Knight'larla basmaya başladıysa toparlanmak zordur.
 
-    - **Relic'leri boş vermek** — altın geliri düşmanda kalır.
+    - **Relic'leri boş vermek** — o altın gelirini düşmana bırakmış olursun.

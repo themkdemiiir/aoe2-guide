@@ -218,6 +218,8 @@ fn eco_match_kind(kind: EcoMatch) -> &'static str {
 fn fmt_secs(ms: u32) -> String {
     format!("{}s", ms / 1000)
 }
+const WHEELBARROW: u16 = 213;
+
 fn fmt_mmss(secs: f64) -> String {
     crate::config::mmss(secs.max(0.0) as u32)
 }
@@ -343,13 +345,20 @@ pub fn findings(
         let researched_by = |id: u16, by: Option<u32>| {
             matches!((m.eco_techs.iter().find(|&&(t, _)| t == id), by), (Some(&(_, tt)), Some(b)) if tt <= b)
         };
-        if m.castle_ms.is_some() && !researched_by(213, m.castle_ms) {
-            out.push(mk(pn, "no_wheelbarrow", "Wheelbarrow", "not by Castle", "by Castle Age", Basis::Absolute, Severity::Med,
-                "No Wheelbarrow by Castle Age — a big eco multiplier left on the table."));
-        }
         if m.feudal_ms.is_some() && !researched_by(22, m.feudal_ms) {
             out.push(mk(pn, "no_loom", "Loom", "not by Feudal", "by Feudal", Basis::Absolute, Severity::Low,
                 "No Loom by Feudal — cheap villager survivability vs early aggression."));
+        }
+
+        // --- vs winners: a Wheelbarrow later than three of four winners take it. Half of them take
+        // it after their Castle Age click, so the age click is no limit. ---
+        if let Some(wheelbarrow) = m.eco_ref.iter().find(|r| r.tech_id == WHEELBARROW) {
+            let last_age_s = m.imperial_ms.or(m.castle_ms).map(|ms| f64::from(ms) / 1000.0);
+            if wheelbarrow.yours_s.or(last_age_s).is_some_and(|s| s > wheelbarrow.p75_s) {
+                let yours = wheelbarrow.yours_s.map_or("not researched".to_string(), fmt_mmss);
+                out.push(mk(pn, "no_wheelbarrow", "Wheelbarrow", &yours, &fmt_mmss(wheelbarrow.p75_s), Basis::YourElo, Severity::Med,
+                    "Wheelbarrow later than three of four winners take it."));
+            }
         }
 
         // --- absolute: estimated float (with the peak window) ---
@@ -475,6 +484,42 @@ mod tests {
         assert!(f
             .iter()
             .any(|x| x.metric.contains("idle TC") && matches!(x.severity, Severity::High)));
+    }
+
+    fn wheelbarrow_finding(yours_s: Option<f64>, castle_ms: u32) -> Option<(String, String)> {
+        let mut m = pm(1, 0, Some(600_000));
+        m.castle_ms = Some(castle_ms);
+        m.eco_ref = vec![crate::analyze::model::EcoRef {
+            tech_id: 213,
+            name: "Wheelbarrow",
+            yours_s,
+            p25_s: 1080.0,
+            p50_s: 1410.0,
+            p75_s: 1760.0,
+            n: 5601,
+            verdict: "on_pace",
+            kind: "exact",
+        }];
+        findings(&[m], &load_benchmark(), &HashMap::new(), Family::Open, "arabia", "1v1")
+            .into_iter()
+            .find(|f| f.code == "no_wheelbarrow")
+            .map(|f| (f.your, f.reference))
+    }
+
+    #[test]
+    fn a_wheelbarrow_after_the_castle_click_is_no_finding_while_winners_do_the_same() {
+        assert_eq!(wheelbarrow_finding(Some(1400.0), 1_000_000), None);
+    }
+
+    #[test]
+    fn a_wheelbarrow_later_than_three_of_four_winners_is_a_finding() {
+        assert_eq!(wheelbarrow_finding(Some(1800.0), 1_000_000), Some(("30:00".into(), "29:20".into())));
+    }
+
+    #[test]
+    fn a_missing_wheelbarrow_is_a_finding_only_after_the_time_of_the_winners() {
+        assert_eq!(wheelbarrow_finding(None, 1_000_000), None);
+        assert_eq!(wheelbarrow_finding(None, 1_800_000), Some(("not researched".into(), "29:20".into())));
     }
 
     #[test]

@@ -12,8 +12,8 @@ description:
     Mounted Archer with powerful but slow attack. Strong vs. slow units at long range. Weak vs. Skirmishers, Scorpions
     and units at close range.
   tr: >-
-    Yıkıcı ancak yavaş saldırıya sahip Atlı Okçu. Uzak mesafedeki yavaş birimlere karşı güçlüdür. Avcı Erleri, Akrepler
-    ve yakındaki birimlere karşı zayıftır.
+    Yıkıcı ancak yavaş saldırıya sahip Atlı Okçu. Uzak mesafedeki yavaş birimlere karşı güçlüdür. Akıncılar, Akrepler ve
+    yakındaki birimlere karşı zayıftır.
 upgrades:
   en: >-
     speed, HP (Stable); attack, range, armor (Blacksmith); attack, accuracy (University); accuracy, to Heavy Mounted

@@ -11,6 +11,7 @@ import { getCollection } from "astro:content";
 import { Icon as UIIcon } from "astro-icon/components";
 import { locales, type Locale } from "@/i18n/locales";
 import { localizedPath, t } from "@/i18n/utils";
+import { pickerText } from "@/lib/picker-text";
 import { bodyHtml, headline, pairOf, type CompareCiv, type CompareText, type TreeNode } from "@/lib/compare-view";
 import { cardAttack, type Combatant } from "@/lib/combat";
 import { longDate, numberLocale } from "@/lib/dates";
@@ -143,9 +144,9 @@ const sides = [
         {sides.map(({ id, side, slug, label }) => (
           <label for={id} data-side={side}>
             <span>{label}</span>
-            <select id={id} class="versus-select" lang="en" autocomplete="off">
+            <select id={id} class="versus-select" lang="en" autocomplete="off" {...pickerText(lang)}>
               {Object.entries(civs).map(([s, civ]) => (
-                <option value={s} selected={s === slug}>{civ.name}</option>
+                <option value={s} data-icon={crest(s, 64)} selected={s === slug}>{civ.name}</option>
               ))}
             </select>
           </label>
@@ -185,6 +186,7 @@ const sides = [
 <script>
   import { bodyHtml, headline, pairOf, type CompareCiv, type CompareText, type MatchupData, type TreeNode } from "@/lib/compare-view";
   import { loadJson } from "@/scripts/load-json";
+  import { setPicked } from "@/scripts/picker";
 
   document.addEventListener("astro:page-load", () => {
     const root = document.querySelector<HTMLElement>("[data-compare]");
@@ -243,14 +245,16 @@ const sides = [
     const query = new URLSearchParams(location.search);
     const a = query.get("a") ?? hashA;
     const b = query.get("b") ?? hashB;
-    if (civs[a]) selectA.value = a;
-    if (civs[b]) selectB.value = b;
+    if (civs[a]) setPicked(selectA, a);
+    if (civs[b]) setPicked(selectB, b);
     if (civs[a] || civs[b]) show();
 
     selectA.addEventListener("change", show);
     selectB.addEventListener("change", show);
     root.querySelector("[data-swap]")!.addEventListener("click", () => {
-      [selectA.value, selectB.value] = [selectB.value, selectA.value];
+      const [a, b] = [selectA.value, selectB.value];
+      setPicked(selectA, b);
+      setPicked(selectB, a);
       show();
     });
   });

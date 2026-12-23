@@ -1,6 +1,6 @@
 ---
 // SearchResults: the hits of Pagefind, each with its section of the site (`data-pagefind-meta` in
-// BaseLayout) and the full extract. Pagefind cuts the extract after one line.
+// BaseLayout), the full extract and links to the parts of the page that match. Pagefind cuts the extract after one line.
 import type { Locale } from "@/i18n/locales";
 import { t } from "@/i18n/utils";
 
@@ -13,10 +13,11 @@ const HIT = `<li class="search-hit">
   <a href="{{ meta.url | default(url) | safeUrl }}">{{ meta.title }}</a>
   {{#if meta.section}}<span>{{ meta.section }}</span>{{/if}}
   {{#if excerpt}}<p>{{+ excerpt +}}</p>{{/if}}
+  {{#if sub_results}}<p class="search-parts">{{#each sub_results as part}}<a href="{{ part.url | safeUrl }}">{{ part.title }}</a>{{/each}}</p>{{/if}}
 </li>`;
 ---
 <div class:list={["search-results", className]}>
-  <pagefind-results><script type="text/pagefind-template" is:inline set:html={HIT} /></pagefind-results>
+  <pagefind-results show-sub-results><script type="text/pagefind-template" is:inline set:html={HIT} /></pagefind-results>
   <button type="button" data-all-hits class="button button-quiet">{t(lang, "search.more")}</button>
 </div>
 <script>

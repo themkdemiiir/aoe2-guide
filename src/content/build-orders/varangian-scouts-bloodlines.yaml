@@ -62,7 +62,7 @@ steps:
   - villagers: 13
     assign:
       en: +1 → build a House and a Mill, then berries
-      tr: +1 → bir ev ve bir Mill kur, sonra böğürtlene
+      tr: +1 → bir ev ve bir Mill kur, sonra çileklere
     icons:
       - house
       - mill
@@ -76,7 +76,7 @@ steps:
   - villagers: 16
     assign:
       en: +3 → berries
-      tr: +3 → böğürtlene
+      tr: +3 → çileklere
     icons:
       - food
     resources:
@@ -93,7 +93,7 @@ steps:
       tr: +2 → oduna; Loom araştır, sonra Feodal Çağ'a tıkla
     note:
       en: You can also click first and research Loom when you land. That is 25 seconds faster and less safe
-      tr: Önce tıklayıp Loom'u Feodal Çağ'a varınca da araştırabilirsin. 25 saniye daha hızlı ama daha az güvenlidir
+      tr: Önce tıklayıp Loom'u Feodal Çağ'a varınca da araştırabilirsin. 25 saniye daha hızlı ama daha riskli
     icons:
       - wood
       - loom
@@ -178,8 +178,9 @@ steps:
 intro:
   en: "**Goal:** Get Bloodlines much earlier than other civs, because sheep, boar and deer also give gold to the
     Varangians. **Recommended civs:** Varangians."
-  tr: "**Hedef:** Bloodlines'ı diğer uygarlıklardan çok daha erken al; çünkü koyun, domuz ve geyik Varangians'a altın da
-    verir. **Önerilen uygarlıklar:** Varangians."
+  tr: >-
+    **Hedef:** Bloodlines'ı diğer uygarlıklardan çok daha erken al; çünkü koyun, domuz ve geyik Varangians'a altın da
+    verir. **Önerilen uygarlıklar:** Varangians.
 strategy:
   en:
     - Bloodlines is 50% stronger for the Varangians. Three Scouts first, then Bloodlines, then a steady stream from one
@@ -191,7 +192,8 @@ strategy:
   tr:
     - Bloodlines, Varangians için %50 daha güçlüdür. Önce üç Scout, sonra Bloodlines, sonra tek Stable'dan sürekli
       üretim.
-    - Olabildiğince çok av ve koyun topla. Town Center'a sürdüğün her geyik hem yiyecek hem altındır; Feodal Çağ'da
-      Mining Camp'e gerek kalmaz.
-    - Spearman'e karşı dövüşme. Başka köylülere git ya da bir Archery Range kurup Skirmisher ekle.
+    - >-
+      Olabildiğince çok avlan ve koyun ye. Town Center'a sürdüğün her geyik hem yiyecek hem altın; o yüzden Feodal
+      Çağ'da Mining Camp'e ihtiyacın yok.
+    - Spearman'larla dövüşme. Başka köylülere git ya da bir Archery Range kurup Skirmisher ekle.
     - Kale Çağı'nda Light Cavalry ya da Knight ile devam et ve bir Town Center ekle.

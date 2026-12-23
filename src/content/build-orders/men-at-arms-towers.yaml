@@ -15,7 +15,7 @@ steps:
   - villagers: 6
     assign:
       en: Queue villagers nonstop; build 2 Houses, then send everyone to sheep until you reach 6
-      tr: Durmadan köylü üret; 2 House inşa et, sonra 6'ya ulaşana kadar herkesi koyunlara gönder
+      tr: Durmadan köylü üret; 2 ev kur, sonra 6'ya ulaşana kadar herkesi koyunlara gönder
     icons:
       - food
       - house
@@ -24,7 +24,7 @@ steps:
   - villagers: 7
     assign:
       en: +1 → build Lumber Camp
-      tr: +1 → Lumber Camp inşa et
+      tr: +1 → Lumber Camp kur
     icons:
       - wood
       - lumber-camp
@@ -46,7 +46,7 @@ steps:
   - villagers: 13
     assign:
       en: "+1 (→12) build 2 Houses near the berries; +1 (→13) build Mill next to them"
-      tr: "+1 (→12) meyvelerin yanına 2 House inşa et; +1 (→13) yanlarına Mill kur"
+      tr: +1 (→12) çileklerin yanına 2 ev kur; +1 (→13) yanlarına Mill kur
     icons:
       - house
       - mill
@@ -55,21 +55,21 @@ steps:
   - villagers: 15
     assign:
       en: +2 → berries; lure 2nd boar
-      tr: +2 → meyveler; 2. domuzu çek
+      tr: +2 → çileklere; 2. domuzu çek
     icons:
       - food
     resources: { food: 11, wood: 4, gold: 0, stone: 0, builder: 0 }
   - villagers: 18
     assign:
       en: +3 → sheep or boar food
-      tr: +3 → koyun veya domuz yiyeceği
+      tr: +3 → koyun veya domuzdan yiyeceğe
     icons:
       - food
     resources: { food: 14, wood: 4, gold: 0, stone: 0, builder: 0 }
   - villagers: 19
     assign:
       en: +1 → build Barracks and train 3 Militia; this villager then mines Stone
-      tr: +1 → Barracks inşa et ve 3 Militia eğit; bu köylü ardından taş toplar
+      tr: +1 → Barracks kur ve 3 Militia bas; bu köylü sonra taş toplar
     icons:
       - barracks
       - militia
@@ -80,7 +80,7 @@ steps:
     time: "10:05"
     assign:
       en: "+1 (→20) build Mining Camp next to gold; +1 (→21) mine gold; research Loom, then click up to Feudal Age"
-      tr: "+1 (→20) altın yanına Mining Camp kur; +1 (→21) altın topla; Loom araştır, sonra Feodal Çağ'a tıkla"
+      tr: +1 (→20) altının yanına Mining Camp kur; +1 (→21) altın toplar; Loom araştır, sonra Feodal Çağ'a tıkla
     icons:
       - mining-camp
       - gold
@@ -91,8 +91,9 @@ steps:
     assign:
       en: "After 40 gold, send the 2 gold villagers and 3 sheep villagers forward (5 in total); 4 sheep villagers → a Mining
         Camp at your stone"
-      tr: "40 altından sonra 2 altın köylüsünü ve koyunlardan 3 köylüyü öne gönder (toplam 5); koyunlardan 4 köylü → taşın
-        yanında Mining Camp"
+      tr: >-
+        40 altından sonra 2 altın köylüsünü ve koyundaki 3 köylüyü öne gönder (toplam 5); koyundaki 4 köylü → taşa bir
+        Mining Camp
     icons:
       - man-at-arms
       - watch-tower
@@ -105,7 +106,7 @@ steps:
   - villagers: 21
     assign:
       en: "Feudal: upgrade the Militia to Men-at-Arms and build your first tower just outside the enemy's reach"
-      tr: "Feodal Çağ: Militia'yı Men-at-Arms'a yükselt ve ilk kuleni rakibin hemen erişemeyeceği bir yere kur"
+      tr: "Feodal Çağ: Militia'yı Men-at-Arms'a yükselt ve ilk kuleni rakibin hemen ulaşamayacağı bir yere dik"
     icons:
       - man-at-arms
       - watch-tower
@@ -121,9 +122,9 @@ intro:
     severely restrict their economy. **Recommended civs:** Any civ can play it. It works best with civs that have cheap or
     strong towers (Koreans, Japanese) or extra resources for the attack (Ethiopians, Vikings).
   tr: >-
-    **Hedef:** Rakibinin üssünde stratejik noktalara tower'lar dikerek kaynaklarına erişimini kes ve ekonomisini ciddi
-    ölçüde kısıtla. **Önerilen uygarlıklar:** Her uygarlık bu sırayı oynayabilir. Ucuz veya güçlü tower'lara sahip uygarlıklarla (Koreans, Japanese) ya da öne atılma masrafını
-    karşılayacak ekstra kaynakları olanlarla (Ethiopians, Vikings) en iyi sonucu alırsın.
+    **Hedef:** Rakibin üssünde doğru noktalara kule dikerek kaynaklarına erişimini kes ve ekonomisini iyice kıs.
+    **Önerilen uygarlıklar:** Her uygarlık oynayabilir. En iyi, ucuz ya da güçlü kulesi olanlarla (Koreans, Japanese)
+    veya saldırı için fazladan kaynağı olanlarla (Ethiopians, Vikings) çalışır.
 strategy:
   en:
     - Scout your opponent's base well to find their main gold and woodlines before going forward
@@ -143,19 +144,19 @@ strategy:
       This is a fairly complex build that needs practice to execute properly; it gets especially tricky micro-managing
       forward villagers and military while expanding your economy at home.
   tr:
-    - Öne gitmeden önce rakibinin üssünü iyi scout'la; ana altın ve odun hatlarını bul
-    - İlk tower'ı rakibinin erişemeyeceği bir yere kur — bu tower, ikinci tower'ının savunması olur
-    - Tower'ları düşmanın altın ve odun hatlarının üzerine koy; o kaynakları engelle
-    - Men-at-Arms'ı yalnız köylüleri kovalamak ve tower inşaatçılarını korumak için kullan
-    - Canı azalmış köylüleri bitmiş tower'a çekerek garnizona al ve ateş aç
-    - Nüfus alanı azalırsa öne House inşa et
+    - Öne gitmeden önce rakibin üssünü iyice keşfet; ana altınını ve odun hatlarını bul
+    - İlk kuleni rakibin ulaşamayacağı bir yere dik — ikinci kuleni bu savunur
+    - Kuleleri rakibin altın ve odun hatlarının üstüne dik ki o kaynakları kullanamasın
+    - Men-at-Arms ile tek kalan köylüleri kovala ve kule diken köylülerini koru
+    - Canı azalan köylüleri bitmiş kuleye sok, garnizondan ok atsınlar
+    - Nüfus yerin daralırsa öne ev kur
     - >-
-      **Zayıf olduğu durumlar:** Hızlı tepkiler — bu saldırı büyük bir taahhüt gerektirir (kaynak toplamayan yaklaşık 5
-      köylü) ve başarısız olursa ekonomin ciddi zarar görür. Erken scout yapan ve köylülerin gelmeden duvar ören
-      rakipler tüm planı bozar.
+      **Zayıf olduğu durumlar:** Hızlı tepkiler — bu saldırı büyük bir yatırım ister (yaklaşık 5 köylü kaynak toplamaz)
+      ve tutmazsa ekonomide çok geri kalırsın. Erken keşif yapıp köylülerin gelmeden duvar ören rakipler bütün planı
+      boşa çıkarır.
     - >-
-      **Güçlü olduğu durumlar:** Öne atılan saldırıya zamanında yanıt veremeyen açgözlü ve pasif açılışlar ile açıkta
-      kalan altın veya odun hatlarına kümelenmiş ekonomiler.
+      **Güçlü olduğu durumlar:** Öne gelen saldırıya zamanında cevap veremeyen açgözlü ve pasif açılışlar; açıktaki
+      altın ya da odun hatlarına toplanmış ekonomiler.
     - >-
-      Bu oldukça karmaşık bir build; düzgün uygulamak için pratik gerektirir. Özellikle öne giden köylüleri ve askeri
-      micro yaparken evdeki ekonomini büyütmek zorunda kalmak işleri güçleştirir.
+      Oldukça karmaşık bir build, düzgün oynamak pratik ister; en zoru da evde ekonomini büyütürken öndeki köylü ve
+      askerlerine micro yapmak.

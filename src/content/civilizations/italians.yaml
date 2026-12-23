@@ -35,42 +35,42 @@ uniqueTechs:
       tr: Pirotechnia
     effect:
       en: Hand Cannoneers deal +15% pass through damage and are more accurate
-      tr: Tüfekçiler %15 delici hasar verir ve daha isabetlidir
+      tr: Tüfekçiler %15 delip geçen hasar verir ve daha isabetlidir
 strategy:
   en: >-
     ## How to Play Italians
 
 
-    **Ideal opening (Dark → Castle):** Italians are flexible early — open either with a Scout Rush or with single-range
-    Archers, since both scale into the mid-game thanks to the cheaper age-up. Avoid committing to infantry and instead
-    prioritize reaching the Castle Age quickly to unlock your stronger gold units.
+    **Opening (Dark Age to Castle Age):** Italians have several good early choices: a Scout Rush or Archers from a
+    single Archery Range. Both stay useful later because your age-ups are cheaper. Do not commit to infantry. Get to
+    Castle Age quickly instead and unlock your stronger gold units.
 
 
-    **Ideal late-game composition:** Lean on Genoese Crossbowmen as your gold core, backed by Hussars as your trash
-    line, with Bombard Cannons providing siege.
+    **Late game army:** Use Genoese Crossbowmen as your main gold unit. Back them with Hussars, which cost no gold, and
+    add Bombard Cannons for siege.
 
 
-    **Deathball composition (closed maps / team games):** Build around massed Genoese Crossbowmen with Condottieri to
-    absorb and counter enemy gold units, add Monks for support, and round it out with Bombard Cannons for siege power.
+    **Closed maps and team games:** Build your army around a large group of Genoese Crossbowmen. Add Condottieri to take
+    the hits and counter enemy gold units. Bring Monks for support and Bombard Cannons for siege power.
 
 
-    **Recommended build:** [19 Pop 1-Range Archers](/en/builds/19pop-archers/)
+    **Build order to use:** [19 Pop 1-Range Archers](/en/builds/19pop-archers/)
   tr: >-
     ## Italians Nasıl Oynanır
 
 
-    **İdeal açılış (Karanlık → Kale):** Italians, erken oyunda esnektir — ucuz çağ atlama sayesinde her ikisi de orta
-    oyuna taşındığından Scout Rush veya tek talimhaneli Archer ile aç. Piyadeye bağlanmaktan kaçın; daha güçlü altın
-    birimlerini açmak için Kale Çağı'na hızlı ulaşmayı önceliklendir.
+    **Açılış (Karanlık Çağ - Kale Çağı):** Italians ile erken oyunda elin rahat: ister Scout Rush yap, ister tek Archery
+    Range'den Archer bas. Çağ atlaman ucuz olduğu için ikisi de oyunun ilerisinde işe yaramaya devam eder. Piyadeye
+    bağlanma. Bunun yerine Kale Çağı'na hızlıca geç ve daha güçlü altın birimlerini aç.
 
 
-    **İdeal geç oyun kompozisyonu:** Altın çekirdeğin olarak Genoese Crossbowmen'a yaslan; trash hattın olarak
-    Hussar'larla destekle ve kuşatma için Bombard Cannon ekle.
+    **Geç oyun ordusu:** Altını asıl Genoese Crossbowman'a harca. Arkasına altın istemeyen Hussar desteği ver, kuşatma
+    silahı olarak da Bombard Cannon ekle.
 
 
-    **Deathball kompozisyonu (kapalı haritalar / takım maçları):** Düşman altın birimlerini absorbe etmek ve
-    counter'lamak için Condottieri ile desteklenen kitlevi Genoese Crossbowmen üzerine kur; destek için Monk ekle ve
-    kuşatma gücü için Bombard Cannon ile tamamla.
+    **Kapalı haritalar ve takım maçları:** Orduyu kalabalık bir Genoese Crossbowman grubunun etrafında kur. Hasarı
+    üstüne alsın ve düşmanın altın birimlerini counter'lasın diye yanına Condottiero ekle. Destek için Monk, binaları
+    yıkmak için de Bombard Cannon getir.
 
 
-    **Önerilen build:** [19 Pop 1-Range Archers](/tr/builds/19pop-archers/)
+    **Önerilen build order:** [19 Pop 1-Range Archers](/tr/builds/19pop-archers/)

@@ -16,7 +16,7 @@ steps:
   - villagers: 6
     assign:
       en: 6 → sheep under the Town Center
-      tr: 6 → şehir merkezinin altındaki koyunlara
+      tr: 6 → Town Center altındaki koyunlara
     icons:
       - food
       - town-center
@@ -24,7 +24,7 @@ steps:
   - villagers: 11
     assign:
       en: +5 → wood, drop a Lumber Camp
-      tr: +5 → oduna, bir Kereste Kampı kur
+      tr: +5 → oduna, bir Lumber Camp kur
     icons:
       - wood
       - lumber-camp
@@ -39,10 +39,10 @@ steps:
   - villagers: 13
     assign:
       en: +1 → build a House, then a Dock and put it on shore fish
-      tr: +1 → bir Ev, ardından bir Liman kur ve kıyı balığına gönder
+      tr: +1 → bir ev kur, ardından bir Dock ve onu kıyı balığına gönder
     note:
       en: Place the Dock where it can reach the shore-fish patch
-      tr: Limanı kıyı balığı kümesine erişebileceği bir yere yerleştir
+      tr: Dock'u kıyı balığına yetişebileceği bir yere kur
     icons:
       - house
       - dock
@@ -51,7 +51,7 @@ steps:
   - villagers: 14
     assign:
       en: +1 → add to the boar under the Town Center
-      tr: +1 → şehir merkezinin altındaki domuza ekle
+      tr: +1 → Town Center altındaki domuza ekle
     icons:
       - food
     resources: { food: 9, wood: 5, gold: 0, stone: 0, builder: 0 }
@@ -64,10 +64,10 @@ steps:
     resources: { food: 10, wood: 5, gold: 0, stone: 0, builder: 0 }
   - assign:
       en: From the Dock, queue Fishing Ships up to 3; build a House after the first one
-      tr: Limandan 3'e kadar Fishing Ship çıkar; ilkinden sonra bir Ev yap
+      tr: Dock'tan 3 taneye kadar Fishing Ship sıraya al; ilkinden sonra bir ev kur
     note:
       en: Fishing Ships are made at the Dock — they do not count toward your villager pop
-      tr: Fishing Ship Limanda üretilir — köylü nüfusuna dahil değildir
+      tr: Fishing Ship Dock'ta üretilir — köylü nüfusundan sayılmaz
     icons:
       - dock
       - fishing-ship
@@ -75,7 +75,7 @@ steps:
   - villagers: 19
     assign:
       en: +4 → food under the Town Center
-      tr: +4 → şehir merkezinin altındaki yiyeceğe
+      tr: +4 → Town Center altındaki yiyeceğe
     icons:
       - food
       - town-center
@@ -94,21 +94,21 @@ steps:
       tr: Feodal Çağ'a tıkla
     note:
       en: Land with roughly 5 on wood and 14 on food
-      tr: Yaklaşık 5 köylü odunda, 14 köylü yiyecekte olacak şekilde geç
+      tr: Geçtiğinde yaklaşık 5 köylün odunda, 14 köylün yiyecekte olsun
     icons:
       - town-center
     resources: { food: 14, wood: 5, gold: 0, stone: 0, builder: 0 }
   - villagers: 19
     assign:
       en: Move 7 from the sheep over to a second Lumber Camp
-      tr: Koyunlardaki 7 köylüyü ikinci bir Kereste Kampı'na taşı
+      tr: Koyunlardaki 7 köylüyü ikinci bir Lumber Camp'e kaydır
     icons:
       - wood
       - lumber-camp
     resources: { food: 7, wood: 12, gold: 0, stone: 0, builder: 0 }
   - assign:
       en: Keep all 3 Fishing Ships working the water for a steady food trickle
-      tr: 3 Fishing Ship'i de suda tutarak istikrarlı bir yiyecek akışı sağla
+      tr: 3 Fishing Ship'in hepsini suda çalıştır ki yiyecek hiç kesilmesin
     icons:
       - fishing-ship
       - food
@@ -118,8 +118,8 @@ intro:
     Use the extra food from three Fishing Ships to reach Feudal Age around 9:15 with a faster, water-fed economy on
     hybrid and water maps.
   tr: >-
-    Üç Fishing Ship'ten gelen ekstra yiyecekle, hibrit ve su haritalarında suyla beslenen daha hızlı bir ekonomi kurarak
-    Feodal Çağ'a yaklaşık 9:15'te ulaş.
+    Hibrit ve su haritalarında üç Fishing Ship'in getirdiği fazladan yiyecekle daha hızlı bir ekonomi kur ve yaklaşık
+    9:15'te Feodal Çağ'a ulaş.
 strategy:
   en:
     - >-
@@ -146,26 +146,27 @@ strategy:
       in the Dark Age. Guard your ships, and research Fishing Lines in Feudal Age when you keep fishing.
   tr:
     - >-
-      Bu açılışın tüm amacı Liman: üç Balıkçı Gemisi, kara köylülerinin sağlayamayacağı kesintisiz ve bol bir yiyecek
-      akışı ekler; böylece koyunlarını ve domuzlarını tıka basa doldurmadan boom'un katlanarak büyür.
+      Bu açılışın bütün olayı Dock: üç Fishing Ship, karadaki köylülerinin yetişemeyeceği bol ve kesintisiz bir yiyecek
+      akışı ekler; böylece koyun ve domuzun başına köylü yığmadan boom'un giderek büyür.
     - >-
-      En çok hibrit ve su haritalarında, kıyı balığı ile derin balığın rakipsiz olduğu yerlerde parlar. Four Lakes gibi
-      karada da savaştığın haritalarda çağ atlarken bir Kışla ekle. Sonra Archer (koyundaki 3 köylü altına) ya da
-      Skirmisher ve Scout (köylüler koyunda kalır) çıkar.
+      En çok, kıyı balığına ve derin balığa kimsenin dokunmadığı hibrit ve su haritalarında parlar. Four Lakes gibi
+      karada da savaştığın haritalarda çağ atlarken bir Barracks ekle. Sonra Archer'a (koyundan 3 köylü altına) ya da
+      Skirmisher ve Scout'a (köylüler koyunda kalır) geç.
     - >-
-      Feodal Çağ'a geçer geçmez su planını erken seç — gölü ele geçirmek için Galley ya da Fire Galley (altın madeninde
-      yaklaşık üç ila beş köylü), ya da su güvenliyse ekonomik kalıp balık tutmaya devam et.
+      Feodal Çağ'a geçer geçmez su planını seç — göl için savaşacaksan Galley ya da Fire Galley (altında yaklaşık üç ila
+      beş köylü), su güvenliyse ekonomide kal ve balık tutmaya devam et.
     - >-
-      Bu düzen Kale Çağı gücüne yaslanır: hızlı yükselmek için Pazar'da taş sat ve su için orada yeniden savaş.
-      Demolition Ship'ler rakip gemi grubunu dağıtır; ancak Koreans, Portuguese, Vikings, Danes, Saxons ve Varangians
-      onları üretemez.
+      Bu sıra Kale Çağı'nın gücüne oynar: hızlı çağ atlamak için Market'ten taş sat ve suda savaşı orada yeniden ver.
+      Demolition Ship'ler toplanmış rakip gemileri dağıtır, ama Koreans, Portuguese, Vikings, Danes, Saxons ve
+      Varangians onları üretemez.
     - >-
-      Limanını ve Balıkçı Gemilerini şehir merkezin gibi koru — gemileri kaybetmek, bu açılışın üzerine kurulduğu tüm
-      avantajı siler.
+      Dock'unu ve Fishing Ship'lerini Town Center'ın gibi koru — gemileri kaybedersen bu açılışın sana verdiği bütün
+      avantaj gider.
     - >-
-      Italians, Japanese ve Vikings su bonusu getirir, Lithuanians Şehir Merkezi'nden ekstra yiyecek alır, Malians ise
-      Liman için %15 daha az odun öder; ama harita sana suyu verdiği sürece herhangi bir uygarlık bu düzeni oynayabilir.
-    - 169123 güncellemesinden beri Fishing Ship %15 daha yavaş toplar ve daha az cana sahiptir, Liman da Karanlık Çağ'da
-      ok atmaz. Gemilerini koru; balığa devam edeceksen Feodal Çağ'da Fishing Lines araştır.
+      Italians, Japanese ve Vikings su bonusu getirir, Lithuanians Town Center'dan fazladan yiyecek alır, Malians ise
+      Dock'a %15 daha az odun öder; ama harita sana su veriyorsa her uygarlık bunu oynayabilir.
+    - >-
+      169123 güncellemesinden beri Fishing Ship'ler %15 daha yavaş topluyor ve daha az canları var, Dock da artık
+      Karanlık Çağ'da ok atmıyor. Gemilerini koru; balığa devam edeceksen Feodal Çağ'da Fishing Lines araştır.
 source:
   author: "Hera — Strategy Guide (December 2025)"

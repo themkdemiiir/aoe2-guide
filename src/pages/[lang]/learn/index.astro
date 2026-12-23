@@ -37,7 +37,7 @@ const more = [
 ] as const;
 ---
 <BaseLayout title={t(lang, "learn.title")} description={t(lang, "meta.learn")} canonicalPath="/learn">
-  <PageHead title={t(lang, "learn.title")} lead={t(lang, "learn.intro")} picture="wall" />
+  <PageHead title={t(lang, "learn.title")} titleEn={t("en", "learn.title")} lead={t(lang, "learn.intro")} picture="wall" />
   <div class="stack mx-auto max-w-6xl px-4 pt-8">
     <ol class="chapters">
       {chapters.map((chapter) => (

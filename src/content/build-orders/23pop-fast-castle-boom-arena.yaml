@@ -16,7 +16,7 @@ steps:
   - villagers: 6
     assign:
       en: 6 → sheep under the Town Center
-      tr: 6 → Town Center'ın altındaki koyunlara
+      tr: 6 → TC altındaki koyunlara
     icons:
       - food
       - town-center
@@ -24,7 +24,7 @@ steps:
   - villagers: 9
     assign:
       en: +3 → wood, build a Lumber Camp
-      tr: +3 → oduna, bir Lumber Camp kur
+      tr: "+3 → oduna, Lumber Camp kur"
     icons:
       - wood
       - lumber-camp
@@ -32,10 +32,10 @@ steps:
   - villagers: 11
     assign:
       en: +1 → lure the first boar; +1 → House, then a Mill on the berries
-      tr: +1 → ilk domuzu çek; +1 → House, ardından meyvelerin yanına Mill kur
+      tr: "+1 → ilk domuzu çek; +1 → ev, sonra meyveye Mill kur"
     note:
       en: Lure the 3 deer with the scout to stretch your food
-      tr: Yiyeceği uzatmak için scout ile 3 geyiği de çek
+      tr: Yiyecek uzun yetsin diye scout ile 3 geyiği de TC'ye sür
     icons:
       - food
       - house
@@ -51,10 +51,10 @@ steps:
   - villagers: 17
     assign:
       en: +4 → berries
-      tr: +4 → meyvelere
+      tr: "+4 → meyveye"
     note:
       en: As the boars run out, move your sheep villagers onto 4 new farms
-      tr: Domuzlar bitince koyun köylülerini 4 yeni tarlaya kaydır
+      tr: Domuzlar bitince koyundaki köylüleri 4 yeni tarlaya kaydır
     icons:
       - food
       - farm
@@ -62,7 +62,7 @@ steps:
   - villagers: 21
     assign:
       en: +4 → wood on a single Lumber Camp
-      tr: +4 → tek bir Lumber Camp'te oduna
+      tr: "+4 → tek Lumber Camp'te oduna"
     icons:
       - wood
       - lumber-camp
@@ -72,17 +72,17 @@ steps:
     time: "10:30"
     assign:
       en: +2 → gold, then click Feudal Age
-      tr: +2 → altına, ardından Feodal Çağ'a tıkla
+      tr: "+2 → altına, sonra Feodal Çağ'a tıkla"
     note:
       en: Spend as little time in Feudal as possible
-      tr: Feodal Çağ'da mümkün olduğunca az zaman geçir
+      tr: Feodal Çağ'da olabildiğince az vakit geçir
     icons:
       - gold
     resources: { food: 14, wood: 7, gold: 2, stone: 0, builder: 0 }
   - villagers: 25
     assign:
       en: "Feudal: 1 → Blacksmith, 2 → Market (use straggler-tree villagers); +2 → wood"
-      tr: "Feodal Çağ: 1 → Blacksmith, 2 → Market (straggler ağaç köylüleriyle); +2 → oduna"
+      tr: "Feodal Çağ: 1 → Blacksmith, 2 → Market (tek ağaçlardaki köylülerle); +2 → oduna"
     icons:
       - blacksmith
       - market
@@ -93,7 +93,7 @@ steps:
     time: "14:00"
     assign:
       en: Click Castle Age; research Double-Bit Axe and Horse Collar
-      tr: Kale Çağı'na tıkla; Double-Bit Axe ve Horse Collar araştır
+      tr: Kale Çağı'na tıkla; Double-Bit Axe ve Horse Collar'ı araştır
     icons:
       - double-bit-axe
       - horse-collar
@@ -107,8 +107,8 @@ steps:
     assign:
       en: "Castle: 1 straggler → main Lumber Camp, the rest seed farms; build a Town Center on a woodline away from your camp,
         then one on second gold or main stone; research Bow Saw"
-      tr: "Kale Çağı: 1 straggler köylüsü → ana Lumber Camp, kalanlar tarla eksin; kampından uzaktaki bir odun hattına Town
-        Center, sonra ikinci altına veya ana taşa bir tane daha kur; Bow Saw araştır"
+      tr: "Kale Çağı: tek ağaçlardaki 1 köylü → ana Lumber Camp'e, kalanlar tarla eksin; kampından uzak bir ormanın
+        yanına Town Center, sonra ikinci altına ya da ana taşa bir tane daha kur; Bow Saw'u araştır"
     icons:
       - town-center
       - bow-saw
@@ -122,8 +122,8 @@ steps:
   - assign:
       en: Keep booming — Wheelbarrow near 18 farms, then Hand Cart; add a 4th TC off a stone mine; buy food/wood at Market as
         needed
-      tr: Boom'a devam et — ~18 tarlada Wheelbarrow, sonra Hand Cart; bir taş madeninden 4. TC ekle; gerekirse Market'ten
-        yiyecek/odun al
+      tr: "Boom'a devam: ~18 tarlada Wheelbarrow, sonra Hand Cart; taş madeninden çıkan taşla 4. TC'yi kur; gerekirse
+        Market'ten yiyecek/odun al"
     icons:
       - town-center
       - wheelbarrow
@@ -139,8 +139,8 @@ intro:
     Race to Castle Age off a clean 23-pop economy on a closed map, then snowball with extra Town Centers before the
     opponent can punish you.
   tr: >-
-    Kapalı bir haritada temiz bir 23 köylü ekonomisiyle Kale Çağı'na koş, ardından rakip seni cezalandıramadan ek Town
-    Center'larla ekonomini patlat.
+    Kapalı haritada temiz bir 23 nüfuslu ekonomiyle Kale Çağı'na koş, sonra rakip seni cezalandıramadan
+    ek Town Center'larla büyü.
 strategy:
   en:
     - >-
@@ -163,22 +163,23 @@ strategy:
       an economy the opponent cannot match.
   tr:
     - >-
-      Bu build tüm erken askeri ekonomiye feda eder, bu yüzden yalnızca duvarların ardında işe yarar — Arena, Hideout,
-      Black Forest ya da tamamen kapatılmış bir Arabia pocket. Bu stratejiye girmeden önce duvarla.
+      Bu build erken askerden tamamen vazgeçip ekonomiye yüklenir, o yüzden yalnızca duvar arkasında
+      işler: Arena, Hideout, Black Forest ya da tamamen kapatılmış bir Arabia pocket'ı. Bu yola girmeden
+      önce duvarını ör.
     - >-
-      Feodal Çağ'ı mümkün olduğunca kısa tut: tek Feodal Çağ binaları, ihtiyacın olan yükseltmeleri ve ticareti açan bir
-      Market ile Blacksmith'tir; sonra doğrudan Kale Çağı'na tıkla; 14:00 civarında varırsın.
+      Feodal Çağ'ı olabildiğince kısa tut: orada yalnızca gereken yükseltmeleri ve ticareti açan Market
+      ile Blacksmith'i kur, sonra hemen Kale Çağı'na tıkla; yaklaşık 14:00'te varırsın.
     - >-
-      Kale Çağı gelir gelmez odun ekonomin işe yarar — taze bir Lumber Camp ve ek Town Center'larını kur, ardından boom
-      yapan köylülerin talebe yetişebilsin diye Bow Saw araştır.
+      Kale Çağı gelir gelmez odun ekonomin meyvesini verir: yeni bir Lumber Camp ve ek Town Center'larını
+      kur, sonra artan köylülerin odunu ihtiyaca yetişsin diye Bow Saw'u araştır.
     - >-
-      Town Center'ları üst üste koy (önce 3, ardından bir taş madeninden 4.) ve köylü sayısını yukarı taşı; ~18 tarla
-      civarında Wheelbarrow, kısa süre sonra da Hand Cart al ki yiyecek akmaya devam etsin.
+      Town Center'ları çoğalt (3, sonra taş madeninden gelen taşla 4.) ve köylü sayını yükselt; yiyecek
+      akmaya devam etsin diye ~18 tarlada Wheelbarrow, kısa süre sonra da Hand Cart al.
     - >-
-      Boom sırasında kaynak dalgalanmalarını dengelemek için Market'i kullan — bir stok şişince yiyecek veya odun al ki
-      Town Center'ların asla boşta kalmasın.
+      Boom sırasında kaynak dengesizliklerini Market'le düzelt: bir kaynak şişince yiyecek ya da odun
+      satın al ki Town Center'ların hiç boş kalmasın.
     - >-
-      Boom'u bıraktığında bir gold unit, bir trash unit ve bir siege unit'e karar ver; sonra rakibin eşleşemeyeceği bir
-      ekonomiyle İmparatorluk Çağı'na geç.
+      Boom'u bırakınca bir altın birimi, bir trash birim ve bir kuşatma birimi seç, sonra rakibin
+      yetişemeyeceği bir ekonomiyle İmparatorluk Çağı'na yüklen.
 source:
   author: Hera

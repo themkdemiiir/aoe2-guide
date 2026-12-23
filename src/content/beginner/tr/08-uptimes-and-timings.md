@@ -1,52 +1,54 @@
 ---
 slug: 08-uptimes-and-timings
 title: "Çağ Atlama Süreleri ve Zamanlamalar"
-description: "Çağ atlama süreleri ve zamanlamalar: Feodal Çağ süresinin 25 saniyelik pop hesabı, oyun kazandıran zamanlama saldırıları ve Kale Çağı-İmparatorluk Çağı referansları."
+description: "AoE2 çağ atlama süreleri: Feodal Çağ'a varışın 25 saniyelik hesabı, oyun kazandıran zamanlama saldırıları, Kale ve İmparatorluk hedefleri."
 order: 8
 ---
 
-**Çağ atlama süren**, bir sonraki çağa tıkladığın andaki oyun içi saattir. Bu bir his değil, bir hesaptır. Her köylü ve **Loom (Dokuma Tezgahı)** üretimi tam olarak **25 saniye** sürdüğü için, Feodal Çağ süren tıklamadan önce kaç şeyi sıraya soktuğunun doğrudan sonucudur.
+**Çağ atlama süren** (uptime), bir sonraki çağa ulaştığın anda oyun saatinin gösterdiği zamandır. Bu bir his değil, hesaptır. Her köylü de **Loom** da tam **25 saniyede** çıktığı için Feodal Çağ süren, tıklamadan önce sıraya kaç şey koyduğuna bağlıdır.
 
-## Feodal Çağ süresi sadece pop hesabıdır
+## Feodal Çağ süresi basit bir nüfus hesabı
 
-Çağ atlamadan önce Town Center'ın ürettiği her şeyi topla, 25 saniyeyle çarp; karşına süren için katı bir alt sınır çıkar.
+Feodal Çağ'a tıklamadan önce Town Center'ın ürettiklerini say, 25 saniyeyle çarp, çağ atlamanın kendisi için 130 saniye ekle: işte sürenin inebileceği en alt sınır. Oyuna 3 köylüyle başlarsın, onları saymazsın.
 
-| Plan | Ne üretirsin | Gerçekçi süre |
+| Plan | Elinde ne var | Mümkün olan en erken süre |
 |---|---|---|
 | 22 pop (yalın) | 21 köylü + scout + Loom | ~10:05 |
 | 23 pop + Loom | 22 köylü + scout + Loom | ~10:30 |
-| 18 pop (hızlı) | daha az köylü, Loom yok | ~8:25 |
+| 18 pop (hızlı) | 17 köylü + scout + Loom | ~8:25 |
 
-Düşük pop daha hızlı ve daha agresif bir çağ atlama demektir ama ekonomi zayıf kalır. Yüksek pop daha yavaş bir saat ama Feodal Çağ'da seni bekleyen daha çok köylü demektir. Hiçbiri tek başına "doğru" değildir; bunlar farklı oyun planlarıdır. Önemli olan **kendi sayını bilmen** ve onu her oyunda tutturmandır.
+Bunlar mümkün olan en erken süreler. Normal bir 18 pop oyunu biraz daha geç, yaklaşık 8:50'de varır.
 
-## Temiz zamanlamalar neden oyun kazandırır
+Düşük nüfusla daha erken ve daha saldırgan çağ atlarsın ama ekonomin zayıf kalır. Yüksek nüfusla daha geç atlarsın ama Feodal Çağ'da daha çok köylün hazır olur. Hiçbiri tek "doğru" değil; bunlar farklı oyun planları. Önemli olan **kendi sayını bilmen** ve her oyunda onu tutturman.
 
-Bir zamanlama, ordunun rakibinin en savunmasız olduğu anda gelmesidir. Keskin bir zamanlama tutturursan, rakip tepki veremeden ekonomisini felç edebilirsin:
+## İyi zamanlama neden oyun kazandırır
 
-- **3 Men-at-Arms** doğru dakikada köylüleri kaynaklardan koparıp Town Center'a doldurur.
-- **3–4 Fletching okçusu** Spearman'ı menzil dışından döver ve köylüleri güvenli mesafeden temizler.
-- **3 scout** dağılmış köylüleri avlar ve boar (yaban domuzu) çekmeni engeller.
+Zamanlama, ordunun rakibin en savunmasız olduğu anda kapıya dayanmasıdır. İyi bir zamanlama tutturursan, rakip daha tepki veremeden ekonomisini felç edebilirsin:
 
-Asıl hasar sadece öldürdüklerin değildir; rakibe yaşattığın her saniye köylü **boşta kalma süresi**dir. TC altına altı köylüyü sıkıştıran bir scout, gerçekte öldürdüğü tek köylüden çok daha değerlidir.
+- Doğru dakikada gelen **3 Men-at-Arms** köylüleri kaynaklardan kaçırıp Town Center'a sokar.
+- **3–4 Fletching'li Archer** Spearman'lardan uzaktan vurur ve toplayıcıları güvenle avlar.
+- **3 Scout** tek kalan köylüleri yakalar ve rakibin yaban domuzu çekmesine izin vermez.
+
+Asıl zarar sadece öldürdüklerin değil, rakibe yaşattığın her saniyelik köylü **boşta geçen süresidir**. Altı köylüyü TC'nin altına sıkıştıran bir scout, öldürdüğü tek köylüden çok daha fazla iş görür.
 
 ## Kale Çağı'na geçiş
 
-Aynı disiplin Kale Çağı geçişine de taşınır. Saati temiz tutmak için:
+Aynı disiplin Kale Çağı'na geçerken de lazım. Geç kalmamak için:
 
-- **Odunu düşük tut.** Bankada bekleyen odun, harcanmamış ekonomidir. Sadece bir sonraki binalarının ihtiyacı kadar biriktir.
-- **Çiftlikleri (farm) erken kur** ki köylüler iş değiştirirken yemek akmaya devam etsin.
-- **Altına doğru zamanda geç** — çok erken askerini aç bırakır, çok geç çağ atlamayı yavaşlatır.
-- **Çağ atlama binalarını önceden kur** (Blacksmith, ek üretim binaları) ki tıkladığın an harcamaya başlayasın.
+- **Odunu biriktirme.** Bankada duran odun, işe koşmamış ekonomidir. Sadece sıradaki binalarına yetecek kadar tut.
+- **Tarlaları erken kur** ki köylüler iş değiştirirken yiyecek akmaya devam etsin.
+- **Altına doğru zamanda geç:** çok erken geçersen ordun aç kalır, çok geç geçersen çağ atlaman gecikir.
+- **Yeni çağın binalarını önceden hazırla** (Blacksmith, ek üretim binaları), çağ gelir gelmez harcamaya başla.
 
-## Kale Çağı ve İmparatorluk Çağı referans noktaları
+## Kale Çağı ve İmparatorluk Çağı hedefleri
 
-Kendini meta ile kıyaslamak için bunları kullan:
+Kendini güçlü oyuncuların süreleriyle kıyaslamak için bunları kullan:
 
 | Hedef | İyi | En hızlı (güçlü uygarlık) |
 |---|---|---|
-| **3 TC arbalest** | ~32:00 altı | güçlü okçu uygarlıklarıyla 26–28 dk |
-| **Scout / Knight İmparatorluk Çağı** | ~32–36 dk | — |
+| **3 Town Center'dan Arbalest'e geçiş** | ~32:00 altı | güçlü okçu uygarlıklarıyla 26–28 dk |
+| **Scout / Knight ile oynarken İmparatorluk Çağı** | ~32–36 dk | — |
 
-Gerçek oyunların bu sürelerin birkaç dakika gerisinde kalıyorsa, sızıntı neredeyse her zaman **boşta kalan üretim** ya da **biriken kaynaklar**dır; eksik bir numara değil. Önce sıkıcı temel işleri düzelt.
+Gerçek oyunların bu sürelerden birkaç dakika gerideyse kaçak neredeyse her zaman **boş duran üretim** ya da **biriken kaynaktır**, bilmediğin bir numara değil. Önce o sıkıcı temel işleri düzelt.
 
 _ptee'nin AoE2 Noob Rehberi'nden uyarlanmıştır._

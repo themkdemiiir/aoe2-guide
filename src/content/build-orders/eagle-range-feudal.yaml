@@ -1,7 +1,7 @@
 slug: eagle-range-feudal
 name:
   en: Eagle and Range Feudal Rush
-  tr: "Eagle ve Okçuluk Binası Feodal Rush"
+  tr: "Eagle ve Archery Range Feodal Rush"
 difficulty: intermediate
 targetAge: feudal
 durationMin: 9
@@ -13,7 +13,7 @@ steps:
   - villagers: 6
     assign:
       en: 6 → sheep under the Town Center
-      tr: 6 → Şehir Merkezi'nin altındaki koyunlar
+      tr: 6 → TC altındaki koyunlara
     icons:
       - food
       - town-center
@@ -26,7 +26,7 @@ steps:
   - villagers: 8
     assign:
       en: +2 → wood, drop a Lumber Camp
-      tr: +2 → odun, bir Kereste Kampı kur
+      tr: "+2 → oduna, Lumber Camp kur"
     icons:
       - wood
       - lumber-camp
@@ -39,7 +39,7 @@ steps:
   - villagers: 9
     assign:
       en: +1 → lure the first boar to the TC
-      tr: +1 → ilk yaban domuzunu Şehir Merkezi'ne çek
+      tr: "+1 → ilk domuzu TC'ye çek"
     icons:
       - food
     resources:
@@ -51,7 +51,7 @@ steps:
   - villagers: 11
     assign:
       en: +2 → hunt the boar under the TC
-      tr: +2 → Şehir Merkezi'nin altındaki yaban domuzunu avla
+      tr: "+2 → TC altında domuzu avla"
     icons:
       - food
     resources:
@@ -62,10 +62,10 @@ steps:
       builder: 0
   - assign:
       en: Lure 3 deer to the TC with your Eagle Scout once all sheep are found
-      tr: Tüm koyunları bulunca Eagle Scout ile 3 geyiği Şehir Merkezi'ne çek
+      tr: Tüm koyunlar bulununca Eagle Scout ile 3 geyiği TC'ye sür
     note:
       en: Keeps food close so collectors never walk far
-      tr: Yiyeceği yakın tutar, toplayıcılar uzağa yürümez
+      tr: Yiyecek yakında olur, toplayıcılar uzağa yürümez
     icons:
       - food
     resources:
@@ -77,7 +77,7 @@ steps:
   - villagers: 12
     assign:
       en: +1 → build a House, then a Mill on berries
-      tr: +1 → bir Ev, ardından meyvelerin üstüne Değirmen kur
+      tr: "+1 → ev kur, sonra meyveye Mill"
     icons:
       - house
       - mill
@@ -91,7 +91,7 @@ steps:
   - villagers: 16
     assign:
       en: +4 → hunt (lure the second boar in)
-      tr: +4 → av (ikinci yaban domuzunu içeri çek)
+      tr: "+4 → ava (ikinci domuzu çek)"
     icons:
       - food
     resources:
@@ -103,7 +103,7 @@ steps:
   - villagers: 17
     assign:
       en: +1 → berries
-      tr: +1 → meyveler
+      tr: "+1 → meyveye"
     icons:
       - food
     resources:
@@ -117,7 +117,7 @@ steps:
     time: "9:15"
     assign:
       en: +2 → wood, research Loom, then click up to Feudal
-      tr: +2 → odun, Loom araştır, sonra Feodal Çağ'a tıkla
+      tr: "+2 → oduna, Loom'u araştır, sonra Feodal Çağ'a tıkla"
     note:
       en: Land Feudal around 9:15 on 4 wood / 15 food
       tr: Feodal Çağ'a 4 odun / 15 yiyecekle 9:15 civarında geç
@@ -133,7 +133,7 @@ steps:
   - villagers: 19
     assign:
       en: Right after clicking up, send 5 hunters to a 2nd Lumber Camp, 1 back to the starting woodline
-      tr: Tıklar tıklamaz 5 avcıyı 2. Kereste Kampı'na, 1 avcıyı başlangıç odun hattına gönder
+      tr: Tıklar tıklamaz 5 avcıyı 2. Lumber Camp'e, 1 avcıyı ilk ormana gönder
     icons:
       - wood
       - lumber-camp
@@ -146,7 +146,7 @@ steps:
   - villagers: 19
     assign:
       en: 2 hunters → berries; 1 hunter builds a Barracks (start it at about 50% of the age-up)
-      tr: 2 avcı → meyveler; 1 avcı Kışla kursun (çağ atlamanın ~%50'sinde başlat)
+      tr: 2 avcı → meyveye; 1 avcı Barracks kursun (çağ atlama ~%50 olunca başlat)
     icons:
       - food
       - barracks
@@ -159,7 +159,7 @@ steps:
   - villagers: 19
     assign:
       en: 3 hunters → gold (Mining Camp); research Double-Bit Axe and skip Horse Collar
-      tr: 3 avcı → altın (Maden Kampı); Double-Bit Axe araştır, Horse Collar'ı atla
+      tr: 3 avcı → altına (Mining Camp); Double-Bit Axe'ı araştır, Horse Collar'ı atla
     icons:
       - gold
       - mining-camp
@@ -172,10 +172,10 @@ steps:
       builder: 0
   - assign:
       en: Train Eagle Scouts from the Barracks; add an Archery Range with 2 villagers
-      tr: Kışla'dan Eagle Scout bas; 2 köylüyle bir Okçuluk Binası ekle
+      tr: Barracks'tan Eagle Scout bas; 2 köylüyle Archery Range kur
     note:
       en: Wall the gaps with the Range builders using Houses and palisades
-      tr: Menzil işçileriyle boşlukları Ev ve palisad ile kapat
+      tr: Archery Range'i kuran köylülerle açık yerleri ev ve Palisade Wall ile kapat
     icons:
       - eagle-scout
       - archery-range
@@ -184,14 +184,14 @@ steps:
         DECISION — vs man-at-arms or scouts send +4 TC villagers to gold for Archers; vs archers send +4 to straggler
         wood for Skirmishers
       tr: >-
-        KARAR — man-at-arms veya scout'lara karşı +4 ŞM köylüsünü altına gönderip Archer bas; Archer'a karşı +4'ü artık
-        ağaç odununa gönderip Nişancı bas
+        KARAR: Man-at-Arms ya da Scout'a karşı TC'den +4 köylüyü altına gönderip Archer bas; Archer'a karşı
+        +4'ü tek ağaçlara gönderip Skirmisher bas
     icons:
       - archer
       - skirmisher
   - assign:
       en: Seed Farms behind the eco; drop a Blacksmith and research Fletching
-      tr: Ekonominin arkasına Tarla ek; bir Demirci kur ve Fletching araştır
+      tr: Ekonominin arkasına tarla ek; Blacksmith kur ve Fletching'i araştır
     icons:
       - farm
       - blacksmith
@@ -201,8 +201,8 @@ intro:
     Hit Feudal fast off a heavy hunt, then apply two-pronged pressure with Eagle Scouts plus an Archery Range backing
     them up.
   tr: >-
-    Yoğun avla Feodal Çağ'a hızlı geç, sonra Eagle Scout'lar ve onları destekleyen bir Okçuluk Binası ile iki koldan
-    baskı uygula.
+    Bol avla Feodal Çağ'a hızlı çık, sonra Eagle Scout'lar ve arkalarındaki Archery Range ile iki koldan
+    baskı kur.
 strategy:
   en:
     - >-
@@ -226,21 +226,22 @@ strategy:
     - Attack once you have made 2 Eagles (plus your starting one) and 3 ranged units.
   tr:
     - >-
-      Bu yalnızca Mezoamerika uygarlıklarına özgü bir açılış (Aztekler, Mayalar): Kartal İzcisine sahip uygarlıklar
-      bunlar ve ekonomi bonusları, yaban domuzu ve geyik ağırlıklı toplamayı 9:15 civarında Feodal Çağ'a taşır.
+      Bu açılış yalnızca Mezoamerika uygarlıklarına (Aztecs, Mayans) özel: Eagle Scout onlarda var ve
+      ekonomi bonusları sayesinde domuz ve geyik ağırlıklı bu toplama 9:15 civarında Feodal Çağ'a çıkarır.
     - >-
-      Tüm fikir aynı anda iki tehdit oluşturmaktır — Kartallar kaçan köylüleri kovalayıp baskın yaparken, Menzil rakibin
-      yine cevap vermek zorunda kalacağı menzilli hasar ekler ve savunmasını böler.
+      Bütün fikir aynı anda iki tehdit yaratmak: Eagle'lar kaçanları yakalayıp köylü avlarken Archery
+      Range'in rakibin ayrıca karşılık vermesi gereken menzilli hasar ekler ve savunmasını böler.
     - >-
-      İkinci birime karar vermeden önce rakibini oku: man-at-arms veya izci açılışına karşı kendi Okçularını yığ; okçu
-      açılışına karşı aynı köylüleri Nişancıya çevirip takasta öne geç.
+      İkinci birime karar vermeden önce rakibine bak: Man-at-Arms ya da Scout açılışına karşı Archer
+      biriktir; Archer açılışına karşı aynı köylülerle Skirmisher bas ve takasta öne geç.
     - >-
-      Menzil ve Kışla işçileriyle erkenden duvar ör — Evler ve palisadlar boşlukları kapatır, böylece baskıncıların
-      güvende kalır ve rakip açıktaki altınına karşı baskın yapamaz.
+      Archery Range ve Barracks'ı kuran köylülerle erkenden duvar ör: ev ve Palisade Wall açıkları
+      kapatır, baskın yapan birimlerin rahat çalışır ve rakip açıktaki altınına karşı baskın yapamaz.
     - >-
-      Burada Double-Bit Axe al ama Horse Collar'ı atla: odun Menzili ve duvarları besler, avın ise Tarla teknolojisini
-      geciktirecek kadar yiyecek sağlar.
+      Burada Double-Bit Axe'ı al ama Horse Collar'ı atla: odun Archery Range'i ve duvarları besler, av da
+      tarla teknolojisini erteleyecek kadar yiyecek verir.
     - >-
-      Geçiş için ordunun arkasına Tarlalar ek, Kartallar için altını akıtmaya devam et ve baskıya devam mı edeceğine
-      yoksa Kale Çağı'na boom mu yapacağına karar vermeden önce Fletching ile Demirci yükseltmelerini al.
-    - 2 Eagle (artı başlangıçtaki) ve 3 menzilli birim olunca saldır.
+      Sonraki aşama için ordunun arkasına tarla ek, Eagle'lar için altın akışını sürdür ve baskıya devam
+      mı edeceğine, boom yapıp Kale Çağı'na mı geçeceğine karar vermeden önce Fletching ile Blacksmith
+      yükseltmelerini al.
+    - 2 Eagle (artı baştaki) ve 3 menzilli birimin olunca saldır.

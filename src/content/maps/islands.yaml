@@ -16,9 +16,9 @@ teamComps:
           Navy flank. Viking warships are cheaper, Portuguese ships have more HP, Italians pay less for Fishing Ships
           and Dock technologies and Byzantine Fire Ships attack 25% faster.
         tr: >-
-          Deniz filosu flank'ı. Vikings savaş gemileri daha ucuzdur, Portuguese gemileri daha fazla cana sahiptir,
-          Italians Fishing Ship ve Dock teknolojilerine daha az öder ve Byzantines Fire Ship'leri %25 daha hızlı
-          saldırır.
+          Flank donanma oynar. Vikings'in savaş gemileri daha ucuzdur, Portuguese'in gemileri daha fazla cana
+          sahiptir, Italians Fishing Ship'lere ve Dock teknolojilerine daha az kaynak öder ve Byzantines'ın Fire
+          Ship'leri %25 daha hızlı saldırır.
     pocket:
       civs:
         - portuguese
@@ -31,10 +31,10 @@ teamComps:
           have more HP, Malay Fish Traps are cheaper and give more food, Italian Fishing Ships are cheaper and Spanish
           Cannon Galleons hit moving targets more accurately.
         tr: >-
-          Yiyecek için Fishing Ship, İmparatorluk baskısı için Cannon Galleon kullanan ekonomi donanması pocket'ı.
-          Portuguese gemileri daha fazla cana sahiptir, Malay Fish Trap'leri daha ucuzdur ve daha çok yiyecek verir,
-          Italians Fishing Ship'leri daha ucuzdur ve Spanish Cannon Galleon'ları hareketli hedefleri daha isabetli
-          vurur.
+          Pocket ekonomi donanması kurar: yiyecek için Fishing Ship, İmparatorluk Çağı'ndaki baskı için Cannon
+          Galleon. Portuguese'in gemileri daha fazla cana sahiptir, Malay'ın Fish Trap'leri daha ucuzdur ve daha çok
+          yiyecek verir, Italians'ın Fishing Ship'leri daha ucuzdur ve Spanish'in Cannon Galleon'ları hareketli
+          hedefleri daha isabetli vurur.
   4v4:
     flank:
       civs:
@@ -48,9 +48,9 @@ teamComps:
           Ships. Viking warships are cheaper, Portuguese ships have more HP, Italian Dock technologies are cheaper and
           Byzantine Fire Ships attack faster.
         tr: >-
-          Su savaşı flank'ları. Her flank kendi deniz bölgesini kontrol eder, sonra Galley ve Fire Ship'lerle birlikte
-          saldırır. Vikings savaş gemileri daha ucuzdur, Portuguese gemileri daha fazla cana sahiptir, Italians Dock
-          teknolojileri daha ucuzdur ve Byzantines Fire Ship'leri daha hızlı saldırır.
+          Flank'lar su savaşını üstlenir. Her biri denizin kendi tarafını tutar, sonra Galley ve Fire Ship'lerle
+          birlikte saldırır. Vikings'in savaş gemileri daha ucuzdur, Portuguese'in gemileri daha fazla cana
+          sahiptir, Italians'ın Dock teknolojileri daha ucuzdur ve Byzantines'ın Fire Ship'leri daha hızlı saldırır.
     pocket:
       civs:
         - malay
@@ -63,9 +63,9 @@ teamComps:
           ships have more HP, Italian Fishing Ships are cheaper and Spanish Cannon Galleons hit moving targets more
           accurately.
         tr: >-
-          Kıyıdaki binaları döven Cannon Galleon pocket'ı. Malay Fish Trap'leri ekonomiyi besler, Portuguese gemileri
-          daha fazla cana sahiptir, Italians Fishing Ship'leri daha ucuzdur ve Spanish Cannon Galleon'ları hareketli
-          hedefleri daha isabetli vurur.
+          Pocket Cannon Galleon'larla kıyıdaki binaları döver. Malay'ın Fish Trap'leri ekonomiyi besler,
+          Portuguese'in gemileri daha fazla cana sahiptir, Italians'ın Fishing Ship'leri daha ucuzdur ve Spanish'in
+          Cannon Galleon'ları hareketli hedefleri daha isabetli vurur.
 body:
   en: >-
     Islands is a water map. Every player starts on a separate island, so you need control of the sea before you can
@@ -102,26 +102,26 @@ body:
 
     - **Too few Docks** — one Dock cannot keep up with an enemy that uses several.
   tr: >-
-    Islands bir su haritasıdır. Her oyuncu ayrı bir adada başlar; karadan saldırabilmek için önce denizi kontrol etmen
-    gerekir. Deniz sana balık verir, düşman Transport Ship'lerini durdurmanı ve kendi birimlerini karaya çıkarmanı
-    sağlar.
+    Islands bir su haritasıdır. Her oyuncu ayrı bir adada başlar; karadan saldırabilmek için önce denizi kontrol
+    etmen gerekir. Deniz sana balık verir, düşman Transport Ship'lerini durdurmanı ve kendi birimlerini karaya
+    çıkarmanı sağlar.
 
 
     ## Açılış
 
 
-    Su build order'larında olduğu gibi yaklaşık 12 nüfusta erken bir Dock kur ve köylü üretirken Fishing Ship üret.
-    Sonra düşman balıkçılığına karşı erken Fire Galley ile daha yavaş ama güçlü bir Kale Çağı filosu arasında seçim yap.
-    Düşmana yakın ileri bir Dock balıkçılığına erkenden zarar verebilir. Feodal Çağ'da köylüleri bir Transport Ship'e
-    bindirip düşman adasına Watch Tower da kurabilirsin.
+    Su build order'larındaki gibi yaklaşık 12 nüfusta erken bir Dock kur ve köylü üretirken Fishing Ship üret. Sonra
+    seç: ya erken Fire Galley ile düşmanın balıkçılığına saldır ya da daha yavaş ama güçlü bir Kale Çağı filosu kur.
+    Düşmana yakın kurduğun bir Dock ile balık tutmasını erkenden baltalayabilirsin. Feodal Çağ'da köylüleri bir
+    Transport Ship'e bindirip düşman adasına Watch Tower da kurabilirsin.
 
 
     ## Orta Oyun
 
 
     Kale Çağı'nda filo War Galley ve Fire Ship'lerden oluşur. İmparatorluk Çağı'nda Galleon'a yükseltirsin. Daha çok
-    kaynak için boş adaları kullan. Kara birimlerini donanma eskortuyla çıkar. İmparatorluk Çağı'nda Cannon Galleon'lar
-    kıyıdaki tower ve Castle'ları sudan yıkabilir.
+    kaynak için boş adaları kullan. Kara birimlerini donanma korumasında karaya çıkar. İmparatorluk Çağı'nda Cannon
+    Galleon'lar kıyıdaki tower ve Castle'ları sudan yıkabilir.
 
 
     ## Dikkat Edilecekler
@@ -129,10 +129,10 @@ body:
 
     - **Korumasız Fishing Ship'ler** — birkaç düşman Galley'i yiyecek ekonomini yok edebilir.
 
-    - **Suyu bırakmak** — kayıp kalıcı olmadan geri al.
+    - **Suyu bırakmak** — iş işten geçmeden geri al.
 
     - **Tower'ların yanına çıkarma** — önce kıyıyı temizle.
 
-    - **Küçük adaları boş vermek** — kaynak barındırabilirler.
+    - **Küçük adaları boş vermek** — üstlerinde kaynak olabilir.
 
     - **Az Dock** — tek Dock, birkaç Dock kullanan düşmana yetişemez.

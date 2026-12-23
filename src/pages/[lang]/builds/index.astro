@@ -3,11 +3,14 @@ import BaseLayout from "@/components/layout/BaseLayout.astro";
 import PageHead from "@/components/layout/PageHead.astro";
 import BuildCard from "@/components/content/BuildCard.astro";
 import FilterBar from "@/components/ui/FilterBar.astro";
+import TitleText from "@/components/ui/TitleText.astro";
 import { getCollection } from "astro:content";
+import iconMap from "@data/icon-map.json";
 import { locales, type Locale } from "@/i18n/locales";
 import { localizedPath, t } from "@/i18n/utils";
-import { buildPicture, STARTERS } from "@/lib/build-pictures";
+import { buildIcon, mainUnit, STARTERS } from "@/lib/build-pictures";
 import { answerRow } from "@/lib/quick-answers";
+import { COMBAT } from "@/lib/unit-data";
 
 export function getStaticPaths() {
   return locales.map((lang) => ({ params: { lang } }));
@@ -23,17 +26,23 @@ const builds = (await getCollection("build-orders")).sort(
     DIFFICULTIES.indexOf(a.data.difficulty) - DIFFICULTIES.indexOf(b.data.difficulty) ||
     a.data.durationMin - b.data.durationMin,
 );
+const all = t(lang, "home.buildsAll").replace("{n}", String(builds.length));
+const lesson = answerRow(
+  [t(lang, "builds.lesson"), localizedPath("/learn/02-build-orders", lang), iconMap.buildings["town-center"]],
+  "",
+  t(lang, "builds.lessonText"),
+);
 const starters = (Object.keys(STARTERS) as (keyof typeof STARTERS)[]).map((level) => ({
   title: t(lang, `ask.level.${level}`),
-  rows: STARTERS[level]
+  rows: (level === "new" ? lesson : "") + STARTERS[level]
     .map((slug) => {
       const build = builds.find((b) => b.id === slug);
       if (!build) throw new Error(`builds: no build order "${slug}"`);
       const { name, durationMin, steps } = build.data;
       return answerRow(
-        [name[lang], localizedPath(`/builds/${slug}`, lang), buildPicture(slug)],
+        [name[lang], localizedPath(`/builds/${slug}`, lang), buildIcon(slug)],
         "",
-        `${t(lang, `builds.about.${slug}`)} ~${durationMin} ${t(lang, "home.minutes")}, ${steps.length} ${t(lang, "home.steps")}.`,
+        `${t(lang, `builds.about.${slug}`)}\n~${durationMin} ${t(lang, "home.minutes")} · ${steps.length} ${t(lang, "home.steps")}`,
       );
     })
     .join(""),
@@ -52,10 +61,12 @@ const facets = [
 ];
 ---
 <BaseLayout title={t(lang, "title.builds")} description={t(lang, "meta.builds")} canonicalPath="/builds">
-  <PageHead title={t(lang, "nav.builds")} lead={t(lang, "builds.intro").replace("{count}", String(builds.length))} picture="settlement" />
+  <PageHead title={t(lang, "nav.builds")} lead={t(lang, "builds.intro").replace("{count}", String(builds.length))} picture="settlement">
+    <p class="mt-5"><a class="button button-quiet" href="#filter-search">{t(lang, "builds.search")}</a></p>
+  </PageHead>
   <section class="mx-auto max-w-6xl px-4 pt-8">
     <h2 class="section-title">{t(lang, "builds.startHere")}</h2>
-    <div class="answers mt-4">
+    <div class="answers mt-4" data-plans>
       {starters.map(({ title, rows }) => (
         <section class="answer frame">
           <h3>{title}</h3>
@@ -65,20 +76,28 @@ const facets = [
     </div>
   </section>
   <div class="mx-auto max-w-6xl px-4 pt-12" data-filter-root>
-    <h2 class="section-title mb-4">{t(lang, "home.buildsAll").replace("{n}", String(builds.length))}</h2>
-    <FilterBar lang={lang} facets={facets} total={builds.length} />
-    <ul class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {builds.map((b) => (
-        <li
-          data-filter-item
-          data-search={[b.data.name[lang], ...b.data.civsRecommended.map((c) => civNames.get(c))].join(" ").toLowerCase()}
-          data-difficulty={b.data.difficulty}
-          data-age={b.data.targetAge}
-        >
-          <BuildCard build={b} lang={lang} />
-        </li>
-      ))}
-    </ul>
+    <h2 class="section-title mb-4"><TitleText text={all} /></h2>
+    <FilterBar lang={lang} hint={t(lang, "filter.hint.builds")} facets={facets} total={builds.length} />
+    {AGES.map((age) => (
+      <section class="filter-group mt-8">
+        <h3 class="build-age">
+          <img src={`/images/aoe2/Ages/base_${age}_age.png`} alt="" width="40" height="50" loading="lazy" />
+          {t(lang, `ageFull.${age}`)}
+        </h3>
+        <ul class="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {builds.filter((b) => b.data.targetAge === age).map((b) => (
+            <li
+              data-filter-item
+              data-search={[b.data.name.en, b.data.name.tr, ...b.data.civsRecommended.map((c) => civNames.get(c)), COMBAT[mainUnit(b.id)]?.name.tr].join(" ")}
+              data-difficulty={b.data.difficulty}
+              data-age={age}
+            >
+              <BuildCard build={b} lang={lang} inAgeGroup />
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
     <p data-filter-empty hidden class="mt-8 text-quiet">{t(lang, "filter.noResults")}</p>
   </div>
   <script>import "@/scripts/list-filter.ts";</script>

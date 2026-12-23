@@ -16,7 +16,7 @@ steps:
   - villagers: 6
     assign:
       en: 6 → sheep under TC
-      tr: 6 → TC altında koyunda
+      tr: 6 → TC altındaki koyunlara
     icons:
       - food
     resources:
@@ -28,7 +28,7 @@ steps:
   - villagers: 9
     assign:
       en: +3 → wood, build lumber camp
-      tr: +3 → oduna, lumber camp kur
+      tr: "+3 → oduna, Lumber Camp kur"
     icons:
       - wood
       - lumber-camp
@@ -56,7 +56,7 @@ steps:
       tr: +1 → ev kur, sonra ava dön
     note:
       en: Lure deer with the scout once all sheep are found
-      tr: Tüm koyunları bulunca scout ile geyikleri çek
+      tr: Tüm koyunlar bulununca scout ile geyikleri TC'ye sür
     icons:
       - house
       - food
@@ -81,7 +81,7 @@ steps:
   - villagers: 16
     assign:
       en: +1 → build Barracks at front of base, then house
-      tr: +1 → üssün ön tarafına barracks kur, sonra ev
+      tr: "+1 → üssün ön tarafına Barracks kur, sonra ev"
     icons:
       - barracks
       - house
@@ -108,10 +108,10 @@ steps:
     time: "8:50"
     assign:
       en: +1 → wood; research Loom, then click Feudal Age
-      tr: +1 → oduna; Loom araştır, sonra Feodal Çağ'a tıkla
+      tr: "+1 → oduna; Loom'u araştır, sonra Feodal Çağ'a tıkla"
     note:
       en: Landing ~8:50 (4 wood / 13 food)
-      tr: Geçiş ~8:50 (4 odun / 13 yemek)
+      tr: Geçiş ~8:50 (4 odun / 13 yiyecek)
     icons:
       - wood
       - loom
@@ -124,7 +124,7 @@ steps:
   - assign:
       en: Right after clicking up, train 2 Militia and send them to the enemy base while you age up; find the enemy with your
         scout
-      tr: Tıklar tıklamaz 2 Militia üret ve çağ atlarken düşman üssüne gönder; scout ile rakibi bul
+      tr: Tıklar tıklamaz 2 Militia bas ve çağ atlarken rakibin üssüne gönder; scout ile rakibi bul
     icons:
       - militia
       - barracks
@@ -137,7 +137,7 @@ steps:
   - villagers: 18
     assign:
       en: 4 vils from TC → initial lumber camp
-      tr: TC'den 4 köylü → ilk lumber camp
+      tr: TC'den 4 köylü → ilk Lumber Camp'e
     icons:
       - wood
       - lumber-camp
@@ -150,7 +150,7 @@ steps:
   - villagers: 18
     assign:
       en: Move 1 villager from under the TC → berries, build a Mill; research Double-Bit Axe
-      tr: TC altındaki 1 köylüyü → meyveye al, Mill kur; Double-Bit Axe araştır
+      tr: TC altından 1 köylü → meyveye, Mill kur; Double-Bit Axe'ı araştır
     note:
       en: Horse Collar optional
       tr: Horse Collar isteğe bağlı
@@ -166,7 +166,7 @@ steps:
       builder: 1
   - assign:
       en: Scout the opponent and pick your follow-up; slowly wall up with 1-2 villagers using Houses and walls
-      tr: Rakibi gözleyip takip planını seç; 1-2 köylüyle House ve duvarlarla yavaşça duvarlan
+      tr: Rakibi keşfedip devam planını seç; 1-2 köylüyle ev ve duvarlarla yavaş yavaş etrafını kapat
     icons:
       - scout-cavalry
       - barracks
@@ -181,8 +181,8 @@ intro:
     Reach Feudal at 18 population, push 2 Militia plus your scout into the enemy base, and keep the pressure on while
     your economy ticks along behind a slow wall.
   tr: >-
-    18 köylüde Feodal Çağ'a yüksel, 2 Militia ile scout'unu düşman üssüne sok ve ekonomin yavaş duvarın arkasında
-    ilerlerken baskıyı sürdür.
+    18 nüfusta Feodal Çağ'a geç, 2 Militia ile scout'unu rakibin üssüne sok ve arkada duvarını yavaşça
+    örerken ekonomin işlesin, baskıyı bırakma.
 strategy:
   en:
     - >-
@@ -206,20 +206,21 @@ strategy:
       transition into a normal Feudal or Castle plan.
   tr:
     - >-
-      Bu hafif ve düşük riskli bir baskıdır: Militia, Karanlık Çağ'da değil Feodal Çağ geçişi sırasında yola çıkar;
-      böylece ekonomin harass için neredeyse hiçbir bedel ödemezken rakibi yine de tepki vermeye zorlarsın.
+      Hafif, az risk isteyen bir baskı bu: Militia'lar Karanlık Çağ'da değil, Feodal Çağ'a geçerken yola
+      çıkar. Ekonomin neredeyse hiç bedel ödemez ama rakip yine de karşılık vermek zorunda kalır.
     - >-
-      Asıl tehdit scout ile 2 Militia'nın birlikteliğidir: kaçan köylüleri kovala, lumber camp'leri engelle ve işçileri
-      kaynaklardan uzaklaştır. 1-3 köylü öldürmek bile sana tempo avantajı kazandırır.
+      Tehlikeli olan, scout ile 2 Militia'nın birlikte gelmesi: kaçan köylüleri kovala, Lumber Camp'leri
+      çalıştırma, köylüleri kaynaklardan uzaklaştır. 1-3 köylü öldürmek bile seni tempoda öne geçirir.
     - >-
-      Takibini keşfe göre seç. Stable görürsen evde 1-3 Spearman yap, Archer'a geç ve tamamen duvarlan. Range görürsen
-      harita kontrolü için Scout ekle ya da duvarlanırken kendi Range'inle Skirmisher bas. Yoğun Militia'ya karşı aynı
-      sayıda Militia yap ya da Archer oyna. Scout veya Skirmisher için meyve ve tarla ekle; Archer için altına 3-4 köylü
-      gönder.
-    - Hemen Double-Bit Axe al ve üssünü yavaş duvarla; yemeğe ne kadar yüklendiğine göre Horse Collar isteğe bağlıdır.
+      Devamını keşfe göre seç. Stable görürsen evde 1-3 Spearman bas, Archer'a geç ve etrafını tamamen
+      kapat. Archery Range görürsen harita kontrolü için Scout ekle ya da duvar örerken kendi Range'inden
+      Skirmisher bas. Çok Militia geliyorsa sen de o kadar Militia bas ya da Archer oyna. Scout ya da
+      Skirmisher için meyve ve tarla ekle; Archer için altına 3-4 köylü gönder.
+    - Double-Bit Axe'ı hemen al ve üssünü yavaş yavaş duvarla; Horse Collar, yiyeceğe ne kadar yükleneceğine bağlı, şart
+      değil.
     - >-
-      Açgözlü, geç duvar çeken açılışlara karşı güçlü; hızlı duvar çeken ya da Militia'yı durdurmak için kendi
-      Scout'larını üreten rakiplere karşı zayıftır.
+      Açgözlü, duvarını geç ören açılışlara karşı güçlü; hızlı duvar çeken ya da Militia'ları karşılamak
+      için kendi Scout'larını basan rakibe karşı zayıf.
     - >-
-      Savunulan bir üsse karşı harass tıkanırsa Militia'yı içeri besleme — zamanında yükselmişsindir ve sorunsuzca
-      normal bir Feodal Çağ veya Kale Çağı planına geçebilirsin.
+      Baskı savunmalı bir üste tıkanırsa Militia'ları boşuna harcama: çağı zamanında atladın, rahatça
+      normal bir Feodal Çağ ya da Kale Çağı planına dönebilirsin.

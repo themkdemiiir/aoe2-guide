@@ -14,7 +14,7 @@ bonuses:
     - Fire Ships and Dromons attack +25% faster
   tr:
     - Binalar Karanlık Çağ'da +%10, Feodal Çağ'da +%20, Kale Çağı'nda +%30, İmparatorluk Çağı'nda +%40 DP kazanır
-    - Deve Binicileri, Avcı Erleri ve Mızraklı asker türleri %25 daha ucuzdur
+    - Deve Binicileri, Akıncılar ve Mızraklı asker türleri %25 daha ucuzdur
     - Şehir Gözcüsü ve Şehir Devriyesi ücretsizdir
     - İmparatorluk Çağı'na geçmek %33 daha ucuzdur
     - Ateş Gemileri ve Dromonlar %25 daha hızlı saldırır
@@ -41,41 +41,41 @@ strategy:
     ## How to Play Byzantines
 
 
-    **Ideal opening (Dark → Castle):** Pressure in Feudal with a Skirmisher-and-Spearman rush, leaning on your 25%
-    discount to flood the field with cheap counter units. Carry that into Castle Age, where discounted Skirmishers,
-    Spearmen, and Camels let you answer almost anything your opponent throws at you for a fraction of the usual cost.
+    **Opening (Dark Age to Castle Age):** Pressure in Feudal with a Skirmisher-and-Spearman rush. Your 25% discount lets
+    you flood the field with cheap counter units. Carry that into Castle Age. There, discounted Skirmishers, Spearmen,
+    and Camels answer almost anything your opponent throws at you, for a fraction of the usual cost.
 
 
-    **Ideal late-game composition:** Build around Halberdiers and Skirmishers as your cut-rate trash core, fold in Siege
-    to break formations and buildings, and use your +100% heal-speed Monks (team bonus) to reclaim relics and recover
-    units. Top it off with a flexible gold unit — Cataphracts, Hand Cannoneers, or Heavy Camels — depending on what the
-    matchup demands.
+    **Late game army:** Build around Halberdiers and Skirmishers, which are cheap and cost no gold. Add Siege to break
+    formations and buildings. Use your Monks, which heal +100% faster (team bonus), to reclaim relics and recover units.
+    Top it off with a flexible gold unit — Cataphracts, Hand Cannoneers, or Heavy Camels — depending on what the matchup
+    demands.
 
 
-    **Deathball composition (closed maps / team games):** March forward behind a wall of Cataphracts, back them with
-    Bombard Cannons to shell enemy positions, and keep Monks in the mix for healing and conversions; Bombard Towers
-    anchor the line on defense thanks to your extra-tough buildings.
+    **Closed maps and team games:** March forward behind a wall of Cataphracts, back them with Bombard Cannons to shell
+    enemy positions, and keep Monks in the mix for healing and conversions. On defense, Bombard Towers hold the line
+    thanks to your extra-tough buildings.
 
 
-    **Recommended build:** [Spearman + Skirmisher](/en/builds/korean-spear-skirm/)
+    **Build order to use:** [Spearman + Skirmisher](/en/builds/korean-spear-skirm/)
   tr: >-
     ## Byzantines Nasıl Oynanır
 
 
-    **İdeal açılış (Karanlık → Kale):** Feodal Çağ'da Skirmisher ve Spearman rush'ıyla baskı uygula; %25 indiriminden
-    yararlanarak alanı ucuz counter birimleriyle doldur. Bunu Kale Çağı'na taşı — indirimli Skirmisher'lar, Spearman'lar
-    ve Camel Rider'lar, rakibinin hemen her hamlesine olağandan çok daha düşük bir maliyetle yanıt vermeni sağlar.
+    **Açılış (Karanlık Çağ - Kale Çağı):** Feodal Çağ'da Skirmisher ve Spearman rush'ı ile baskı yap. %25 indirim
+    sayesinde sahayı ucuz counter birimleriyle doldurabilirsin. Kale Çağı'nda da böyle devam et. İndirimli Skirmisher,
+    Spearman ve Camel Rider'larla rakibin neredeyse her hamlesine her zamankinden çok daha ucuza cevap verirsin.
 
 
-    **İdeal geç oyun kompozisyonu:** Ucuz trash çekirdeğin olarak Halberdier ve Skirmisher'ları kullan, birlikleri ve
-    binaları kırmak için Siege ekle; rölikleri geri almak ve birimleri iyileştirmek için %100 daha hızlı iyileştiren
-    Monk'lardan (takım bonusu) yararlan. Üstüne maç durumuna göre esnek bir Altın birimi — Cataphract, Hand Cannoneer ya
-    da Heavy Camel Rider — ekle.
+    **Geç oyun ordusu:** Ordunu ucuz olan ve altın istemeyen Halberdier ile Skirmisher'ların üstüne kur. Dizilişleri
+    dağıtmak ve binaları yıkmak için kuşatma silahları ekle. Takım bonusuyla Monk'ların %100 daha hızlı iyileştirir,
+    onlarla relic'leri geri al ve birimlerini toparla. Üstüne de maça göre bir altın birimi seç: Cataphract, Hand
+    Cannoneer ya da Heavy Camel Rider.
 
 
-    **Deathball kompozisyonu (kapalı haritalar / takım maçları):** Cataphract duvarının arkasında ilerle, düşman
-    mevzilerini dökmek için Bombard Cannon ekle ve iyileştirme ile dönüştürme için Monk'ları birlikte tut; ekstra
-    dayanıklı binaların sayesinde Bombard Tower'lar savunma hattını sabitlemeye yarar.
+    **Kapalı haritalar ve takım maçları:** Cataphract duvarının arkasından ilerle. Düşman mevzilerini Bombard
+    Cannon'larla döv, iyileştirme ve dönüştürme için yanında Monk bulundur. Savunmada ise hattı Bombard Tower'lar tutar,
+    çünkü binaların ekstra dayanıklı.
 
 
-    **Önerilen build:** [Spearman + Skirmisher](/tr/builds/korean-spear-skirm/)
+    **Önerilen build order:** [Spearman + Skirmisher](/tr/builds/korean-spear-skirm/)

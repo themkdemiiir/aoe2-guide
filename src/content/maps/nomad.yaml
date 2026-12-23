@@ -15,8 +15,8 @@ teamComps:
           Cavalry flank settles and then raids before the enemy is safe. Huns need no houses, Berber villagers move
           faster and Lithuanians get +100 food from their Town Center.
         tr: >-
-          Süvari flank'ı yerleşir ve düşman güvene kavuşmadan akın eder. Huns eve ihtiyaç duymaz, Berbers köylüleri daha
-          hızlı yürür ve Lithuanians Town Center'ından +100 yiyecek alır.
+          Flank süvari oynar: yerleşir ve düşman toparlanmadan akın eder. Huns eve ihtiyaç duymaz, Berbers'ın
+          köylüleri daha hızlı yürür ve Lithuanians kendi Town Center'ından +100 yiyecek alır.
     pocket:
       civs:
         - persians
@@ -27,8 +27,8 @@ teamComps:
           Pocket puts the Town Center in a safe spot and booms. Persian Town Centers work faster, Spanish builders work
           30% faster and Inca buildings need 15% less stone.
         tr: >-
-          Pocket, Town Center'ı güvenli bir noktaya kurar ve boom yapar. Persians Town Center'ları daha hızlı çalışır,
-          Spanish inşaatçıları %30 daha hızlıdır ve Incas binaları %15 daha az taş ister.
+          Pocket Town Center'ını güvenli bir yere kurar ve boom yapar. Persians'ın Town Center'ları daha hızlı
+          çalışır, Spanish'in inşaatçıları %30 daha hızlıdır ve Incas'ın binaları %15 daha az taş ister.
   4v4:
     flank:
       civs:
@@ -40,8 +40,8 @@ teamComps:
           Cavalry flanks settle fast and start to harass. Huns skip houses, Berber villagers move faster and Stable
           units are cheaper, and Lithuanians get extra food from their Town Center.
         tr: >-
-          Süvari flank'ları hızla yerleşir ve taciz etmeye başlar. Huns ev yapmaz, Berbers köylüleri daha hızlıdır ve
-          Stable birimleri daha ucuzdur, Lithuanians Town Center'ından ek yiyecek alır.
+          Süvari flank'ları hemen yerleşip rakibi rahatsız etmeye başlar. Huns ev yapmaz, Berbers'ın köylüleri daha
+          hızlıdır ve Stable birimleri daha ucuzdur, Lithuanians kendi Town Center'ından ek yiyecek alır.
     pocket:
       civs:
         - persians
@@ -52,8 +52,8 @@ teamComps:
           Pocket settles in the safest spot and booms. Persian Town Centers work faster, Spanish build the Town Center
           faster and Incas need less stone for extra Town Centers.
         tr: >-
-          Pocket en güvenli yere yerleşir ve boom yapar. Persians Town Center'ları daha hızlı çalışır, Spanish Town
-          Center'ı daha hızlı kurar ve Incas ek Town Center'lar için daha az taş harcar.
+          Pocket en güvenli yere yerleşir ve boom yapar. Persians'ın Town Center'ları daha hızlı çalışır, Spanish
+          Town Center'ı daha hızlı kurar ve Incas ek Town Center'lar için daha az taş harcar.
 body:
   en: >-
     On Nomad you start with villagers scattered across the map, with no Town Center and no Scout Cavalry. Where you put
@@ -97,19 +97,19 @@ body:
     ## Açılış
 
 
-    Harita, başlangıç kaynaklarına bir Town Center'ın maliyetini (275 odun, 100 taş) uygarlığının kendi fiyatına göre
-    ekler. Köylülerinle keşfet ve düşmana çok yakın olmayan, odun, yiyecek ve altın bulunan bir yer bul. Haritada su
-    varsa kıyıya yakın bir yer sana balık sağlar. Bir ateşkes, tüm oyuncular Town Center kurana kadar, en fazla 5 dakika
-    boyunca savaşı engeller.
+    Oyun, bir Town Center'ın parasını (275 odun, 100 taş) başlangıç kaynaklarına ekler; tutar uygarlığının kendi
+    fiyatına göredir. Köylülerinle keşfet ve düşmana çok yakın olmayan, odun, yiyecek ve altın bulunan bir yer bul.
+    Haritada su varsa kıyıya yakın bir yer sana balık sağlar. Herkes Town Center'ını kurana kadar ateşkes vardır; bu
+    en fazla 5 dakika sürer.
 
 
     ## Orta Oyun
 
 
-    Town Center'lar kurulduktan sonra oyun normal bir Feodal'dan Kale Çağı'na geçiş oyununa yaklaşır. Geç kurulan bir
-    Town Center seni köylü sayısında geride bırakır. Temiz bir başlangıçtan sonra Fast Castle'dan Knight'a geçmek işe
-    yarar. Çekişmeli bir başlangıçta Feodal Çağ'da Scout ve Spearman ya da tower ile saldır. Cumans Feodal Çağ'da ikinci
-    bir Town Center ekleyebilir.
+    Town Center'lar kurulduktan sonra oyun, Feodal Çağ'dan Kale Çağı'na giden normal bir maça benzer. Geç kurulan
+    bir Town Center seni köylü sayısında geride bırakır. Temiz bir başlangıçtan sonra Fast Castle'dan Knight'a
+    geçmek işe yarar. Çekişmeli bir başlangıçta Feodal Çağ'da Scout ve Spearman ya da tower ile saldır. Cumans
+    Feodal Çağ'da ikinci bir Town Center ekleyebilir.
 
 
     ## Dikkat Et
@@ -119,7 +119,7 @@ body:
 
     - **Geç Town Center** — ondan sonraki her köylü geç gelir.
 
-    - **Dağınık kaynaklar** — yakınında yiyecek veya altın olmayan odun köylü zamanını harcar.
+    - **Dağınık kaynaklar** — yanında yiyecek ya da altın olmayan bir orman köylülerine vakit kaybettirir.
 
     - **Düşmanı keşfetmemek** — ne zaman saldıracağını veya savunacağını bilemezsin.
 

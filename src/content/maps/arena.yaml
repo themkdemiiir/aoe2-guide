@@ -17,9 +17,10 @@ teamComps:
           Chinese technologies cost less. Slav Siege Workshop units cost 15% less. Celt siege weapons attack 25% faster
           and the Celt team bonus speeds up Siege Workshops.
         tr: >-
-          Fast Castle'dan boom'layıp Knight veya Battering Ram ile baskı kuran flank. Franks atlı birimleri +%20 cana
-          sahiptir. Chinese teknolojileri daha ucuzdur. Slavs Siege Workshop birimleri %15 daha ucuzdur. Celts kuşatma
-          silahları %25 daha hızlı saldırır ve Celts takım bonusu Siege Workshop'ları hızlandırır.
+          Flank Fast Castle yapıp boom'lar, sonra Knight ya da Battering Ram ile bastırır. Franks'ın atlı
+          birimlerinde %20 fazla can vardır. Chinese'in teknolojileri daha ucuzdur. Slavs'ın Siege Workshop
+          birimleri %15 daha ucuzdur. Celts'in kuşatma silahları %25 daha hızlı saldırır ve Celts'in takım bonusu
+          Siege Workshop'ları hızlandırır.
     pocket:
       civs:
         - turks
@@ -30,9 +31,9 @@ teamComps:
           Monk, siege and gunpowder pocket. Turks get free Chemistry and gunpowder units with +25% HP. Bohemians get
           Chemistry and Hand Cannoneers in Castle Age. Burgundian gunpowder units have +25% attack.
         tr: >-
-          Monk, kuşatma ve barut pocket'ı. Turks Chemistry'yi bedava alır ve barut birimleri +%25 cana sahiptir.
-          Bohemians Chemistry ve Hand Cannoneer'e Kale Çağı'nda erişir. Burgundians barut birimleri +%25 saldırıya
-          sahiptir.
+          Pocket Monk, kuşatma ve barutlu birim oynar. Turks Chemistry'yi bedava alır ve barut birimlerinde %25
+          fazla can vardır. Bohemians, Chemistry'yi ve Hand Cannoneer'i Kale Çağı'nda alır. Burgundians'ın barut
+          birimlerinde %25 fazla saldırı vardır.
   4v4:
     flank:
       civs:
@@ -45,9 +46,9 @@ teamComps:
           Flanks boom into Castle Age and push with cavalry and Battering Rams. Frank mounted units have +20% HP, Cumans
           can build a second Town Center in Feudal Age, Chinese technologies cost less and Slav rams cost 15% less.
         tr: >-
-          Flank'lar Kale Çağı'na boom'layıp süvari ve Battering Ram ile baskıya geçer. Franks atlı birimleri +%20 cana
-          sahiptir, Cumans Feodal Çağ'da ikinci bir Town Center kurabilir, Chinese teknolojileri daha ucuzdur ve Slavs
-          ram'leri %15 daha ucuzdur.
+          Flank'lar Kale Çağı'nda boom yapıp süvari ve Battering Ram ile bastırır. Franks'ın atlı birimlerinde %20
+          fazla can vardır, Cumans Feodal Çağ'da ikinci bir Town Center kurabilir, Chinese'in teknolojileri daha
+          ucuzdur ve Slavs'ın Ram'leri %15 daha ucuzdur.
     pocket:
       civs:
         - turks
@@ -58,8 +59,9 @@ teamComps:
           Pocket focuses on Monks, relics and a siege push. Turks get free Chemistry, Bohemians get Chemistry and Hand
           Cannoneers already in Castle Age, and Burgundian gunpowder units have +25% attack.
         tr: >-
-          Pocket Monk'lara, relic'lere ve kuşatma baskısına odaklanır. Turks Chemistry'yi bedava alır, Bohemians
-          Chemistry ve Hand Cannoneer'e Kale Çağı'nda erişir ve Burgundians barut birimleri +%25 saldırıya sahiptir.
+          Pocket'ın işi Monk'lar, Relic'ler ve kuşatmayla baskıdır. Turks Chemistry'yi bedava alır, Bohemians,
+          Chemistry'yi ve Hand Cannoneer'i daha Kale Çağı'nda alır, Burgundians'ın barut birimlerinde %25 fazla
+          saldırı vardır.
 body:
   en: >-
     Arena is a closed map. Every player starts inside a ring of stone walls. The walls make early pressure hard, so the
@@ -96,33 +98,34 @@ body:
 
     - **Conversions** — Faith makes your units harder for enemy Monks to convert.
   tr: >-
-    Arena kapalı bir haritadır. Her oyuncu bir taş duvar halkasının içinde başlar. Duvarlar erken baskıyı zorlaştırdığı
-    için olağan plan Fast Castle ve ardından boom'dur. Oyunlar sıklıkla İmparatorluk Çağı'na ulaşır.
+    Arena kapalı bir haritadır. Her oyuncu bir taş duvar halkasının içinde başlar. Duvarlar erken baskıyı
+    zorlaştırır, o yüzden normal plan Fast Castle, ardından boom'dur. Oyunlar çoğu zaman İmparatorluk Çağı'na kadar
+    gider.
 
 
     ## Açılış
 
 
-    Standart açılışlardan biri 23 köylülük Fast Castle'dır: 23 nüfusta Feodal Çağ'a geç, yolda birkaç köylü ekle, sonra
-    Kale Çağı'nı araştır (build order'a bak). Relic'ler duvarların dışındadır ve onları yalnızca Monk'lar taşıyabilir;
-    bu yüzden Kale Çağı'nda bir Monastery gerekir. Relic konumlarını erken keşfet. Kale Çağı'nda Town Center'lar, bir
-    Monastery ve bir University ekle.
+    Standart açılışlardan biri 23 köylülük Fast Castle'dır: 23 nüfusta Feodal Çağ'a geç, yolda birkaç köylü ekle,
+    sonra Kale Çağı'nı araştır (build order'a bak). Relic'ler duvarların dışındadır ve onları yalnızca Monk'lar
+    taşıyabilir; bu yüzden Kale Çağı'nda bir Monastery gerekir. Relic konumlarını erken keşfet. Kale Çağı'nda Town
+    Center'lar, bir Monastery ve bir University ekle.
 
 
     ## Orta Oyun
 
 
-    Kale Çağı orduları çoğunlukla Monk ile Knight ya da Monk ile kuşatmadır. Ekonomin özgün birimleri karşılayacak kadar
-    güvendedir. Taş duvarları yıkmak için kuşatma gerekir: Kale Çağı'nda Battering Ram ve Mangonel, İmparatorluk
-    Çağı'nda Trebuchet ve Onager. Altın azaldığında Market'i kullan. Oyun boyunca duvarlarını onar.
+    Kale Çağı orduları çoğunlukla Monk ile Knight ya da Monk ile kuşatmadır. Ekonomin güvende olduğu için özgün
+    birimlere de kaynağın yeter. Taş duvarları yıkmak için kuşatma gerekir: Kale Çağı'nda Battering Ram ve Mangonel,
+    İmparatorluk Çağı'nda Trebuchet ve Onager. Altın azaldığında Market'i kullan. Oyun boyunca duvarlarını onar.
 
 
     ## Dikkat Et
 
 
-    - **Relic'leri kaptırmak** — düşman Monk'larını önce çıkarırsa altın gelirini o toplar.
+    - **Relic'leri kaptırmak** — düşman Monk'larını önce çıkarırsa altını o toplar.
 
-    - **Açgözlü boom** — duvarının dibine kurulan ileri bir Castle mevziini kırabilir.
+    - **Açgözlü boom** — duvarının dibine dikilen bir Castle savunmanı çökertebilir.
 
     - **Masonry ve Architecture'ı unutmak** — duvarlarına ve binalarına daha fazla can ve zırh verirler.
 

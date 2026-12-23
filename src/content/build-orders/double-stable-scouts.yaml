@@ -1,7 +1,7 @@
 slug: double-stable-scouts
 name:
   en: Double Stable Scouts
-  tr: "2 Ahır Scout Rush"
+  tr: "2 Stable Scout Rush"
 difficulty: intermediate
 targetAge: feudal
 durationMin: 9
@@ -16,7 +16,7 @@ steps:
   - villagers: 6
     assign:
       en: 6 → sheep under the TC
-      tr: 6 → TC altında koyunlar
+      tr: 6 → TC altındaki koyunlara
     icons:
       - food
       - town-center
@@ -29,7 +29,7 @@ steps:
   - villagers: 8
     assign:
       en: +2 → wood on the first woodline; build a lumber camp
-      tr: +2 → odun; ilk ormanda bir kereste kampı kur
+      tr: "+2 → ilk ormanda oduna; Lumber Camp kur"
     icons:
       - wood
       - lumber-camp
@@ -42,7 +42,7 @@ steps:
   - villagers: 9
     assign:
       en: +1 → lure and kill the boar
-      tr: +1 → yaban domuzunu çek ve avla
+      tr: "+1 → domuzu çek ve avla"
     icons:
       - food
     resources:
@@ -54,7 +54,7 @@ steps:
   - villagers: 10
     assign:
       en: +1 → build a house, then a mill on the berries
-      tr: +1 → bir ev, ardından çilek üzerine değirmen kur
+      tr: "+1 → ev kur, sonra meyveye Mill"
     icons:
       - house
       - mill
@@ -66,10 +66,10 @@ steps:
       builder: 0
   - assign:
       en: Lure deer with the scout once all sheep are found
-      tr: Tüm koyunlar bulununca Scout'la geyikleri çek
+      tr: Tüm koyunlar bulununca Scout'la geyikleri TC'ye sür
     note:
       en: Recommended — no new villager; keep the TC producing
-      tr: Önerilir — yeni köylü yok; TC'yi üretimde tut
+      tr: "Önerilir: yeni köylü yok; TC üretmeye devam etsin"
     icons:
       - food
     resources:
@@ -81,7 +81,7 @@ steps:
   - villagers: 16
     assign:
       en: +6 → hunt under the TC
-      tr: +6 → TC altında avlanma
+      tr: "+6 → TC altında ava"
     icons:
       - food
     resources:
@@ -95,10 +95,10 @@ steps:
     time: "8:50"
     assign:
       en: +2 → wood; research Loom, then click up to Feudal
-      tr: +2 → odun; Loom'u araştır, sonra Feodal Çağ'a tıkla
+      tr: "+2 → oduna; Loom'u araştır, sonra Feodal Çağ'a tıkla"
     note:
       en: Land at 18 pop with a 4-wood / 14-food split
-      tr: 18 nüfusta 4 odun / 14 yiyecek dağılımıyla geç
+      tr: "18 nüfusla geç: 4 odun / 14 yiyecek"
     icons:
       - wood
       - loom
@@ -111,7 +111,7 @@ steps:
   - villagers: 18
     assign:
       en: "Feudal: move 5 hunters → wood and drop a 2nd lumber camp"
-      tr: "Feodal Çağ: 5 avcıyı → oduna al ve 2. kereste kampını kur"
+      tr: "Feodal Çağ: 5 avcıyı → oduna al ve 2. Lumber Camp'i kur"
     icons:
       - wood
       - lumber-camp
@@ -124,7 +124,7 @@ steps:
   - villagers: 18
     assign:
       en: Pull 4 vils off the TC food → berries; send 1 vil to a barracks
-      tr: TC yiyeceğinden 4 köylüyü → çileğe çek; 1 köylüyü kışlaya gönder
+      tr: TC altındaki yiyecekten 4 köylüyü → meyveye al; 1 köylüyü Barracks kurmaya gönder
     icons:
       - food
       - barracks
@@ -137,10 +137,10 @@ steps:
   - villagers: 18
     assign:
       en: Build a stable with 2 vils; start Scout Cavalry the moment it finishes
-      tr: 2 köylüyle ahır kur; biter bitmez Scout Cavalry basmaya başla
+      tr: 2 köylüyle Stable kur; biter bitmez Scout Cavalry basmaya başla
     note:
       en: Research Double-Bit Axe and Horse Collar; wall with the builders and seed farms
-      tr: Double-Bit Axe ve Horse Collar'ı araştır; köylülerle sur ör ve tarlaları ek
+      tr: Double-Bit Axe ve Horse Collar'ı araştır; inşaatçılarla duvar ör ve tarlaları ek
     icons:
       - stable
       - scout-cavalry
@@ -152,17 +152,17 @@ steps:
       builder: 2
   - assign:
       en: Pump scouts non-stop; at ~15 farms add the 2nd stable to produce from both
-      tr: Durmadan Scout bas; ~15 tarlada 2. ahırı kurarak ikisinden birden üret
+      tr: Durmadan Scout bas; ~15 tarlada 2. Stable'ı kurup ikisinden birden üret
     note:
       en: Add 1–4 Spearmen only versus enemy scouts; skip them versus archers
-      tr: 1–4 Spearman'i yalnızca rakip Scout Cavalry'ye karşı ekle; Archer'a karşı üretme
+      tr: 1–4 Spearman'ı yalnızca rakip Scout'larına karşı ekle; Archer'a karşı basma
     icons:
       - scout-cavalry
       - stable
   - villagers: 20
     assign:
       en: +2 → gold; research Bloodlines, build a Blacksmith and get armor/attack
-      tr: +2 → altın; Bloodlines'ı araştır, Demirci kur ve zırh/saldırı al
+      tr: "+2 → altına; Bloodlines'ı araştır, Blacksmith kur ve zırh/saldırı al"
     note:
       en: Research Wheelbarrow once you reach ~20 farms
       tr: ~20 tarlaya ulaşınca Wheelbarrow'u araştır
@@ -175,8 +175,8 @@ intro:
     Land in Feudal at 18 pop around 8:50, then ramp into two stables so a steady stream of Scout Cavalry overwhelms the
     opponent's economy.
   tr: >-
-    8:50 civarında 18 nüfusla Feodal Çağ'a geç, sonra iki ahıra çıkarak sürekli Scout Cavalry akışıyla rakibin
-    ekonomisini ez.
+    18 nüfusta, 8:50 civarında Feodal Çağ'a geç, sonra iki Stable'a çık ve durmadan akan Scout Cavalry
+    ile rakibin ekonomisini ez.
 strategy:
   en:
     - >-
@@ -202,23 +202,23 @@ strategy:
       Feudal, change plan or send 5 villagers to tower rush.
   tr:
     - >-
-      Bu, tek ahırlı açılışın daha çok yatırım isteyen kuzenidir: ikinci ahır Scout üretimini ikiye katlar, bu yüzden
-      build ancak iki kuyruğu da dolu tutarsan ve aynı anda TC'yi meşgul edersen karşılığını verir. Burada kaynak
-      biriktirip durmak, fazladan ahırı boşuna kurdun demektir.
+      Bu, tek Stable'lı açılışın daha çok yatırım isteyen hali: ikinci Stable Scout üretimini ikiye
+      katlar, o yüzden build ancak iki kuyruğu da dolu tutup TC'yi de çalıştırırsan karşılığını verir.
+      Kaynağın elinde birikiyorsa fazladan Stable'ı boşuna kurmuşsun demektir.
     - >-
-      İlk Scout dalgasını rakibin ekonomisini bulmak ve açıktaki köylüleri taciz etmek için kullan; ardından ikinci
-      ahırı, tarla geçişinin çift üretimi besleyecek yiyeceği sağladığı ana denk getir.
+      İlk Scout dalgasıyla rakibin ekonomisini bul ve açıktaki köylüleri rahatsız et; ikinci Stable'ı da
+      tarlalara geçişin çifte üretimi besleyecek yiyeceği vermeye başladığı ana denk getir.
     - >-
-      Bloodlines ve Demirci geliştirmeleri bu çatışmaları kazandıran sıçramalardır — sahada zaten 7–8 Scout varken
-      bunları araya sok ki teknoloji için askeri üretimini asla durdurma.
+      Bu kapışmaları kazandıran güç sıçramaları Bloodlines ve Blacksmith yükseltmeleri; sahaya 7–8 Scout
+      çıktıktan sonra araya sıkıştır ki teknoloji yüzünden asker üretimin hiç durmasın.
     - >-
-      Mızraklı eklemeden önce Scout'un gördüğünü oku: rakip Scout'la açıyorsa bir avuç Mızraklı artı kendi Scout'ların
-      takası kazanır, ama okçulara karşı mızraklıları atla ve sayı ile surlara güven.
+      Spearman eklemeden önce scout'unun ne gördüğüne bak: rakip Scout'la açıyorsa birkaç Spearman ve
+      kendi Scout'ların takası kazanır; Archer'a karşıysa Spearman'ı boş ver, sayıya ve duvara güven.
     - >-
-      Uygarlık notları: Franks'te Bloodlines yoktur, ama binekli birimleri Feodal Çağ'dan itibaren +%20 can alır; Huns
-      ev kurmadığı için açılan odunla ahırları daha erken başlatabilirsin; Magyars daha ucuz Scout ve kalabalığını daha
-      sert vurduran bedava bir saldırı geliştirmesi alır.
+      Uygarlık notları: Franks'ta Bloodlines yok ama atlı birimleri Feodal Çağ'dan itibaren +%20 can alır;
+      Huns ev kurmadığı için artan odunla Stable'ları daha erken kurabilirsin; Magyars'ın Scout'ları daha
+      ucuz ve bedava saldırı yükseltmesi kalabalığın daha sert vurmasını sağlar.
     - >-
-      Varsayılan devam, ahırlarından Light Cavalry ya da Knight'tır. Pikeman'e karşı kuşatma, Camel'e karşı Monk ya da
-      Pikeman, taş duvara karşı ileri Castle ya da Siege Workshop kullan. Rakip Feodal Çağ'da tamamen duvarlanırsa planı
-      değiştir ya da 5 köylüyle kule baskını yap.
+      Standart devamı Stable'larından Light Cavalry ya da Knight basmak. Pikeman'a karşı siege, Camel
+      Rider'a karşı Monk ya da Pikeman ekle; taş duvara karşı ileriye Castle ya da Siege Workshop kur.
+      Rakip Feodal Çağ'da etrafını tamamen kapatırsa planı değiştir ya da 5 köylüyle kule rush yap.

@@ -2,11 +2,32 @@
 // the "/" key, or Cmd/Ctrl+K. Static-safe; re-wires on view-transition navigation.
 // (Pagefind only returns results on the built site, not in `astro dev`.)
 
+import { loadSearchBox } from "./search-box";
+
 function openDialog(dialog: HTMLDialogElement) {
   if (dialog.open) return;
+  // This moves the focus to the first field of the dialog.
   dialog.showModal();
-  // Focus the Pagefind search input once it renders.
-  window.setTimeout(() => dialog.querySelector<HTMLInputElement>("input")?.focus(), 60);
+  loadSearchBox(dialog);
+}
+
+/** Pagefind replaces the field when it loads. The new field gets the focus and the text of the old one. */
+function keepTyping(dialog: HTMLDialogElement) {
+  const box = dialog.querySelector("pagefind-input");
+  if (!box) return;
+  let typed = "";
+  box.addEventListener("input", (e) => {
+    typed = (e.target as HTMLInputElement).value;
+  });
+  new MutationObserver(() => {
+    const field = box.querySelector("input");
+    const focusLost = document.activeElement === document.body || document.activeElement === dialog;
+    if (!field || !dialog.open || !focusLost) return;
+    field.focus();
+    if (field.value === typed) return;
+    field.value = typed;
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+  }).observe(box, { childList: true });
 }
 
 function wire() {
@@ -20,9 +41,11 @@ function wire() {
   }
   if (!dialog.dataset.wired) {
     dialog.dataset.wired = "1";
-    // Click on the backdrop (the dialog element itself, outside its content) closes it.
+    keepTyping(dialog);
+    // A click on the backdrop (the dialog element itself) closes it. So does a click on a hit, because
+    // the hit can be a part of the page that is open.
     dialog.addEventListener("click", (e) => {
-      if (e.target === dialog) dialog.close();
+      if (e.target === dialog || (e.target as Element).closest("a")) dialog.close();
     });
   }
 }

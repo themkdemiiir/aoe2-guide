@@ -12,7 +12,7 @@ steps:
   - villagers: 6
     assign:
       en: 6 → sheep under the Town Center
-      tr: 6 → Town Center altında koyunda
+      tr: 6 → TC altındaki koyunlara
     icons:
       - food
       - town-center
@@ -20,7 +20,7 @@ steps:
   - villagers: 8
     assign:
       en: +2 → wood, drop a lumber camp
-      tr: +2 → oduna, lumber camp kur
+      tr: "+2 → oduna, Lumber Camp kur"
     icons:
       - wood
       - lumber-camp
@@ -35,14 +35,14 @@ steps:
   - villagers: 10
     assign:
       en: +1 → hunt under the Town Center
-      tr: +1 → Town Center altında avda
+      tr: "+1 → TC altında ava"
     icons:
       - food
     resources: { food: 8, wood: 2, gold: 0, stone: 0, builder: 0 }
   - villagers: 11
     assign:
       en: +1 → build a house, then a mill on the berries
-      tr: +1 → house kur, ardından meyvelere mill kur
+      tr: "+1 → ev kur, sonra meyveye Mill"
     icons:
       - house
       - mill
@@ -58,10 +58,10 @@ steps:
   - villagers: 17
     assign:
       en: +5 → hunt; keep the eco on food while you scout
-      tr: +5 → avda; scout yaparken ekonomiyi yemekte tut
+      tr: "+5 → ava; rakibi ararken ekonomiyi yiyecekte tut"
     note:
       en: You MUST find the enemy before you click up — a blind push hits empty map
-      tr: Yukarı tıklamadan önce rakibi MUTLAKA bul — kör bir baskın boş haritaya toslar
+      tr: Tıklamadan önce rakibi MUTLAKA bul; kör gidersen boş haritaya çıkarsın
     icons:
       - food
     resources: { food: 15, wood: 2, gold: 0, stone: 0, builder: 0 }
@@ -70,14 +70,14 @@ steps:
     time: "8:25"
     assign:
       en: Research Loom, then click up to Feudal Age
-      tr: Loom araştır, sonra Feodal Çağ'a tıkla
+      tr: Loom'u araştır, sonra Feodal Çağ'a tıkla
     icons:
       - loom
     resources: { food: 15, wood: 2, gold: 0, stone: 0, builder: 0 }
   - villagers: 17
     assign:
       en: Right after you click up, move 1 hunter to wood, then 2 hunters to stone and drop a mining camp
-      tr: Tıklar tıklamaz 1 avcıyı oduna kaydır, sonra 2 avcıyı taşa al ve mining camp kur
+      tr: Tıklar tıklamaz 1 avcıyı oduna al, sonra 2 avcıyı taşa gönder ve Mining Camp kur
     icons:
       - wood
       - stone
@@ -86,24 +86,25 @@ steps:
   - villagers: 17
     assign:
       en: While you age up, send 10 villagers forward; keep 1 on hunt at home
-      tr: Çağ atlarken 10 köylüyü ileri yolla; 1 köylüyü evde avda bırak
+      tr: Çağ atlarken 10 köylüyü ileri yolla; 1 köylü evde avda kalsın
     note:
       en: The lone home villager stops the enemy scout from stealing your sheep — and skip every eco upgrade for now
-      tr: Evdeki tek köylü rakibin scout'unun koyunlarını çalmasını engeller — ve şimdilik tüm eko geliştirmelerini atla
+      tr: Evde kalan tek köylü, rakip scout'un koyunlarını çalmasını engeller; şimdilik bütün ekonomi yükseltmelerini
+        atla
     icons:
       - watch-tower
     resources: { food: 2, wood: 3, gold: 0, stone: 2, builder: 10 }
   - assign:
       en: Keep making vils for hunt and food; build the first tower ~8 tiles from their woodline or berries
-      tr: Av ve yemek için köylü üretmeyi sürdür; ilk kuleyi rakibin odun hattına veya meyvelerine ~8 kare mesafede kur
+      tr: Av ve yiyecek için köylü basmaya devam et; ilk kuleyi rakibin odununa ya da meyvelerine yaklaşık 8 kare
+        mesafeye dik
     icons:
       - food
       - watch-tower
     resources: { food: 2, wood: 3, gold: 0, stone: 2, builder: 10 }
   - assign:
       en: Forward vils build houses for supply; garrison up to 10 vils per tower and chain new towers 6–8 tiles apart
-      tr: İleri köylüler tedarik için house kursun; kule başına 10 köylüye kadar içeri al ve yeni kuleleri 6–8 kare aralıkla
-        zincirle
+      tr: İleri köylüler nüfus için ev yapsın; her kuleye 10 köylüye kadar sok ve yeni kuleleri 6–8 kare arayla diz
     icons:
       - house
       - watch-tower
@@ -113,8 +114,8 @@ intro:
     Reach Feudal at 17 pop, march ten villagers forward, and choke the enemy economy under a chain of garrison-stuffed
     Teuton towers.
   tr: >-
-    17 köylüde Feodal Çağ'a geç, on köylüyü ileri yürüt ve rakibin ekonomisini içi köylü dolu Teuton kulelerinden oluşan
-    bir zincirle boğ.
+    17 nüfusta Feodal Çağ'a geç, on köylüyü ileri yürüt ve içi köylü dolu Teutons kuleleriyle rakibin
+    ekonomisini boğ.
 strategy:
   en:
     - >-
@@ -140,24 +141,24 @@ strategy:
       afford it."
   tr:
     - >-
-      Bu, tam bağlılık gerektiren bir açılış olduğundan scout etmek tıklamadan önce gelir: önce rakibi bul ki on ileri
-      köylün duvara ya da boş haritaya değil, doğrudan kaynaklarının üzerine insin.
+      Bu açılışın geri dönüşü yok, o yüzden tıklamadan önce keşif yap: rakibi bul ki on köylün duvara ya
+      da boş araziye değil, doğrudan kaynaklarının üstüne gitsin.
     - >-
-      Teutonlar tartışmasız kule medeniyetidir — kuleleri on köylüye kadar içeri alır ve sert karşılık verir; bu yüzden
-      bir Teuton kulesi kuleye karşı kule savaşını güvenle kazanır ve sökülmesi son derece zordur.
+      Kule dendi mi Teutons: kuleleri on köylüye kadar alır ve sert vurur. Bu yüzden Teutons kulesi,
+      kule kuleye kapışmayı rahatça kazanır ve yerinden sökmek çok zordur.
     - >-
-      Ekonomin oturana kadar tüm eko geliştirmelerini (Double-Bit Axe, Horse Collar) beklet; bu erken aşamada cephedeki
-      taş ve köylüler çok daha önemli.
+      Ekonomin oturana kadar bütün ekonomi yükseltmelerini (Double-Bit Axe, Horse Collar) beklet; oyunun
+      bu başında cephedeki taş ve köylü çok daha önemli.
     - >-
-      İlk kule dikildiğinde ilerlemeyi sürdür: kuleleri 6–8 kare aralıkla zincirleyerek rakibi her yemek ve odun
-      alanından sırayla kopar ve toplamasını yavaşça boğ.
+      İlk kule dikilince durma: kuleleri 6–8 kare arayla dizerek rakibi yiyecek ve odun alanlarından
+      sırayla kopar, toplayamaz hale getir.
     - >-
-      Sen gelmeden duvar çekerlerse baskıyı Kale Çağı'na taşı — ileride bir Stable ile Knight ya da kule hattının
-      arkasında bir Siege Workshop ile Mangonel onları sabit tutar.
+      Sen varmadan duvar çekerlerse baskıyı Kale Çağı'na taşı: ileriye kuracağın Stable'dan Knight'lar ya
+      da kule hattının arkasındaki Siege Workshop'tan Mangonel'ler onları içeride tutar.
     - >-
-      Yaralı köylüleri kuleye alarak kurtar ve evdeki üretimi asla boş bırakma; bu baskın yalnızca kuleler dikilirken
-      Town Center'ın üretmeye devam ederse karşılığını verir.
-    - "İlk kuleyi her şeyden önce koru: Palisade Wall ile çevir ve altında köylülerinle dövüş. Kule eklemeyi
-      sürdürebilmek için taşta yaklaşık 5-6 köylüye çık ve gücün yettiğinde Blacksmith kurup Fletching al."
+      Yaralı köylüleri kuleye sokup kurtar ve evde üretimi asla durdurma; bu rush ancak kuleler dikilirken
+      Town Center köylü basmaya devam ederse karşılığını verir.
+    - "En çok ilk kuleyi koru: etrafını Palisade Wall ile çevir ve dibinde köylülerinle dövüş. Kule eklemeye devam
+      edebilmek için taşta yaklaşık 5-6 köylüye çık, gücün yetince Blacksmith kurup Fletching al."
 source:
   author: Hera

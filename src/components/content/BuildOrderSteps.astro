@@ -106,7 +106,7 @@ for (const [index, step] of steps.entries()) {
 }
 ---
 <div data-trainer data-slug={slug} data-lang={lang} tabindex="-1" class="trainer">
-  <div class="trainer-bar">
+  <div class="trainer-bar" data-pagefind-ignore>
     <button type="button" data-action="timer" data-start={t(lang, "builds.start")} data-pause={t(lang, "builds.pause")} class="button">{t(lang, "builds.start")}</button>
     <span data-clock class="trainer-clock">0:00</span>
     <label class="trainer-speed"><span>{t(lang, "builds.speed")}</span>
@@ -116,7 +116,7 @@ for (const [index, step] of steps.entries()) {
     </label>
     <span class="ml-auto whitespace-nowrap tabular-nums"><span data-progress>0/{steps.length}</span> <span class="trainer-word">{t(lang, "builds.doneLabel")}</span></span>
   </div>
-  <div class="trainer-tools">
+  <div class="trainer-tools" data-pagefind-ignore>
     <button type="button" data-action="focus" aria-pressed="false" class="trainer-tool">{t(lang, "builds.focus")}</button>
     <button type="button" data-action="timer-reset" class="trainer-tool">{t(lang, "builds.timerReset")}</button>
     <button type="button" data-action="reset-progress" class="trainer-tool">{t(lang, "builds.resetProgress")}</button>
@@ -151,7 +151,7 @@ for (const [index, step] of steps.entries()) {
             role="checkbox"
             aria-checked="false"
           >
-            <span class="pop" data-changed={s.popChanged || undefined}>{s.popShown ?? "·"}</span>
+            <span class="pop" data-pagefind-ignore data-changed={s.popChanged || undefined}>{s.popShown ?? "·"}</span>
             <div class="min-w-0">
               <p class="step-text">
                 {s.icons?.slice(0, 3).map((slug) => {
@@ -164,14 +164,14 @@ for (const [index, step] of steps.entries()) {
               {s.note && <p class="step-note">{s.note[lang]}</p>}
             </div>
             {resKeys.map((k) => (
-              <span class="res" data-changed={(s.resources && s.resChanged[k]) || undefined}>{s.resources ? s.resources[k] : "–"}</span>
+              <span class="res" data-pagefind-ignore data-changed={(s.resources && s.resChanged[k]) || undefined}>{s.resources ? s.resources[k] : "–"}</span>
             ))}
           </li>
         ))}
       </ol>
     </section>
   ))}
-  <div class="trainer-steps">
+  <div class="trainer-steps" data-pagefind-ignore>
     <button type="button" data-action="back" class="trainer-tool">{t(lang, "builds.back")}</button>
     <button type="button" data-action="next" class="trainer-tool">{t(lang, "builds.next")}</button>
   </div>

@@ -1,51 +1,51 @@
 ---
 slug: 03-scouting
 title: "Keşif (Scouting)"
-description: "AoE2 keşif rehberi: keşifçiyi manuel yönet, önce kendi üssünü çıkar, rakip ekonomisini oku ve Şehir Merkezi menzilinden uzak yörüngede dolaş."
+description: "AoE2 keşif rehberi: Scout'u elle yönet, önce kendi üssünü tara, rakibin ekonomisini ve yükseltmelerini oku, Town Center'ın okundan uzak dur."
 order: 3
 prereq: [01-resources]
 ---
 
-**Atlı Keşifçi** (Scout Cavalry) yalnızca bir savaş birimi değildir — haritadaki gözünüzdür. Karanlık Çağ'da bilgi oyun kazandırır. Keşif size kendi kaynaklarınızın nerede olduğunu, rakibinizin ne yaptığını ve nerede zayıf olduğunu söyler. Yeni başlayanların en büyük hatası keşifçiyi göz ardı etmek ya da onu bilgisayara bırakmaktır.
+**Scout Cavalry** yalnızca bir savaş birimi değil, haritadaki gözündür. Karanlık Çağ'da maçı bilgi kazandırır. Keşif sana kendi kaynaklarının nerede olduğunu, rakibinin ne yaptığını ve nerede zayıf olduğunu söyler. Yeni başlayanların en büyük hatası Scout'u unutmak ya da bilgisayara bırakmaktır.
 
-## Manuel keşfedin — asla auto-scout kullanmayın
+## Elle keşfet, auto-scout'u asla kullanma
 
-Auto-scout düğmesi keşifçinizi rastgele bir gezintiye yollar; haritanın yarısını kaçırır ve birimi boşa harcar. **Keşifçiyi her zaman kendiniz yönetin.** Dakikada yalnızca birkaç tıklama yeter ve bu tıklamalar oyunun erken safhasında yaptığınız neredeyse her şeyden daha değerlidir.
+Auto-scout düğmesi Scout'unu rastgele dolaştırır; haritanın yarısını atlar ve birimi boşa harcar. **Scout'u her zaman kendin yönet.** Dakikada birkaç tıklama yeter ve bu tıklamalar oyun başında yaptığın neredeyse her şeyden daha değerlidir.
 
-## 1. Adım — önce kendi üssünüzü keşfedin
+## 1. Adım — önce kendi üssünü tara
 
-Rakibe yaklaşmadan önce toplayabileceğiniz her şeyi bulun:
+Rakibe yaklaşmadan önce toplayabileceğin her şeyi bul:
 
-- **Hemen 2 koyun**, ardından başlangıçtaki **2x2 koyun bloğunun** geri kalanı
-- **İki yaban domuzu** (sonra teker teker çekeceksiniz)
-- **Orman hatlarınız** — keseceğiniz ağaç kümeleri
-- **Altın** ve **taş** madenleriniz
-- **Çalılar (berries)** ve varsa **geyikler**
+- **Hemen 2 koyun**, sonra başlangıçtaki **2x2 koyun grubunun** geri kalanı
+- **İki yaban domuzu** (sonra teker teker çekeceksin)
+- **Orman hatların** — keseceğin ağaç kümeleri
+- **Altın** ve **taş** madenlerin
+- **Çalılar** ve varsa **geyikler**
 
-Tam olarak neye sahip olduğunuzu bilmek; tarlaları, maden kamplarını ve oduncu kamplarını köylü yürüme süresini boşa harcamadan planlamanızı sağlar.
+Elinde tam olarak ne olduğunu bilirsen tarlaları, Mining Camp'leri ve Lumber Camp'leri köylüleri boşuna yürütmeden planlarsın.
 
-## 2. Adım — rakibi keşfedin
+## 2. Adım — rakibi keşfet
 
-Kendi kaynaklarınızı çıkardıktan sonra dışarı açılıp rakibinizi bulun. Erken aşamada **ekonomisine** bakın: altın madenleri, orman hatları ve tepeleri nerede? Rakibin altınının nerede olduğunu bilmek, daha sonra **nereye baskı yapacağınızı** söyler — onu altından koparın, Kale Çağı ordusu hiç gelmesin.
+Kendi kaynaklarını bulduktan sonra dışarı açılıp rakibini bul. İlk başta **ekonomisine** bak: altın madenleri, orman hatları ve tepeleri nerede? Rakibin altınının yerini bilmek sana sonradan **nereye baskı yapacağını** söyler. Onu altından koparırsan Kale Çağı ordusu hiç gelmez.
 
-Daha sonra **binalarını ve birim yükseltmelerini** keşfedin. Birimlerin üzerindeki küçük **+1 / +2 sayıları** hangi Demirci yükseltmelerini aldığını gösterir; bu da okçuya mı, şövalyeye mi yoksa piyadeye mi gittiğini ve nasıl counter'lanacağını ele verir.
+Sonra **binalarına ve birim yükseltmelerine** bak. Birimlerinin üstündeki küçük **+1 / +2 sayıları** Blacksmith'ten hangi yükseltmeleri aldığını gösterir. Buradan okçuya mı, Knight'a mı, piyadeye mi gittiğini ve onu nasıl counter'layacağını anlarsın.
 
-## Bir kontrol grubu kullanın
+## Kontrol grubu kullan
 
-Keşifçinizi bir **kontrol grubuna** atayın (seçiliyken `Ctrl+1`'e basın, sonra istediğiniz an `1`'e dokunarak alın). Ritim basit:
+Scout'unu bir **kontrol grubuna** ata (seçiliyken `Ctrl+1`'e bas, sonra ne zaman istersen `1`'e basıp seç). Ritim basit:
 
-1. Keşifçiyi seçmek için kontrol grubuna dokunun.
-2. Açmak için birkaç yeni noktaya tıklayın.
-3. Ekonominize dönün — köylü üretmeye devam edin.
+1. Kontrol grubu tuşuna basıp Scout'u seç.
+2. Açmak istediğin birkaç yere tıkla.
+3. Ekonomine dön ve köylü üretmeye devam et.
 
-Böylece keşif, üssünüzden neredeyse hiç dikkat çalmaz.
+Böylece keşif, dikkatini üssünden neredeyse hiç çalmaz.
 
-## Keşifçinizi Şehir Merkezi'ne kaptırmayın
+## Scout'unu Town Center'a yem etme
 
-Rakibin **Şehir Merkezi'ne** dalan bir keşifçi bedavadan vurulur ve erken oyunun geri kalanında gözünüzü kaybedersiniz. Bunun yerine rakibin üssünün etrafında bir **yörünge (orbit) deseni** çizin — görüş alanlarının kenarında dönün, ok menziline park etmeden içeri göz atın. Hareket halinde kalın, bilgiyi toplayın ve geri çekilin.
+Rakibin **Town Center'ının** dibine giren Scout bedavaya ok yer ve oyun başının geri kalanında kör kalırsın. Bunun yerine rakibin üssünün **etrafında daire çizerek dolaş**: görüş alanının kenarından dön, ok menzilinde oyalanmadan içeri bak. Hareket halinde kal, bilgiyi al ve geri çekil.
 
-## Kazanç
+## Sana kazandırdığı
 
-İyi keşif her oyunda üç soruyu yanıtlar: *Neyim var? Rakibim ne yapıyor? Nerede zayıf?* Bunları yanıtlayın; sonraki her karar — yapım sıranız, duvarlarınız, ordunuz — kolaylaşır.
+İyi keşif her oyunda üç soruyu cevaplar: *Neyim var? Rakibim ne yapıyor? Nerede zayıf?* Bunları cevapladığında sonraki her karar kolaylaşır: build order'ın, duvarların, ordun.
 
 _ptee'nin AoE2 Noob Rehberi'nden uyarlanmıştır._

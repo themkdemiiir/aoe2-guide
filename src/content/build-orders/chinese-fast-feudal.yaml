@@ -12,7 +12,7 @@ steps:
   - villagers: 6
     assign:
       en: 6 → sheep under the Town Center; no house needed yet
-      tr: 6 → Town Center altında koyunda; henüz ev gerekmez
+      tr: 6 → TC altındaki koyunlara; henüz ev gerekmez
     note:
       en: Research Loom immediately
       tr: Loom'u hemen araştır
@@ -29,7 +29,7 @@ steps:
   - villagers: 7
     assign:
       en: +1 → sheep under the Town Center
-      tr: +1 → Town Center altında koyunda
+      tr: "+1 → TC altındaki koyunlara"
     icons:
       - food
     resources:
@@ -41,7 +41,7 @@ steps:
   - villagers: 10
     assign:
       en: +3 → wood, drop a lumber camp
-      tr: +3 → oduna, lumber camp kur
+      tr: "+3 → oduna, Lumber Camp kur"
     icons:
       - wood
       - lumber-camp
@@ -66,10 +66,10 @@ steps:
   - villagers: 12
     assign:
       en: +1 → build 2 houses, then a mill on berries
-      tr: +1 → 2 ev kur, sonra meyvenin yanına mill kur
+      tr: "+1 → 2 ev kur, sonra meyveye Mill"
     note:
       en: Lure deer with your scout — food drains fast on this build
-      tr: Scout ile geyikleri sür — bu builde yiyecek hızlı tükenir
+      tr: Scout ile geyikleri TC'ye sür; bu build'de yiyecek çabuk tükenir
     icons:
       - house
       - mill
@@ -83,7 +83,7 @@ steps:
   - villagers: 16
     assign:
       en: +4 → hunt under the Town Center; lure the second boar
-      tr: +4 → Town Center altında avda; ikinci domuzu çek
+      tr: "+4 → TC altında ava; ikinci domuzu çek"
     icons:
       - food
     resources:
@@ -97,10 +97,10 @@ steps:
     time: "8:25"
     assign:
       en: +4 → berries, then research the age-up
-      tr: +4 → meyveye, sonra çağ atlamayı araştır
+      tr: "+4 → meyveye, sonra Feodal Çağ'a tıkla"
     note:
       en: Feudal landing ~8:25 on 3 wood / 17 food
-      tr: Feodal Çağ'a ~8:25'te iniş, 3 odun / 17 yiyecek ile
+      tr: "Feodal Çağ'a ~8:25'te geçiş: 3 odun / 17 yiyecek"
     icons:
       - food
     resources:
@@ -112,7 +112,7 @@ steps:
   - villagers: 20
     assign:
       en: Move 2 from under the Town Center → 1st lumber camp (5 on wood)
-      tr: Town Center altından 2 köylü → 1. lumber camp'e (oduna 5 köylü)
+      tr: TC altından 2 köylü → 1. Lumber Camp'e (odunda 5)
     icons:
       - wood
       - lumber-camp
@@ -125,7 +125,7 @@ steps:
   - villagers: 20
     assign:
       en: Move 5 from under the Town Center → 2nd lumber camp (10 on wood total)
-      tr: Town Center altından 5 köylü → 2. lumber camp'e (toplam oduna 10 köylü)
+      tr: TC altından 5 köylü → 2. Lumber Camp'e (odunda toplam 10)
     icons:
       - wood
       - lumber-camp
@@ -137,18 +137,19 @@ steps:
       builder: 0
   - assign:
       en: Build a Barracks when wood allows; keep the Town Center producing
-      tr: Odun yetince Barracks kur; Town Center üretimi durmasın
+      tr: Odun yetince Barracks kur; TC üretimi durmasın
     icons:
       - barracks
   - assign:
       en: "Scout line: build a Stable, start Scout Cavalry, and prioritize eco upgrades"
-      tr: "Scout hattı: Stable kur, Scout Cavalry üret ve ekonomi yükseltmelerine öncelik ver"
+      tr: "Scout planı: Stable kur, Scout Cavalry basmaya başla ve ekonomi yükseltmelerine öncelik ver"
     icons:
       - stable
       - scout-cavalry
   - assign:
       en: "Archer line: move 2-3 villagers to gold under a Mining Camp, then add an Archery Range; get both eco upgrades"
-      tr: "Archer hattı: 2-3 köylüyü → altına ve Mining Camp'e taşı, ardından Archery Range ekle; iki eko yükseltmesini de al"
+      tr: "Archer planı: Mining Camp kurup 2-3 köylüyü altına al, sonra Archery Range ekle; iki ekonomi yükseltmesini de
+        al"
     icons:
       - gold
       - mining-camp
@@ -157,7 +158,8 @@ steps:
   - assign:
       en: "Man-at-Arms line: make 3 Militia and send them forward; research Man-at-Arms and Double-Bit Axe as soon as Feudal
         lands"
-      tr: "Man-at-Arms hattı: 3 Militia yap ve ileri gönder; Feodal Çağ gelir gelmez Man-at-Arms ve Double-Bit Axe araştır"
+      tr: "Man-at-Arms planı: 3 Militia bas ve ileri yolla; Feodal Çağ'a geçer geçmez Man-at-Arms ve Double-Bit Axe'ı
+        araştır"
     icons:
       - barracks
       - militia
@@ -166,11 +168,11 @@ steps:
   - assign:
       en: "Tower rush: send 4-5 villagers forward and build a Barracks near the enemy, then reinforce with spears and a Range
         for Skirmishers"
-      tr: "Tower rush: 4-5 köylüyü ileri gönder ve rakibin yakınına Barracks kur, ardından spear ve Skirmisher için Range ile
-        destekle"
+      tr: "Tower rush: 4-5 köylüyü ileri gönder ve rakibin yakınına Barracks kur, sonra Spearman'larla ve Skirmisher
+        için Archery Range ile destekle"
     note:
       en: Skip the MAA tower rush — Chinese lack the early resources to afford both
-      tr: MAA tower rush'ı atla — Chinese'in ikisini birden karşılayacak erken kaynağı yok
+      tr: MAA'yı tower rush ile birleştirme; Chinese'in ikisine birden yetecek erken kaynağı yok
     icons:
       - watch-tower
 intro:
@@ -178,8 +180,8 @@ intro:
     Exploit the Chinese extra starting villagers and opening with no early house to reach Feudal Age fast and pick
     whichever aggression your scouting demands.
   tr: >-
-    Chinese'in fazladan başlangıç köylülerinden ve başta ev gerektirmeyen açılışından yararlanarak Feodal Çağ'a hızlıca
-    ulaş ve keşfinin gerektirdiği saldırı hattını seç.
+    Chinese'in fazladan başlangıç köylülerini ve erken ev istemeyen açılışını kullanıp hızlıca Feodal
+    Çağ'a geç, sonra keşfinde ne gördüysen ona uygun saldırıyı seç.
 strategy:
   en:
     - >-
@@ -202,20 +204,22 @@ strategy:
       reinforce — devastating when they are unwalled, but only gamble on it once your scout confirms an opening.
   tr:
     - >-
-      Chinese üç fazladan köylüyle başlar ve başlangıçta ev gerektirmez; bu yüzden köylüler çok erken yiyeceğe geçer ve
-      yaklaşık 8:25'te, ortalama bir uygarlıktan iki köylü önde Feodal Çağ'a varırsın.
+      Chinese üç fazladan köylüyle başlar ve başta ev kurman gerekmez; bu yüzden köylüler çok erken
+      yiyeceğe geçer ve Feodal Çağ'a yaklaşık 8:25'te, ortalama bir uygarlıktan iki köylü kadar önde
+      varırsın.
     - >-
-      Ekonomi bu kadar önde indiği için build bilinçli olarak uçları açık bırakılmıştır: önce rakibini scout et, sonra
-      onun kurulumunun en az cezalandıracağı hatta yönel.
+      Ekonomi bu kadar öne geçtiği için build'in sonu bilerek açık bırakıldı: önce rakibini scout et,
+      sonra onun düzeninin en zor cezalandıracağı planı seç.
     - >-
-      Belirsizliğe karşı Scouts güvenli varsayılandır — Stable'ı ekonomi yükseltmeleriyle birlikte kur ki süvari hasar
-      ararken üstünlük kartopu gibi büyüsün.
+      Ne geleceğini bilmiyorsan güvenli seçim Scout'lar: Stable'ın yanında ekonomi yükseltmelerini al ki
+      süvari hasar kollarken üstünlüğün çığ gibi büyüsün.
     - >-
-      Archers'a geçmeden önce biraz altın kurulumu gerekir; Range'den önce bir Mining Camp kur ve 2-3 köylü çek ki
-      üretim hiç aç kalmasın, ardından üstüne Fletching ekle.
+      Archer için önce biraz altın düzeni gerekir: Archery Range'den önce Mining Camp kurup 2-3 köylü al
+      ki üretim hiç aksamasın, sonra üstüne Fletching ekle.
     - >-
-      Man-at-Arms baskısı üç hızlı Militia'ya, ardından yükseltme ve Double-Bit Axe'e dayanır; tam MAA'dan tower rush'a
-      geçişi atla, çünkü erken ekonomi ikisini birden aynı anda finanse edemez.
+      Man-at-Arms baskısı, hızlı basılan üç Militia'ya, yükseltmeye ve Double-Bit Axe'a dayanır; MAA'dan
+      tower rush'a tam geçişi atla, çünkü erken ekonomi ikisini birden karşılayamaz.
     - >-
-      Tower Rush 4-5 köylüyü ileri, rakibin yakınına bir Barracks ile gönderir; böylece spear ve Skirmisher için Range
-      destek verebilir — duvarsızken yıkıcıdır, ama buna ancak scout'un bir açık doğruladığında oyna.
+      Tower Rush'ta 4-5 köylü ileri gider ve rakibin yakınına Barracks kurar; Spearman'lar ve Skirmisher
+      için bir Archery Range destek verir. Duvarsız rakibi yıkar ama bu kumara ancak scout'un bir açık
+      görürse gir.

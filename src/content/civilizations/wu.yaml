@@ -33,25 +33,25 @@ uniqueTechs:
       tr: Sitting Tiger
     effect:
       en: Traction Trebuchets and Lou Chuan trebuchet weapons fire additional projectiles
-      tr: Mancınıklar ve Lou Chuan katapult silahları ek cisimler fırlatır
+      tr: Traction Trebuchet ve Lou Chuan katapult silahları ek cisimler fırlatır
 strategy:
   en: >
     ## How to Play Wu
 
 
-    **Ideal opening (Dark → Castle):** On water and hybrid maps, open with an early Dock. Docks and military production
-    buildings give +55 food when built, and Careening and Dry Dock are free. On land, Wu infantry regenerate HP from the
-    Feudal Age.
+    **Opening (Dark Age to Castle Age):** On water and hybrid maps, open with an early Dock. Docks and military
+    production buildings give +55 food when built, and Careening and Dry Dock are free. On land, Wu infantry regenerate
+    HP from the Feudal Age.
 
 
-    **Recommended build:** [Fire Galleys and Archers](/en/builds/fire-galleys-and-archers/)
+    **Build order to use:** [Fire Galleys and Archers](/en/builds/fire-galleys-and-archers/)
   tr: >
     ## Wu Nasıl Oynanır
 
 
-    **İdeal açılış (Karanlık → Kale):** Su ve hibrit haritalarda erken bir Dock ile aç. Dock'lar ve askeri üretim
-    binaları kurulduğunda +55 yiyecek verir; Careening ve Dry Dock ücretsizdir. Karada Wu piyadesi Feodal Çağ'dan
-    itibaren can yeniler.
+    **Açılış (Karanlık Çağ - Kale Çağı):** Su ve karma haritalarda erkenden Dock kur. Dock'lar ve askeri üretim binaları
+    bitince +55 yiyecek verir; Careening ve Dry Dock da bedavadır. Kara haritasında ise Wu piyadesi Feodal Çağ'dan
+    itibaren canını yeniler.
 
 
-    **Önerilen build:** [Fire Galleys and Archers](/tr/builds/fire-galleys-and-archers/)
+    **Önerilen build order:** [Fire Galleys and Archers](/tr/builds/fire-galleys-and-archers/)

@@ -1,5 +1,5 @@
 // The unit that stands for each build order, and the first builds for each level of player.
-import { unitPortrait } from "./icons";
+import { unitIcon, unitPortrait } from "./icons";
 
 /** The unit that the plan is about. A plan without an army shows the Villager. */
 const MAIN_UNIT: Record<string, string> = {
@@ -54,12 +54,17 @@ const MAIN_UNIT: Record<string, string> = {
   "varangian-scouts-bloodlines": "scout-cavalry",
 };
 
-/** The portrait for a build order, 256 x 256. */
-export function buildPicture(slug: string): string {
+export function mainUnit(slug: string): string {
   const unit = MAIN_UNIT[slug];
   if (!unit) throw new Error(`build-pictures: name the main unit of the build order "${slug}"`);
-  return unitPortrait(unit);
+  return unit;
 }
+
+/** The portrait for a build order, 256 x 256. */
+export const buildPicture = (slug: string) => unitPortrait(mainUnit(slug));
+
+/** The portrait for a build order in a list, 96 x 96. */
+export const buildIcon = (slug: string) => unitIcon(mainUnit(slug));
 
 /** The first plans for each level: economy first, then the attacks that most plans grow from. */
 export const STARTERS = {

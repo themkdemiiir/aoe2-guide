@@ -32,7 +32,7 @@ If the **enemy** is the one sitting on high ground, do not feed your army into t
 
 ## Power spikes are temporary
 
-The instant you click up to **Castle Age**, you can play patiently behind walls and wait for your **Crossbow and Bodkin Armor** spike. Crossbowmen with Bodkin shred anything Feudal units can offer, and for a window you are simply stronger.
+The instant you click up to **Castle Age**, you can play patiently behind walls and wait for your **Crossbow and Bodkin Arrow** spike. Crossbowmen with Bodkin shred anything Feudal units can offer, and for a window you are simply stronger.
 
 But a power spike is a **window, not a permanent state**. The moment your opponent reaches the same age, the advantage evaporates. So position to **abuse the spike before they age up** — push out, raid, or take map control while you own the timing. Sitting passively wastes the exact edge you spent resources to buy.
 

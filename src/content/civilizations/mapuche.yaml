@@ -14,15 +14,15 @@ bonuses:
     - Enemy Castles are revealed on the map
   tr:
     - Toplayıcılar %25 daha fazla yiyecek bırakır
-    - Yerleşimler, Mızraklı Asker türlerini ve Avcı Erleri eğitebilir
+    - Yerleşimler, Mızraklı Asker türlerini ve Akıncıları eğitebilir
     - >-
-      Piyadeler, Sapancılar ve Avcı Erleri Feodal Çağ'da +5, Kale Çağı'nda +10 ve İmparatolruk Çağı'nda +15 DP'ye sahip
+      Piyadeler, Sapancılar ve Akıncılar Feodal Çağ'da +5, Kale Çağı'nda +10 ve İmparatorluk Çağı'nda +15 DP'ye sahip
       olur
     - Binekli birimler, askerî birimleri yendiğinde +3 daha fazla altın üretir
     - Düşman Kaleleri haritada görülebilir
 teamBonus:
   en: Spearman-line and Skirmishers +2 line of sight
-  tr: Mızraklı Asker türleri ve Avcı Erleri +2 görüş hattı kazanır
+  tr: Mızraklı Asker türleri ve Akıncılar +2 görüş hattı kazanır
 uniqueTechs:
   castle:
     name:
@@ -30,7 +30,7 @@ uniqueTechs:
       tr: Malon
     effect:
       en: Bolas Riders, Slingers, and Skirmishers deal pass through damage
-      tr: Bolas Binicileri, Sapancılar ve Avcı Erleri delici hasar verir
+      tr: Bolas Binicileri, Sapancılar ve Akıncılar delip geçen hasar verir
   imperial:
     name:
       en: Butalmapu
@@ -43,28 +43,29 @@ strategy:
     ## How to Play Mapuche
 
 
-    **Ideal opening (Dark → Castle):** Foragers drop off 25% more food. Settlements can train Spearmen and Skirmishers,
-    which gain extra HP from the Feudal Age, so open with those two. Mapuche have no Militia line or Scout Cavalry.
+    **Opening (Dark Age to Castle Age):** Foragers drop off 25% more food. Settlements can train Spearmen and
+    Skirmishers, which gain extra HP from the Feudal Age, so open with those two. Mapuche have no Militia line or Scout
+    Cavalry.
 
 
-    **Ideal late-game composition:** Use Kona against infantry and foot archers and Bolas Riders against mounted units,
-    with Halberdiers beside them. Malon gives Bolas Riders, Slingers and Skirmishers pass-through damage. Mounted units
-    earn gold for each military unit they defeat.
+    **Late game army:** Use Kona against infantry and foot archers and Bolas Riders against mounted units, with
+    Halberdiers beside them. Malon gives Bolas Riders, Slingers and Skirmishers pass-through damage. Mounted units earn
+    gold for each military unit they defeat.
 
 
-    **Recommended build:** [18 Pop Spear-Skirm](/en/builds/korean-spear-skirm/)
+    **Build order to use:** [18 Pop Spear-Skirm](/en/builds/korean-spear-skirm/)
   tr: >-
     ## Mapuche Nasıl Oynanır
 
 
-    **İdeal açılış (Karanlık → Kale):** Toplayıcılar %25 daha fazla yiyecek bırakır. Settlement'lar, Feodal Çağ'dan
-    itibaren ekstra can kazanan Spearman ve Skirmisher üretebilir; bu ikisiyle aç. Mapuche'de Militia hattı ve Scout
-    Cavalry yoktur.
+    **Açılış (Karanlık Çağ - Kale Çağı):** Toplayıcıların %25 daha fazla yiyecek getirir. Spearman ve Skirmisher'ı
+    Settlement'tan da basabilirsin. İkisi de Feodal Çağ'dan itibaren fazladan can kazandığı için onlarla başla.
+    Mapuche'de Militia hattı ve Scout Cavalry yoktur.
 
 
-    **İdeal geç oyun kompozisyonu:** Piyadeye ve yaya okçulara karşı Kona, binekli birimlere karşı Bolas Rider kullan;
-    yanlarına Halberdier ekle. Malon, Bolas Rider, Slinger ve Skirmisher'lara delip geçen hasar verir. Binekli birimler
-    yendikleri her askeri birimden altın kazandırır.
+    **Geç oyun ordusu:** Piyadeye ve yaya okçulara karşı Kona, binekli birimlere karşı Bolas Rider kullan; yanlarına da
+    Halberdier ekle. Malon sayesinde Bolas Rider, Slinger ve Skirmisher'ların atışları hedefi delip geçerek hasar verir.
+    Binekli birimlerin öldürdüğü her düşman askeri sana altın kazandırır.
 
 
-    **Önerilen build:** [18 Pop Spear-Skirm](/tr/builds/korean-spear-skirm/)
+    **Önerilen build order:** [18 Pop Spear-Skirm](/tr/builds/korean-spear-skirm/)

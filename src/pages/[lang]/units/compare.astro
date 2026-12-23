@@ -5,6 +5,7 @@ import PageHead from "@/components/layout/PageHead.astro";
 import { Icon as UIIcon } from "astro-icon/components";
 import { locales, type Locale } from "@/i18n/locales";
 import { localizedPath, t } from "@/i18n/utils";
+import { pickerText } from "@/lib/picker-text";
 import { unitIcon, unitPortrait } from "@/lib/icons";
 import { BUILDINGS, canDuel, COMBAT } from "@/lib/unit-data";
 import { duelText, unitHeadline, unitTableHtml } from "@/lib/unit-versus";
@@ -57,11 +58,11 @@ const COMMON = [
         {sides.map(({ id, side, slug, label }) => (
           <label for={id} data-side={side}>
             <span>{label}</span>
-            <select id={id} class="versus-select" lang="en" autocomplete="off">
+            <select id={id} class="versus-select" lang="en" autocomplete="off" {...pickerText(lang)}>
               {groups.map((group) => (
                 <optgroup label={group.name}>
                   {group.units.map((s) => (
-                    <option value={s} data-portrait={unitPortrait(s)} selected={s === slug}>{COMBAT[s].name.en}</option>
+                    <option value={s} data-portrait={unitPortrait(s)} data-icon={unitIcon(s)} data-also={COMBAT[s].name.tr} selected={s === slug}>{COMBAT[s].name.en}</option>
                   ))}
                 </optgroup>
               ))}
@@ -135,6 +136,7 @@ const COMMON = [
 <script>
   import { canDuel, COMBAT } from "@/lib/unit-data";
   import { unitHeadline, unitTableHtml, type UnitVersusText } from "@/lib/unit-versus";
+  import { setPicked } from "@/scripts/picker";
 
   document.addEventListener("astro:page-load", () => {
     const root = document.querySelector<HTMLElement>("[data-duel]");
@@ -167,8 +169,8 @@ const COMMON = [
     function readHash() {
       const [a, b] = location.hash.slice(1).split("-vs-");
       if (!COMBAT[a] || !canDuel(a)) return;
-      selectA.value = a;
-      if (COMBAT[b] && canDuel(b)) selectB.value = b;
+      setPicked(selectA, a);
+      if (COMBAT[b] && canDuel(b)) setPicked(selectB, b);
       show();
       root!.scrollIntoView();
     }
@@ -176,7 +178,9 @@ const COMMON = [
     selectA.addEventListener("change", choose);
     selectB.addEventListener("change", choose);
     root.querySelector("[data-swap]")!.addEventListener("click", () => {
-      [selectA.value, selectB.value] = [selectB.value, selectA.value];
+      const [a, b] = [selectA.value, selectB.value];
+      setPicked(selectA, b);
+      setPicked(selectB, a);
       choose();
     });
     const controller = new AbortController();

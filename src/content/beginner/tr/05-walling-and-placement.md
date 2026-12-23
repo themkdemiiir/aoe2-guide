@@ -1,39 +1,39 @@
 ---
 slug: 05-walling-and-placement
 title: "Duvar Örme ve Bina Yerleşimi"
-description: "AoE2 duvar örme ve bina yerleşimi: ne zaman duvar örmeli, askeri binaları duvar olarak kullanma, ekonomi binası yerleşimi ve üç duvar türü."
+description: "AoE2 duvar ve bina yerleşimi: ne zaman duvar örülür, askeri binalar nasıl duvar olur, ekonomi binaları nereye konur ve üç duvar türü."
 order: 5
 ---
 
-Binalarını nereye koyduğun ekonominin bir parçasıdır. İyi yerleşim köylü yürüme süresini kısaltır, toplayıcılarını korur ve askeri binalarını savunma duvarının bir parçasına dönüştürür. Duvarların kendisi de güçlüdür — ama yalnızca doğru anda örersen.
+Binalarını nereye koyduğun ekonominin bir parçasıdır. İyi yerleşim köylülerin yürüme süresini kısaltır, toplayıcılarını korur ve askeri binalarını savunma duvarının parçası yapar. Duvarların kendisi de güçlüdür, ama yalnızca doğru anda örersen.
 
-## Çok erken duvar örme
+## Duvarı çok erken örme
 
-En büyük acemi hatası, Karanlık Çağ'da "garanti olsun" diye duvar örmektir. Duvar örmek için kaynaktan çektiğin her köylü, toplama yapmayan bir köylüdür — ve bu da Feodal ya da Kale Çağı zamanlamanı geciktirir. **Önce zamanlamana ulaş, sonra duvar ör.** Yarı açık bir üsle hızlı bir çağ atlama, iki dakika geç gelen kusursuz bir duvardan iyidir. Refleksle değil, boş bir anın olduğunda ya da gerçekten bir tehdit gördüğünde duvar ör.
+Yeni başlayanların en büyük hatası, Karanlık Çağ'da "garanti olsun" diye duvar örmektir. Duvar için kaynaktan çektiğin her köylü bir şey toplamıyor demektir ve bu da Feodal ya da Kale Çağı zamanlamanı geciktirir. **Önce zamanlamanı tuttur, sonra duvar ör.** Yarı açık bir üsle hızlı çağ atlamak, iki dakika geç kalan kusursuz bir duvardan iyidir. Alışkanlıktan değil, boş bir anın olduğunda ya da gerçekten bir tehdit gördüğünde duvar ör.
 
-## Askeri binalarını duvar olarak kullan
+## Askeri binalarını duvar yap
 
-**Kışla (Barracks), Okçuluk Binası (Range) ve Ahır (Stable)** büyük ve sağlam binalardır — bunları duvar parçaları olarak kullan. Ağaçların, kayalıkların ve mevcut duvarlarının arasındaki boşluklara koy ki delikleri bedavaya kapatsınlar. Daha da iyisi, bunları **ileriye**, ordunun savaşacağı yere yakın inşa et. Birimler binanın yanında doğar, dolayısıyla ileri bir Menzil ya da Ahır, okçularının ve şövalyelerinin cepheye daha hızlı ulaşıp savaş kaybedilmeden takviye getirmesi demektir.
+**Barracks, Archery Range ve Stable** büyük ve sağlam binalardır; onları duvar parçası olarak kullan. Ağaçların, kayalıkların ve duvarlarının arasındaki boşluklara koy, delikleri bedavaya kapatsınlar. Daha da iyisi, onları **ileriye**, ordunun savaşacağı yere yakın kur. Birimler binanın yanında çıkar; ilerideki bir Archery Range ya da Stable sayesinde okçuların ve Knight'ların cepheye daha çabuk varır ve savaş kaybedilmeden yardıma yetişir.
 
-## Ekonomi binası yerleşimi
+## Ekonomi binalarının yeri
 
-Akıllı yerleşim, oyun boyunca hem odun hem de yürüme süresi kazandırır.
+Akıllı yerleşim oyun boyunca hem odun hem yürüme süresi kazandırır.
 
 | Bina | Nereye koymalı |
 |---|---|
-| **Oduncu Kampı (Lumber Camp)** | En büyük ağaç kümesine değecek şekilde, ağaç hattını olabildiğince uzun süre işleyebilmek için |
-| **Değirmen (Mill)** | Çalıların üzerine (azami komşuluk) ya da çiftliklerin yanına |
-| **Maden Kampı (Mining Camp)** | Altın/taştan **1 karelik boşluk** bırak — yığın yeterince uzun ömürlüdür, 4'ten fazla köylü yerleştireceksin ve boşluk hepsini sığdırır |
-| **Çiftlikler (Farms)** | Değirmen ya da Köy Merkezi'ne yakın sıkıştır ki çiftçiler kısa mesafe yürüsün |
+| **Lumber Camp** | En büyük ağaç kümesine yapışık, böylece o orman hattından mümkün olduğunca uzun süre kesersin |
+| **Mill** | Çalılara olabildiğince bitişik ya da tarlaların yanına |
+| **Mining Camp** | Altınla/taşla arasında **1 karelik boşluk** bırak: maden uzun süre yetecek, oraya 4'ten fazla köylü koyacaksın ve boşluk olunca hepsi sığar |
+| **Tarlalar** | Mill ya da Town Center'ın dibine, çiftçiler az yürüsün |
 
-Özellikle çiftlikler için: Köy Merkezi'nin ve Değirmen'in etrafına sıkıca yerleştir. **3. çiftlik sırasına** ulaştığında, yanlarına ikinci bir Değirmen ekle ki yeni dıştaki çiftliklerin de kısa bir teslim noktası olsun.
+Tarlalar için: onları Town Center'ın ve Mill'in etrafına sık diz. **3. tarla sırasına** geldiğinde yanlarına ikinci bir Mill kur ki dıştaki yeni tarlaların da yakında bir teslim noktası olsun.
 
 ## Üç tür duvar
 
-Her duvar aynı işi görmez. Duvarı durumuna göre seç:
+Her duvar aynı işi görmez. Durumuna göre seç:
 
-- **Kaynak duvarları** — açıkta kalan bir ekonominin etrafına örülen küçük duvarlar: Oduncu Kampı, çalılar ya da altın köylülerin. Ucuz, hızlıdır ve birkaç baskıncı atlının veya okçunun köylülerini tek tek avlamasını engeller.
-- **Küçük duvarlar** — takım oyunlarında yaygındır. Tüm haritayı örmezsin, sadece **altınını ve önemli toplayıcılarını düşman Okçuluk Binası'nın dışında** tutacak kadar örersin. Hızlı kurulur, köylü maliyeti düşüktür.
-- **Büyük duvarlar** — üssünü tamamen çevreleyen ya da uzun bir duvarla harita kontrolü iddia eden duvarlar. Bu, erken saldırganlığını güvenlikle takas eder: düşmanı dürtmekten vazgeçip sert bir kabuğun arkasında ekonomi büyütürsün (boom). Kapalı haritalarda ve açgözlü bir ekonomi istediğinde güçlüdür.
+- **Kaynak duvarları** — açıkta kalan ekonominin etrafına örülen küçük duvarlar: Lumber Camp'in, çalıların ya da altındaki köylülerin. Ucuz ve hızlıdır, baskına gelen birkaç Scout'un ya da okçunun köylülerini avlamasını engeller.
+- **Küçük duvarlar** — takım oyunlarında yaygındır. Bütün haritayı kapatmazsın, sadece **altınını ve önemli toplayıcılarını düşman okçularının menzili dışında** tutacak kadar örersin. Çabuk biter, az köylü ister.
+- **Büyük duvarlar** — üssünü tamamen çevirirsin ya da uzun bir duvarla haritada alan kaparsın. Erken saldırıdan vazgeçip güvenlik alırsın: rakibi rahatsız etmeyi bırakır, sağlam bir kabuğun arkasında boom yaparsın. Kapalı haritalarda ve açgözlü bir ekonomi istediğinde güçlüdür.
 
 _ptee'nin AoE2 Noob Rehberi'nden uyarlanmıştır._

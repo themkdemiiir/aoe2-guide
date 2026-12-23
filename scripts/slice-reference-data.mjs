@@ -16,6 +16,7 @@ import { createWriteStream } from "node:fs";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pipeline } from "node:stream/promises";
+import { repairStrings } from "./lib/turkish-errors.mjs";
 
 const REPO = "SiegeEngineers/aoe2techtree";
 const LICENSE = "MIT code / MS Game Content Usage Rules assets";
@@ -166,24 +167,37 @@ function sliceCivTree(trees, tr) {
   };
 }
 
-// Typing errors in the Turkish strings of the game. The English text of the same id gives the
-// missing sign.
+// Errors in the Turkish strings of the game. The English text of the same id gives the right one.
 const TR_ERRORS = [
   ["AAkıncılarakarşı", "Akıncılara karşı"],
   ["ve Akıncılarakarşı", "ve Akıncılara karşı"],
   ["AAkıncılara1 menzil", "Akıncılara +1 menzil"],
   ["türlerine 2 saldırı", "türlerine +2 saldırı"],
+  ["mezilli Savaş Gemileri", "menzilli Savaş Gemileri"],
+  ["Balıkçı Gemileri +10 daha hızlı", "Balıkçı Gemileri %10 daha hızlı"],
+  ["+5 saldır alırlar", "+5 saldırı kazanır"],
+  ["Nöbetçi Kuleleri, daha kuvvetli", "Nöbetçi Kulelerini, daha kuvvetli"],
+  ["Donjonlar + 3 saldırı", "Donjonlar +3 saldırı"],
+  ["Savaş Gemilerini, Hızlı Ateş Gemilerini ve Hulk", "Savaş Gemilerini, Ateş Gemilerini ve Hulk"],
+  [
+    "Macar Huszarlarının altın ücretine yiyecek bedeli eklenir",
+    "Macar Huszarlarının altın maliyeti ek yiyecek maliyetiyle değiştirilir",
+  ],
+  // "Hurda" is scrap. The Hulk is a type of ship.
+  ["Süvariler ve Hurda Gemiler", "Süvariler ve Hulk türleri"],
+  ['"Hurda"', '"Hulk"'],
+  ["Hurda Savaş Gemisi", "Hulk Savaş Gemisi"],
+  // "Delici" is the word for pierce damage. Pass through damage is another kind.
+  ["Avcı Erleri delici hasar verir", "Akıncılar delip geçen hasar verir"],
+  ["Gözcü Kulesi türleri delici hasar verir", "Gözcü Kulesi türleri delip geçen hasar verir"],
+  // The English text gives a radius, not a diameter.
+  ["7 kare çapında bir dairedeki", "7 kare yarıçapındaki"],
+  ["Kuşatma İşleri Birimlerinin", "Kuşatma Atölyesi Birimlerinin"],
+  ["Savaşçı Rahiplerin iyileşme hızını", "Savaşçı Rahiplerin iyileştirme hızını"],
+  ["Sayaç- ağırlık", "Karşı Ağırlık"],
+  ["üslerindeki düşmanlara", "diplerindeki düşmanlara"],
+  ["Süvariler, okçulara karşı", "Süvariler, Menzilli Askerlere karşı"],
 ];
-
-/** Stops when the game has corrected a string, so that the list does not outlive its errors. */
-function repairStrings(strings) {
-  let text = JSON.stringify(strings);
-  for (const [wrong, right] of TR_ERRORS) {
-    if (!text.includes(wrong)) throw new Error(`Turkish strings no longer hold "${wrong}"`);
-    text = text.replaceAll(wrong, right);
-  }
-  return JSON.parse(text);
-}
 
 // The Turkish strings hold line breaks for the tree picture.
 const oneLine = (name) => name.replace(/\s*<br>\s*/g, " ").trim();
@@ -252,14 +266,85 @@ function sliceUnitCombat(trees, units, tr) {
   );
 }
 
-// The names of the buildings that train a unit of `combatUnits`.
-function sliceTrainingBuildings(trees, combatUnits, tr) {
+// The description of a technology in the game starts with a line such as "Research <b>Loom</b>
+// (<cost>)<br>". The effect stands after that line, and some Turkish effects stand in brackets.
+function techEffect(description) {
+  const [, effect] = description.match(/<br>\s*([\s\S]+)$/) ?? [];
+  if (!effect) throw new Error(`no effect in "${description}"`);
+  const text = effect
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .replace(/ (?=[.,;])/g, "")
+    .trim()
+    .replace(/^\((.+)\)$/, "$1");
+  return text.endsWith(".") ? text : `${text}.`;
+}
+
+/** The effect text of a technology has the id of its name text plus this number. */
+const TECH_EFFECT_OFFSET = 21000;
+
+// Each technology with its cost, its effect and the civs that can research it.
+function sliceTechs(trees, techs, en, tr) {
+  const out = new Map();
+  for (const { civ, units_techs } of trees) {
+    for (const item of units_techs) {
+      if (item.use_type !== "Tech" || item.node_status === "NotAvailable") continue;
+      // The slug rule of the technology pictures in src/data/icon-map.json.
+      const slug = item.name
+        .toLowerCase()
+        .replace(/[^a-z0-9 -]/g, "")
+        .replace(/ +/g, "-");
+      const tech = techs[item.node_id];
+      if (!tech) throw new Error(`data.json has no technology ${item.node_id} (${item.name})`);
+      const known = out.get(slug) ?? {
+        id: item.node_id,
+        ages: [],
+        buildings: [],
+        civs: [],
+        tech,
+        item,
+      };
+      if (known.id !== item.node_id) throw new Error(`two technologies have the name ${item.name}`);
+      known.ages.push(item.age_id);
+      known.buildings.push(item.building_id);
+      if (!known.civs.includes(civ)) known.civs.push(civ);
+      out.set(slug, known);
+    }
+  }
+  return Object.fromEntries(
+    [...out]
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .map(([slug, { ages, buildings, civs, tech, item }]) => {
+        const effectId = tech.LanguageNameId + TECH_EFFECT_OFFSET;
+        return [
+          slug,
+          {
+            name: { en: item.name, tr: oneLine(tr[item.name_string_id]) },
+            effect: { en: techEffect(en[effectId]), tr: techEffect(tr[effectId]) },
+            // A civ bonus can move a technology to an earlier age or to another building.
+            age: mostCommon(ages),
+            building: mostCommon(buildings),
+            cost: Object.fromEntries(
+              Object.entries(tech.Cost)
+                .filter(([, amount]) => amount > 0)
+                .map(([k, v]) => [k.toLowerCase(), v]),
+            ),
+            seconds: tech.ResearchTime,
+            civs: civs.sort(),
+          },
+        ];
+      }),
+  );
+}
+
+// The names of the buildings of `entries`, which are units or technologies.
+function sliceBuildingNames(trees, entries, tr) {
   const names = new Map(
     trees
       .flatMap((t) => t.buildings)
       .map((b) => [b.node_id, { en: b.name, tr: oneLine(tr[b.name_string_id]) }]),
   );
-  const wanted = new Set(Object.values(combatUnits).map((u) => u.building));
+  const wanted = new Set(Object.values(entries).map((e) => e.building));
   return Object.fromEntries(
     [...wanted].map((id) => {
       const name = names.get(id);
@@ -310,7 +395,10 @@ async function run() {
   const tree = await download(sha);
   const { civs, data } = await readJson(path.join(tree, "data/data.json"));
   const en = await readJson(path.join(tree, "data/locales/en/strings.json"));
-  const tr = repairStrings(await readJson(path.join(tree, "data/locales/tr/strings.json")));
+  const tr = repairStrings(
+    await readJson(path.join(tree, "data/locales/tr/strings.json")),
+    TR_ERRORS,
+  );
   const base = await readTrees(path.join(tree, "data/trees"));
   const chronicles = await readTrees(path.join(tree, "chronicles/data/trees"));
   const civCount = Object.keys(civs).length;
@@ -339,10 +427,18 @@ async function run() {
   const combatUnits = sliceUnitCombat(base, data.Unit, tr);
   const combat = {
     source: { ...source, file: "data/data.json" },
-    buildings: sliceTrainingBuildings(base, combatUnits, tr),
+    buildings: sliceBuildingNames(base, combatUnits, tr),
     units: combatUnits,
   };
   await writeFile("src/data/unit-combat.json", `${JSON.stringify(combat)}\n`);
+
+  const techList = sliceTechs(base, data.Tech, en, tr);
+  const techFile = {
+    source: { ...source, file: "data/data.json" },
+    buildings: sliceBuildingNames(base, techList, tr),
+    techs: techList,
+  };
+  await writeFile("src/data/techs.json", `${JSON.stringify(techFile)}\n`);
 
   if (sha !== pinned) await movePin(pinned, sha);
   await rm(TMP, { recursive: true, force: true });

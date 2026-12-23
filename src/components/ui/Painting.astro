@@ -1,6 +1,6 @@
 ---
 // Painting: one of the header paintings. It decorates, so a screen reader skips it.
-import { type Painting, paintingSet, paintingSrc } from "@/lib/paintings";
+import { type Painting, paintingFallback, paintingSet } from "@/lib/paintings";
 
 interface Props {
   name: Painting;
@@ -12,15 +12,16 @@ interface Props {
 }
 const { name, sizes, first = false, class: className } = Astro.props;
 ---
-<img
-  src={paintingSrc(name, 1400)}
-  srcset={paintingSet(name)}
-  sizes={sizes}
-  width="2100"
-  height="900"
-  alt=""
-  class={className}
-  loading={first ? "eager" : "lazy"}
-  fetchpriority={first ? "high" : undefined}
-  decoding="async"
-/>
+<picture class="contents">
+  <source type="image/avif" srcset={paintingSet(name)} sizes={sizes} />
+  <img
+    src={paintingFallback(name)}
+    width="2100"
+    height="900"
+    alt=""
+    class={className}
+    loading={first ? "eager" : "lazy"}
+    fetchpriority={first ? "high" : undefined}
+    decoding="async"
+  />
+</picture>

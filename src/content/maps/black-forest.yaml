@@ -18,9 +18,10 @@ teamComps:
           Celt infantry moves faster and Celt siege attacks faster. Teuton infantry gets extra melee armor. Slav Siege
           Workshop units cost 15% less.
         tr: >-
-          Orman geçitlerinde piyade ve kuşatma. Goths piyadesi daha ucuzdur ve Goths takım bonusu Barracks'ı
-          hızlandırır. Celts piyadesi daha hızlı yürür ve Celts kuşatması daha hızlı saldırır. Teutons piyadesi ek yakın
-          dövüş zırhı alır. Slavs Siege Workshop birimleri %15 daha ucuzdur.
+          Orman geçitlerini piyade ve kuşatmayla tut. Goths'un piyadesi daha ucuzdur ve Goths'un takım bonusu
+          Barracks'ı hızlandırır. Celts'in piyadesi daha hızlı yürür ve Celts'in kuşatma silahları daha hızlı
+          saldırır. Teutons'ın piyadesi fazladan yakın dövüş zırhı alır. Slavs'ın Siege Workshop birimleri %15 daha
+          ucuzdur.
     pocket:
       civs:
         - bohemians
@@ -31,8 +32,8 @@ teamComps:
           Boom into Imperial Age and mass gunpowder. Bohemians get Chemistry in Castle Age, Turk gunpowder units have
           +25% HP and Burgundian gunpowder units have +25% attack.
         tr: >-
-          İmparatorluk Çağı'na boom yap ve barut birimleri yığ. Bohemians Chemistry'ye Kale Çağı'nda erişir, Turks barut
-          birimleri +%25 cana, Burgundians barut birimleri +%25 saldırıya sahiptir.
+          İmparatorluk Çağı'na kadar boom yap, sonra barutlu birim yığ. Bohemians, Chemistry'yi Kale Çağı'nda alır,
+          Turks'ün barut birimlerinde %25 fazla can, Burgundians'ın barut birimlerinde %25 fazla saldırı vardır.
   4v4:
     flank:
       civs:
@@ -45,8 +46,9 @@ teamComps:
           Infantry and siege hold the gaps. Celt siege attacks faster, Koreans get free tower upgrades for fortifying a
           gap, Goth infantry is cheaper and Teuton infantry gets extra melee armor.
         tr: >-
-          Piyade ve kuşatma geçitleri tutar. Celts kuşatması daha hızlı saldırır, Koreans geçidi tahkim etmek için tower
-          yükseltmelerini bedava alır, Goths piyadesi daha ucuzdur ve Teutons piyadesi ek yakın dövüş zırhı alır.
+          Piyade ve kuşatma geçitleri tutar. Celts'in kuşatma silahları daha hızlı saldırır, Koreans geçidi
+          sağlamlaştırmak için tower yükseltmelerini bedava alır, Goths'un piyadesi daha ucuzdur ve Teutons'ın
+          piyadesi ek yakın dövüş zırhı alır.
     pocket:
       civs:
         - slavs
@@ -57,9 +59,9 @@ teamComps:
           Long boom into Imperial Age for one coordinated push. Slav farmers work 15% faster. Turks get free Chemistry
           and stronger gunpowder units. Bohemians get Hand Cannoneers in Castle Age.
         tr: >-
-          Koordineli tek bir atak için İmparatorluk Çağı'na uzun boom. Slavs çiftçileri %15 daha hızlı çalışır. Turks
-          Chemistry'yi bedava alır ve barut birimleri daha dayanıklıdır. Bohemians Hand Cannoneer'e Kale Çağı'nda
-          erişir.
+          Uzun bir boom yapıp İmparatorluk Çağı'nda hep birlikte tek bir büyük atak yap. Slavs'ın çiftçileri %15
+          daha hızlı çalışır. Turks Chemistry'yi bedava alır ve barut birimleri daha dayanıklıdır. Bohemians, Hand
+          Cannoneer'i Kale Çağı'nda alır.
 body:
   en: >-
     Black Forest is mostly dense forest with paths between the bases. The paths are natural chokepoints that you can
@@ -98,24 +100,25 @@ body:
     - **Staying on Palisade walls** — they fall quickly to Battering Rams.
   tr: >-
     Black Forest büyük ölçüde sık ormandır ve üsler arasında yollar bulunur. Bu yollar duvarlayabileceğin doğal dar
-    geçitlerdir. Bu durum savunmalı boom'u kolaylaştırır; oyun, bir taraf kuşatma ve orduyla yarıp geçtiğinde belli
-    olur.
+    geçitlerdir. Bu da savunmada kalıp boom yapmayı kolaylaştırır. Bir taraf kuşatma ve orduyla duvarı
+    yardığında kazanan belli olur.
 
 
     ## Açılış
 
 
-    Geçitlerini erken duvarla ve takım oyunlarında hangi geçidi kimin kapatacağını kararlaştır. Başta Palisade duvarlar
-    yeter. Sonra boom yap: Town Center ekle, köylü üretmeyi sürdür ve Mill ile Town Center ekonomi yükseltmelerini
-    araştır (Horse Collar, Wheelbarrow ve sonrakiler). Altın ve taşı korunan alanın içinden çıkar.
+    Geçitlerini erken duvarla ve takım oyunlarında hangi geçidi kimin kapatacağını kararlaştır. Başta Palisade
+    duvarlar yeter. Sonra boom yap: Town Center ekle, köylü üretmeyi sürdür ve Mill ile Town Center ekonomi
+    yükseltmelerini araştır (Horse Collar, Wheelbarrow ve sonrakiler). Altın ve taşı korunan alanın içinden çıkar.
 
 
     ## Orta Oyun
 
 
-    Kale Çağı çoğunlukla hazırlıktır: İmparatorluk Çağı için ekonomi ve ordu kur. Trebuchet'ler duvarlı bir geçide
-    saldırmanın ana aracıdır. Onager ve Bombard Cannon düşman kuşatmasına karşı yardımcı olur. Saldırgan bir Kale Çağı
-    seçeneği, düşman duvarının yanına castle drop yapmaktır. Monk ve Mangonel de tam kapanmamış bir geçitten sızabilir.
+    Kale Çağı daha çok hazırlıktır: İmparatorluk Çağı için ekonomini ve ordunu kur. Duvarlı bir geçide saldırmanın
+    asıl yolu Trebuchet'tir. Onager ve Bombard Cannon düşman kuşatmasına karşı yardımcı olur. Saldırgan bir Kale
+    Çağı seçeneği, düşman duvarının yanına Castle dikmektir (castle drop). Monk ve Mangonel de tam kapanmamış bir
+    geçitten sızabilir.
 
 
     ## Dikkat Edilmesi Gerekenler
@@ -125,10 +128,10 @@ body:
 
     - **Paylaştırılmamış takım geçitleri** — açık kalır.
 
-    - **Geçitlerinin yanına castle drop** — Castle, duvarına saldıran Trebuchet veya ram'leri korur.
+    - **Geçidinin dibine castle drop** — Castle, duvarına saldıran Trebuchet veya ram'leri korur.
 
     - **Monk ve Mangonel sızmaları** — duvarların bitmeden içeri girerler.
 
     - **Ordusuz boom** — duvar delinirse ekonomin biter.
 
-    - **Palisade duvarda kalmak** — Battering Ram'lere karşı hızla yıkılır.
+    - **Palisade duvarda kalmak** — Battering Ram'ler onları çabucak yıkar.

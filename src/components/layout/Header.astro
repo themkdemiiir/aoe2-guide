@@ -3,7 +3,6 @@ import { getLocaleFromUrl, t, localizedPath } from "@/i18n/utils";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 import SearchResults from "@/components/ui/SearchResults.astro";
-import PagefindConfig from "astro-pagefind/components/PagefindConfig.astro";
 import { Icon as UIIcon } from "astro-icon/components";
 
 const locale = getLocaleFromUrl(Astro.url);
@@ -20,6 +19,7 @@ const tools = [
   link("nav.matchups", "/matchups", "nav.matchupsText"),
   link("nav.unitCompare", "/units/compare", "nav.unitCompareText"),
   link("nav.counters", "/counters", "nav.countersText"),
+  link("nav.techs", "/techs", "nav.techsText"),
   link("nav.explorer", "/explorer", "nav.explorerText"),
 ];
 const learn = link("nav.learn", "/learn");
@@ -67,12 +67,16 @@ const isCurrent = (href: string) => {
   <dialog
     id="site-search"
     aria-label={t(locale, "nav.search")}
-    class="mx-auto mt-[8vh] w-[92vw] max-w-xl rounded-lg border border-line bg-surface p-4 text-ink shadow-2xl backdrop:bg-ink/50"
+    class="mx-auto mt-[8vh] w-[92vw] max-w-xl rounded-lg border border-line bg-surface p-4 text-ink shadow-2xl backdrop:bg-black/60"
   >
-    <PagefindConfig lang={locale} preload={false} />
+    <pagefind-config lang={locale} bundle-path="/pagefind/"></pagefind-config>
     <div class="pagefind-modal">
-      <pagefind-input placeholder={t(locale, "ui.search.placeholder")}></pagefind-input>
-      <SearchResults lang={locale} class="mt-3 max-h-[60vh] overflow-y-auto" />
+      <pagefind-input placeholder={t(locale, "ui.search.placeholder")}>
+        {/* Takes the first letters while the search loads. Pagefind then puts its own field here. */}
+        <input type="search" autocomplete="off" aria-label={t(locale, "nav.search")} placeholder={t(locale, "ui.search.placeholder")} class="text-field w-full" />
+      </pagefind-input>
+      <pagefind-summary class="mt-4 block"></pagefind-summary>
+      <SearchResults lang={locale} class="mt-1 max-h-[60vh] overflow-y-auto" />
     </div>
   </dialog>
 </header>

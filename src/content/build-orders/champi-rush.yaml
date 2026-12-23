@@ -44,7 +44,7 @@ steps:
   - villagers: 11
     assign:
       en: +2 → food under the TC; lure the first boar
-      tr: +2 → TC altındaki yiyeceğe; ilk domuzu çek
+      tr: "+2 → TC altında yiyeceğe; ilk domuzu çek"
     icons:
       - food
     resources:
@@ -83,7 +83,7 @@ steps:
     time: "8:50"
     assign:
       en: +5 → berries, build a Settlement there; research Loom, then click Feudal Age
-      tr: +5 → böğürtlene, oraya bir Settlement kur; Loom araştır, sonra Feodal Çağ'a tıkla
+      tr: "+5 → meyveye, oraya bir Settlement kur; Loom'u araştır, sonra Feodal Çağ'a tıkla"
     icons:
       - food
       - settlement
@@ -97,7 +97,7 @@ steps:
   - villagers: 18
     assign:
       en: "While you age up: 3 food villagers → gold; train 3 Champi Scouts and send them to the enemy"
-      tr: "Çağ atlarken: yiyecekten 3 köylü → altına; 3 Champi Scout üret ve rakibe gönder"
+      tr: "Çağ atlarken: yiyecekten 3 köylü → altına; 3 Champi Scout bas ve rakibe gönder"
     icons:
       - gold
       - champi-scout
@@ -145,7 +145,8 @@ steps:
       builder: 0
   - assign:
       en: "Choose: a second Barracks for more Champi, or an Archery Range with Double-Bit Axe for ranged units behind them"
-      tr: "Seç: daha çok Champi için ikinci bir Barracks ya da arkalarına menzilli birim için Archery Range ve Double-Bit Axe"
+      tr: "Seç: daha çok Champi için ikinci bir Barracks ya da arkalarına menzilli birim için Archery Range ve Double-Bit
+        Axe"
     icons:
       - barracks
       - archery-range
@@ -164,8 +165,9 @@ strategy:
     - Mapuche can also train Spearmen and Skirmishers at a Settlement, so they answer Scouts and Archers with no extra
       building.
   tr:
-    - Bu, dört Güney Amerika uygarlığının Man-at-Arms rush'ıdır. Champi Scout Karanlık Çağ'da Barracks'tan çıkar; ilk
-      üçü sen çağ atlarken yola çıkar.
-    - Hedefin odun ve altındaki köylüler. Kaçan her köylü rakip için boşa giden iştir.
+    - Bu, dört Güney Amerika uygarlığının Man-at-Arms rush'ı. Champi Scout daha Karanlık Çağ'da Barracks'tan çıkar; ilk
+      üçü sen çağ atlarken yola koyulur.
+    - Hedefin odun ve altındaki köylüler. Kaçan her köylü, rakibin boşa giden işidir.
     - Rakibin Town Center'ının altında dövüşme. Ordusu seninkinden büyükse başka bir köylü grubuna geç.
-    - Mapuche, Settlement'ta Spearman ve Skirmisher da üretir; Scout ve Archer'a ek bina kurmadan karşılık verir.
+    - Mapuche, Settlement'ta Spearman ve Skirmisher da basabilir; yani Scout ve Archer'a ek bina kurmadan karşılık
+      verir.

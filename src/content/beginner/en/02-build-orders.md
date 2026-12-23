@@ -15,7 +15,7 @@ Without a build order, players randomly distribute villagers and end up:
 - Short on gold when they need to research Castle Age
 - Idle Town Center because food drops below 50
 
-A build order eliminates all of that. You wake up in the morning, follow steps 1–25, and you arrive at Feudal Age at the same minute every game with the same resources ready.
+A build order eliminates all of that. You follow steps 1–25 and arrive at Feudal Age at the same minute every game with the same resources ready.
 
 ## How build orders are written
 
@@ -41,7 +41,7 @@ Every player should learn these three:
 2. **19-Pop Archers** — Ranged Feudal pressure. The "default" for archer civilizations.
 3. **Fast Castle into Boom** — Skip Feudal aggression, race to Castle Age + extra Town Centers. The "default" on closed maps.
 
-Once you have these three internalized, every other build is a variation: drush adds a barracks earlier, MAA upgrades the militia in Feudal, Tower Rush sends 10 villagers to the enemy base, etc.
+Once you have these three internalized, every other build is a variation: drush (an early Militia attack) builds a Barracks earlier, MAA (Men-at-Arms) upgrades that Militia in Feudal, Tower Rush sends 10 villagers to the enemy base, etc.
 
 ## Practice tip
 

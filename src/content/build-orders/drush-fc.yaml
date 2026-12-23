@@ -29,7 +29,7 @@ steps:
   - villagers: 10
     assign:
       en: +4 → wood (build a Lumber Camp)
-      tr: +4 → oduna (bir Lumber Camp kur)
+      tr: "+4 → oduna (Lumber Camp kur)"
     icons:
       - wood
       - lumber-camp
@@ -54,7 +54,7 @@ steps:
   - villagers: 12
     assign:
       en: +1 → 2 houses, then a Barracks; keep walling with palisades
-      tr: +1 → 2 ev, ardından bir Barracks; palisade ile duvar örmeye devam et
+      tr: "+1 → 2 ev, sonra Barracks; Palisade Wall ile duvar örmeye devam et"
     note:
       en: Front-place the Barracks for the Drush
       tr: Drush için Barracks'ı öne kur
@@ -70,7 +70,7 @@ steps:
   - villagers: 13
     assign:
       en: +1 → mine 10 gold, then back to the boar; make 3 Militia and send them forward with your Scout
-      tr: +1 → 10 altın çıkar, sonra domuza dön; 3 Militia üret ve Scout ile birlikte öne gönder
+      tr: "+1 → 10 altın kaz, sonra domuza dön; 3 Militia bas ve Scout ile birlikte ileri gönder"
     note:
       en: Pure Drush — do NOT take Men-at-Arms
       tr: Saf Drush — Men-at-Arms yükseltmesini ASLA yapma
@@ -111,7 +111,7 @@ steps:
   - villagers: 23
     assign:
       en: +4 → wood on the same (1) Lumber Camp; research Loom
-      tr: +4 → aynı (tek) Lumber Camp'te oduna; Loom araştır
+      tr: "+4 → aynı (tek) Lumber Camp'te oduna; Loom'u araştır"
     note:
       en: Don't delay Loom — a Feudal Scout can snipe villagers
       tr: Loom'u geciktirme — Feodal Çağ'daki bir Scout köylüleri avlayabilir
@@ -129,10 +129,10 @@ steps:
     time: "12:35"
     assign:
       en: "+4 → gold; click Feudal Age, then finish walling and keep harassing with Militia + Scout"
-      tr: "+4 → altına; Feodal Çağ'a tıkla, ardından duvarı tamamla ve Militia + Scout ile baskıyı sürdür"
+      tr: "+4 → altına; Feodal Çağ'a tıkla, sonra duvarı bitir ve Militia + Scout ile rahatsız etmeye devam et"
     note:
       en: Eco split ~8 wood / 14 food / 4 gold
-      tr: Ekonomi dağılımı ~8 odun / 14 yemek / 4 altın
+      tr: Ekonomi dağılımı ~8 odun / 14 yiyecek / 4 altın
     icons:
       - gold
       - militia
@@ -158,10 +158,10 @@ steps:
       tr: Kale Çağı'na tıkla
   - assign:
       en: "Castle: mass Archers from 1 Range; research Double-Bit Axe, Horse Collar, Fletching"
-      tr: "Kale Çağı: 1 Range'den Archer yığ; Double-Bit Axe, Horse Collar, Fletching araştır"
+      tr: "Kale Çağı: 1 Archery Range'den Archer biriktir; Double-Bit Axe, Horse Collar, Fletching'i araştır"
     note:
       en: Castle-first with an eco + tech lead
-      tr: Ekonomi + teknoloji üstünlüğüyle önce Kale Çağı
+      tr: Ekonomi ve teknoloji üstünlüğüyle Kale Çağı'na ilk sen geç
     icons:
       - archer
       - double-bit-axe
@@ -169,8 +169,8 @@ steps:
 intro:
   en: Harass with three Dark Age Militia, then reach Castle Age first with a clean economic and technology lead.
   tr: >-
-    Üç Karanlık Çağ Militia'sıyla baskı yap, ardından temiz bir ekonomi ve teknoloji üstünlüğüyle Kale Çağı'na ilk
-    ulaşan ol.
+    Karanlık Çağ'da bastığın üç Militia ile rakibi rahatsız et, sonra temiz bir ekonomi ve teknoloji
+    üstünlüğüyle Kale Çağı'na ilk sen ulaş.
 strategy:
   en:
     - >-
@@ -195,23 +195,24 @@ strategy:
       Castle. In Castle Age add 1 Town Center quickly and wait before the third.
   tr:
     - >-
-      Drush, planın ucuz tarafıdır: üç Militia ve Scout düşmanın ekonomisini dürterken sen tamamen yükselişe
-      odaklanırsın. Bir iki köylüyü öldürmek bile rakibi kaynaktan çeker, çıkan panik ise onların kendi çağ atlamasını
-      yavaşlatır.
+      Drush planın ucuz kısmı: sen tamamen çağ atlamaya odaklanırken üç Militia ve Scout rakibin
+      ekonomisini dürter. Bir iki köylü öldürmek bile onu kaynaktan koparır, yarattığı panik de çağ
+      atlamasını geciktirir.
     - >-
-      Bu gerçek bir Drush'tır, Men-at-Arms rush değil — MAA yükseltmesine asla harcama yapma. Her artan kaynak Fast Kale
-      Çağı'na gider, böylece üstünlük korunmuşken yaklaşık 16:05'te Kale Çağı'na ulaşırsın.
+      Bu gerçek bir Drush, Man-at-Arms rush değil; MAA yükseltmesine asla kaynak harcama. Artan her şey
+      Fast Castle'a gider, böylece üstünlüğün bozulmadan yaklaşık 16:05'te Kale Çağı'na ulaşırsın.
     - >-
-      İlerledikçe duvar ör. Barracks'ı kuran köylü palisade ve 1-2 House ile duvara devam eder; rakip köylülerine
-      karşılık veremesin diye duvarı kapat.
+      Oynarken duvarını da ör. Barracks'ı kuran köylü Palisade Wall ve 1-2 evle duvara devam eder; rakip
+      köylülerine saldıramasın diye duvarı kapat.
     - >-
-      Kale Çağı'na geçince tek Range'inden Archer yığ; Double-Bit Axe, Horse Collar ve Fletching ile ekonomi ve
-      teknoloji avantajını bir Crossbow zamanlamasına çevir. İkinci bir Range'i yalnızca tam baskı (two-Range)
-      istiyorsan ekle — standart hat tek Range'de kalıp Bow Saw ve Crossbow yükseltmesini alır.
+      Kale Çağı'na geçince tek Archery Range'inden Archer biriktir; Double-Bit Axe, Horse Collar ve
+      Fletching alarak ekonomi ve teknoloji üstünlüğünü bir Crossbow timing'ine çevir. İkinci Archery
+      Range'i yalnızca iki Range'den all-in baskı yapmak istiyorsan ekle; standart yol tek Range'de kalıp
+      Bow Saw ve Crossbow yükseltmesini almak.
     - >-
-      Önerilen medeniyetler Britons, Ethiopians, Italians, Mayans ve Vikings.
+      Önerilen uygarlıklar: Britons, Ethiopians, Italians, Mayans ve Vikings.
     - >-
-      Rakip çoktan duvar örmüş ve turtle yapıyorsa baskıyı erken bırak ve boom'a yaslan: duvarlarının arkasında erken
-      bir ikinci Town Center ekonomi üstünlüğünü daha da öne taşır.
-    - Bunu yalnızca kolayca duvarlanabiliyorsan oyna. Kule baskını ya da baskı yersen Feodal Çağ'da kal ve Fast
-      Castle'dan vazgeç. Kale Çağı'nda hızlıca 1 Town Center ekle, üçüncü için bekle.
+      Rakip çoktan duvar örmüş ve kabuğuna çekilmişse rahatsız etmeyi erken bırak ve boom'a yüklen:
+      duvarlarının arkasında erken kuracağın ikinci Town Center ekonomi farkını daha da açar.
+    - Bunu yalnızca kolayca duvar çekebiliyorsan oyna. Kule rush ya da baskı yersen Feodal Çağ'da kal ve Fast Castle'dan
+      vazgeç. Kale Çağı'nda hemen 1 Town Center ekle, üçüncü için bekle.

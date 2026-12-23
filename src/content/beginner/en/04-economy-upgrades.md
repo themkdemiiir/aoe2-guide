@@ -25,7 +25,7 @@ So farm upgrades are really **wood-saving** upgrades. They matter more the more 
 
 These two are researched at the **Town Center** and speed up villager movement and carrying capacity.
 
-| Upgrade | Where | Cost | When |
+| Upgrade | Where | Cost or time | When |
 |---|---|---|---|
 | Wheelbarrow | Town Center | ~75s research (≈ 3 villagers of time) | Around 14–16 farms |
 | Hand Cart | Town Center | 500 resources | Usually delayed to Imperial |
@@ -40,6 +40,6 @@ Gold and stone mining upgrades (**Gold Mining, Stone Mining**, then the Shaft Mi
 
 ## The takeaway
 
-Eco upgrades are free in the only currency that matters early — TC time. Prioritize **Lumber Camp first**, fold in **farm upgrades** as your farm count grows, time **Wheelbarrow** around 14–16 farms, and pick up mining and **Hand Cart** as your economy can afford them.
+Eco upgrades are free in the only currency that matters early — TC time. Prioritize **Lumber Camp first**, fold in **farm upgrades** as your farm count grows, time **Wheelbarrow** around 14–16 farms, and pick up mining and **Hand Cart** as your economy can afford them. The [Technologies page](/en/techs/) lists the cost, research time and effect of each one.
 
 _Adapted from ptee's Noob Guide for AoE2._

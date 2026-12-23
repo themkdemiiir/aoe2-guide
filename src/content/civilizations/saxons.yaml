@@ -12,7 +12,7 @@ bonuses:
     - Towers and Castles fire +100% base arrows starting in Castle Age
     - Longships and Catapult Galleons +20% HP
   tr:
-    - Değirmenler, Kereste ve Maden Kampları inşa edildiğinde +50 yemek ve +10 taş sağlar
+    - Değirmenler, Kereste ve Maden Kampları inşa edildiğinde +35 yiyecek ve +10 taş sağlar
     - Piyadelerin maliyeti, kontrol edilen Şehir Merkezi veya Kale başına %5 azalır (en fazla %20)
     - Kuleler ve Kaleler, Kale Çağı'ndan itibaren %100 daha fazla temel ok fırlatır
     - Uzun Yelkenliler ve Mancınıklı Kalyonlar +%20 DP kazanır
@@ -39,28 +39,30 @@ strategy:
     ## How to Play Saxons
 
 
-    **Ideal opening (Dark → Castle):** Every Mill, Lumber Camp and Mining Camp you build gives +35 food and +10 stone.
-    Open with Man-at-Arms and Archers; Foot Soldiers cost 5% less for each Town Center or Castle you control, up to 20%.
+    **Opening (Dark Age to Castle Age):** Every Mill, Lumber Camp and Mining Camp you build gives +35 food and +10
+    stone. Open with Man-at-Arms and Archers; Foot Soldiers cost 5% less for each Town Center or Castle you control, up
+    to 20%.
 
 
-    **Ideal late-game composition:** Use Hearth Troops against ranged soldiers and Halberdiers against cavalry, which
-    Hearth Troops are weak to, and add Trebuchets. Shield Wall gives massed infantry extra armor, and Towers and Castles
-    fire twice the base arrows from the Castle Age. Saxons have no Paladin or Siege Onager.
+    **Late game army:** Use Hearth Troops against ranged soldiers and Halberdiers against cavalry, which Hearth Troops
+    are weak to, and add Trebuchets. Shield Wall gives massed infantry extra armor, and Towers and Castles fire twice
+    the base arrows from the Castle Age. Saxons have no Paladin or Siege Onager.
 
 
-    **Recommended build:** [18 Pop Generic Man-at-Arms Rush](/en/builds/maa-archers/)
+    **Build order to use:** [18 Pop Generic Man-at-Arms Rush](/en/builds/maa-archers/)
   tr: >
     ## Saxons Nasıl Oynanır
 
 
-    **İdeal açılış (Karanlık → Kale):** Kurduğun her değirmen, kereste kampı ve maden kampı +35 yiyecek ve +10 taş
-    verir. Man-at-Arms ve Archer ile aç; yaya askerler sahip olduğun her Town Center veya Castle için %5, en fazla %20
-    ucuzlar.
+    **Açılış (Karanlık Çağ - Kale Çağı):** Kurduğun her Mill, Lumber Camp ve Mining Camp sana +35 yiyecek ve +10 taş
+    verir. Man-at-Arms ve Archer ile aç. Elinde tuttuğun her Town Center veya Castle, yaya askerlerini %5 ucuzlatır;
+    indirim en fazla %20 olur.
 
 
-    **İdeal geç oyun kompozisyonu:** Menzilli askerlere karşı Hearth Troop, onların zayıf olduğu süvariye karşı
-    Halberdier kullan ve Trebuchet ekle. Shield Wall toplu piyadeye ekstra zırh verir; Tower ve Castle'lar Kale
-    Çağı'ndan itibaren iki kat temel ok atar. Saxons'ta Paladin ve Siege Onager yoktur.
+    **Geç oyun ordusu:** Menzilli askerlere karşı Hearth Troop kullan. Hearth Troop süvariye karşı zayıftır, o yüzden
+    süvariye Halberdier bas ve orduna Trebuchet ekle. Shield Wall, bir arada duran piyadeye ek zırh verir. Tower ve
+    Castle'ların da Kale Çağı'ndan itibaren temel ok sayısının iki katını atar. Saxons'ta Paladin ve Siege Onager
+    yoktur.
 
 
-    **Önerilen build:** [18 Pop Generic Man-at-Arms Rush](/tr/builds/maa-archers/)
+    **Önerilen build order:** [18 Pop Generic Man-at-Arms Rush](/tr/builds/maa-archers/)
