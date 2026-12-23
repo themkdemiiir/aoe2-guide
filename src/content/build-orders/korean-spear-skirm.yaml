@@ -1,7 +1,7 @@
 slug: korean-spear-skirm
 name:
   en: 18 Pop Korean Spear Skirm Rush
-  tr: 18 Köylü Korean Spear Skirm Baskını
+  tr: "18 Köylü Koreans Spearman ve Skirmisher Rush"
 difficulty: beginner
 targetAge: feudal
 durationMin: 9
@@ -18,6 +18,12 @@ steps:
     icons:
       - food
       - town-center
+    resources:
+      food: 6
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 8
     assign:
       en: +2 → wood, drop a lumber camp
@@ -25,12 +31,24 @@ steps:
     icons:
       - wood
       - lumber-camp
+    resources:
+      food: 6
+      wood: 2
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 9
     assign:
       en: +1 → lure and eat the first boar
       tr: +1 → ilk yaban domuzunu çek ve ye
     icons:
       - food
+    resources:
+      food: 7
+      wood: 2
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 11
     assign:
       en: +2 → eat the boar under the Town Center
@@ -38,6 +56,12 @@ steps:
     icons:
       - food
       - town-center
+    resources:
+      food: 9
+      wood: 2
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 12
     assign:
       en: +1 → build a house, then a mill on berries
@@ -46,6 +70,12 @@ steps:
       - house
       - mill
       - food
+    resources:
+      food: 10
+      wood: 2
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 13
     assign:
       en: +1 → lure the second boar
@@ -55,24 +85,42 @@ steps:
       tr: Yiyeceği uzatmak için scout ile geyikleri çek
     icons:
       - food
+    resources:
+      food: 11
+      wood: 2
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 15
     assign:
       en: +2 → remaining hunt under the Town Center
       tr: +2 → Town Center altındaki kalan avı topla
     icons:
       - food
+    resources:
+      food: 13
+      wood: 2
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 18
     phase: feudal
     time: "8:50"
     assign:
       en: +3 → berries; research Loom and click up to Feudal
-      tr: +3 → çalılar; Loom araştır ve Feudal'a tıkla
+      tr: +3 → çalılar; Loom araştır ve Feodal Çağ'a tıkla
     note:
       en: Feudal landing ~8:50 on 2 wood / 16 food
-      tr: Feudal geçişi ~8:50, 2 odun / 16 yiyecek üzerine
+      tr: Feodal Çağ geçişi ~8:50, 2 odun / 16 yiyecek üzerine
     icons:
       - food
       - loom
+    resources:
+      food: 16
+      wood: 2
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 18
     assign:
       en: Send 3 → the first lumber camp and 5 → a second lumber camp
@@ -80,6 +128,12 @@ steps:
     icons:
       - wood
       - lumber-camp
+    resources:
+      food: 8
+      wood: 10
+      gold: 0
+      stone: 0
+      builder: 0
   - assign:
       en: Build a Barracks and an Archery Range; push Spearmen forward as soon as they pop
       tr: Bir Barracks ve bir Archery Range kur; Spearman'ler çıkar çıkmaz öne sür
@@ -106,8 +160,8 @@ steps:
       - gold
       - mining-camp
   - assign:
-      en: Build a Blacksmith and research Fletching; wall up, then transition to Castle Age
-      tr: Bir Blacksmith kur ve Fletching araştır; surları çek, sonra Castle Age'e geç
+      en: Build a Blacksmith and research Fletching; wall up; send new villagers → wood until you can click up to Castle Age
+      tr: Bir Blacksmith kur ve Fletching araştır; surları çek; Kale Çağı'na tıklayabilene kadar yeni köylüleri → oduna gönder
     icons:
       - blacksmith
       - fletching
@@ -116,7 +170,7 @@ intro:
     Land in Feudal around 8:50 and apply forward Spearman-plus-Skirmisher pressure with cheap, trash-cost units that are
     easy to mass and hard to lose value on.
   tr: >-
-    Yaklaşık 8:50'de Feudal'a geç ve kolayca yığılan, değer kaybetmesi zor ucuz "çöp" birliklerle öne
+    Yaklaşık 8:50'de Feodal Çağ'a geç ve kolayca yığılan, değer kaybetmesi zor ucuz "çöp" birliklerle öne
     Spearman-Skirmisher baskısı uygula.
 strategy:
   en:
@@ -145,7 +199,7 @@ strategy:
       bu affedici ekonomi, build'i yeni başlayanlar ve düşük elo için bu kadar güçlü kılan şeydir.
     - >-
       Önce mızrakçılar öne çıkıp rakibin ekonomisini ve scout hattını tehdit eder, ardından Skirmisher'lar katılıp
-      rakibin çıkardığı her okçuyu doğrar; bu ikili neredeyse her Feudal kompozisyonuna cevap verir.
+      rakibin çıkardığı her okçuyu doğrar; bu ikili neredeyse her Feodal Çağ kompozisyonuna cevap verir.
     - >-
       Double-Bit Axe ve Horse Collar, tek Barracks ve tek Range'den durmadan üretirken odun ve çiftlik gelirini akışta
       tutar; sırf birkaç ekstra birlik için bunları atlamayın.
@@ -154,8 +208,8 @@ strategy:
       başroldeki seçim; Byzantines indirimli çöp birliklerle daha da fazla yığar, Lithuanians ise erken hız ve esnek bir
       devam sunar.
     - >-
-      7 köylüyü altına ancak çiftlikler yiyeceğini karşıladığında çekin, sonra surları çekip Castle'a tıklamadan önce
-      Blacksmith'ten Fletching alıp Skirmisher'ları güçlendirin.
+      7 köylüyü altına ancak çiftlikler yiyeceğini karşıladığında çekin, sonra surları çekip Kale Çağı'na tıklamadan
+      önce Blacksmith'ten Fletching alıp Skirmisher'ları güçlendirin.
     - >-
-      Castle Age'de doğal olarak Elite Skirmisher ve Pikeman'a geçer, altınınız varsa Crossbow ya da Knight devamı
+      Kale Çağı'nda doğal olarak Elite Skirmisher ve Pikeman'a geçer, altınınız varsa Crossbow ya da Knight devamı
       eklersiniz; çöp ordunuz haritayı tutarken baskıya devam edin.

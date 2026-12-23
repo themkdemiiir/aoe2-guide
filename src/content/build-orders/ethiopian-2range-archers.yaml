@@ -1,7 +1,7 @@
 slug: ethiopian-2range-archers
 name:
   en: Ethiopian 2-Range Archers for Team Games
-  tr: Takım Oyunları için Etiyopya 2 Menzilli Archer
+  tr: "Ethiopians 2 Okçuluk Binası Archer (Takım Oyunu)"
 difficulty: intermediate
 targetAge: feudal
 durationMin: 9
@@ -16,6 +16,12 @@ steps:
     icons:
       - food
       - town-center
+    resources:
+      food: 6
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 8
     assign:
       en: +2 → wood; build a house with one of them
@@ -23,6 +29,12 @@ steps:
     icons:
       - wood
       - house
+    resources:
+      food: 6
+      wood: 2
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 9
     assign:
       en: +1 → lure the first boar
@@ -32,6 +44,12 @@ steps:
       tr: Scout ile, tüm koyunları bulduktan sonra 1–3 geyik çek
     icons:
       - food
+    resources:
+      food: 7
+      wood: 2
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 15
     assign:
       en: +6 → hunt under the TC
@@ -42,6 +60,12 @@ steps:
     icons:
       - food
       - town-center
+    resources:
+      food: 13
+      wood: 2
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 16
     assign:
       en: +1 → gold, build a mining camp
@@ -49,6 +73,12 @@ steps:
     icons:
       - gold
       - mining-camp
+    resources:
+      food: 13
+      wood: 2
+      gold: 1
+      stone: 0
+      builder: 0
   - villagers: 18
     assign:
       en: +2 → hunt under the TC; research Loom
@@ -56,17 +86,29 @@ steps:
     icons:
       - food
       - loom
+    resources:
+      food: 15
+      wood: 2
+      gold: 1
+      stone: 0
+      builder: 0
   - villagers: 18
     phase: feudal
     time: "8:50"
     assign:
       en: Click up to Feudal at 18 pop (2 wood / 15 food / 1 gold)
-      tr: 18 nüfusta Feudal'a tıkla (2 odun / 15 yiyecek / 1 altın)
+      tr: 18 nüfusta Feodal Çağ'a tıkla (2 odun / 15 yiyecek / 1 altın)
     note:
       en: Perfect landing time is 8:50
       tr: İdeal varış zamanı 8:50
     icons:
       - loom
+    resources:
+      food: 15
+      wood: 2
+      gold: 1
+      stone: 0
+      builder: 0
   - villagers: 18
     assign:
       en: 7 from the TC → lumber camp; 2 → barracks + house; 2 → straggler trees
@@ -76,21 +118,41 @@ steps:
       - barracks
       - house
       - wood
+    resources:
+      food: 4
+      wood: 11
+      gold: 1
+      stone: 0
+      builder: 2
   - villagers: 18
     assign:
       en: Build 2 Archery Ranges and start Archers; 1 range vil → Blacksmith, the other → food
-      tr: 2 Okçu Menzili kur ve Archer üret; 1 menzil köylüsü → Demirci, diğeri → yiyecek
+      tr: 2 Okçuluk Binası kur ve Archer üret; 1 Okçuluk Binası köylüsü → Demirci, diğeri → yiyecek
     icons:
       - archery-range
       - archer
       - blacksmith
+    resources:
+      food: 5
+      wood: 11
+      gold: 1
+      stone: 0
+      builder: 1
   - villagers: 25
     assign:
-      en: +7 → gold; move 2 stragglers → food; research Fletching and attack
-      tr: +7 → altına; 2 ayrık ağaç köylüsü → yiyecek; Fletching araştır ve saldır
+      en: +7 → gold; move 2 stragglers → food; research Fletching and attack; the Blacksmith villager then adds Houses and
+        small walls
+      tr: +7 → altına; 2 ayrık ağaç köylüsü → yiyecek; Fletching araştır ve saldır; Demirci köylüsü sonra House ve küçük
+        duvarlar eklesin
     icons:
       - gold
       - fletching
+    resources:
+      food: 7
+      wood: 9
+      gold: 8
+      stone: 0
+      builder: 1
   - villagers: 31
     assign:
       en: +6 → berries; add farms as the sheep run out
@@ -98,22 +160,40 @@ steps:
     icons:
       - food
       - farm
+    resources:
+      food: 13
+      wood: 9
+      gold: 8
+      stone: 0
+      builder: 1
   - villagers: 33
     assign:
       en: +2 → wood
       tr: +2 → oduna
     icons:
       - wood
+    resources:
+      food: 13
+      wood: 11
+      gold: 8
+      stone: 0
+      builder: 1
   - villagers: 36
     assign:
       en: +3 → gold; build a Market and sell stone to click up to Castle
-      tr: +3 → altına; Pazar yap ve Castle'a tıklamak için taş sat
+      tr: +3 → altına; Pazar yap ve Kale Çağı'na tıklamak için taş sat
     icons:
       - gold
       - market
+    resources:
+      food: 13
+      wood: 11
+      gold: 11
+      stone: 0
+      builder: 1
   - assign:
       en: "In Castle: research Double-Bit Axe, Gold Mining, Bow Saw; Crossbow + Bodkin Arrow"
-      tr: "Castle'da: Double-Bit Axe, Gold Mining, Bow Saw araştır; Crossbow + Bodkin Arrow"
+      tr: "Kale Çağı'nda: Double-Bit Axe, Gold Mining, Bow Saw araştır; Crossbow + Bodkin Arrow"
     note:
       en: Drop a second lumber camp with 6 vils; keep attacking but don't lose your Archers
       tr: 6 köylüyle ikinci bir kütük kampı kur; saldırmaya devam et ama Archer'larını kaybetme
@@ -126,47 +206,53 @@ intro:
     Land in Feudal at 18 pop and open two Archery Ranges at once, leaning on Ethiopia's faster Archers and free age-up
     resources to flood the flank with arrows.
   tr: >-
-    18 nüfusta Feudal'a geç ve aynı anda iki Okçu Menzili aç; Etiyopya'nın hızlı Archer'ları ve bedava çağ atlama
+    18 nüfusta Feodal Çağ'a geç ve aynı anda iki Okçuluk Binası aç; Etiyopya'nın hızlı Archer'ları ve bedava çağ atlama
     kaynaklarına yaslanarak kanadı ok yağmuruna tut.
 strategy:
   en:
     - >-
       This is a flank build for team games: the objective is to get as many Archers as possible right away. Two ranges
       from the start means double the Archer output, and Ethiopia's faster Archers kite Skirmishers and disengage from
-      Scouts better than a generic ranged opening. Easiest with Ethiopians — slower civs usually go up at 20 pop instead.
+      Scouts better than a generic ranged opening. Easiest with Ethiopians — slower civs usually go up at 20 pop
+      instead.
     - >-
       The Dark Age is hunt-heavy — one boar, a deer lure, then a second boar — so you reach Feudal with almost no wood
-      banked. Get the new lumber camp and straggler vils onto wood immediately or Archer production will stall.
+      banked. Get your lumber camp villagers and straggler villagers onto wood immediately or Archer production will
+      stall.
     - >-
       You deliberately sacrifice economy in favor of army. Seven villagers go to gold in Feudal so Fletching lands fast
-      and you never run dry feeding two ranges; Ethiopia's free +100 food and +100 gold on each age-up cushions the heavy
-      military spend and speeds the click to Castle.
+      and you never run dry feeding two ranges; Ethiopia's free +100 food and +100 gold on each age-up cushions the
+      heavy military spend and speeds the click to Castle.
     - >-
       Add berries and farms only as your hunt expires, and use the Market to reach Castle Age faster by selling stone.
       The goal is to win in Feudal or early Castle — or build such a lead that you can fall back, add economy, and win
       later. If you're short on food, keep adding villagers to whatever resource you need.
     - >-
-      In Castle Age go straight for Crossbow and Bodkin Arrow with Bow Saw to keep the wood flowing; a second lumber camp
-      on six vils sustains the mass. Keep attacking but don't lose your Archers, and let your pocket ally's Scouts cover
-      your weakness to Skirmishers.
+      In Castle Age go straight for Crossbow and Bodkin Arrow with Bow Saw to keep the wood flowing; a second lumber
+      camp on six vils sustains the mass. Keep attacking but don't lose your Archers, and let your pocket ally's Scouts
+      cover your weakness to Skirmishers.
+    - To close the game, get a University for Ballistics, and add siege or a Monastery.
   tr:
     - >-
       Bu, takım oyunları için bir kanat build'idir: amaç hemen mümkün olduğunca çok Okçu çıkarmaktır. Baştan iki menzil,
-      iki kat Okçu üretimi demektir ve Etiyopya'nın hızlı Archer'ları Skirmisher'ları kitelemek ve Scout'lardan kaçmak için
-      normal bir menzilli açılıştan daha iyidir. En kolayı Etiyopya iledir — yavaş uygarlıklar genelde 20 nüfusta çıkar.
+      iki kat Okçu üretimi demektir ve Etiyopya'nın hızlı Archer'ları Skirmisher'ları kitelemek ve Scout'lardan kaçmak
+      için normal bir menzilli açılıştan daha iyidir. En kolayı Etiyopya iledir — yavaş uygarlıklar genelde 20 nüfusta
+      çıkar.
     - >-
-      Karanlık Çağ av ağırlıklıdır — bir yaban domuzu, bir geyik çekme, sonra ikinci yaban domuzu — bu yüzden Feudal'a
-      neredeyse hiç biriktirilmiş odun olmadan ulaşırsın. Yeni kütük kampını ve ayrık ağaç köylülerini hemen oduna
-      geçir, yoksa Okçu üretimi tıkanır.
+      Karanlık Çağ av ağırlıklıdır — bir yaban domuzu, bir geyik çekme, sonra ikinci yaban domuzu — bu yüzden Feodal
+      Çağ'a neredeyse hiç biriktirilmiş odun olmadan ulaşırsın. Kütük kampı ve ayrık ağaç köylülerini hemen oduna geçir,
+      yoksa Okçu üretimi tıkanır.
     - >-
-      Ordu uğruna ekonomiyi bilerek feda edersin. Feudal'da yedi köylü altına gider; böylece Fletching hızlı tamamlanır
-      ve iki menzili beslerken hiç kurumazsın. Etiyopya'nın her çağ atlayışında verdiği bedava +100 yiyecek ve +100 altın,
-      ağır askeri harcamayı yumuşatır ve Castle tıklamasını hızlandırır.
+      Ordu uğruna ekonomiyi bilerek feda edersin. Feodal Çağ'da yedi köylü altına gider; böylece Fletching hızlı
+      tamamlanır ve iki Okçuluk Binası'nı beslerken hiç kurumazsın. Etiyopya'nın her çağ atlayışında verdiği bedava +100
+      yiyecek ve +100 altın, ağır askeri harcamayı yumuşatır ve Kale Çağı tıklamasını hızlandırır.
     - >-
-      Meyve ve tarlaları yalnızca avın tükendikçe ekle ve Pazar'ı kullanarak taş satıp Castle Çağı'na daha hızlı ulaş.
-      Amaç Feudal'da ya da erken Castle'da kazanmak — ya da geri çekilip ekonomi ekleyerek sonradan kazanabileceğin kadar
-      büyük bir üstünlük kurmaktır. Yiyecek sıkıntısı çekersen, ihtiyacın olan kaynağa köylü eklemeye devam et.
+      Meyve ve tarlaları yalnızca avın tükendikçe ekle ve Pazar'ı kullanarak taş satıp Kale Çağı'na daha hızlı ulaş.
+      Amaç Feodal Çağ'da ya da erken Kale Çağı'nda kazanmak — ya da geri çekilip ekonomi ekleyerek sonradan
+      kazanabileceğin kadar büyük bir üstünlük kurmaktır. Yiyecek sıkıntısı çekersen, ihtiyacın olan kaynağa köylü
+      eklemeye devam et.
     - >-
-      Castle Çağı'nda doğrudan Crossbow ve Bodkin Arrow'a git, odunu akıtmak için Bow Saw'ı da al; altı köylüyle ikinci
+      Kale Çağı'nda doğrudan Crossbow ve Bodkin Arrow'a git, odunu akıtmak için Bow Saw'ı da al; altı köylüyle ikinci
       bir kütük kampı kitleyi besler. Saldırmaya devam et ama Archer'larını kaybetme ve cep müttefikinin Scout'larının
       Skirmisher zaafını kapatmasına izin ver.
+    - Oyunu bitirmek için Ballistics amacıyla University kur; kuşatma ya da Monastery ekle.

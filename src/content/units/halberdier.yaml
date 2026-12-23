@@ -3,8 +3,8 @@ name:
   en: Halberdier
   tr: Halberdier
 role:
-  en: anti-cavalry infantry
-  tr: süvari avcısı piyade
+  en: infantry against cavalry
+  tr: süvariye karşı piyade
 line: spearman-line
 lineRank: 3
 description:

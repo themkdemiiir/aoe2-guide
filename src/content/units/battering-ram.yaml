@@ -3,8 +3,8 @@ name:
   en: Battering Ram
   tr: Battering Ram
 role:
-  en: siege
-  tr: kuşatma
+  en: siege against buildings
+  tr: binalara karşı kuşatma
 line: ram-line
 lineRank: 1
 description:

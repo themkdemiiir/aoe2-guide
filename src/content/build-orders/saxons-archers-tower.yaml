@@ -1,0 +1,172 @@
+slug: saxons-archers-tower
+name:
+  en: 18 Pop Saxon Archers and Tower
+  tr: 18 Köylü Saxons Archer ve Kule
+difficulty: advanced
+targetAge: castle
+durationMin: 20
+checkedPatch: "188329"
+civsRecommended:
+  - saxons
+steps:
+  - villagers: 6
+    assign:
+      en: 6 → sheep under the TC; the first ones build 2 Houses
+      tr: 6 → TC altındaki koyunlara; ilk gelenler 2 ev kurar
+    icons:
+      - food
+      - house
+    resources:
+      food: 6
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 9
+    assign:
+      en: +3 → wood, build a Lumber Camp
+      tr: +3 → oduna, Lumber Camp kur
+    note:
+      en: Each Mill, Lumber Camp and Mining Camp gives the Saxons 35 food and 10 stone
+      tr: Her Mill, Lumber Camp ve Mining Camp Saxons'a 35 yiyecek ve 10 taş verir
+    icons:
+      - wood
+      - lumber-camp
+    resources:
+      food: 6
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 10
+    assign:
+      en: +1 → lure the first boar
+      tr: +1 → ilk domuzu çek
+    icons:
+      - food
+    resources:
+      food: 7
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 12
+    assign:
+      en: +2 → food under the TC
+      tr: +2 → TC altındaki yiyeceğe
+    icons:
+      - food
+    resources:
+      food: 9
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 16
+    assign:
+      en: +4 → berries; the first one builds a House and a Mill; lure the second boar
+      tr: +4 → böğürtlene; ilki bir ev ve bir Mill kurar; ikinci domuzu çek
+    icons:
+      - house
+      - mill
+      - food
+    resources:
+      food: 13
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 18
+    phase: feudal
+    time: "8:50"
+    assign:
+      en: +2 → food under the TC; research Loom, then click Feudal Age
+      tr: +2 → TC altındaki yiyeceğe; Loom araştır, sonra Feodal Çağ'a tıkla
+    icons:
+      - food
+      - loom
+    resources:
+      food: 15
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 18
+    assign:
+      en: "While you age up: 4 food villagers → wood, build a second Lumber Camp"
+      tr: "Çağ atlarken: yiyecekten 4 köylü → oduna, ikinci bir Lumber Camp kur"
+    icons:
+      - wood
+      - lumber-camp
+    resources:
+      food: 11
+      wood: 7
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 18
+    assign:
+      en: 1 wood and 1 food villager build a Barracks and a House, then an Archery Range
+      tr: Odundan 1 ve yiyecekten 1 köylü Barracks ve ev, sonra bir Archery Range kurar
+    icons:
+      - barracks
+      - house
+      - archery-range
+    resources:
+      food: 10
+      wood: 6
+      gold: 0
+      stone: 0
+      builder: 2
+  - assign:
+      en: "Feudal: put 3 villagers on gold; train Archers without a pause; research Double-Bit Axe"
+      tr: "Feodal Çağ: 3 köylüyü altına koy; durmadan Archer üret; Double-Bit Axe araştır"
+    icons:
+      - gold
+      - archer
+      - double-bit-axe
+  - assign:
+      en: Build a Mining Camp on stone, then a Watch Tower next to your gold; research Horse Collar
+      tr: Taşa bir Mining Camp, sonra altınının yanına bir Watch Tower kur; Horse Collar araştır
+    icons:
+      - mining-camp
+      - watch-tower
+      - horse-collar
+  - assign:
+      en: New villagers → wood and farms; attack with your first 3 Archers; build a Blacksmith and research Fletching
+      tr: Yeni köylüler → oduna ve tarlalara; ilk 3 Archer ile saldır; bir Blacksmith kur ve Fletching araştır
+    icons:
+      - farm
+      - blacksmith
+      - fletching
+  - phase: castle
+    time: "20:10"
+    assign:
+      en: Click Castle Age
+      tr: Kale Çağı'na tıkla
+    icons:
+      - gold
+  - assign:
+      en: "Castle: build 2 Town Centers; research Gold Mining, Crossbowman, Bodkin Arrow and Bow Saw"
+      tr: "Kale Çağı: 2 Town Center kur; Gold Mining, Crossbowman, Bodkin Arrow ve Bow Saw araştır"
+    icons:
+      - town-center
+      - crossbowman
+      - bodkin-arrow
+intro:
+  en: "**Goal:** Use the free stone of the Saxon camps for a tower, press with Archers, then grow on three Town Centers.
+    **Recommended civs:** Saxons."
+  tr: "**Hedef:** Saxons kamplarının bedava taşını bir kuleye harca, Archer ile baskı kur, sonra üç Town Center ile büyü.
+    **Önerilen uygarlıklar:** Saxons."
+strategy:
+  en:
+    - The tower protects your gold, so all Archers can leave the base. Do not use it to attack.
+    - Every camp pays back food and stone. Build a new one when the old trees are far away.
+    - More Town Centers make your foot soldiers 5% cheaper each, up to 20%. That is why the plan ends in three Town
+      Centers.
+    - Three Archers are enough to stop work on wood or gold. Go home when the enemy brings Skirmishers or Scouts.
+  tr:
+    - Kule altınını korur, böylece bütün Archer'lar üsten çıkabilir. Onu saldırı için kullanma.
+    - Her kamp yiyecek ve taş getirir. Ağaçlar uzaklaşınca yenisini kur.
+    - Her yeni Town Center piyadeni %5 ucuzlatır, en fazla %20. Plan bu yüzden üç Town Center ile biter.
+    - Üç Archer odunda ya da altında işi durdurmaya yeter. Rakip Skirmisher ya da Scout getirirse eve dön.

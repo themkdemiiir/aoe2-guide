@@ -3,8 +3,8 @@ name:
   en: Onager
   tr: Onager
 role:
-  en: siege
-  tr: kuşatma
+  en: siege against groups
+  tr: gruplara karşı kuşatma
 line: mangonel-line
 lineRank: 2
 description:

@@ -48,6 +48,7 @@ Step 3 writes these files:
 
 - `src/data/civ-meta.json`
 - `src/data/map-meta.json`
+- `src/data/civ-game-length.json`
 - `src/data/civ-cube-dims.json`
 - `src/data/civ-matchups-current.json`
 - `public/civ-cube.json`
@@ -56,9 +57,19 @@ Step 3 writes these files:
 Each value is `civs.<a>.<b> = [win rate of a, games]`.
 It lists a pair only from `minGames` games. The source is the weekly aoestats.io files.
 
+`civ-game-length.json` holds the 1v1 win rate of each civilization by the length of the game in minutes.
+Each value is `civs.<civ>.<bracket> = [win rate, games]`. The source is the `duration` column of the weekly files.
+
 `civ-tech-tree.json` lists the units and techs that each civilization can build.
 The source is the tree files of aoe2techtree at the pinned commit. `pnpm data:slice` writes it.
 It lists only the entries that two or more civilizations share.
+
+## Pictures
+
+- `public/images/game/` holds art of the game: map pictures, minimaps, unit portraits, civilization drawings and the parchment.
+  `node scripts/import-game-art.mjs <game folder>` copies it from an installed game. The Game Content Usage Rules of Microsoft apply.
+- `public/images/paintings/` holds the header paintings. They are AI pictures (GPT Image 2.6), and each file says so in its metadata.
+  `node scripts/import-paintings.mjs <folder with PNG files>` writes the three widths.
 
 ## Generated data files (do not edit by hand)
 
@@ -97,6 +108,23 @@ strategy / composition for every civ" videos.
 - the source guide's source material (the PDF + transcripts) is kept **local-only and gitignored**
   (`guide-sources/reference/hera-*`) — never committed or redistributed; we cite a pro player's build guide and link his channels.
 - Builds carry `source.author: "a pro player's build guide"` + the Patreon link.
+
+Five builds have no section in that guide. `fc-knights-pocket`, `fire-galleys-and-archers`, `galley-rush` and
+`men-at-arms-towers` follow public pages of aoecompanion.com (2020 to 2021). `30pop-fast-imp-generic` follows a transcript.
+
+Seven builds came in on 2026-12-23. Each one has two or more sources that agree on the Dark Age and on the plan.
+The steps are facts in our own words. A time without a listed source is arithmetic: 25 s for each villager, 25 s for Loom,
+130 s for Feudal Age.
+
+| Build | Sources (`BOG` = buildorderguide.com/builds/, `IDLE` = idletc.com/build/) |
+|---|---|
+| `scouts-into-knights` | BOG `52IbUYKZOhPRwcQ3qUJC` (split and times), BOG `3`, IDLE `capoch-franks-19-pop-scouts-opening` |
+| `2range-archers-crossbows` | BOG `4` (split and times), IDLE `capoch-fast-archer-opening`, IDLE `archer-rush-crossbow` |
+| `champi-rush` | BOG `sAEOIuVofq00Htmq8d2v` (split), BOG `oA9xmEKWiNPihlcoXnWK`. The Feudal time is arithmetic |
+| `portuguese-arena-castle-drop` | BOG `293hM38cWSHqhUvJZKP7` (split and times), BOG `waVxaGiR75R97DexFlQN` |
+| `aztec-monk-siege-arena` | BOG `29` (split and times), IDLE `capoch-aztec-siege-monk-push-arena` |
+| `varangian-scouts-bloodlines` | BOG `fu0YV2WcPohvmRYBbNqv` (split), IDLE `hera-varangians-19-pop-bloodlines-scouts`. The Feudal time is arithmetic |
+| `saxons-archers-tower` | IDLE `hera-saxons-archers-tower` (steps and Castle click), BOG `PcnX60VqCozYgHsvn3nk`. The Feudal time is arithmetic |
 
 ## What is NOT source-verified (and must be treated as editorial)
 

@@ -1,7 +1,7 @@
 slug: men-at-arms-towers
 name:
   en: Men-at-Arms + Tower Rush
-  tr: Men-at-Arms + Kule Baskını
+  tr: "Man-at-Arms ve Kule Rush"
 difficulty: advanced
 targetAge: feudal
 durationMin: 10
@@ -76,12 +76,11 @@ steps:
       - stone
     resources: { food: 14, wood: 4, gold: 0, stone: 1, builder: 0 }
   - villagers: 21
+    phase: feudal
+    time: "10:05"
     assign:
-      en: "+1 (→20) build Mining Camp next to gold; +1 (→21) mine gold; research Loom and advance to Feudal Age"
-      tr: "+1 (→20) altın yanına Mining Camp kur; +1 (→21) altın topla; Loom araştır ve Feodal Çağ'a geç"
-    note:
-      en: Research Loom in your Town Center
-      tr: Town Center'da Loom araştır
+      en: "+1 (→20) build Mining Camp next to gold; +1 (→21) mine gold; research Loom, then click up to Feudal Age"
+      tr: "+1 (→20) altın yanına Mining Camp kur; +1 (→21) altın topla; Loom araştır, sonra Feodal Çağ'a tıkla"
     icons:
       - mining-camp
       - gold
@@ -89,39 +88,45 @@ steps:
       - feudal-age
     resources: { food: 14, wood: 4, gold: 2, stone: 1, builder: 0 }
   - villagers: 21
-    phase: feudal
     assign:
-      en: "Feudal: upgrade Militia to Men-at-Arms; send the Militia plus your Stone/Gold villagers forward"
-      tr: "Feodal: Militia'yı Men-at-Arms'a yükselt; Militia ile taş/altın köylülerini öne gönder"
+      en: "After 40 gold, send the 2 gold villagers and 3 sheep villagers forward (5 in total); 4 sheep villagers → a Mining
+        Camp at your stone"
+      tr: "40 altından sonra 2 altın köylüsünü ve koyunlardan 3 köylüyü öne gönder (toplam 5); koyunlardan 4 köylü → taşın
+        yanında Mining Camp"
     icons:
       - man-at-arms
       - watch-tower
-    resources: { food: 14, wood: 4, gold: 0, stone: 0, builder: 3 }
+    resources:
+      food: 7
+      wood: 4
+      gold: 0
+      stone: 5
+      builder: 5
+  - villagers: 21
+    assign:
+      en: "Feudal: upgrade the Militia to Men-at-Arms and build your first tower just outside the enemy's reach"
+      tr: "Feodal Çağ: Militia'yı Men-at-Arms'a yükselt ve ilk kuleni rakibin hemen erişemeyeceği bir yere kur"
+    icons:
+      - man-at-arms
+      - watch-tower
+    resources:
+      food: 7
+      wood: 4
+      gold: 0
+      stone: 5
+      builder: 5
 intro:
   en: >-
     **Goal:** Control your opponent's access to resources by placing towers in strategic locations in their base and
-    severely restrict their economy. **Recommended civs:** The source guide is civ-agnostic — any civ can run it. It
-    works best with civilizations that have cheap or strong towers (Koreans, Japanese) or extra resources to fund
-    the forward commitment (Ethiopians, Vikings).
+    severely restrict their economy. **Recommended civs:** Any civ can play it. It works best with civs that have cheap or
+    strong towers (Koreans, Japanese) or extra resources for the attack (Ethiopians, Vikings).
   tr: >-
     **Hedef:** Rakibinin üssünde stratejik noktalara tower'lar dikerek kaynaklarına erişimini kes ve ekonomisini ciddi
-    ölçüde kısıtla. **Önerilen uygarlıklar:** Kaynak kılavuzu uygarlıktan bağımsızdır — her uygarlık bu build order'ı
-    uygulayabilir. Ucuz veya güçlü tower'lara sahip uygarlıklarla (Koreans, Japanese) ya da öne atılma masrafını
+    ölçüde kısıtla. **Önerilen uygarlıklar:** Her uygarlık bu sırayı oynayabilir. Ucuz veya güçlü tower'lara sahip uygarlıklarla (Koreans, Japanese) ya da öne atılma masrafını
     karşılayacak ekstra kaynakları olanlarla (Ethiopians, Vikings) en iyi sonucu alırsın.
 strategy:
   en:
-    - Queue villagers continuously and build 2 Houses at the start
-    - Send villagers to sheep until you have 6
-    - 1 villager builds a Lumber Camp; +3 villagers collect wood
-    - 1 villager lures the nearest boar
-    - 1 villager builds 2 Houses near the berries; 1 villager builds a Mill next to them
-    - +2 villagers to berries; lure the 2nd boar
-    - +3 villagers to sheep or boar food
-    - 1 villager builds a Barracks, trains 3 Militia, then goes to mine Stone
-    - 1 villager builds a Mining Camp next to your gold; 1 villager mines gold
     - Scout your opponent's base well to find their main gold and woodlines before going forward
-    - Upgrade Militia to Men-at-Arms as soon as Feudal arrives
-    - Send the Militia/Men-at-Arms plus your Stone and Gold villagers forward toward the enemy base
     - Build your first tower out of your opponent's reach — it becomes the defense for your second tower
     - Place towers on the enemy's gold and wood lines to deny those resources
     - Use Men-at-Arms to chase isolated villagers and to screen your tower builders
@@ -137,22 +142,8 @@ strategy:
     - >-
       This is a fairly complex build that needs practice to execute properly; it gets especially tricky micro-managing
       forward villagers and military while expanding your economy at home.
-    - >-
-      The large commitment means a failed rush is a significant economic setback — only commit once you have scouted a
-      good target.
   tr:
-    - Sürekli köylü üret ve başlangıçta 2 House inşa et
-    - 6 köylüye ulaşana kadar köylüleri koyunlara gönder
-    - 1 köylü Lumber Camp inşa eder; +3 köylü odun toplar
-    - 1 köylü en yakın domuzu çeker
-    - 1 köylü meyvelerin yanına 2 House inşa eder; 1 köylü yanlarına Mill kurar
-    - +2 köylü meyvelere; 2. domuzu çek
-    - +3 köylü koyun veya domuz yiyeceğine
-    - 1 köylü Barracks inşa eder, 3 Militia eğitir, ardından taş toplamaya geçer
-    - 1 köylü altın yanına Mining Camp kurar; 1 köylü altın toplar
     - Öne gitmeden önce rakibinin üssünü iyi scout'la; ana altın ve odun hatlarını bul
-    - Feodal Çağ gelir gelmez Militia'yı Men-at-Arms'a yükselt
-    - Militia/Men-at-Arms ile taş ve altın köylülerini düşman üssüne doğru öne gönder
     - İlk tower'ı rakibinin erişemeyeceği bir yere kur — bu tower, ikinci tower'ının savunması olur
     - Tower'ları düşmanın altın ve odun hatlarının üzerine koy; o kaynakları engelle
     - Men-at-Arms'ı yalnız köylüleri kovalamak ve tower inşaatçılarını korumak için kullan
@@ -168,6 +159,3 @@ strategy:
     - >-
       Bu oldukça karmaşık bir build; düzgün uygulamak için pratik gerektirir. Özellikle öne giden köylüleri ve askeri
       micro yaparken evdeki ekonomini büyütmek zorunda kalmak işleri güçleştirir.
-    - >-
-      Büyük taahhüt, başarısız bir rush'ın ciddi bir ekonomik kayba yol açacağı anlamına gelir — yalnızca iyi bir hedef
-      scout'ladıktan sonra taahhütte bulun.

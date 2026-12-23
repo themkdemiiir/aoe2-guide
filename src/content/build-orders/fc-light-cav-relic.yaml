@@ -1,7 +1,7 @@
 slug: fc-light-cav-relic
 name:
   en: Fast Castle Light Cav Relic Control
-  tr: Fast Castle Light Cav ile Kalıntı Kontrolü
+  tr: "Fast Castle Light Cavalry ile Relic Kontrolü"
 difficulty: intermediate
 targetAge: castle
 durationMin: 15
@@ -15,6 +15,12 @@ steps:
     icons:
       - food
       - town-center
+    resources:
+      food: 6
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 9
     assign:
       en: +3 → wood, drop a Lumber Camp
@@ -22,12 +28,24 @@ steps:
     icons:
       - wood
       - lumber-camp
+    resources:
+      food: 6
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 10
     assign:
       en: +1 → lure the first boar
       tr: +1 → ilk yaban domuzunu çek
     icons:
       - food
+    resources:
+      food: 7
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 11
     assign:
       en: +1 → build a House, then a Mill on the berries
@@ -36,6 +54,12 @@ steps:
       - house
       - mill
       - food
+    resources:
+      food: 8
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - assign:
       en: Lure all 3 deer to the Town Center with your scout
       tr: Atlı kâşifinle 3 geyiği de Şehir Merkezi'ne çek
@@ -45,12 +69,24 @@ steps:
     icons:
       - food
       - scout-cavalry
+    resources:
+      food: 8
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 14
     assign:
       en: +3 → hunt; lure the second boar before the first runs out
       tr: +3 → ava; ilki bitmeden ikinci yaban domuzunu çek
     icons:
       - food
+    resources:
+      food: 11
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 18
     assign:
       en: +4 → berries and add a House; once the boars run out, seed 3 farms with the freed-up sheep villagers
@@ -62,6 +98,12 @@ steps:
       - food
       - house
       - farm
+    resources:
+      food: 15
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 23
     assign:
       en: +5 → wood on a single Lumber Camp
@@ -69,20 +111,35 @@ steps:
     icons:
       - wood
       - lumber-camp
+    resources:
+      food: 15
+      wood: 8
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 25
     phase: feudal
+    time: "11:20"
     assign:
-      en: +2 → gold, then click Feudal Age (~11:20 / 8 wood, 15 food, 2 gold)
-      tr: +2 → altına, ardından Feudal Çağı'na tıkla (~11:20 / 8 odun, 15 yiyecek, 2 altın)
+      en: +2 → gold, then click Feudal Age (8 wood, 15 food, 2 gold)
+      tr: +2 → altına, ardından Feodal Çağ'a tıkla (8 odun, 15 yiyecek, 2 altın)
     note:
       en: Keep your gold income flowing for the Monastery
       tr: Manastır için altın gelirini akışta tut
     icons:
       - gold
+    resources:
+      food: 15
+      wood: 8
+      gold: 2
+      stone: 0
+      builder: 0
   - villagers: 27
     assign:
-      en: "Feudal: food-out vils → straggler trees; build a Barracks; make a Stable and a Market (2 vils each); +2 → wood on the single Lumber Camp"
-      tr: "Feudal: yiyeceği biten köylüler → tek ağaçlara; bir Kışla kur; bir Ahır ve bir Pazar yap (her birine 2 köylü); tek Kereste Kampı'nda +2 → oduna"
+      en: "Feudal: food-out vils → straggler trees; build a Barracks; make a Stable and a Market (2 vils each); +2 → wood on
+        the single Lumber Camp"
+      tr: "Feodal Çağ: yiyeceği biten köylüler → tek ağaçlara; bir Kışla kur; bir Ahır ve bir Pazar yap (her birine 2 köylü);
+        tek Kereste Kampı'nda +2 → oduna"
     note:
       en: Balance wood and gold for the Castle click
       tr: Kale tıklaması için odun ve altını dengele
@@ -91,7 +148,8 @@ steps:
       - stable
       - market
       - wood
-  - phase: castle
+  - villagers: 27
+    phase: castle
     time: "14:50"
     assign:
       en: Click Castle Age; research Double-Bit Axe and Horse Collar
@@ -113,13 +171,19 @@ steps:
       - town-center
       - light-cavalry
       - monk
+    resources:
+      food: 15
+      wood: 10
+      gold: 2
+      stone: 0
+      builder: 0
 intro:
   en: >-
     Race to Castle Age behind your walls, then flood the center with monks and a handful of Light Cavalry to scoop up
     every relic before your opponent reacts.
   tr: >-
-    Surlarının arkasında Kale Çağı'na koş, ardından merkezi Monk ve birkaç Light Cavalry ile doldurup rakip daha
-    tepki veremeden tüm kalıntıları kap.
+    Surlarının arkasında Kale Çağı'na koş, ardından merkezi Monk ve birkaç Light Cavalry ile doldurup rakip daha tepki
+    veremeden tüm kalıntıları kap.
 strategy:
   en:
     - >-
@@ -142,11 +206,11 @@ strategy:
       or a straight boom into Imperial if the game has gone quiet.
   tr:
     - >-
-      Bu her şeyden önce bir Arena build order'ıdır: tüm Feudal askerini atladığın için geçidini erken çevir ve açık
+      Bu her şeyden önce bir Arena build order'ıdır: tüm Feodal Çağ askerini atladığın için geçidini erken çevir ve açık
       merkezi tek çekişme alanı olarak gör.
     - >-
-      Feudal'daki Ahır ve Kışla esas olarak Kale Çağı'nı açmak ve sana hızlı bir askeri seçenek sunmak için var — fazla
-      yatırım yapma, sadece 14:50'ye doğru tıklamaya devam et.
+      Feodal Çağ'daki Ahır ve Kışla esas olarak Kale Çağı'nı açmak ve sana hızlı bir askeri seçenek sunmak için var —
+      fazla yatırım yapma, sadece 14:50'ye doğru tıklamaya devam et.
     - >-
       Kale iner inmez hemen bir Manastır kur ve keşiş basmaya başla. Asıl mesele kalıntılar: her biri, geç oyununu
       finanse eden yavaş bir altın akışı sağlarken rakibi de bu gelirden mahrum bırakır.
@@ -158,6 +222,6 @@ strategy:
       aksamadan boom'a geçersin.
     - >-
       Dört veya daha fazla kalıntıyı kontrol etmeyi hedefle, sonra devamını seç: harita kontrolünü ele geçirdiysen
-      şövalye-kuşatma baskısı ya da oyun sakinleştiyse doğrudan Imperial'e boom.
+      şövalye-kuşatma baskısı ya da oyun sakinleştiyse doğrudan İmparatorluk Çağı'na boom.
 source:
   author: "Hera — Strategy Guide (December 2025)"

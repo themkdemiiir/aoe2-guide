@@ -1,7 +1,7 @@
 slug: drush-fc
 name:
   en: Drush Fast Castle
-  tr: Drush Fast Castle (Drush ile Hızlı Kale)
+  tr: "Drush Fast Castle"
 difficulty: advanced
 targetAge: castle
 durationMin: 16
@@ -20,6 +20,12 @@ steps:
     icons:
       - food
       - town-center
+    resources:
+      food: 6
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 10
     assign:
       en: +4 → wood (build a Lumber Camp)
@@ -27,12 +33,24 @@ steps:
     icons:
       - wood
       - lumber-camp
+    resources:
+      food: 6
+      wood: 4
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 11
     assign:
       en: +1 → lure the first boar
       tr: +1 → ilk domuzu çek
     icons:
       - food
+    resources:
+      food: 7
+      wood: 4
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 12
     assign:
       en: +1 → 2 houses, then a Barracks; keep walling with palisades
@@ -43,6 +61,12 @@ steps:
     icons:
       - house
       - barracks
+    resources:
+      food: 7
+      wood: 4
+      gold: 0
+      stone: 0
+      builder: 1
   - villagers: 13
     assign:
       en: +1 → mine 10 gold, then back to the boar; make 3 Militia and send them forward with your Scout
@@ -53,12 +77,24 @@ steps:
     icons:
       - gold
       - militia
+    resources:
+      food: 8
+      wood: 4
+      gold: 0
+      stone: 0
+      builder: 1
   - villagers: 14
     assign:
       en: +1 → 2nd boar
       tr: +1 → 2. domuz
     icons:
       - food
+    resources:
+      food: 9
+      wood: 4
+      gold: 0
+      stone: 0
+      builder: 1
   - villagers: 19
     assign:
       en: +5 → berries (build a Mill)
@@ -66,28 +102,46 @@ steps:
     icons:
       - food
       - mill
+    resources:
+      food: 14
+      wood: 4
+      gold: 0
+      stone: 0
+      builder: 1
   - villagers: 23
     assign:
       en: +4 → wood on the same (1) Lumber Camp; research Loom
       tr: +4 → aynı (tek) Lumber Camp'te oduna; Loom araştır
     note:
       en: Don't delay Loom — a Feudal Scout can snipe villagers
-      tr: Loom'u geciktirme — Feudal bir Scout köylüleri avlayabilir
+      tr: Loom'u geciktirme — Feodal Çağ'daki bir Scout köylüleri avlayabilir
     icons:
       - wood
       - loom
+    resources:
+      food: 14
+      wood: 8
+      gold: 0
+      stone: 0
+      builder: 1
   - villagers: 27
     phase: feudal
     time: "12:35"
     assign:
       en: "+4 → gold; click Feudal Age, then finish walling and keep harassing with Militia + Scout"
-      tr: "+4 → altına; Feudal Age'e tıkla, ardından duvarı tamamla ve Militia + Scout ile baskıyı sürdür"
+      tr: "+4 → altına; Feodal Çağ'a tıkla, ardından duvarı tamamla ve Militia + Scout ile baskıyı sürdür"
     note:
       en: Eco split ~8 wood / 14 food / 4 gold
       tr: Ekonomi dağılımı ~8 odun / 14 yemek / 4 altın
     icons:
       - gold
       - militia
+    resources:
+      food: 14
+      wood: 8
+      gold: 4
+      stone: 0
+      builder: 1
   - villagers: 29
     assign:
       en: +2 → gold; build an Archery Range (2 vils) and a Blacksmith (1 vil)
@@ -96,14 +150,18 @@ steps:
       - gold
       - archery-range
       - blacksmith
-  - phase: castle
+  - villagers: 29
+    phase: castle
     time: "16:05"
     assign:
+      en: Click Castle Age
+      tr: Kale Çağı'na tıkla
+  - assign:
       en: "Castle: mass Archers from 1 Range; research Double-Bit Axe, Horse Collar, Fletching"
-      tr: "Castle: 1 Range'den Archer yığ; Double-Bit Axe, Horse Collar, Fletching araştır"
+      tr: "Kale Çağı: 1 Range'den Archer yığ; Double-Bit Axe, Horse Collar, Fletching araştır"
     note:
       en: Castle-first with an eco + tech lead
-      tr: Ekonomi + teknoloji üstünlüğüyle Castle-first
+      tr: Ekonomi + teknoloji üstünlüğüyle önce Kale Çağı
     icons:
       - archer
       - double-bit-axe
@@ -111,8 +169,8 @@ steps:
 intro:
   en: Harass with three Dark Age Militia, then reach Castle Age first with a clean economic and technology lead.
   tr: >-
-    Üç Dark Age Militia'sıyla baskı yap, ardından temiz bir ekonomi ve teknoloji üstünlüğüyle Castle Age'e ilk ulaşan
-    ol.
+    Üç Karanlık Çağ Militia'sıyla baskı yap, ardından temiz bir ekonomi ve teknoloji üstünlüğüyle Kale Çağı'na ilk
+    ulaşan ol.
 strategy:
   en:
     - >-
@@ -122,36 +180,38 @@ strategy:
       This is a true Drush, not a Men-at-Arms rush — never spend on the MAA upgrade. Every spare resource feeds the Fast
       Castle, so you land Castle Age around 16:05 with the lead intact.
     - >-
-      Wall as you go. Palisades around the boar and woodlines keep your Militia builders safe and stop the opponent from
-      trading the harassment back onto your own villagers.
+      Wall as you go. Your Barracks builder keeps walling with palisades and 1-2 Houses; close the walls so the opponent
+      cannot hit your villagers back.
     - >-
       Out of Castle Age, mass Archers from your single Range and follow Double-Bit Axe, Horse Collar, and Fletching to
       snowball the eco-and-tech advantage into a Crossbow timing. Add a 2nd Range only if you want all-in two-Range
       pressure — the standard line stays on one Range and grabs Bow Saw plus the Crossbow upgrade.
     - >-
-      Strong civs here are the archer powers — Britons, Ethiopians, Italians, Mayans, and Vikings — whose cheaper or
-      harder-hitting Archers convert the Castle-first lead directly into a winning unit.
+      Recommended civs are Britons, Ethiopians, Italians, Mayans, and Vikings.
     - >-
       If the opponent is already walled and turtling, drop the harassment early and lean on the boom: an early second
       Town Center behind your walls pulls the eco lead further ahead.
+    - Only play this if you can wall easily. If you are tower rushed or pressured, stay in Feudal and drop the Fast
+      Castle. In Castle Age add 1 Town Center quickly and wait before the third.
   tr:
     - >-
       Drush, planın ucuz tarafıdır: üç Militia ve Scout düşmanın ekonomisini dürterken sen tamamen yükselişe
       odaklanırsın. Bir iki köylüyü öldürmek bile rakibi kaynaktan çeker, çıkan panik ise onların kendi çağ atlamasını
       yavaşlatır.
     - >-
-      Bu gerçek bir Drush'tır, Men-at-Arms rush değil — MAA yükseltmesine asla harcama yapma. Her artan kaynak Fast
-      Castle'a gider, böylece üstünlük korunmuşken yaklaşık 16:05'te Castle Age'e ulaşırsın.
+      Bu gerçek bir Drush'tır, Men-at-Arms rush değil — MAA yükseltmesine asla harcama yapma. Her artan kaynak Fast Kale
+      Çağı'na gider, böylece üstünlük korunmuşken yaklaşık 16:05'te Kale Çağı'na ulaşırsın.
     - >-
-      İlerledikçe duvar ör. Domuz ve odun hatlarının çevresindeki palisade'ler Militia inşaatçılarını güvende tutar ve
-      rakibin baskıyı senin köylülerine geri çevirmesini engeller.
+      İlerledikçe duvar ör. Barracks'ı kuran köylü palisade ve 1-2 House ile duvara devam eder; rakip köylülerine
+      karşılık veremesin diye duvarı kapat.
     - >-
-      Castle Age'e geçince tek Range'inden Archer yığ; Double-Bit Axe, Horse Collar ve Fletching ile ekonomi ve
-      teknoloji avantajını bir Crossbow zamanlamasına çevir. İkinci bir Range'i yalnızca tam baskı (two-Range) istiyorsan
-      ekle — standart hat tek Range'de kalıp Bow Saw ve Crossbow yükseltmesini alır.
+      Kale Çağı'na geçince tek Range'inden Archer yığ; Double-Bit Axe, Horse Collar ve Fletching ile ekonomi ve
+      teknoloji avantajını bir Crossbow zamanlamasına çevir. İkinci bir Range'i yalnızca tam baskı (two-Range)
+      istiyorsan ekle — standart hat tek Range'de kalıp Bow Saw ve Crossbow yükseltmesini alır.
     - >-
-      Buradaki güçlü medeniyetler okçu güçleridir — Britons, Ethiopians, Italians, Mayans ve Vikings — daha ucuz ya da
-      daha sert vuran Archer'larıyla Castle-first üstünlüğünü doğrudan kazandıran bir birime dönüştürürler.
+      Önerilen medeniyetler Britons, Ethiopians, Italians, Mayans ve Vikings.
     - >-
       Rakip çoktan duvar örmüş ve turtle yapıyorsa baskıyı erken bırak ve boom'a yaslan: duvarlarının arkasında erken
       bir ikinci Town Center ekonomi üstünlüğünü daha da öne taşır.
+    - Bunu yalnızca kolayca duvarlanabiliyorsan oyna. Kule baskını ya da baskı yersen Feodal Çağ'da kal ve Fast
+      Castle'dan vazgeç. Kale Çağı'nda hızlıca 1 Town Center ekle, üçüncü için bekle.

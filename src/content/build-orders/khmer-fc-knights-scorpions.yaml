@@ -1,7 +1,7 @@
 slug: khmer-fc-knights-scorpions
 name:
   en: Khmer Fast Castle Knights and Scorpions
-  tr: Khmer Hızlı Kale Knights ve Scorpions
+  tr: "Khmer Fast Castle Knight ve Scorpion"
 difficulty: advanced
 targetAge: castle
 durationMin: 14
@@ -15,6 +15,12 @@ steps:
       tr: 6 → TC altında koyunda
     icons:
       - food
+    resources:
+      food: 6
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 9
     assign:
       en: +3 → wood, build Lumber Camp
@@ -22,12 +28,24 @@ steps:
     icons:
       - wood
       - lumber-camp
+    resources:
+      food: 6
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 11
     assign:
       en: +2 → first boar
       tr: +2 → ilk domuza
     icons:
       - food
+    resources:
+      food: 8
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 13
     assign:
       en: +1 (12) → build House + Mill on berries; +1 (13) → berries
@@ -36,12 +54,24 @@ steps:
       - house
       - mill
       - food
+    resources:
+      food: 10
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 14
     assign:
       en: +1 → second boar
       tr: +1 → ikinci domuza
     icons:
       - food
+    resources:
+      food: 11
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 18
     assign:
       en: +4 → berries; add a House (no second Mill needed)
@@ -49,6 +79,12 @@ steps:
     icons:
       - food
       - house
+    resources:
+      food: 15
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 20
     assign:
       en: +1 (19) → wood; +1 (20) → build a Farm
@@ -56,6 +92,12 @@ steps:
     icons:
       - wood
       - farm
+    resources:
+      food: 16
+      wood: 4
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 23
     phase: feudal
     time: "10:55"
@@ -64,22 +106,33 @@ steps:
       tr: +3 → altına (Mining Camp); Loom araştır
     note:
       en: Click Feudal at 23 pop with 4 wood / 16 food / 3 gold
-      tr: 23 köylüyle Feudal Age'e tıkla — 4 odun / 16 yiyecek / 3 altın
+      tr: 23 köylüyle Feodal Çağ'a tıkla — 4 odun / 16 yiyecek / 3 altın
     icons:
       - gold
       - mining-camp
       - loom
+    resources:
+      food: 16
+      wood: 4
+      gold: 3
+      stone: 0
+      builder: 0
   - assign:
       en: "Feudal: seed 3 Farms with hunt villagers, then click Castle instantly — Khmer build NO Feudal buildings"
-      tr: "Feudal: 3 Farm'ı avcı köylülerle kur, sonra anında Castle'a tıkla — Khmer Feudal'da HİÇBİR bina kurmaz"
+      tr: "Feodal Çağ: 3 Farm'ı avcı köylülerle kur, sonra anında Kale Çağı'na tıkla — Khmer Feodal Çağ'da HİÇBİR bina kurmaz"
     note:
       en: Khmer need no building to age up; garrison villagers in houses and keep your Scout on defense
       tr: Khmer çağ atlamak için binaya ihtiyaç duymaz; köylüleri evlere yerleştir ve Scout'u savunmada tut
     icons:
       - farm
       - scout-cavalry
+    resources:
+      food: 16
+      wood: 4
+      gold: 3
+      stone: 0
+      builder: 0
   - villagers: 23
-    phase: castle
     assign:
       en: 4 hunt/straggler villagers → woodline; 2 more hunt/straggler villagers → gold; research Double-Bit Axe
       tr: 4 avcı/straggler köylü → ağaç hattına; 2 avcı/straggler köylü daha → altına; Double-Bit Axe araştır
@@ -90,9 +143,18 @@ steps:
       - wood
       - gold
       - double-bit-axe
-  - assign:
-      en: "Castle: build Stable + Blacksmith, research +1 cavalry armor, and pump Knights immediately"
-      tr: "Castle: Stable + Blacksmith kur, +1 süvari zırhı araştır ve hemen Knight üret"
+    resources:
+      food: 10
+      wood: 8
+      gold: 5
+      stone: 0
+      builder: 0
+  - phase: castle
+    assign:
+      en: "Castle: build Stable + Blacksmith, research +1 cavalry armor and pump Knights immediately; new villagers → farms
+        and gold"
+      tr: "Kale Çağı: Stable + Blacksmith kur, +1 süvari zırhı araştır ve hemen Knight üret; yeni köylüler → tarlalara ve
+        altına"
     icons:
       - stable
       - blacksmith
@@ -106,8 +168,8 @@ intro:
     **Goal:** Exploit Khmer's no-building-prerequisite bonus to skip Feudal structures entirely and slam into Castle Age
     (~13:30) with an aggressive Knight-and-Scorpion push.
   tr: >-
-    **Amaç:** Khmer'in bina ön koşulu gerektirmeyen bonusunu kullanarak Feudal binalarını tamamen atla ve agresif bir
-    Knight-Scorpion baskısıyla Castle Age'e (~13:30) gir.
+    **Amaç:** Khmer'in bina ön koşulu gerektirmeyen bonusunu kullanarak Feodal Çağ binalarını tamamen atla ve agresif
+    bir Knight-Scorpion baskısıyla Kale Çağı'na (~13:30) gir.
 strategy:
   en:
     - >-
@@ -131,21 +193,21 @@ strategy:
       relic-backed Monk play in the late game.
   tr:
     - >-
-      Khmer'in imza numarası: köylülerin çağ atlamak için bir binaya yürümesi gerekmez, bu yüzden Feudal biter bitmez
-      Barracks ya da Stable için odun harcamadan Castle'a tıklarsın. Kazanılan bu zaman ve kaynak, build'in tüm
-      mantığını oluşturur.
+      Khmer'in imza numarası: köylülerin çağ atlamak için bir binaya yürümesi gerekmez, bu yüzden Feodal Çağ biter
+      bitmez Barracks ya da Stable için odun harcamadan Kale Çağı'na tıklarsın. Kazanılan bu zaman ve kaynak, build'in
+      tüm mantığını oluşturur.
     - >-
-      Tehlikeli Feudal-Castle geçiş penceresini gizli evler ve Scout'unla savun — henüz askerin yok, bu yüzden Town
-      Center ve duvarlarını köylü kaybını zorlaştıracak şekilde konumlandır.
+      Tehlikeli Feodal Çağ-Kale Çağı geçiş penceresini gizli evler ve Scout'unla savun — henüz askerin yok, bu yüzden
+      Town Center ve duvarlarını köylü kaybını zorlaştıracak şekilde konumlandır.
     - >-
-      Castle'a ulaşır ulaşmaz Stable ve Blacksmith'i birlikte kur, +1 süvari zırhı al ve durmadan Knight üretmeye başla;
-      ileri bir Siege Workshop, Scorpion'ların okçu yığınlarını temizlemesini ve harita baskısı kurmasını sağlar.
+      Kale Çağı'na ulaşır ulaşmaz Stable ve Blacksmith'i birlikte kur, +1 süvari zırhı al ve durmadan Knight üretmeye
+      başla; ileri bir Siege Workshop, Scorpion'ların okçu yığınlarını temizlemesini ve harita baskısı kurmasını sağlar.
     - >-
       Buradaki Khmer güç sıçraması Scorpion'lardır — bonus hasarları piyade ve okçu kümelerini biçerken Knight'lar
       yaklaşmaya çalışan her şeyi cezalandırır.
     - >-
       **Zayıf olduğu:** Süvariyi sert sayan Camel ve Pikeman kompozisyonları; mükemmel duvar çekip Crossbow + Pike ile
-      senin Castle zamanlamana yetişen rakipler.
+      senin Kale Çağı zamanlamana yetişen rakipler.
     - >-
       **Devamı:** Baskı tıkanırsa arkaya ek Town Center kur, ardından geç oyunda Elite Battle Elephant veya relic
       destekli Monk oyununa geçiş yap.

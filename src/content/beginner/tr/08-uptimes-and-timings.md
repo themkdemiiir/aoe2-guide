@@ -1,13 +1,13 @@
 ---
 slug: 08-uptimes-and-timings
 title: "Çağ Atlama Süreleri ve Zamanlamalar"
-description: "Çağ atlama süreleri ve zamanlamalar: Feudal süresinin 25 saniyelik pop hesabı, oyun kazandıran zamanlama saldırıları ve Castle-Imperial referansları."
+description: "Çağ atlama süreleri ve zamanlamalar: Feodal Çağ süresinin 25 saniyelik pop hesabı, oyun kazandıran zamanlama saldırıları ve Kale Çağı-İmparatorluk Çağı referansları."
 order: 8
 ---
 
-**Çağ atlama süren**, bir sonraki çağa tıkladığın andaki oyun içi saattir. Bu bir his değil, bir hesaptır. Her köylü ve **Loom (Dokuma Tezgahı)** üretimi tam olarak **25 saniye** sürdüğü için, Feudal çağ süren tıklamadan önce kaç şeyi sıraya soktuğunun doğrudan sonucudur.
+**Çağ atlama süren**, bir sonraki çağa tıkladığın andaki oyun içi saattir. Bu bir his değil, bir hesaptır. Her köylü ve **Loom (Dokuma Tezgahı)** üretimi tam olarak **25 saniye** sürdüğü için, Feodal Çağ süren tıklamadan önce kaç şeyi sıraya soktuğunun doğrudan sonucudur.
 
-## Feudal süresi sadece pop hesabıdır
+## Feodal Çağ süresi sadece pop hesabıdır
 
 Çağ atlamadan önce Town Center'ın ürettiği her şeyi topla, 25 saniyeyle çarp; karşına süren için katı bir alt sınır çıkar.
 
@@ -17,7 +17,7 @@ order: 8
 | 23 pop + Loom | 22 köylü + scout + Loom | ~10:30 |
 | 18 pop (hızlı) | daha az köylü, Loom yok | ~8:25 |
 
-Düşük pop daha hızlı ve daha agresif bir çağ atlama demektir ama ekonomi zayıf kalır. Yüksek pop daha yavaş bir saat ama Feudal'da seni bekleyen daha çok köylü demektir. Hiçbiri tek başına "doğru" değildir; bunlar farklı oyun planlarıdır. Önemli olan **kendi sayını bilmen** ve onu her oyunda tutturmandır.
+Düşük pop daha hızlı ve daha agresif bir çağ atlama demektir ama ekonomi zayıf kalır. Yüksek pop daha yavaş bir saat ama Feodal Çağ'da seni bekleyen daha çok köylü demektir. Hiçbiri tek başına "doğru" değildir; bunlar farklı oyun planlarıdır. Önemli olan **kendi sayını bilmen** ve onu her oyunda tutturmandır.
 
 ## Temiz zamanlamalar neden oyun kazandırır
 
@@ -29,23 +29,23 @@ Bir zamanlama, ordunun rakibinin en savunmasız olduğu anda gelmesidir. Keskin 
 
 Asıl hasar sadece öldürdüklerin değildir; rakibe yaşattığın her saniye köylü **boşta kalma süresi**dir. TC altına altı köylüyü sıkıştıran bir scout, gerçekte öldürdüğü tek köylüden çok daha değerlidir.
 
-## Castle Çağına geçiş
+## Kale Çağı'na geçiş
 
-Aynı disiplin Castle Çağı geçişine de taşınır. Saati temiz tutmak için:
+Aynı disiplin Kale Çağı geçişine de taşınır. Saati temiz tutmak için:
 
 - **Odunu düşük tut.** Bankada bekleyen odun, harcanmamış ekonomidir. Sadece bir sonraki binalarının ihtiyacı kadar biriktir.
 - **Çiftlikleri (farm) erken kur** ki köylüler iş değiştirirken yemek akmaya devam etsin.
 - **Altına doğru zamanda geç** — çok erken askerini aç bırakır, çok geç çağ atlamayı yavaşlatır.
 - **Çağ atlama binalarını önceden kur** (Blacksmith, ek üretim binaları) ki tıkladığın an harcamaya başlayasın.
 
-## Castle ve Imperial referans noktaları
+## Kale Çağı ve İmparatorluk Çağı referans noktaları
 
 Kendini meta ile kıyaslamak için bunları kullan:
 
 | Hedef | İyi | En hızlı (güçlü uygarlık) |
 |---|---|---|
 | **3 TC arbalest** | ~32:00 altı | güçlü okçu uygarlıklarıyla 26–28 dk |
-| **Scout / Knight Imperial** | ~32–36 dk | — |
+| **Scout / Knight İmparatorluk Çağı** | ~32–36 dk | — |
 
 Gerçek oyunların bu sürelerin birkaç dakika gerisinde kalıyorsa, sızıntı neredeyse her zaman **boşta kalan üretim** ya da **biriken kaynaklar**dır; eksik bir numara değil. Önce sıkıcı temel işleri düzelt.
 

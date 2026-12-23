@@ -3,8 +3,8 @@ name:
   en: Siege Ram
   tr: Siege Ram
 role:
-  en: siege
-  tr: kuşatma
+  en: siege against buildings
+  tr: binalara karşı kuşatma
 line: ram-line
 lineRank: 3
 description:

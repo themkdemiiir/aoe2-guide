@@ -1,7 +1,7 @@
 slug: 30pop-fast-imp-generic
 name:
   en: 30 Pop Fast Imperial Age (Generic)
-  tr: 30 Köylü Hızlı İmparatorluk Çağı (Genel)
+  tr: "30 Köylü Fast Imperial (Genel)"
 difficulty: advanced
 targetAge: imperial
 durationMin: 21
@@ -39,10 +39,11 @@ steps:
     icons:
       - food
   - villagers: 30
-    time: "13:00"
+    phase: feudal
+    time: "13:25"
     assign:
       en: Villagers 29-30 → gold (build a Mining Camp); click Feudal Age at 30 pop
-      tr: Köylü 29-30 → altına (Mining Camp kur); 30 köylüyle Feudal Age'e tıkla
+      tr: Köylü 29-30 → altına (Mining Camp kur); 30 köylüyle Feodal Çağ'a tıkla
     icons:
       - gold
       - mining-camp
@@ -50,22 +51,23 @@ steps:
     phase: feudal
     assign:
       en: Feudal arrives — 1 villager builds the Blacksmith, 2 build the Market then return to wood
-      tr: Feudal gelir — 1 köylü Blacksmith kurar, 2 köylü Market kurup oduna döner
+      tr: Feodal Çağ gelir — 1 köylü Blacksmith kurar, 2 köylü Market kurup oduna döner
     icons:
       - blacksmith
       - market
   - villagers: 32
-    time: "16:30"
+    phase: castle
+    time: "16:55"
     assign:
       en: +2 villagers → gold; click Castle Age
-      tr: +2 köylü → altına; Castle Age'e tıkla
+      tr: +2 köylü → altına; Kale Çağı'na tıkla
     icons:
       - gold
   - villagers: 34
     phase: castle
     assign:
       en: Castle arrives — build a Monastery and a Siege Workshop; +2 villagers → wood
-      tr: Castle gelir — Monastery ve Siege Workshop kur; +2 köylü → oduna
+      tr: Kale Çağı gelir — Monastery ve Siege Workshop kur; +2 köylü → oduna
     icons:
       - monastery
       - siege-workshop
@@ -82,7 +84,7 @@ steps:
     phase: imperial
     assign:
       en: Click Imperial Age; aim for ~12 food / 9 wood / 8 gold
-      tr: Imperial Age'e tıkla; hedef ~12 yiyecek / 9 odun / 8 altın
+      tr: İmparatorluk Çağı'na tıkla; hedef ~12 yiyecek / 9 odun / 8 altın
     icons:
       - food
       - wood
@@ -92,28 +94,11 @@ intro:
     **Goal:** Reach Imperial Age at ~21 minutes through a balanced economy with no Feudal military investment.
     **Recommended civs:** Any civ with strong Imperial Age units.
   tr: >-
-    **Amaç:** Feudal'de hiç asker yatırımı yapmadan, dengeli bir ekonomiyle ~21. dakikada İmparatorluk Çağı'na ulaşmak.
-    **Önerilen medeniyetler:** Güçlü Imperial Age birimlerine sahip herhangi bir medeniyet.
+    **Amaç:** Feodal Çağ'da hiç asker yatırımı yapmadan, dengeli bir ekonomiyle ~21. dakikada İmparatorluk Çağı'na
+    ulaşmak. **Önerilen medeniyetler:** Güçlü İmparatorluk Çağı birimlerine sahip herhangi bir medeniyet.
 strategy:
   en:
-    - Villagers 1-6 on sheep under the Town Center
-    - Villagers 7-16 on wood (build 2 Lumber Camps)
-    - Villagers 17-20 on berries (build a Mill)
-    - Villagers 21-28 on food — boar, deer, and sheep
-    - Push deer toward the TC with the scout
-    - Villagers 29-30 on gold (build a Mining Camp)
-    - Click Feudal Age at 30 pop (~13:00)
     - No military production in Feudal Age — speed is the priority
-    - 1 villager builds the Blacksmith
-    - 2 villagers build the Market (return to wood when done)
-    - Add 2 villagers to gold
-    - Click Castle Age (~16:30)
-    - Build 1 Monastery and 1 Siege Workshop
-    - Add 2 villagers to wood
-    - When berries and hunt run out, move those villagers to farms
-    - Keep the economy balanced and grow your gold count
-    - Click Imperial Age (~21:00)
-    - In Imperial, aim for roughly 12 food / 9 wood / 8 gold
     - Build military as you transition to Imperial (Archers, Siege, Monks)
     - Expand the economy and multiply production buildings
     - >-
@@ -126,34 +111,17 @@ strategy:
       **Strong against:** Boom strategies that reach Imperial Age at the same time but with a weaker military; opponents
       who invest heavily in Castle Age units.
   tr:
-    - Köylü 1-6 Town Center altındaki koyunlarda
-    - Köylü 7-16 odunda (2 Lumber Camp kur)
-    - Köylü 17-20 meyvede (Mill kur)
-    - Köylü 21-28 yiyecekte — domuz, geyik ve koyun
-    - İzciyle geyikleri merkeze doğru sür
-    - Köylü 29-30 altında (Mining Camp kur)
-    - 30 köylüyle Feudal Age'e tıkla (~13:00)
-    - Feudal Age'de asker üretme — öncelik hız
-    - 1 köylü Blacksmith kurar
-    - 2 köylü Market kurar (bitince oduna döner)
-    - Altına 2 köylü ekle
-    - Castle Age'e tıkla (~16:30)
-    - 1 Monastery ve 1 Siege Workshop kur
-    - Oduna 2 köylü ekle
-    - Meyveler ve av tükendiğinde o köylüleri tarlalara geçir
-    - Ekonomiyi dengede tut, altın seviyeni artır
-    - Imperial Age'e tıkla (~21:00)
-    - Imperial'de yaklaşık 12 yiyecek / 9 odun / 8 altın hedefle
-    - Imperial'e geçerken ordunu kur (okçu, kuşatma, rahip)
+    - Feodal Çağ'da asker üretme — öncelik hız
+    - İmparatorluk Çağı'na geçerken ordunu kur (okçu, kuşatma, rahip)
     - Ekonomiyi genişlet ve üretim binalarını çoğalt
     - >-
-      30 Köylü Fast Imp uzun vadeli bir yatırım stratejisidir. Feudal baskısının pasif ekonomiyi sekteye uğratamadığı
-      kapalı haritalarda en iyi çalışır.
+      30 Köylü Fast Imp uzun vadeli bir yatırım stratejisidir. Feodal Çağ baskısının pasif ekonomiyi sekteye
+      uğratamadığı kapalı haritalarda en iyi çalışır.
     - >-
-      **Zayıf olduğu:** Sen duvarlanmayı tamamlamadan üssüne ulaşan Feudal veya Castle Age saldırıları; sürekli baskı
+      **Zayıf olduğu:** Sen duvarlanmayı tamamlamadan üssüne ulaşan Feodal Çağ veya Kale Çağı saldırıları; sürekli baskı
       uygulayabilen her rakip.
     - >-
-      **Güçlü olduğu:** Aynı anda Imperial Age'e ulaşan ama daha zayıf orduya sahip boom stratejileri; Castle Age
+      **Güçlü olduğu:** Aynı anda İmparatorluk Çağı'na ulaşan ama daha zayıf orduya sahip boom stratejileri; Kale Çağı
       birimlerine ağır yatırım yapan rakipler.
 source:
   author: Hera

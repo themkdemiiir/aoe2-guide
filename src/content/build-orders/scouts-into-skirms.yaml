@@ -1,7 +1,7 @@
 slug: scouts-into-skirms
 name:
   en: 18 Pop Scouts into Skirms
-  tr: 18 Köylü Scouts'tan Skirmisher'a
+  tr: "18 Köylü Scout, sonra Skirmisher"
 difficulty: intermediate
 targetAge: feudal
 durationMin: 9
@@ -19,6 +19,12 @@ steps:
     icons:
       - food
       - town-center
+    resources:
+      food: 6
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 8
     assign:
       en: +2 → wood, drop a lumber camp
@@ -26,18 +32,36 @@ steps:
     icons:
       - wood
       - lumber-camp
+    resources:
+      food: 6
+      wood: 2
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 9
     assign:
       en: +1 → lure and eat the first boar
       tr: +1 → ilk domuzu çek ve ye
     icons:
       - food
+    resources:
+      food: 7
+      wood: 2
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 10
     assign:
       en: +1 → hunt under the Town Center
       tr: +1 → Town Center altında avda
     icons:
       - food
+    resources:
+      food: 8
+      wood: 2
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 11
     assign:
       en: +1 → build a house, then a mill on berries
@@ -46,6 +70,12 @@ steps:
       - house
       - mill
       - food
+    resources:
+      food: 9
+      wood: 2
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 12
     assign:
       en: +1 → lure the second boar
@@ -55,6 +85,12 @@ steps:
       tr: Tüm koyunları bulunca, yiyeceği uzatmak için scout ile geyikleri çek
     icons:
       - food
+    resources:
+      food: 10
+      wood: 2
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 18
     phase: feudal
     time: "8:50"
@@ -63,10 +99,16 @@ steps:
       tr: +6 → Town Center altında avda; Loom araştır ve çağ atla
     note:
       en: Feudal landing ~8:50 on 2 wood / 16 food
-      tr: Feudal'a ~8:50'de iniş, 2 odun / 16 yiyecek ile
+      tr: Feodal Çağ'a ~8:50'de iniş, 2 odun / 16 yiyecek ile
     icons:
       - food
       - loom
+    resources:
+      food: 16
+      wood: 2
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 18
     assign:
       en: >-
@@ -83,6 +125,12 @@ steps:
       - lumber-camp
       - barracks
       - stable
+    resources:
+      food: 8
+      wood: 8
+      gold: 0
+      stone: 0
+      builder: 2
   - assign:
       en: Start Scout Cavalry; research Double-Bit Axe (Horse Collar optional); seed farms as the hunt runs dry
       tr: Scout Cavalry üretmeye başla; Double-Bit Axe araştır (Horse Collar isteğe bağlı); av tükenirken tarla ek
@@ -119,8 +167,8 @@ intro:
     Open with Scout Cavalry off an 18-pop Feudal landing, then layer in Skirmishers the moment the opponent shows
     Archers, giving you a cheap answer to both ranged play and Spearman responses.
   tr: >-
-    18 köylülük bir Feudal inişiyle Scout Cavalry baskısı başlat, ardından rakip Archers gösterir göstermez Skirmisher
-    ekleyerek hem menzilli oyuna hem de Spearman tepkisine ucuz bir yanıt elde et.
+    18 köylülük bir Feodal Çağ inişiyle Scout Cavalry baskısı başlat, ardından rakip Archers gösterir göstermez
+    Skirmisher ekleyerek hem menzilli oyuna hem de Spearman tepkisine ucuz bir yanıt elde et.
 strategy:
   en:
     - >-
@@ -130,8 +178,8 @@ strategy:
       Skirmishers are gold-free and hard-counter Archers, so this opening shrugs off the most common Feudal aggression
       while your Scouts keep punishing anything that steps outside walls.
     - >-
-      Keep the economy on wood and food early — Skirmishers and Scouts cost no gold, which lets you delay the gold move
-      until berries are spent and you split 6 onto a Mining Camp.
+      Keep the economy on wood and food early. Skirmishers and Scouts cost no gold, so you move 6 villagers to a Mining
+      Camp only once you have enough farms.
     - >-
       Blacksmith into Fletching plus archer armor is the key power-spike: it lifts your Skirmishers above the enemy's
       Archers and keeps your Scouts alive in the skirmish.
@@ -147,11 +195,11 @@ strategy:
       Önce Scouts gelir; köylülere baskı yapıp rakibi tepki vermeye zorlar. Skirmisher geçişi tepkiseldir, bu yüzden
       Range'i ancak rakibin gerçekten Archers'a yaslandığını gördüğünde kur.
     - >-
-      Skirmisher'lar altın gerektirmez ve Archers'ı sert şekilde sayar; böylece bu açılış en yaygın Feudal saldırısını
-      rahatça savuşturur, bu sırada Scouts duvar dışına çıkan her şeyi cezalandırmaya devam eder.
+      Skirmisher'lar altın gerektirmez ve Archers'ı sert şekilde sayar; böylece bu açılış en yaygın Feodal Çağ
+      saldırısını rahatça savuşturur, bu sırada Scouts duvar dışına çıkan her şeyi cezalandırmaya devam eder.
     - >-
-      Ekonomiyi erken dönemde odun ve yiyecekte tut — Skirmisher ve Scouts hiç altın harcamaz, bu da altına geçişi meyve
-      tükenip 6 köylüyü Mining Camp'e bölene kadar ertelemene izin verir.
+      Ekonomiyi erken dönemde odun ve yiyecekte tut. Skirmisher ve Scout hiç altın harcamaz; bu yüzden 6 köylüyü Mining
+      Camp'e ancak yeterli tarlan olunca gönderirsin.
     - >-
       Blacksmith'in ardından Fletching ve okçu zırhı asıl güç sıçramasıdır: Skirmisher'larını rakibin Archers'ının
       üzerine çıkarır ve çatışmada Scouts'unu hayatta tutar.
@@ -160,5 +208,5 @@ strategy:
       için, Huns ev kurmayı atladığı için, Malians ucuz binaları için, Lithuanians ise tüm açılışı hızlandıran erken
       yiyecek bonusu için.
     - >-
-      Castle Age'de bu, Knights destekli Elite Skirmisher'a temiz şekilde geçer — Skirmisher'lar Crossbow'lara karşı
-      perde olurken, Knights altın-fakiri Feudal'ında eksik kalan vurucu gücü sağlar.
+      Kale Çağı'nda bu, Knights destekli Elite Skirmisher'a temiz şekilde geçer — Skirmisher'lar Crossbow'lara karşı
+      perde olurken, Knights altın-fakiri Feodal Çağ'da eksik kalan vurucu gücü sağlar.

@@ -1,7 +1,7 @@
 slug: 17pop-japanese-maa-rush
 name:
   en: 17 Pop Japanese Man-at-Arms Rush
-  tr: 17 Pop Japon Man-at-Arms Baskını
+  tr: "17 Köylü Japanese Man-at-Arms Rush"
 difficulty: advanced
 targetAge: feudal
 durationMin: 9
@@ -63,7 +63,7 @@ steps:
     time: "8:25"
     assign:
       en: +1 → wood, research Loom, then click up to Feudal
-      tr: +1 → oduna git, Loom'u araştır, sonra Feudal'a tıkla
+      tr: +1 → oduna git, Loom'u araştır, sonra Feodal Çağ'a tıkla
     note:
       en: Land with roughly 3 on wood and 13 on food
       tr: Yaklaşık 3 odunda, 13 yiyecekte iken çağ atla
@@ -83,7 +83,7 @@ steps:
   - villagers: 17
     assign:
       en: 4 off the Town Center → wood; build an Archery Range, start Archers, research Man-at-Arms
-      tr: Şehir Merkezi'nden 4 kişi → oduna; Okçu Menzili kur, Archer bas, Man-at-Arms'ı araştır
+      tr: Şehir Merkezi'nden 4 kişi → oduna; Okçuluk Binası kur, Archer bas, Man-at-Arms'ı araştır
     icons:
       - archery-range
       - archer
@@ -115,15 +115,16 @@ intro:
     Reach Feudal Age around 8:25 and apply the fastest possible Man-at-Arms pressure, layering in Archers right behind
     the Militia.
   tr: >-
-    Yaklaşık 8:25'te Feudal Çağ'a ulaş ve mümkün olan en hızlı Man-at-Arms baskısını uygula; Militia'ların hemen arkasına Archer'ları da ekle.
+    Yaklaşık 8:25'te Feodal Çağ'a ulaş ve mümkün olan en hızlı Man-at-Arms baskısını uygula; Militia'ların hemen
+    arkasına Archer'ları da ekle.
 strategy:
   en:
     - >-
       This is the quickest Man-at-Arms timing in the game — Japanese infantry attack faster, so even a small group of
       Militia and Man-at-Arms punishes an unwalled opponent hard.
     - >-
-      The plan front-loads aggression: send the 3 Militia out the moment Feudal lands, then convert them to Man-at-Arms
-      and reinforce with Archers and Fletching to keep the push rolling.
+      The plan front-loads aggression: train the 3 Militia right after you click up and send them out at once, then
+      upgrade them to Man-at-Arms and reinforce with Archers and Fletching to keep the push rolling.
     - >-
       Your economy is deliberately thin, so the early damage has to pay for itself; idle enemy villagers and a slow wall
       are exactly what you are hunting for.
@@ -133,21 +134,25 @@ strategy:
     - >-
       If the opponent walls fast or counters with Scouts, ease off, secure your gold and wood, and transition cleanly
       into Castle Age Crossbows instead of throwing units away.
+    - Against Scouts, add a few Spearmen when you can afford them and wall up. Against Archers, wall up at once and
+      defend with your Archers, plus a Watch Tower if needed.
   tr:
     - >-
       Bu, oyundaki en hızlı Man-at-Arms zamanlamasıdır — Japon piyadeleri daha hızlı saldırdığı için küçük bir Milis ve
       Man-at-Arms grubu bile duvarsız bir rakibi ağır cezalandırır.
     - >-
-      Plan tüm ağırlığını erken saldırıya verir: Feudal gelir gelmez 3 Milisi dışarı yürüt, ardından onları
-      Man-at-Arms'a dönüştür ve Okçular ile Fletching ekleyerek baskıyı sürdür.
+      Plan tüm ağırlığını erken saldırıya verir: çağ atlamaya tıklar tıklamaz 3 Militia üret ve hemen yola çıkar,
+      ardından Man-at-Arms yükseltmesini yap ve Archer ile Fletching ekleyerek baskıyı sürdür.
     - >-
       Ekonomin bilerek zayıf tutulur, bu yüzden erken hasarın kendini ödemesi gerekir; aradığın şey tam olarak boşta
       duran düşman köylüleri ve yavaş örülen duvardır.
     - >-
       Bu açılışın zayıf noktası geç oyundur — savuşturulan bir baskı seni ekonomide geride bırakacağından, oyalanmak
-      yerine savaşı Feudal'da bitirmeye odaklan.
+      yerine savaşı Feodal Çağ'da bitirmeye odaklan.
     - >-
       Rakip hızlı duvar örerse veya Scout'larla karşılık verirse baskıyı gevşet, altın ve odununu güvene al ve
-      birlikleri ziyan etmek yerine temiz bir şekilde Castle Çağı Crossbow'larına geçiş yap.
+      birlikleri ziyan etmek yerine temiz bir şekilde Kale Çağı Crossbow'larına geçiş yap.
+    - Scout'lara karşı gücün yettiğinde birkaç Spearman ekle ve duvar çek. Archer'lara karşı hemen duvar çek ve
+      Archer'larınla, gerekirse bir Watch Tower ile savun.
 source:
   author: Hera

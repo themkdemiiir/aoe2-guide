@@ -1,0 +1,197 @@
+slug: varangian-scouts-bloodlines
+name:
+  en: 18 Pop Varangian Scouts with Bloodlines
+  tr: 18 Köylü Varangians Bloodlines Scout Rush
+difficulty: intermediate
+targetAge: feudal
+durationMin: 9
+checkedPatch: "188329"
+civsRecommended:
+  - varangians
+steps:
+  - villagers: 6
+    assign:
+      en: 6 → sheep under the TC; the first ones build 2 Houses
+      tr: 6 → TC altındaki koyunlara; ilk gelenler 2 ev kurar
+    icons:
+      - food
+      - house
+    resources:
+      food: 6
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 8
+    assign:
+      en: +2 → wood, build a Lumber Camp
+      tr: +2 → oduna, Lumber Camp kur
+    icons:
+      - wood
+      - lumber-camp
+    resources:
+      food: 6
+      wood: 2
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 9
+    assign:
+      en: +1 → lure the first boar
+      tr: +1 → ilk domuzu çek
+    icons:
+      - food
+    resources:
+      food: 7
+      wood: 2
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 12
+    assign:
+      en: +3 → food under the TC; lure the second boar when the food runs low
+      tr: +3 → TC altındaki yiyeceğe; yiyecek azalınca ikinci domuzu çek
+    icons:
+      - food
+    resources:
+      food: 10
+      wood: 2
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 13
+    assign:
+      en: +1 → build a House and a Mill, then berries
+      tr: +1 → bir ev ve bir Mill kur, sonra böğürtlene
+    icons:
+      - house
+      - mill
+      - food
+    resources:
+      food: 11
+      wood: 2
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 16
+    assign:
+      en: +3 → berries
+      tr: +3 → böğürtlene
+    icons:
+      - food
+    resources:
+      food: 14
+      wood: 2
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 18
+    phase: feudal
+    time: "8:50"
+    assign:
+      en: +2 → wood; research Loom, then click Feudal Age
+      tr: +2 → oduna; Loom araştır, sonra Feodal Çağ'a tıkla
+    note:
+      en: You can also click first and research Loom when you land. That is 25 seconds faster and less safe
+      tr: Önce tıklayıp Loom'u Feodal Çağ'a varınca da araştırabilirsin. 25 saniye daha hızlı ama daha az güvenlidir
+    icons:
+      - wood
+      - loom
+    resources:
+      food: 14
+      wood: 4
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 18
+    assign:
+      en: "While you age up: 4 food villagers → wood; build a Barracks and a House"
+      tr: "Çağ atlarken: yiyecekten 4 köylü → oduna; bir Barracks ve bir ev kur"
+    icons:
+      - wood
+      - barracks
+      - house
+    resources:
+      food: 10
+      wood: 8
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 18
+    assign:
+      en: "Feudal: build a Stable and train 3 Scout Cavalry; research Double-Bit Axe and Horse Collar"
+      tr: "Feodal Çağ: bir Stable kur ve 3 Scout Cavalry üret; Double-Bit Axe ve Horse Collar araştır"
+    icons:
+      - stable
+      - scout-cavalry
+      - double-bit-axe
+    resources:
+      food: 10
+      wood: 8
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 22
+    assign:
+      en: +4 → trees next to the TC
+      tr: +4 → TC yanındaki ağaçlara
+    icons:
+      - wood
+    resources:
+      food: 10
+      wood: 12
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 26
+    assign:
+      en: +4 → farms; research Bloodlines with the gold from sheep and boar
+      tr: +4 → tarlalara; koyun ve domuzdan gelen altınla Bloodlines araştır
+    icons:
+      - farm
+      - bloodlines
+    resources:
+      food: 14
+      wood: 12
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 33
+    assign:
+      en: +7 → farms; keep training Scouts
+      tr: +7 → tarlalara; Scout üretmeye devam et
+    icons:
+      - farm
+      - scout-cavalry
+    resources:
+      food: 21
+      wood: 12
+      gold: 0
+      stone: 0
+      builder: 0
+  - assign:
+      en: Near 16:30 build a Mining Camp, put 6 villagers on gold and click Castle Age
+      tr: 16:30 civarında bir Mining Camp kur, 6 köylüyü altına koy ve Kale Çağı'na tıkla
+    icons:
+      - mining-camp
+      - gold
+intro:
+  en: "**Goal:** Get Bloodlines much earlier than other civs, because sheep, boar and deer also give gold to the
+    Varangians. **Recommended civs:** Varangians."
+  tr: "**Hedef:** Bloodlines'ı diğer uygarlıklardan çok daha erken al; çünkü koyun, domuz ve geyik Varangians'a altın da
+    verir. **Önerilen uygarlıklar:** Varangians."
+strategy:
+  en:
+    - Bloodlines is 50% stronger for the Varangians. Three Scouts first, then Bloodlines, then a steady stream from one
+      Stable.
+    - Hunt and herd as much as you can. Each deer that you push to the Town Center is food and gold, so you need no
+      Mining Camp in Feudal Age.
+    - Against Spearmen, do not fight. Run to other villagers, or add an Archery Range with Skirmishers.
+    - In Castle Age go on with Light Cavalry or Knights and add a Town Center.
+  tr:
+    - Bloodlines, Varangians için %50 daha güçlüdür. Önce üç Scout, sonra Bloodlines, sonra tek Stable'dan sürekli
+      üretim.
+    - Olabildiğince çok av ve koyun topla. Town Center'a sürdüğün her geyik hem yiyecek hem altındır; Feodal Çağ'da
+      Mining Camp'e gerek kalmaz.
+    - Spearman'e karşı dövüşme. Başka köylülere git ya da bir Archery Range kurup Skirmisher ekle.
+    - Kale Çağı'nda Light Cavalry ya da Knight ile devam et ve bir Town Center ekle.

@@ -3,8 +3,8 @@ name:
   en: Mangonel
   tr: Mangonel
 role:
-  en: siege
-  tr: kuşatma
+  en: siege against groups
+  tr: gruplara karşı kuşatma
 line: mangonel-line
 lineRank: 1
 description:

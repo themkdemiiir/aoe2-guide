@@ -1,7 +1,7 @@
 slug: fast-chickens-dark-age
 name:
   en: Fast Chickens Dark Age
-  tr: Hızlı Tavuklu Dark Age
+  tr: "Tavukla Hızlı Karanlık Çağ"
 difficulty: intermediate
 targetAge: feudal
 durationMin: 9
@@ -78,7 +78,7 @@ steps:
     time: "8:50"
     assign:
       en: +3 → hunt under the TC; research Loom, then click up to Feudal
-      tr: +3 → TC altındaki ava; Loom araştır, sonra Feudal'a tıkla
+      tr: +3 → TC altındaki ava; Loom araştır, sonra Feodal Çağ'a tıkla
     note:
       en: Land at 18 pop with a 4-wood / 14-food split
       tr: 18 nüfusta, 4 odun / 14 yiyecek dağılımıyla geç
@@ -88,14 +88,14 @@ steps:
     resources: { food: 14, wood: 4, gold: 0, stone: 0, builder: 0 }
   - assign:
       en: "Feudal: walk 6 villagers onto the berries with a mill so food keeps flowing"
-      tr: "Feudal: 6 köylüyü değirmenle çilek çalılarına götür ki yiyecek akmaya devam etsin"
+      tr: "Feodal Çağ: 6 köylüyü değirmenle çilek çalılarına götür ki yiyecek akmaya devam etsin"
     icons:
       - food
       - mill
     resources: { food: 14, wood: 4, gold: 0, stone: 0, builder: 0 }
   - assign:
       en: Pick your feudal opening based on what your scout sees — scouts, archers, or man-at-arms all work from here
-      tr: Feudal açılışını scout'unun gördüğüne göre seç — Scout Cavalry, Archer veya Man-at-Arms hepsi buradan çalışır
+      tr: Feodal Çağ açılışını scout'unun gördüğüne göre seç — Scout Cavalry, Archer veya Man-at-Arms hepsi buradan çalışır
     icons:
       - scout-cavalry
       - archer
@@ -106,7 +106,7 @@ intro:
     around 8:50, ready for any aggressive strategy.
   tr: >-
     Town Center'ının yanındaki tavukları erken yiyecek için kullanan, esnek bir 18 nüfus Arabia açılışı; yaklaşık
-    8:50'de Feudal'a geçer ve her türlü agresif stratejiye hazır olursun.
+    8:50'de Feodal Çağ'a geçer ve her türlü agresif stratejiye hazır olursun.
 strategy:
   en:
     - >-
@@ -116,8 +116,9 @@ strategy:
       This is an open template, not a committed plan. The 4-wood / 14-food landing lets you turn into scouts, archers,
       or a man-at-arms rush — let your scout's information decide before you commit buildings.
     - >-
-      If you want man-at-arms or a drush, shift one extra villager to wood while you place the lumber camp (5 on wood)
-      and go up one villager later at 19 pop, which pays for the barracks and early infantry.
+      If you want Man-at-Arms or a Feudal drush, add one more villager to wood when you place the lumber camp (5 on
+      wood) and go up one villager later at 19 pop. Build the Barracks and a House as soon as you can, and put 2
+      villagers on gold with a Mining Camp.
     - >-
       In early Feudal, send roughly 6 villagers to the berries with a fresh mill. That stabilizes food while you re-task
       hunters to wood and gold for your chosen military.
@@ -133,18 +134,18 @@ strategy:
       Tüm mesele tempo: tavukların üzerine erken kurulan değirmen, TC'den birkaç kare ötede yoğun yiyecek verir, böylece
       köylüler daha az yürür ve TC asla boş kalmaz. Yukarı tıklayana kadar durmadan köylü üret.
     - >-
-      Bu bağlayıcı bir plan değil, açık bir şablondur. 4 odun / 14 yiyecek geçişi sana Scout Cavalry, Archer veya Man-at-Arms
-      baskısına dönme imkânı verir — bina dikmeden önce kararı scout'unun bilgisi versin.
+      Bu bağlayıcı bir plan değil, açık bir şablondur. 4 odun / 14 yiyecek geçişi sana Scout Cavalry, Archer veya
+      Man-at-Arms baskısına dönme imkânı verir — bina dikmeden önce kararı scout'unun bilgisi versin.
     - >-
-      Man-at-arms veya drush istiyorsan, odun kampını kurarken bir köylüyü daha oduna kaydır (5 odun) ve bir köylü geç,
-      19 nüfusta yukarı çık; bu, kışla ve erken piyade masrafını karşılar.
+      Man-at-Arms veya Feudal drush istiyorsan, odun kampını kurarken oduna bir köylü daha ekle (5 odun) ve bir köylü
+      geç, 19 nüfusta yukarı çık. Kışlayı ve bir evi en kısa sürede kur ve bir Maden Kampı ile 2 köylüyü altına al.
     - >-
-      Erken Feudal'da yaklaşık 6 köylüyü yeni bir değirmenle çilek çalılarına gönder. Bu, avcıları seçtiğin orduya göre
-      odun ve altına kaydırırken yiyeceği dengeler.
+      Erken Feodal Çağ'da yaklaşık 6 köylüyü yeni bir değirmenle çilek çalılarına gönder. Bu, avcıları seçtiğin orduya
+      göre odun ve altına kaydırırken yiyeceği dengeler.
     - >-
-      Ekonomin geçiş yaparken duvar ör, sonra gördüğüne göre tepki ver: scout'a karşı bir ahır, okçuya karşı bir okçu
-      menzili artı skirmisher, man-at-arms açtıysan haritanın karşısına militia bas.
+      Ekonomin geçiş yaparken duvar ör, sonra gördüğüne göre tepki ver: scout'a karşı bir ahır, okçuya karşı bir Okçuluk
+      Binası artı Skirmisher, man-at-arms açtıysan haritanın karşısına militia bas.
     - >-
       Uygarlık notları: ekonomi bonusları (Mayans'ın fazladan başlangıç köylüsü, Aztecs'in köylülerinin +3 taşıması,
-      Vikings'in ücretsiz Wheelbarrow ve Hand Cart'ı) tavuk yiyeceğini daha da uzatır; Ethiopians'ın daha hızlı ateş eden
-      yaya okçuları ve Malians'ın daha ucuz (-15% odun) binaları ise temiz bir şekilde okçu baskısına dönüşür.
+      Vikings'in ücretsiz Wheelbarrow ve Hand Cart'ı) tavuk yiyeceğini daha da uzatır; Ethiopians'ın daha hızlı ateş
+      eden yaya okçuları ve Malians'ın daha ucuz (-15% odun) binaları ise temiz bir şekilde okçu baskısına dönüşür.

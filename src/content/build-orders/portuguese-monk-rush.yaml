@@ -1,7 +1,7 @@
 slug: portuguese-monk-rush
 name:
   en: Portuguese Monk Rush
-  tr: Portekiz Monk Baskını
+  tr: "Portuguese Monk Rush"
 difficulty: advanced
 targetAge: castle
 durationMin: 13
@@ -15,6 +15,12 @@ steps:
       tr: 6 → TC altındaki koyunlar
     icons:
       - food
+    resources:
+      food: 6
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 9
     assign:
       en: +3 → wood, build lumber camp
@@ -22,18 +28,36 @@ steps:
     icons:
       - wood
       - lumber-camp
+    resources:
+      food: 6
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 10
     assign:
       en: +1 → first boar (lure with scout)
       tr: +1 → ilk yaban domuzu (atlıyla çek)
     icons:
       - food
+    resources:
+      food: 7
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 11
     assign:
       en: +1 → hunt under TC
       tr: +1 → TC altındaki av
     icons:
       - food
+    resources:
+      food: 8
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 12
     assign:
       en: +1 → build 2 houses + mill
@@ -41,12 +65,24 @@ steps:
     icons:
       - house
       - mill
+    resources:
+      food: 9
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 13
     assign:
       en: +1 → second boar
       tr: +1 → ikinci yaban domuzu
     icons:
       - food
+    resources:
+      food: 10
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 18
     assign:
       en: +5 → berries
@@ -56,39 +92,69 @@ steps:
       tr: İki yaban domuzu da bitince geyikleri çek ya da avdaki 3 köylüyü tavukları değirmene toplamaya gönder.
     icons:
       - food
+    resources:
+      food: 15
+      wood: 3
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 19
     assign:
       en: +1 → wood
       tr: +1 → oduna
+    note:
+      en: With chickens, make 1 extra villager here and send it to wood
+      tr: Tavuklu haritada burada 1 köylü fazla üret ve oduna gönder
     icons:
       - wood
+    resources:
+      food: 15
+      wood: 4
+      gold: 0
+      stone: 0
+      builder: 0
   - villagers: 21
     phase: feudal
+    time: "9:40"
     assign:
-      en: +2 → gold (mining camp); click Feudal at ~9:40 (4 wood / 15 food / 2 gold)
-      tr: +2 → altın (madencilik kampı); ~9:40'ta Feudal'a tıkla (4 odun / 15 yiyecek / 2 altın)
+      en: +2 → gold (mining camp); click Feudal (4 wood / 15 food / 2 gold)
+      tr: +2 → altın (maden kampı); Feodal Çağ'a tıkla (4 odun / 15 yiyecek / 2 altın)
     icons:
       - gold
       - mining-camp
+    resources:
+      food: 15
+      wood: 4
+      gold: 2
+      stone: 0
+      builder: 0
   - villagers: 22
     assign:
       en: "Feudal: 3 wood → Market + Blacksmith; +1 → wood; research Loom"
-      tr: "Feudal: 3 odun → Pazar + Demirci; +1 → oduna; Loom araştır"
+      tr: "Feodal Çağ: 3 odun → Pazar + Demirci; +1 → oduna; Loom araştır"
     icons:
       - market
       - blacksmith
       - loom
-  - assign:
+    resources:
+      food: 15
+      wood: 2
+      gold: 2
+      stone: 0
+      builder: 3
+  - villagers: 22
+    assign:
       en: Sell 200 stone, buy 100 food to fund the Castle click
-      tr: Castle tıklamasını finanse etmek için 200 taş sat, 100 yiyecek al
+      tr: Kale Çağı tıklamasını finanse etmek için 200 taş sat, 100 yiyecek al
     icons:
       - market
       - stone
-  - phase: castle
+  - villagers: 22
+    phase: castle
     time: "13:10"
     assign:
-      en: Castle Age
-      tr: Castle Çağı
+      en: Click Castle Age
+      tr: Kale Çağı'na tıkla
     note:
       en: Research Double-Bit Axe + Gold Mining; move hunt/berries onto wood + gold
       tr: Double-Bit Axe ve Gold Mining araştır; avı/çilekleri oduna ve altına kaydır
@@ -118,10 +184,10 @@ steps:
 intro:
   en: >-
     Reach Castle Age fast on the cheap Portuguese economy, flood the map center with Monks, and seize every relic before
-    your opponent can react.
+    your opponent can react. Made for Arena and similar closed maps such as Hideout.
   tr: >-
-    Ucuz Portekiz ekonomisiyle hızlıca Castle Çağı'na çık, harita merkezini Monk ile doldur ve rakibin tepki vermesine
-    fırsat kalmadan tüm kalıntıları ele geçir.
+    Ucuz Portekiz ekonomisiyle hızlıca Kale Çağı'na çık, harita merkezini Monk ile doldur ve rakibin tepki vermesine
+    fırsat kalmadan tüm kalıntıları ele geçir. Arena ve Hideout gibi kapalı haritalar içindir.
 strategy:
   en:
     - >-
@@ -150,14 +216,14 @@ strategy:
       Mızrakçıları, atlıyı ve birkaç refakatçi köylüyü, Keşişler kalıntıları eve taşırken onları korumak için kullan —
       korumasız bir Keşiş, düşman süvarisine bedava yem olur.
     - >-
-      200 taş satışı bilinçlidir: kullanılmayan taşı, hızlı Castle tıklamasını finanse eden yiyeceğe dönüştürürsün; bu
-      yüzden burada kule için taş biriktirme.
+      200 taş satışı bilinçlidir: kullanılmayan taşı, hızlı Kale Çağı tıklamasını finanse eden yiyeceğe dönüştürürsün;
+      bu yüzden burada kule için taş biriktirme.
     - >-
       Kalıntılar güvenceye alındıktan sonra gelen altın geliri rahatça bir Fast Imperial atağını finanse eder;
       Portekiz'in Feitoria'sı ve indirimli altın maliyetli birimleri, altının asla tükenmediği bir geçiş sunar.
     - >-
-      Keşişlerin ve mızrakçıların hazır olmasından önce gelen erken Feudal baskısına (okçu ya da atlı baskınları) karşı
-      zayıftır — kritik geçişleri duvarla kapat ve keşfedilirsen TC'ni köylülerle doldur.
+      Keşişlerin ve mızrakçıların hazır olmasından önce gelen erken Feodal Çağ baskısına (okçu ya da atlı baskınları)
+      karşı zayıftır — kritik geçişleri duvarla kapat ve keşfedilirsen TC'ni köylülerle doldur.
     - >-
       Açgözlü boom açılışlarına ve şövalye ağırlıklı planlara karşı güçlüdür; çünkü Keşişler pahalı süvarileri kendi
       tarafına çevirir ve kalıntı üstünlüğü çığ gibi büyür.

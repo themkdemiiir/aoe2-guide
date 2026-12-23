@@ -3,8 +3,8 @@ name:
   en: Skirmisher
   tr: Skirmisher
 role:
-  en: anti-archer ranged
-  tr: okçu avcısı menzilli birim
+  en: ranged unit against archers
+  tr: okçulara karşı menzilli birim
 line: skirmisher-line
 lineRank: 1
 description:

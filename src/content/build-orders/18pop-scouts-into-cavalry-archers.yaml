@@ -1,7 +1,7 @@
 slug: 18pop-scouts-into-cavalry-archers
 name:
   en: 18 Pop Scouts into Cavalry Archers
-  tr: 18 Köylü Scouts into Cavalry Archers
+  tr: "18 Köylü Scout, sonra Cavalry Archer"
 difficulty: intermediate
 targetAge: castle
 durationMin: 18
@@ -57,10 +57,10 @@ steps:
     time: "8:50"
     assign:
       en: +2 → wood (4 lumberjacks); research Loom; click Feudal
-      tr: +2 → oduna (4 oduncu); Loom araştır; Feudal'e tıkla
+      tr: +2 → oduna (4 oduncu); Loom araştır; Feodal Çağ'a tıkla
     note:
       en: Perfect Feudal landing around 8:50
-      tr: Mükemmel Feudal varışı yaklaşık 8:50
+      tr: Mükemmel Feodal Çağ varışı yaklaşık 8:50
     icons:
       - wood
       - loom
@@ -68,7 +68,7 @@ steps:
   - villagers: 18
     assign:
       en: "Feudal: 5 hunt vils → wood, build 2nd Lumber Camp (9 on wood)"
-      tr: "Feudal: 5 av köylüsü → oduna, 2. Lumber Camp kur (odunda 9)"
+      tr: "Feodal Çağ: 5 av köylüsü → oduna, 2. Lumber Camp kur (odunda 9)"
     icons:
       - wood
       - lumber-camp
@@ -103,8 +103,8 @@ steps:
     resources: { food: 9, wood: 9, gold: 5, stone: 0, builder: 0 }
   - phase: castle
     assign:
-      en: Click Castle Age; redistribute eco, add gold; build 2 Archery Ranges
-      tr: Castle Age'e tıkla; ekonomiyi yeniden dağıt, altın ekle; 2 Archery Range kur
+      en: Click Castle Age; redistribute eco, add gold; build 2 Archery Ranges and research Gold Mining
+      tr: Kale Çağı'na tıkla; ekonomiyi yeniden dağıt, altın ekle; 2 Archery Range kur ve Gold Mining araştır
     note:
       en: Research Fletching + Bloodlines first
       tr: Önce Fletching + Bloodlines araştır
@@ -120,7 +120,7 @@ intro:
     Open with Scouts for map control, wall up safely behind them, then hide a Cavalry Archer mass behind your walls in
     Castle Age.
   tr: >-
-    Harita kontrolü için Scout ile aç, onların arkasında güvenle duvarlan, ardından Castle Age'de duvarlarının arkasına
+    Harita kontrolü için Scout ile aç, onların arkasında güvenle duvarlan, ardından Kale Çağı'nda duvarlarının arkasına
     bir Cavalry Archer yığını gizle.
 strategy:
   en:
@@ -131,29 +131,33 @@ strategy:
       Walling is non-negotiable: a sealed base lets you transition greedily into Cavalry Archers without dying to a
       counterattack.
     - >-
-      In Castle Age redistribute your economy, add gold and a second Range, and research Gold Mining, Bow Saw, Bodkin
-      Arrow, and Husbandry so the Cavalry Archers hit hard and ride fast.
+      In Castle Age redistribute your economy, add gold, build 2 Archery Ranges, and research Gold Mining, Bow Saw,
+      Bodkin Arrow, and Husbandry so the Cavalry Archers hit hard and ride fast.
     - >-
-      Strong against static, defensive opponents and slow armies that cannot chase mobile ranged units; weak against a
-      heavy Skirmisher response, so keep some Spearmen and never overcommit Scouts.
+      Strong against static opponents and slow armies; weak against an early Skirmisher response. Make 1-4 Spearmen only
+      if you fear enemy Scouts, and never overcommit your own Scouts.
     - >-
-      Late game, fold into Cavalry Archers plus Hussars or Cavalry Archers plus Halberdiers (whichever your civ has), backed by Siege, for a
-      flexible mid- and post-imperial composition.
+      Late game, fold into Cavalry Archers plus Hussars or Cavalry Archers plus Halberdiers (whichever your civ has),
+      backed by Siege, for a flexible mid- and post-imperial composition.
+    - "If you cannot fully wall in Feudal, abandon this build: make more Scouts with Bloodlines, or switch to Archers or
+      Skirmishers, using a tower or Town Watch to defend."
   tr:
     - >-
-      Feudal'deki Scout'lar kazanma koşulu değil, bir perdedir; tam duvarlanıp asıl ödüle doğru tech basarken sana zaman
-      ve harita kontrolü kazandırırlar.
+      Feodal Çağ'daki Scout'lar kazanma koşulu değil, bir perdedir; tam duvarlanıp asıl ödüle doğru tech basarken sana
+      zaman ve harita kontrolü kazandırırlar.
     - >-
       Duvarlanmak tartışmaya kapalıdır: kapalı bir üs, karşı saldırıya yenilmeden Cavalry Archers'a açgözlüce geçiş
       yapmanı sağlar.
     - >-
-      Castle Age'de ekonomini yeniden dağıt, altın ve 2. Range ekle; Gold Mining, Bow Saw, Bodkin Arrow ve Husbandry
-      araştır ki Cavalry Archers sert vursun ve hızlı koşsun.
+      Kale Çağı'nda ekonomini yeniden dağıt, altın ekle, 2 Archery Range kur; Gold Mining, Bow Saw, Bodkin Arrow ve
+      Husbandry araştır ki Cavalry Archers sert vursun ve hızlı koşsun.
     - >-
-      Statik, savunmacı rakiplere ve mobil menzilli birimleri kovalayamayan yavaş ordulara karşı güçlüdür; ağır
-      Skirmisher yanıtına karşı zayıftır, bu yüzden birkaç Spearman tut ve Scout'ları asla fazla riske atma.
+      Statik rakiplere ve yavaş ordulara karşı güçlü; erken Skirmisher yanıtına karşı zayıftır. 1-4 Spearman'i yalnızca
+      rakip Scout'larından korkuyorsan yap ve kendi Scout'larını asla fazla riske atma.
     - >-
-      Geç oyunda Cavalry Archers + Hussar ya da Cavalry Archers + Halberdier (uygarlığında hangisi varsa) kompozisyonuna geç; Siege ile desteklersen
-      esnek bir orta ve imparatorluk sonrası gücün olur.
+      Geç oyunda Cavalry Archers + Hussar ya da Cavalry Archers + Halberdier (uygarlığında hangisi varsa) kompozisyonuna
+      geç; Siege ile desteklersen esnek bir orta ve imparatorluk sonrası gücün olur.
+    - "Feodal Çağ'da tamamen duvarlanamıyorsan bu build'i bırak: Bloodlines'la daha çok Scout bas ya da Archer veya
+      Skirmisher'a geç; savunmada Tower ya da Town Watch kullan."
 source:
   author: Hera

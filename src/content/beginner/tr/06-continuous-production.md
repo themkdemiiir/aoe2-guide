@@ -16,7 +16,7 @@ Tek sorun, sürekli üretimin bir maliyeti olmasıdır. Ekonomin kuyruğu besley
 
 ## Bir binayı beslemek için kaç köylü gerekir
 
-Feudal okçuları için kabaca bir başlangıç kuralı:
+Feodal Çağ okçuları için kabaca bir başlangıç kuralı:
 
 | İstediğin | Gereken köylü |
 |---|---|

@@ -32,7 +32,7 @@ Yüksek arazide oturan **düşmansa**, ordunuzu tepeye yedirmeyin. Bunun yerine 
 
 ## Güç sıçramaları geçicidir
 
-**Kale Çağı'na (Castle Age)** tıkladığınız anda, duvarların arkasında sabırla oynayıp **Crossbow ve Bodkin Armor** sıçramanızı bekleyebilirsiniz. Bodkin'li okçular (crossbowman), Feudal birimlerinin sunabileceği her şeyi paramparça eder ve bir süreliğine basitçe daha güçlüsünüzdür.
+**Kale Çağı'na (Castle Age)** tıkladığınız anda, duvarların arkasında sabırla oynayıp **Crossbow ve Bodkin Armor** sıçramanızı bekleyebilirsiniz. Bodkin'li okçular (crossbowman), Feodal Çağ birimlerinin sunabileceği her şeyi paramparça eder ve bir süreliğine basitçe daha güçlüsünüzdür.
 
 Ama bir güç sıçraması **kalıcı bir durum değil, bir penceredir**. Rakibiniz aynı çağa ulaştığı an avantaj buharlaşır. Bu yüzden **rakip çağ atlamadan önce sıçramayı sömürecek** şekilde konumlanın — dışarı çıkın, baskın yapın ya da zamanlama sizdeyken harita kontrolü alın. Pasif oturmak, satın almak için kaynak harcadığınız avantajı boşa harcar.
 

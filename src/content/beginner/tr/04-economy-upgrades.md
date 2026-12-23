@@ -13,7 +13,7 @@ Bir araştırma kaynağa yalnızca bir kez mal olur, ama etkilediği her köylü
 
 ## Kereste Kampı yükseltmeleri — en yüksek öncelik
 
-Odun, erken oyunda neredeyse her şeyi besler: tarlalar, evler, binalar ve menzilli birlikler. Kereste Kampı hattı (**Double-Bit Axe → Bow Saw → Two-Man Saw**) oyundaki **en yüksek öncelikli ekonomi yükseltme grubudur**. Feudal Çağı'nda paran yeter yetmez Double-Bit Axe'i araştır ve çağ atlarken hattı sürdürmeye devam et.
+Odun, erken oyunda neredeyse her şeyi besler: tarlalar, evler, binalar ve menzilli birlikler. Kereste Kampı hattı (**Double-Bit Axe → Bow Saw → Two-Man Saw**) oyundaki **en yüksek öncelikli ekonomi yükseltme grubudur**. Feodal Çağ'da paran yeter yetmez Double-Bit Axe'i araştır ve çağ atlarken hattı sürdürmeye devam et.
 
 ## Tarla yükseltmeleri — odun tasarrufu, hız değil
 

@@ -1,7 +1,7 @@
 slug: 23pop-fast-castle-boom-arena
 name:
   en: 23 Pop Fast Castle Boom — Arena
-  tr: 23 Köylü Hızlı Kale Boom — Arena
+  tr: "23 Köylü Fast Castle Boom — Arena"
 difficulty: intermediate
 targetAge: castle
 durationMin: 14
@@ -53,8 +53,8 @@ steps:
       en: +4 → berries
       tr: +4 → meyvelere
     note:
-      en: As the boars run out, re-task those villagers onto 4 new farms
-      tr: Domuzlar bitince o köylüleri 4 yeni tarlaya kaydır
+      en: As the boars run out, move your sheep villagers onto 4 new farms
+      tr: Domuzlar bitince koyun köylülerini 4 yeni tarlaya kaydır
     icons:
       - food
       - farm
@@ -72,54 +72,74 @@ steps:
     time: "10:30"
     assign:
       en: +2 → gold, then click Feudal Age
-      tr: +2 → altına, ardından Feudal Age'e tıkla
+      tr: +2 → altına, ardından Feodal Çağ'a tıkla
     note:
       en: Spend as little time in Feudal as possible
-      tr: Feudal'de mümkün olduğunca az zaman geçir
+      tr: Feodal Çağ'da mümkün olduğunca az zaman geçir
     icons:
       - gold
     resources: { food: 14, wood: 7, gold: 2, stone: 0, builder: 0 }
   - villagers: 25
     assign:
       en: "Feudal: 1 → Blacksmith, 2 → Market (use straggler-tree villagers); +2 → wood"
-      tr: "Feudal: 1 → Blacksmith, 2 → Market (straggler ağaç köylüleriyle); +2 → oduna"
+      tr: "Feodal Çağ: 1 → Blacksmith, 2 → Market (straggler ağaç köylüleriyle); +2 → oduna"
     icons:
       - blacksmith
       - market
       - wood
     resources: { food: 14, wood: 6, gold: 2, stone: 0, builder: 3 }
-  - phase: castle
+  - villagers: 25
+    phase: castle
     time: "14:00"
     assign:
       en: Click Castle Age; research Double-Bit Axe and Horse Collar
-      tr: Castle Age'e tıkla; Double-Bit Axe ve Horse Collar araştır
+      tr: Kale Çağı'na tıkla; Double-Bit Axe ve Horse Collar araştır
     icons:
       - double-bit-axe
       - horse-collar
-    resources: { food: 14, wood: 6, gold: 2, stone: 0, builder: 3 }
+    resources:
+      food: 14
+      wood: 9
+      gold: 2
+      stone: 0
+      builder: 0
   - villagers: 25
     assign:
-      en: "Castle: drop a new Lumber Camp and your extra Town Centers; research Bow Saw; seed more farms"
-      tr: "Castle: yeni bir Lumber Camp ve ek Town Center'lar kur; Bow Saw araştır; yeni tarlalar ek"
+      en: "Castle: 1 straggler → main Lumber Camp, the rest seed farms; build a Town Center on a woodline away from your camp,
+        then one on second gold or main stone; research Bow Saw"
+      tr: "Kale Çağı: 1 straggler köylüsü → ana Lumber Camp, kalanlar tarla eksin; kampından uzaktaki bir odun hattına Town
+        Center, sonra ikinci altına veya ana taşa bir tane daha kur; Bow Saw araştır"
     icons:
       - town-center
       - bow-saw
       - farm
-    resources: { food: 14, wood: 6, gold: 2, stone: 0, builder: 3 }
+    resources:
+      food: 14
+      wood: 9
+      gold: 2
+      stone: 0
+      builder: 0
   - assign:
-      en: Keep booming — Wheelbarrow near 18 farms, then Hand Cart; add a 4th TC off a stone mine; buy food/wood at Market as needed
-      tr: Boom'a devam et — ~18 tarlada Wheelbarrow, sonra Hand Cart; bir taş madeninden 4. TC ekle; gerekirse Market'ten yiyecek/odun al
+      en: Keep booming — Wheelbarrow near 18 farms, then Hand Cart; add a 4th TC off a stone mine; buy food/wood at Market as
+        needed
+      tr: Boom'a devam et — ~18 tarlada Wheelbarrow, sonra Hand Cart; bir taş madeninden 4. TC ekle; gerekirse Market'ten
+        yiyecek/odun al
     icons:
       - town-center
       - wheelbarrow
       - market
-    resources: { food: 14, wood: 6, gold: 2, stone: 0, builder: 3 }
+    resources:
+      food: 14
+      wood: 9
+      gold: 2
+      stone: 0
+      builder: 0
 intro:
   en: >-
     Race to Castle Age off a clean 23-pop economy on a closed map, then snowball with extra Town Centers before the
     opponent can punish you.
   tr: >-
-    Kapalı bir haritada temiz bir 23 köylü ekonomisiyle Castle Age'e koş, ardından rakip seni cezalandıramadan ek Town
+    Kapalı bir haritada temiz bir 23 köylü ekonomisiyle Kale Çağı'na koş, ardından rakip seni cezalandıramadan ek Town
     Center'larla ekonomini patlat.
 strategy:
   en:
@@ -128,7 +148,7 @@ strategy:
       a fully sealed Arabia pocket. Wall before you commit.
     - >-
       Keep Feudal as short as possible: the only Feudal buildings are a Market and Blacksmith to unlock the upgrades and
-      trading you need, then click straight to Castle around 14:00.
+      trading you need, then click straight to Castle so that it lands around 14:00.
     - >-
       The moment Castle lands, your wood economy pays off — drop a fresh Lumber Camp and your extra Town Centers, then
       research Bow Saw so the booming villagers keep up with demand.
@@ -146,10 +166,10 @@ strategy:
       Bu build tüm erken askeri ekonomiye feda eder, bu yüzden yalnızca duvarların ardında işe yarar — Arena, Hideout,
       Black Forest ya da tamamen kapatılmış bir Arabia pocket. Bu stratejiye girmeden önce duvarla.
     - >-
-      Feudal'i mümkün olduğunca kısa tut: tek Feudal binaları, ihtiyacın olan yükseltmeleri ve ticareti açan bir Market
-      ile Blacksmith'tir; sonra 14:00 civarında doğrudan Castle Age'e tıkla.
+      Feodal Çağ'ı mümkün olduğunca kısa tut: tek Feodal Çağ binaları, ihtiyacın olan yükseltmeleri ve ticareti açan bir
+      Market ile Blacksmith'tir; sonra doğrudan Kale Çağı'na tıkla; 14:00 civarında varırsın.
     - >-
-      Castle gelir gelmez odun ekonomin işe yarar — taze bir Lumber Camp ve ek Town Center'larını kur, ardından boom
+      Kale Çağı gelir gelmez odun ekonomin işe yarar — taze bir Lumber Camp ve ek Town Center'larını kur, ardından boom
       yapan köylülerin talebe yetişebilsin diye Bow Saw araştır.
     - >-
       Town Center'ları üst üste koy (önce 3, ardından bir taş madeninden 4.) ve köylü sayısını yukarı taşı; ~18 tarla
@@ -159,6 +179,6 @@ strategy:
       Town Center'ların asla boşta kalmasın.
     - >-
       Boom'u bıraktığında bir gold unit, bir trash unit ve bir siege unit'e karar ver; sonra rakibin eşleşemeyeceği bir
-      ekonomiyle Imperial'a geç.
+      ekonomiyle İmparatorluk Çağı'na geç.
 source:
   author: Hera

@@ -1,7 +1,7 @@
 slug: 18pop-double-barracks-eagles
 name:
   en: 18 Pop Double Barracks Eagles
-  tr: 18 Köylü Çift Kışla Eagle Baskını
+  tr: "18 Köylü 2 Kışla Eagle Rush"
 difficulty: intermediate
 targetAge: feudal
 durationMin: 9
@@ -60,10 +60,11 @@ steps:
       - food
     resources: { food: 10, wood: 2, gold: 0, stone: 0, builder: 0 }
   - villagers: 18
+    phase: feudal
     time: "8:50"
     assign:
       en: +6 → hunt under the TC (16 on food), then click up to Feudal
-      tr: +6 → TC altında ava (16 yemekte), sonra Feudal'a tıkla
+      tr: +6 → TC altında ava (16 yemekte), sonra Feodal Çağ'a tıkla
     note:
       en: "Aztecs: research Loom before aging up"
       tr: "Aztecs: çağ atlamadan önce Loom araştır"
@@ -117,19 +118,19 @@ steps:
     resources: { food: 7, wood: 7, gold: 6, stone: 0, builder: 2 }
 intro:
   en: Land Feudal fast off heavy hunt, then flood the enemy with Eagle Scouts trained from two Barracks at once.
-  tr: Yoğun av ile hızlıca Feudal'a çık, ardından iki Barracks'tan aynı anda bastığın Eagle Scout'larla rakibi boğ.
+  tr: Yoğun av ile hızlıca Feodal Çağ'a çık, ardından iki Barracks'tan aynı anda bastığın Eagle Scout'larla rakibi boğ.
 strategy:
   en:
     - >-
-      This opener belongs to the Mesoamerican civs (Aztecs, Mayans) — they are the only ones with Eagle Scouts,
-      and their eco bonuses let this heavy-hunt opening land in Feudal cleanly around 8:50.
+      This opener belongs to the Mesoamerican civs (Aztecs, Mayans) — they are the only ones with Eagle Scouts, and
+      their eco bonuses let this heavy-hunt opening land in Feudal cleanly around 8:50.
     - >-
       Two Barracks let you keep constant Eagle pressure: their speed and resistance to conversion make raiding villagers
       and snowballing map control easy, so commit to harassment rather than turtling.
     - Open 2 Spearmen if you scout a Scout Rush, then flip fully to Eagles once the cavalry threat is dealt with.
     - >-
-      You are strong into Scout, Spear, and Skirmisher openings but soft against Man-at-Arms and Archers — if you see
-      either, slot in a single Archery Range for Skirmishers and lean on walls.
+      You are strong into Scout, Spear, and Skirmisher openings but weak against Man-at-Arms and Archers. Against heavy
+      Archers, add an Archery Range for Skirmishers with Fletching and archer armor, and keep your base walled.
     - >-
       Keep gold flowing: it fuels every Eagle, so wall the base and consider a Watch Tower over your mining camp; losing
       gold here usually ends the game.
@@ -138,20 +139,20 @@ strategy:
       tech-and-eco lead into Castle Age.
   tr:
     - >-
-      Bu açılış Mezoamerika medeniyetlerine (Aztecs, Mayans) özeldir — Eagle Scout'a sahip tek medeniyetler
-      onlardır ve ekonomi bonusları sayesinde bu yoğun av açılışı 8:50 civarında sorunsuzca Feudal'a oturur.
+      Bu açılış Mezoamerika medeniyetlerine (Aztecs, Mayans) özeldir — Eagle Scout'a sahip tek medeniyetler onlardır ve
+      ekonomi bonusları sayesinde bu yoğun av açılışı 8:50 civarında sorunsuzca Feodal Çağ'a oturur.
     - >-
       İki Barracks sürekli Eagle baskısı sağlar: Eagle'ların hızı ve dönüştürülmeye karşı direnci, köylü avlamayı ve
       harita kontrolünü çığ gibi büyütmeyi kolaylaştırır; bu yüzden savunmaya çekilmek yerine baskıya yüklen.
     - Scout Rush gördüysen önce 2 Spearman aç, süvari tehdidi geçtikten sonra tamamen Eagle üretimine dön.
     - >-
-      Scout, Spear ve Skirmisher açılışlarına karşı güçlüsün ama Man-at-Arms ve Archer'a karşı zayıfsın — herhangi
-      birini görürsen tek bir Archery Range açıp Skirmisher al ve wall'a yaslan.
+      Scout, Spear ve Skirmisher açılışlarına karşı güçlü, Man-at-Arms ve Archer'a karşı zayıfsın. Yoğun Archer'a karşı
+      bir Archery Range açıp Fletching ve okçu zırhıyla Skirmisher bas, üssünü de duvarlı tut.
     - >-
       Altın akışını sürdür: her Eagle'ı o besler, bu yüzden üssü wall'la ve mining camp'in üstüne bir Watch Tower
       kurmayı düşün; burada altını kaybetmek genelde oyunu bitirir.
     - >-
       Geçiş için ordu arkasına Farm ekle, altın biriktir ve bir Market kullanarak (gerekirse taş satarak) teknoloji ve
-      ekonomi avantajını Castle Age'e taşı.
+      ekonomi avantajını Kale Çağı'na taşı.
 source:
   author: Hera

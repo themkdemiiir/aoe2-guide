@@ -1,7 +1,7 @@
 slug: jurchens-fc-fire-lancer
 name:
   en: Jurchens Fast Castle Fire Lancer Rush
-  tr: Jurchens Fast Castle ile Fire Lancer Baskını
+  tr: "Jurchens Fast Castle Fire Lancer Rush"
 difficulty: advanced
 targetAge: castle
 durationMin: 14
@@ -46,11 +46,11 @@ steps:
     resources: { food: 8, wood: 4, gold: 0, stone: 0, builder: 0 }
   - villagers: 13
     assign:
-      en: +1 → second boar; then re-task villagers to lure at least 2 deer to the pile
-      tr: +1 → ikinci yaban domuzu; sonra köylüleri en az 2 geyiği yığına çekmeye yeniden görevlendir
+      en: +1 → second boar; lure at least 2 deer to the Town Center with your scout (mandatory)
+      tr: +1 → ikinci yaban domuzu; scout ile en az 2 geyiği Şehir Merkezi'ne çek (zorunlu)
     note:
-      en: The deer lure is a re-task — pop stays at 13
-      tr: Geyik çekme bir yeniden görevlendirmedir — nüfus 13'te kalır
+      en: "No new villager for the deer: pop stays at 13"
+      tr: "Geyik için yeni köylü yok: nüfus 13'te kalır"
     icons:
       - food
     resources: { food: 9, wood: 4, gold: 0, stone: 0, builder: 0 }
@@ -81,7 +81,7 @@ steps:
     time: "10:30"
     assign:
       en: Research Loom, then click Feudal Age
-      tr: Loom'u araştır, sonra Feudal Çağı'na tıkla
+      tr: Loom'u araştır, sonra Feodal Çağ'a tıkla
     note:
       en: Land with roughly 4 wood / 15 food / 3 gold
       tr: Yaklaşık 4 odun / 15 yemek / 3 altın ile çık
@@ -90,8 +90,10 @@ steps:
     resources: { food: 15, wood: 4, gold: 3, stone: 0, builder: 0 }
   - villagers: 24
     assign:
-      en: "Feudal: re-task 3 from wood → Market + Blacksmith and small-wall your wood/gold lines; +2 → wood"
-      tr: "Feudal: odundan 3 köylüyü çek → Pazar + Demirci ve odun/altın hatlarını kısmen duvarla; +2 → odun"
+      en: "Feudal: re-task 3 from wood → Market + Blacksmith; +2 → wood. If you want to be extra safe, small-wall your wood
+        and gold lines"
+      tr: "Feodal Çağ: odundan 3 köylüyü çek → Pazar + Demirci; +2 → odun. Daha güvende olmak istersen odun ve altın hatlarını
+        kısmen duvarla"
     icons:
       - market
       - blacksmith
@@ -101,13 +103,20 @@ steps:
     phase: castle
     time: "14:00"
     assign:
-      en: "Click Castle Age (do NOT sell stone — you may need a defensive Tower); on landing send all 10 from the Town Center → wood + a 2nd Lumber Camp and add 2 Barracks"
-      tr: "Castle Age'e (Kale) tıkla (taşını SATMA — savunma için Gözcü Kulesi gerekebilir); çıkınca Şehir Merkezi'ndeki 10 köylünün tümünü çek → odun + 2. Kereste Kampı ve 2 Kışla ekle"
+      en: "Click Castle Age (do NOT sell stone — you may need a defensive Tower); on landing send all 10 from the Town Center
+        → wood + a 2nd Lumber Camp and add 2 Barracks"
+      tr: "Kale Çağı'na tıkla (taşını SATMA — savunma için Gözcü Kulesi gerekebilir); çıkınca Şehir Merkezi'ndeki 10 köylünün
+        tümünü çek → odun + 2. Kereste Kampı ve 2 Kışla ekle"
     icons:
       - watch-tower
       - lumber-camp
       - barracks
-    resources: { food: 5, wood: 13, gold: 3, stone: 0, builder: 3 }
+    resources:
+      food: 5
+      wood: 16
+      gold: 3
+      stone: 0
+      builder: 0
   - assign:
       en: >-
         Research infantry armor (skip eco techs); pump Fire Lancers from both Barracks; add a forward Siege Workshop;
@@ -119,14 +128,19 @@ steps:
       - barracks
       - siege-workshop
       - farm
-    resources: { food: 5, wood: 13, gold: 3, stone: 0, builder: 3 }
+    resources:
+      food: 5
+      wood: 16
+      gold: 3
+      stone: 0
+      builder: 0
 intro:
   en: >-
     A greedy Fast Castle that skips Feudal military and lands on the Jurchens' food-free Fire Lancers and siege for a
     relentless mid-game push.
   tr: >-
-    Feudal askerini atlayıp Jurchens'in yemek gerektirmeyen Fire Lancer ve kuşatmasına inen, açgözlü bir Fast Castle ile
-    durdurulamaz bir orta oyun baskısı.
+    Feodal Çağ askerini atlayıp Jurchens'in yemek gerektirmeyen Fire Lancer ve kuşatmasına inen, açgözlü bir Fast Castle
+    ile durdurulamaz bir orta oyun baskısı.
 strategy:
   en:
     - >-
@@ -147,12 +161,13 @@ strategy:
     - >-
       This is aggressive but not a full all-in — keep around 5 villagers on food so you can recover and transition if
       the rush stalls.
+    - This rush is only reliable on maps with deer. With chickens it is harder and fails more often.
   tr:
     - >-
-      Karanlık ve Feudal Çağı güvenli ve ekonomik oyna — odun ve altın hatlarını kısmen duvarla, baskı görürsen Kale
-      Çağı'ndan önce askere yatırım yapmak yerine savunma Kulesi dik.
+      Karanlık Çağ'da ve Feodal Çağ'da güvenli ve ekonomik oyna — odun ve altın hatlarını kısmen duvarla, baskı görürsen
+      Kale Çağı'ndan önce askere yatırım yapmak yerine savunma Kulesi dik.
     - >-
-      Tüm plan ~14:00 Castle zamanlamasına bağlı. Taşını satmak yerine elinde tut, çünkü bir Kule agresif bir rakibe
+      Tüm plan ~14:00 Kale Çağı zamanlamasına bağlı. Taşını satmak yerine elinde tut, çünkü bir Kule agresif bir rakibe
       karşı ihtiyacın olan zamanı kazandırabilir.
     - >-
       Çağ atladıktan sonra oduna yüklen: köylüleri Şehir Merkezi'nden çek, 2. Kereste Kampı kur ve 2 Kışla dik ki ikisi
@@ -166,3 +181,4 @@ strategy:
     - >-
       Bu agresif ama tam bir all-in değil — yaklaşık 5 köylüyü yemekte tut ki rush takılırsa toparlanıp geçiş
       yapabilesin.
+    - Bu baskın yalnızca geyikli haritalarda güvenilirdir. Tavuklu haritada daha zordur ve daha sık başarısız olur.

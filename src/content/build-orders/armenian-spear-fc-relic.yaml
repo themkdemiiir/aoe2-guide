@@ -1,7 +1,7 @@
 slug: armenian-spear-fc-relic
 name:
   en: Armenian Spear Rush into Fast Castle Relic Control
-  tr: Armenian Spear Rush ile Fast Castle Relic Control
+  tr: "Armenians Spearman Rush, sonra Fast Castle ve Relic"
 difficulty: advanced
 targetAge: castle
 durationMin: 16
@@ -19,8 +19,8 @@ steps:
     resources: { food: 6, wood: 0, gold: 0, stone: 0, builder: 0 }
   - villagers: 10
     assign:
-      en: +4 → wood (build a Lumber Camp)
-      tr: +4 → oduna (bir Lumber Camp kur)
+      en: +4 → wood (deposit at a Mule Cart and keep it close to the trees)
+      tr: +4 → oduna (Mule Cart'a bırak ve Mule Cart'ı ağaçlara yakın tut)
     icons:
       - wood
       - lumber-camp
@@ -32,7 +32,8 @@ steps:
     icons:
       - food
     resources: { food: 7, wood: 4, gold: 0, stone: 0, builder: 0 }
-  - assign:
+  - villagers: 12
+    assign:
       en: +1 → House, then a front Barracks, then a House; start a slow wall
       tr: +1 → House, ardından öne bir Barracks, sonra bir House; yavaş duvar örmeye başla
     note:
@@ -102,7 +103,7 @@ steps:
     time: "12:10"
     assign:
       en: Click Feudal Age
-      tr: Feudal Age'e tıkla
+      tr: Feodal Çağ'a tıkla
     note:
       en: Eco split ~9 wood / 11 food / 3 gold
       tr: Ekonomi dağılımı ~9 odun / 11 yemek / 3 altın
@@ -112,7 +113,7 @@ steps:
   - villagers: 26
     assign:
       en: "Feudal: send walling villagers to stragglers; build a Market + Blacksmith with 3 of them"
-      tr: "Feudal: duvar köylülerini straggler'lara gönder; 3'üyle bir Market + Blacksmith kur"
+      tr: "Feodal Çağ: duvar köylülerini straggler'lara gönder; 3'üyle bir Market + Blacksmith kur"
     icons:
       - market
       - blacksmith
@@ -122,12 +123,26 @@ steps:
     time: "15:40"
     assign:
       en: +2 → gold; click Castle Age. Research Double-Bit Axe and Horse Collar
-      tr: +2 → altına; Castle Age'e tıkla. Double-Bit Axe ve Horse Collar araştır
+      tr: +2 → altına; Kale Çağı'na tıkla. Double-Bit Axe ve Horse Collar araştır
     icons:
       - gold
       - double-bit-axe
       - horse-collar
-    resources: { food: 11, wood: 9, gold: 5, stone: 0, builder: 3 }
+    resources:
+      food: 11
+      wood: 12
+      gold: 5
+      stone: 0
+      builder: 0
+  - assign:
+      en: "Castle: build a Fortified Church in a strong defensive spot, spam Warrior Priests for relics, research Bow Saw; get
+        Squires if pressured, then add Town Centers"
+      tr: "Kale Çağı: güçlü bir savunma noktasına Fortified Church kur, kalıntılar için Warrior Priest yığ, Bow Saw araştır;
+        baskı varsa Squires al, sonra Town Center ekle"
+    icons:
+      - warrior-priest
+      - bow-saw
+      - town-center
 intro:
   en: >-
     Poke with early Spearmen to deny the enemy opening, then Fast Castle into a Fortified Church that floods the map
@@ -141,12 +156,12 @@ strategy:
       The two or three early Spearmen plus your Scout are a low-cost insurance package: they shut down an opponent's
       Scout opening and buy the time your Fast Castle needs, without bleeding real resources off the climb.
     - >-
-      Wall as you go. A slow palisade with three villagers around the boar and hunt keeps the build safe so the Spear
-      pressure never has to convert into a full defensive stand.
+      Wall as you go. Start at the front with House, Barracks, House, then put 3 villagers on palisades until the
+      opponent cannot get in.
     - >-
-      Out of Castle Age, drop a Fortified Church in a defensible spot and immediately spam Warrior Priests — their job
-      is to grab relics, not to fight. Aim to lock down as many as six relics for a long gold trickle that funds
-      everything that follows.
+      Out of Castle Age, drop a Fortified Church in a defensible spot and spam Warrior Priests. Get relics with them as
+      soon as you can; they are also very strong against Feudal armies, so defend with them beside the Church. Aim for
+      up to six relics.
     - >-
       Take Bow Saw early so the wood economy keeps up with non-stop Warrior Priest and building production, on top of
       the Double-Bit Axe and Horse Collar you queued on the way up.
@@ -161,12 +176,11 @@ strategy:
       İki-üç erken Spearman ve Scout, düşük maliyetli bir sigorta paketi oluşturur: rakibin Scout açılışını durdurur ve
       Fast Castle'ın ihtiyaç duyduğu zamanı kazandırırlar, üstelik yükselişten gerçek kaynak çekmeden.
     - >-
-      İlerledikçe duvar ör. Domuz ve avlanma hattı çevresinde üç köylüyle örülen yavaş bir palisade build'i güvende
-      tutar, böylece Spear baskısı asla tam bir savunma duruşuna dönüşmek zorunda kalmaz.
+      İlerledikçe duvar ör. Önde House, Barracks, House ile başla, sonra rakip giremeyene kadar 3 köylüyle palisade ör.
     - >-
-      Castle Age'e geçince savunmaya uygun bir noktaya bir Fortified Church kur ve hemen Warrior Priest yığ — görevleri
-      savaşmak değil, kalıntı toplamaktır. Uzun bir altın akışı için altıya kadar kalıntıyı kilitlemeyi hedefle; bu,
-      sonrasında gelen her şeyi finanse eder.
+      Kale Çağı'na geçince savunmaya uygun bir noktaya Fortified Church kur ve Warrior Priest yığ. Onlarla olabildiğince
+      erken kalıntı topla; Feodal ordulara karşı da çok güçlüler, Church'ün yanında onlarla savun. Altı kalıntıya kadar
+      hedefle.
     - >-
       Bow Saw'u erken al ki odun ekonomisi durmaksızın süren Warrior Priest ve bina üretimine yetişsin; bunun üstüne
       yükselirken sıraya aldığın Double-Bit Axe ve Horse Collar da gelir.
@@ -175,4 +189,4 @@ strategy:
       Priest'leridir, dolayısıyla build başka medeniyetlere aktarılamaz.
     - >-
       Kalıntı geliri yavaş yanan bir ateş gibidir — Church'ü ve rahipleri duvarlar ve birkaç Spearman ile koru,
-      istikrarlı altını matchup'ının gerektirdiği Castle Age ordusuna çevir.
+      istikrarlı altını matchup'ının gerektirdiği Kale Çağı ordusuna çevir.

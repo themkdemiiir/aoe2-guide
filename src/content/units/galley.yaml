@@ -3,8 +3,8 @@ name:
   en: Galley
   tr: Galley
 role:
-  en: naval
-  tr: deniz birimi
+  en: ranged warship
+  tr: menzilli savaş gemisi
 line: galley-line
 lineRank: 1
 description:

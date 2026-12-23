@@ -1,0 +1,205 @@
+slug: aztec-monk-siege-arena
+name:
+  en: Aztec Monk and Siege Push — Arena
+  tr: Aztecs Monk ve Kuşatma Baskısı — Arena
+difficulty: advanced
+targetAge: castle
+durationMin: 15
+checkedPatch: "188329"
+civsRecommended:
+  - aztecs
+steps:
+  - villagers: 6
+    assign:
+      en: 6 → sheep under the TC; the first ones build 2 Houses
+      tr: 6 → TC altındaki koyunlara; ilk gelenler 2 ev kurar
+    icons:
+      - food
+      - house
+    resources:
+      food: 6
+      wood: 0
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 10
+    assign:
+      en: +4 → wood, build a Lumber Camp
+      tr: +4 → oduna, Lumber Camp kur
+    icons:
+      - wood
+      - lumber-camp
+    resources:
+      food: 6
+      wood: 4
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 11
+    assign:
+      en: +1 → lure the first boar
+      tr: +1 → ilk domuzu çek
+    icons:
+      - food
+    resources:
+      food: 7
+      wood: 4
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 12
+    assign:
+      en: +1 → build a House and a Mill, then berries; push the deer to the TC with your scout
+      tr: +1 → bir ev ve bir Mill kur, sonra böğürtlene; scout ile geyikleri TC'ye sür
+    icons:
+      - house
+      - mill
+      - food
+    resources:
+      food: 8
+      wood: 4
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 18
+    assign:
+      en: +6 → food under the TC; lure the second boar
+      tr: +6 → TC altındaki yiyeceğe; ikinci domuzu çek
+    icons:
+      - food
+    resources:
+      food: 14
+      wood: 4
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 22
+    assign:
+      en: +4 → wood, build a new Lumber Camp; 3 food villagers → berries
+      tr: +4 → oduna, yeni bir Lumber Camp kur; yiyecekten 3 köylü → böğürtlene
+    icons:
+      - wood
+      - lumber-camp
+      - food
+    resources:
+      food: 14
+      wood: 8
+      gold: 0
+      stone: 0
+      builder: 0
+  - villagers: 24
+    phase: feudal
+    time: "10:55"
+    assign:
+      en: +2 → gold; click Feudal Age without Loom
+      tr: +2 → altına; Loom almadan Feodal Çağ'a tıkla
+    icons:
+      - gold
+    resources:
+      food: 14
+      wood: 8
+      gold: 2
+      stone: 0
+      builder: 0
+  - villagers: 24
+    assign:
+      en: "While you age up: 2 food villagers → trees next to the TC, 3 → farms; build a Barracks"
+      tr: "Çağ atlarken: yiyecekten 2 köylü → TC yanındaki ağaçlara, 3 köylü → tarlalara; bir Barracks kur"
+    icons:
+      - wood
+      - farm
+      - barracks
+    resources:
+      food: 12
+      wood: 10
+      gold: 2
+      stone: 0
+      builder: 0
+  - villagers: 26
+    assign:
+      en: "Feudal: build a Blacksmith and a Market; +2 → gold"
+      tr: "Feodal Çağ: bir Blacksmith ve bir Market kur; +2 → altına"
+    icons:
+      - blacksmith
+      - market
+      - gold
+    resources:
+      food: 12
+      wood: 10
+      gold: 4
+      stone: 0
+      builder: 0
+  - villagers: 26
+    phase: castle
+    time: "14:25"
+    assign:
+      en: Sell 200 stone at the Market, then click Castle Age
+      tr: Market'te 200 taş sat, sonra Kale Çağı'na tıkla
+    icons:
+      - market
+    resources:
+      food: 12
+      wood: 10
+      gold: 4
+      stone: 0
+      builder: 0
+  - villagers: 26
+    assign:
+      en: "While you age up: research Double-Bit Axe; 3 berry villagers → gold"
+      tr: "Çağ atlarken: Double-Bit Axe araştır; böğürtlenden 3 köylü → altına"
+    icons:
+      - double-bit-axe
+      - gold
+    resources:
+      food: 9
+      wood: 10
+      gold: 7
+      stone: 0
+      builder: 0
+  - villagers: 26
+    assign:
+      en: "Castle: build a Monastery and a Siege Workshop; train Monks and Battering Rams and attack together"
+      tr: "Kale Çağı: bir Monastery ve bir Siege Workshop kur; Monk ve Battering Ram üret, birlikte saldır"
+    icons:
+      - monastery
+      - monk
+      - battering-ram
+    resources:
+      food: 9
+      wood: 10
+      gold: 7
+      stone: 0
+      builder: 0
+  - villagers: 35
+    assign:
+      en: +9 → gold for more Monks
+      tr: +9 → daha çok Monk için altına
+    icons:
+      - gold
+      - monk
+    resources:
+      food: 9
+      wood: 10
+      gold: 16
+      stone: 0
+      builder: 0
+intro:
+  en: "**Goal:** Reach Castle Age at 14:25 on Arena and break in with Monks and Rams before the enemy has an army.
+    **Recommended civs:** Aztecs."
+  tr: "**Hedef:** Arena'da 14:25'te Kale Çağı'na var, rakibin ordusu olmadan Monk ve Ram ile içeri gir. **Önerilen
+    uygarlıklar:** Aztecs."
+strategy:
+  en:
+    - The Rams open the wall and take the arrows. The Monks convert the units that come to stop the Rams.
+    - "Aztecs fit this plan: they train military units 15% faster, and their Monks gain 5 HP with each Monastery
+      technology."
+    - Light Cavalry and Eagle Scouts kill Monks fast. Keep the Monks behind the Rams, and add a few Spearmen or Eagles
+      of your own when you see them.
+    - If the attack does not get in, pick up the relics with the Monks and add Town Centers.
+  tr:
+    - Ram'ler duvarı açar ve okları üstüne çeker. Monk'lar Ram'leri durdurmaya gelen birimleri çevirir.
+    - "Aztecs bu plana uyar: askerî birimleri %15 daha hızlı üretir ve her Monastery teknolojisi Monk'larına 5 can
+      ekler."
+    - Light Cavalry ve Eagle Scout, Monk'ları hızlı öldürür. Monk'ları Ram'lerin arkasında tut; bunları görürsen sen de
+      birkaç Spearman ya da Eagle ekle.
+    - Saldırı içeri giremezse Monk'larla kutsal emanetleri topla ve Town Center ekle.

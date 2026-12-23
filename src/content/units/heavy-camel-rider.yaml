@@ -3,8 +3,8 @@ name:
   en: Heavy Camel Rider
   tr: Heavy Camel Rider
 role:
-  en: anti-cavalry cavalry
-  tr: süvari avcısı süvari
+  en: cavalry against cavalry
+  tr: süvariye karşı süvari
 line: camel-line
 lineRank: 2
 description:
