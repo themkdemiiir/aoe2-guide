@@ -13,8 +13,8 @@ export type Painting =
   | "war-table" // a map with carved soldiers at night
   | "wall"; // a veteran teaches a recruit on a castle wall
 
-export const paintingSrc = (name: Painting, width: (typeof WIDTHS)[number]) =>
-  `/images/paintings/${name}-${width}.webp`;
+/** The one WebP of a painting, for a browser without AVIF. */
+export const paintingFallback = (name: Painting) => `/images/paintings/${name}-1400.webp`;
 
 export const paintingSet = (name: Painting) =>
-  WIDTHS.map((width) => `${paintingSrc(name, width)} ${width}w`).join(", ");
+  WIDTHS.map((width) => `/images/paintings/${name}-${width}.avif ${width}w`).join(", ");
