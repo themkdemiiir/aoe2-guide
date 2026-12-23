@@ -32,10 +32,20 @@ When the game data changes, it opens a pull request on a `game-update/<sha>` bra
 The pull request holds the report of `scripts/report-game-update.mjs`.
 A person reviews and merges it. The job does not refresh statistics.
 
-## Refresh the statistics by hand
+## Weekly statistics job
 
-A person does this step. aoestats.io disallows bots on its backups path.
-Ask the author of aoestats.io before you automate it.
+`.github/workflows/weekly-stats.yml` runs each Sunday. You can also start it by hand.
+It downloads the two aoestats.io files of the last full week and writes the site data.
+Then it runs the checks of CI and opens a pull request on a `weekly-stats/<date>` branch.
+A person reviews and merges it. The merge puts the numbers live.
+
+The author of aoestats.io allows this job. It takes two files, once a week, and the site gives credit.
+Never download more files or run it more often without a new permission.
+
+The run fails when a file is missing, a check fails or a new civilization has no page yet.
+GitHub then sends a mail to the owner of the job.
+
+## Refresh the statistics by hand
 
 1. Open `https://aoestats.io/backups/` in a browser.
 2. Download `matches.parquet` and `players.parquet` of one week into one directory.
