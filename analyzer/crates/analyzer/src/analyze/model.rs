@@ -59,6 +59,7 @@ pub struct PlayerInfo {
     pub civ_id: u32,
     pub name: String,
     pub color_id: i32,
+    /// allies share an id. A player with no lobby team has an id of their own (walk::team_id).
     pub team_id: u8,
     /// won/lost from team-aware resignation logic; None when undecided. source: aoe2rec.
     pub won: Option<bool>,

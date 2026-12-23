@@ -282,8 +282,7 @@ const analyzerLd = {
       return refsDoc;
     }
 
-    // Opponent for the matrix: 1v1 = the other player (team ids can be equal in
-    // unteamed 1v1s); team = mean of enemy team.
+    // Opponent for the matrix: 1v1 = the other player; team = mean of enemy team.
     function opponentOf(sel: any, players: any[]) {
       if (players.length === 2) {
         const other = players.find((p) => p.info.player_number !== sel.info.player_number);
@@ -895,7 +894,9 @@ const analyzerLd = {
         statusEl.classList.add("hidden");
         // raw parser errors carry backtraces/ANSI — log them, show a friendly line
         console.error("analyze failed:", e);
-        errMsg.textContent = L["analyzer.error.parse"];
+        // The engine names the game build when the file is a replay that it cannot read.
+        const build = /^this replay comes from game build (\d+)/.exec(e?.message ?? "")?.[1];
+        errMsg.textContent = build ? fill(L["analyzer.error.version"], { build }) : L["analyzer.error.parse"];
         errBox.classList.remove("hidden");
       }
     }

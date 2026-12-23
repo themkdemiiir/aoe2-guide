@@ -455,7 +455,7 @@ export const ui = {
       'Replays live in your game folder under savegame/ — the newest "MP Replay …" file is your last game.',
     "analyzer.privacy": "Everything runs in your browser. The replay never leaves your computer.",
     "analyzer.version":
-      "Replays from the current game update (188329) do not open yet. Replays from earlier in 2026 do.",
+      "Replays from the current game update (188329) and from earlier in 2026 open here.",
     "analyzer.parsing": "Parsing replay…",
     "analyzer.loadingEngine": "Loading engine…",
     "analyzer.dropAria": "Upload a replay file to analyze",
@@ -617,7 +617,9 @@ export const ui = {
     "analyzer.row.wheelbarrow": "Wheelbarrow",
     "analyzer.row.winnersResearch": "by Castle",
     "analyzer.error.parse":
-      "The analyzer cannot read this file. Replays from the current game update (188329) do not open yet, and very old ones can fail too.",
+      "The analyzer cannot read this file. Check that it is an .aoe2record replay.",
+    "analyzer.error.version":
+      "This replay is from game build {build}. The analyzer does not support that game version yet, or the file is damaged.",
     "analyzer.dropTap": "Tap to choose your .aoe2record file",
     "analyzer.winners": "What winners build",
     "analyzer.winners.note":
@@ -1101,7 +1103,7 @@ export const ui = {
       'Tekrar kayıtları oyun klasöründe savegame/ altında durur — en yeni "MP Replay …" dosyası son oyunundur.',
     "analyzer.privacy": "Her şey tarayıcında çalışır. Tekrar kaydı bilgisayarından asla çıkmaz.",
     "analyzer.version":
-      "Güncel oyun sürümünün (188329) tekrar kayıtları henüz açılmıyor. 2026'nın daha önceki kayıtları açılıyor.",
+      "Güncel oyun sürümünün (188329) ve 2026'nın daha önceki sürümlerinin tekrar kayıtları burada açılır.",
     "analyzer.parsing": "Tekrar kaydı çözümleniyor…",
     "analyzer.loadingEngine": "Motor yükleniyor…",
     "analyzer.dropAria": "Analiz için tekrar kaydı yükle",
@@ -1265,7 +1267,9 @@ export const ui = {
     "analyzer.row.wheelbarrow": "El Arabası",
     "analyzer.row.winnersResearch": "Kale'ye kadar",
     "analyzer.error.parse":
-      "Analiz bu dosyayı okuyamıyor. Güncel oyun sürümünün (188329) kayıtları henüz açılmıyor, çok eski kayıtlar da açılmayabilir.",
+      "Analiz bu dosyayı okuyamıyor. Dosyanın bir .aoe2record tekrar kaydı olduğundan emin ol.",
+    "analyzer.error.version":
+      "Bu tekrar kaydı oyunun {build} sürümünden. Analiz bu sürümü henüz desteklemiyor ya da dosya bozuk.",
     "analyzer.dropTap": ".aoe2record dosyanı seçmek için dokun",
     "analyzer.winners": "Kazananlar ne üretiyor",
     "analyzer.winners.note":

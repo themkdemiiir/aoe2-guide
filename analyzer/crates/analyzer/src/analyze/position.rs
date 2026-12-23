@@ -8,7 +8,7 @@ use crate::analyze::model::{Ev, EvKind, Family, PlayerInfo, Role};
 
 /// Within each team, min & max slot = Flank, inner = Pocket (documented ranked "1357 vs
 /// 2468" convention). 2v2 special-case: lower slot = Flank, higher = Pocket. Gated to
-/// >=2 teams (team_id 1 = unaffiliated/FFA) and Open|Closed maps only.
+/// >=2 teams and Open|Closed maps only. A team of one gets no role.
 pub fn assign_roles(players: &[PlayerInfo], family: Family) -> HashMap<i32, Role> {
     let mut out = HashMap::new();
     if !matches!(family, Family::Open | Family::Closed) {
@@ -16,12 +16,10 @@ pub fn assign_roles(players: &[PlayerInfo], family: Family) -> HashMap<i32, Role
     }
     let mut teams: HashMap<u8, Vec<i32>> = HashMap::new();
     for p in players {
-        if p.team_id != 1 {
-            teams.entry(p.team_id).or_default().push(p.player_number);
-        }
+        teams.entry(p.team_id).or_default().push(p.player_number);
     }
     if teams.len() < 2 {
-        return out; // FFA / unresolved teams
+        return out;
     }
     for (_t, mut slots) in teams {
         slots.sort();
@@ -128,11 +126,11 @@ mod tests {
     }
 
     #[test]
-    fn roles_skip_when_family_other_or_one_team() {
+    fn roles_skip_when_family_other_or_no_allies() {
         let ps = vec![p(1, 2), p(3, 2), p(2, 3), p(4, 3)];
         assert!(assign_roles(&ps, Family::Water).is_empty()); // out-of-scope map
-        let one = vec![p(1, 1), p(2, 1), p(3, 1), p(4, 1)]; // all team 1 = FFA
-        assert!(assign_roles(&one, Family::Open).is_empty());
+        let ffa = vec![p(1, 9), p(2, 10), p(3, 11), p(4, 12)]; // each player alone
+        assert!(assign_roles(&ffa, Family::Open).is_empty());
     }
 
     #[test]
