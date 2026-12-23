@@ -1,7 +1,7 @@
 slug: fc-knights-pocket
 name:
   en: Fast Castle 2-Stable Knights (Pocket)
-  tr: "Fast Castle 2 Ahır Knight (Pocket)"
+  tr: Fast Castle 2 Stable Knight (Pocket)
 difficulty: intermediate
 targetAge: castle
 durationMin: 16
@@ -16,14 +16,14 @@ steps:
   - villagers: 6
     assign:
       en: 6 → sheep under TC; the first 3 build 2 Houses
-      tr: 6 → TC altında koyun; ilk 3 köylü 2 ev kurar
+      tr: 6 → TC altındaki koyunlara; ilk 3 köylü 2 ev kurar
     icons:
       - food
     resources: { food: 6, wood: 0, gold: 0, stone: 0, builder: 0 }
   - villagers: 10
     assign:
       en: +4 → wood, build Lumber Camp
-      tr: +4 → odun, Lumber Camp kur
+      tr: +4 → oduna, Lumber Camp kur
     icons:
       - wood
       - lumber-camp
@@ -31,7 +31,7 @@ steps:
   - villagers: 16
     assign:
       en: +1 → lure the boar; +5 → berries (the first builds 2 Houses, the second a Mill); then lure the second boar
-      tr: +1 → domuzu çek; +5 → böğürtlen (ilki 2 ev, ikincisi Mill kurar); sonra ikinci domuzu çek
+      tr: +1 → domuzu çek; +5 → çileklere (ilki 2 ev, ikincisi Mill kurar); sonra ikinci domuzu çek
     icons:
       - food
       - mill
@@ -39,7 +39,7 @@ steps:
   - villagers: 24
     assign:
       en: +2 → farms; +6 → wood (2nd Lumber Camp and a House)
-      tr: +2 → çiftlik; +6 → odun (2. Lumber Camp ve bir ev)
+      tr: +2 → tarlalara; +6 → oduna (2. Lumber Camp ve bir ev)
     icons:
       - farm
       - wood
@@ -49,7 +49,7 @@ steps:
     time: "12:10"
     assign:
       en: +3 → gold (Mining Camp); click Feudal at 27 villagers, without Loom
-      tr: +3 → altın (Mining Camp); 27 köylüyle, Loom almadan Feodal Çağ'a tıkla
+      tr: +3 → altına (Mining Camp); 27 köylüyle, Loom almadan Feodal Çağ'a tıkla
     icons:
       - gold
     resources: { food: 14, wood: 10, gold: 3, stone: 0, builder: 0 }
@@ -57,8 +57,9 @@ steps:
     assign:
       en: "While advancing: build a Barracks; move sheep villagers to new farms as the sheep run out. In Feudal: Stable +
         Blacksmith, Double-Bit Axe + Horse Collar"
-      tr: "Çağ atlarken: Barracks kur; koyunlar bittikçe köylüleri yeni çiftliklere al. Feodal Çağ'da: Stable + Blacksmith,
-        Double-Bit Axe + Horse Collar"
+      tr: >-
+        Çağ atlarken: Barracks kur; koyunlar bittikçe köylüleri yeni tarlalara al. Feodal Çağ'da: Stable + Blacksmith,
+        Double-Bit Axe + Horse Collar
     icons:
       - stable
       - blacksmith
@@ -66,7 +67,7 @@ steps:
   - villagers: 29
     assign:
       en: +2 → gold; click Castle Age
-      tr: +2 → altın; Kale Çağı'na tıkla
+      tr: +2 → altına; Kale Çağı'na tıkla
     icons:
       - gold
       - farm
@@ -76,15 +77,16 @@ steps:
     assign:
       en: "Castle: build a 2nd Stable; 2 berry villagers → farms; train Knights non-stop from both; research Bloodlines
         (Franks lack it)"
-      tr: "Kale Çağı: 2. Stable kur; 2 böğürtlen köylüsünü çiftliğe al; her iki Stable'dan durmadan Knight üret; Bloodlines
-        araştır (Franks'te yoktur)"
+      tr: >-
+        Kale Çağı: 2. Stable'ı kur; 2 çilek köylüsünü tarlaya al; iki Stable'dan da durmadan Knight üret; Bloodlines
+        araştır (Franks'ta yoktur)
     icons:
       - stable
       - knight
     resources: { food: 14, wood: 10, gold: 5, stone: 0, builder: 0 }
   - assign:
       en: Research Forging + Scale Barding Armor; add Knights and farms as gold allows
-      tr: Forging + Scale Barding Armor araştır; altın yettikçe Knight ve çiftlik ekle
+      tr: Forging + Scale Barding Armor araştır; altın yettikçe Knight ve tarla ekle
     icons:
       - knight
       - bloodlines
@@ -95,10 +97,10 @@ intro:
     Stables to support your team's flanks. **Recommended civs:** Franks (cavalry +20% HP), Lithuanians (relics boost
     attack), Berbers (cheaper Stable units), Huns (no houses), Magyars (free melee attack upgrades)
   tr: >-
-    **Hedef:** 27 köylüde Loom almadan Feodal Çağ'a tıkla, 29 köylüyle doğrudan Kale Çağı'na geç, ardından 2 Stable'dan
-    Knight dök ve takım arkadaşlarının flank'larını destekle. **Önerilen medeniyetler:** Franks (süvari +%20 can),
-    Lithuanians (emanetler saldırıyı artırır), Berbers (daha ucuz Stable birimleri), Huns (ev gerekmez), Magyars
-    (ücretsiz yakın dövüş saldırı yükseltmeleri)
+    **Hedef:** 27 köylüyle Loom almadan Feodal Çağ'a tıkla, 29 köylüyle doğrudan Kale Çağı'na geç, ardından 2 Stable'dan
+    Knight yağdır ve takımının flank'larını destekle. **Önerilen uygarlıklar:** Franks (süvari +%20 can), Lithuanians
+    (relic'ler saldırıyı artırır), Berbers (daha ucuz Stable birimleri), Huns (ev gerekmez), Magyars (bedava yakın dövüş
+    saldırı yükseltmeleri)
 strategy:
   en:
     - Send Knights to support flanks or raid opponent pockets
@@ -107,10 +109,10 @@ strategy:
       Knights.
     - "**Strong against:** Any army without Spearmen or Camels; Crossbow-heavy flanks that need cavalry support."
   tr:
-    - Knight'ları flank'ları desteklemeye ya da rakip pocket'ları basmaya gönder
+    - Knight'larını flank'lara desteğe ya da rakip pocket'ı basmaya gönder
     - >-
-      **Zayıf olduğu yerler:** Spearman + Archer kombinasyonları; Camel medeniyetleri (Saracens, Hindustanis, Gurjaras)
-      Knight'lara karşı güçlü counter'dır.
+      **Zayıf olduğu yerler:** Spearman + Archer karışımları; Camel'lı uygarlıklar (Saracens, Hindustanis, Gurjaras)
+      Knight'ları sert şekilde yener.
     - >-
-      **Güçlü olduğu yerler:** Spearman veya Camel içermeyen her ordu; süvari desteğine ihtiyaç duyan Crossbow ağırlıklı
+      **Güçlü olduğu yerler:** Spearman'ı ya da Camel'ı olmayan her ordu; süvari desteği isteyen, Crossbow ağırlıklı
       flank'lar.

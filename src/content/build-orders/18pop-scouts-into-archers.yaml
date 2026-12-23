@@ -15,7 +15,7 @@ steps:
   - villagers: 6
     assign:
       en: 6 → sheep under the Town Center
-      tr: 6 → Town Center altında koyunda
+      tr: 6 → TC altındaki koyunlara
     icons:
       - food
       - town-center
@@ -28,7 +28,7 @@ steps:
   - villagers: 8
     assign:
       en: +2 → wood, drop a lumber camp
-      tr: +2 → oduna, lumber camp kur
+      tr: "+2 → oduna, Lumber Camp kur"
     icons:
       - wood
       - lumber-camp
@@ -53,7 +53,7 @@ steps:
   - villagers: 10
     assign:
       en: +1 → hunt under the Town Center
-      tr: +1 → Town Center altında avda
+      tr: "+1 → TC altında ava"
     icons:
       - food
     resources:
@@ -65,7 +65,7 @@ steps:
   - villagers: 11
     assign:
       en: +1 → build a house, then a mill on berries
-      tr: +1 → bir ev, sonra meyvenin yanına mill kur
+      tr: "+1 → ev kur, sonra meyveye Mill"
     icons:
       - house
       - mill
@@ -82,7 +82,7 @@ steps:
       tr: +1 → ikinci domuzu çek
     note:
       en: Lure deer with your scout to stretch the food
-      tr: Yiyeceği uzatmak için scout ile geyikleri sür
+      tr: Yiyecek uzun yetsin diye scout ile geyikleri TC'ye sür
     icons:
       - food
     resources:
@@ -96,10 +96,10 @@ steps:
     time: "8:50"
     assign:
       en: +6 → hunt under the Town Center; research Loom and click up
-      tr: +6 → Town Center altında avda; Loom araştır ve çağ atla
+      tr: "+6 → TC altında ava; Loom'u araştır ve çağ atlamaya tıkla"
     note:
       en: Feudal landing ~8:50 on 2 wood / 16 food
-      tr: Feodal Çağ'a ~8:50'de iniş, 2 odun / 16 yiyecek ile
+      tr: "Feodal Çağ'a ~8:50'de geçersin: 2 odun / 16 yiyecek"
     icons:
       - food
       - loom
@@ -112,7 +112,8 @@ steps:
   - villagers: 18
     assign:
       en: "Reslot the hunt: 6 → wood (8 total, on one or two lumber camps), 4 → berries, 2 → build a Barracks and a House"
-      tr: "Avı yeniden dağıt: 6 → oduna (toplam 8 oduncu; tek veya iki kamp), 4 → meyveye, 2 → Barracks ve House kur"
+      tr: "Avdakileri yeniden dağıt: 6 → oduna (bir ya da iki Lumber Camp'te toplam 8), 4 → meyveye, 2 → Barracks ve ev
+        kursun"
     icons:
       - wood
       - lumber-camp
@@ -126,7 +127,8 @@ steps:
       builder: 2
   - assign:
       en: Build a Stable and start Scout Cavalry; add 1+ Spearman, research Double-Bit Axe (Horse Collar optional)
-      tr: Stable kur ve Scout Cavalry üret; 1+ Spearman ekle, Double-Bit Axe araştır (Horse Collar isteğe bağlı)
+      tr: Stable kur ve Scout Cavalry basmaya başla; en az 1 Spearman ekle, Double-Bit Axe'ı araştır (Horse Collar
+        isteğe bağlı)
     icons:
       - stable
       - scout-cavalry
@@ -135,15 +137,14 @@ steps:
   - assign:
       en: Seed roughly 8 farms as hunt food winds down, then send the next 8 villagers from the Town Center → gold and build a
         Mining Camp
-      tr: Av yiyeceği azalırken yaklaşık 8 tarla ek, sonra Town Center'dan çıkan sonraki 8 köylüyü → altına gönder ve Mining
-        Camp kur
+      tr: Av biterken yaklaşık 8 tarla ek, sonra TC'den çıkan sonraki 8 köylüyü → altına gönder ve Mining Camp kur
     icons:
       - farm
       - gold
       - mining-camp
   - assign:
       en: Build 2 Archery Ranges and switch into Archers, then add a Blacksmith and research Fletching
-      tr: 2 Archery Range kur ve Archers'a geç, ardından Blacksmith ekle ve Fletching araştır
+      tr: 2 Archery Range kur ve Archer'a geç, sonra Blacksmith kur ve Fletching'i araştır
     icons:
       - archery-range
       - archer
@@ -154,8 +155,8 @@ intro:
     Open with Scout Cavalry pressure off an 18-pop Feudal landing, then surprise the opponent with an Archer switch once
     the harass has them committed to anti-cavalry play.
   tr: >-
-    18 köylülük bir Feodal Çağ inişiyle Scout Cavalry baskısı başlat, ardından rakip Scout Cavalry'ye karşı oyununu
-    kurduğunda onu sürpriz bir Archer geçişiyle yakala.
+    18 nüfusla Feodal Çağ'a geç ve Scout Cavalry ile baskı kur; rakip kendini süvariye karşı savunmaya
+    adayınca Archer'a dönüp onu şaşırt.
 strategy:
   en:
     - >-
@@ -178,22 +179,25 @@ strategy:
       stabilize and carry the Archers into a Castle Age Crossbow timing.
   tr:
     - >-
-      Plan, rakibi aşırı tepki vermeye kışkırtır: erken Scouts onu Spearman ve duvarlara yönlendirir; süvari karşıtı
-      birimlere aşırı yatırım yaptığı anda iki Range'den Archers'a geçersin ve Spearman'ları buna yanıt veremez.
+      Plan rakibi fazla tepki vermeye iter: erken gelen Scout'lar onu Spearman'a ve duvara zorlar; süvari
+      karşıtlarına fazla yatırım yaptığı an iki Archery Range'den Archer'a geçersin ve Spearman'ları buna
+      cevap veremez.
     - >-
-      Aynı tarz Scout oyununa karşı korunmak için kendi tarafında da en az bir Spearman üretmeyi sürdür; bu sırada
-      ekonomiyi Archer aşaması için oduna ve altına kaydır.
+      Rakip de Scout'la oynarsa önünü kesmek için en az bir Spearman üretmeyi sürdür; bu sırada Archer
+      aşaması için köylüleri oduna ve altına kaydır.
     - >-
-      Altına geçişi dikkatli zamanla: 8 yeni köylüyü altına ve Mining Camp'e ancak tarlalar ve meyve yiyeceği
-      karşıladığında çek; böylece Archer üretimi hiç durmaz.
+      Altına geçişin zamanını iyi ayarla: yeni 8 köylüyü, ancak tarlalar ve meyveler yiyeceği karşılayınca
+      altına yollayıp Mining Camp kur; böylece Archer üretimi hiç durmaz.
     - >-
-      Blacksmith ardından Fletching, buradaki kilit Archer güç sıçramasıdır; oklar uçmaya başladığında onu fazladan
-      ekonomi yükseltmelerinin önüne al.
+      Burada asıl Archer güç sıçraması Blacksmith ve ardından Fletching; oklar uçmaya başlayınca bunu
+      fazladan ekonomi yükseltmelerinin önüne al.
     - >-
-      Chinese, Huns, Malians ve Portuguese bu builde uygundur: Chinese fazladan başlangıç köylüsü için, Huns ev kurmayı
-      atladığı için, Malians %15 daha az odun isteyen binaları için, Portuguese ucuz altın-maliyetli birimler için.
+      Bu build Chinese, Huns, Malians ve Portuguese'e uyar: Chinese fazladan başlangıç köylüsüyle, Huns ev
+      kurmadığı için, Malians %15 daha az odun isteyen binalarıyla, Portuguese de altın maliyeti düşük
+      birimleriyle.
     - >-
-      Buradan ya tarla ve Scout ekleyip Bloodlines, Forging ve süvari zırhıyla Feodal Çağ All-In yaparsın ya da
-      ekonomiyi dengeleyip Archer kütlesini Kale Çağı Crossbow timing'ine taşırsın.
+      Buradan sonra ya tarla ve Scout ekleyip Bloodlines, Forging ve süvari zırhıyla Feodal Çağ'da her
+      şeyinle yüklenirsin ya da ekonomini oturtup Archer'larını Kale Çağı'ndaki Crossbow baskısına
+      taşırsın.
 source:
   author: Hera

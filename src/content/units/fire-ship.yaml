@@ -9,7 +9,7 @@ line: fire-ship-line
 lineRank: 2
 description:
   en: Warship that spews fire at close range. Strong vs. Galley-line. Weak vs. Hulk-line.
-  tr: Yakın mesafede ateş püskürten Savaş Gemisi. Kadırga türlerine karşı güçlüdür. Hurda Gemi türlerine karşı zayıftır.
+  tr: Yakın mesafede ateş püskürten Savaş Gemisi. Kadırga türlerine karşı güçlüdür. Hulk türlerine karşı zayıftır.
 upgrades:
   en: >-
     to Fast Fire Ship or Dragon Ship (Dock); armor, speed, cost, creation speed, attack (University); more resistant to

@@ -16,7 +16,7 @@ steps:
   - villagers: 6
     assign:
       en: 6 → sheep under the Town Center
-      tr: 6 → Şehir Merkezi'nin altındaki koyunlar
+      tr: 6 → Town Center altındaki koyunlara
     icons:
       - food
       - town-center
@@ -24,7 +24,7 @@ steps:
   - villagers: 10
     assign:
       en: +4 → wood; first builds the Lumber Camp, then all gather wood
-      tr: +4 → odun; ilki Kereste Kampı'nı kurar, sonra hepsi odun toplar
+      tr: +4 → oduna; ilki Lumber Camp'i kurar, sonra hepsi odun toplar
     icons:
       - wood
       - lumber-camp
@@ -32,14 +32,14 @@ steps:
   - villagers: 11
     assign:
       en: +1 → lure and gather the first boar
-      tr: +1 → ilk yaban domuzunu çekip topla
+      tr: +1 → ilk yaban domuzunu çek ve topla
     icons:
       - food
     resources: { food: 7, wood: 4, gold: 0, stone: 0, builder: 0 }
   - villagers: 12
     assign:
       en: +1 → build a House, then a Mill near the berries
-      tr: +1 → bir Ev kur, sonra meyvelerin yanına Değirmen yap
+      tr: +1 → bir ev kur, sonra çileklerin yanına Mill kur
     icons:
       - house
       - mill
@@ -47,7 +47,7 @@ steps:
   - villagers: 13
     assign:
       en: +1 → second boar; lure at least 2 deer to the Town Center with your scout (mandatory)
-      tr: +1 → ikinci yaban domuzu; scout ile en az 2 geyiği Şehir Merkezi'ne çek (zorunlu)
+      tr: +1 → ikinci yaban domuzu; scout ile Town Center'a en az 2 geyik sür (zorunlu)
     note:
       en: "No new villager for the deer: pop stays at 13"
       tr: "Geyik için yeni köylü yok: nüfus 13'te kalır"
@@ -57,21 +57,21 @@ steps:
   - villagers: 15
     assign:
       en: +2 → hunt under the Town Center (deer and remaining boar meat)
-      tr: +2 → Şehir Merkezi'nin altında av (geyik ve kalan domuz eti)
+      tr: +2 → Town Center altında ava (geyik ve kalan domuz eti)
     icons:
       - food
     resources: { food: 11, wood: 4, gold: 0, stone: 0, builder: 0 }
   - villagers: 19
     assign:
       en: +4 → berries
-      tr: +4 → meyveler
+      tr: +4 → çileklere
     icons:
       - food
     resources: { food: 15, wood: 4, gold: 0, stone: 0, builder: 0 }
   - villagers: 22
     assign:
       en: +3 → gold; build the Mining Camp, then mine
-      tr: +3 → altın; Maden Kampı kur, sonra altın çıkar
+      tr: +3 → altına; Mining Camp kur, sonra altın topla
     icons:
       - gold
       - mining-camp
@@ -84,7 +84,7 @@ steps:
       tr: Loom'u araştır, sonra Feodal Çağ'a tıkla
     note:
       en: Land with roughly 4 wood / 15 food / 3 gold
-      tr: Yaklaşık 4 odun / 15 yemek / 3 altın ile çık
+      tr: Yaklaşık 4 odun / 15 yiyecek / 3 altın ile geç
     icons:
       - loom
     resources: { food: 15, wood: 4, gold: 3, stone: 0, builder: 0 }
@@ -92,8 +92,9 @@ steps:
     assign:
       en: "Feudal: re-task 3 from wood → Market + Blacksmith; +2 → wood. If you want to be extra safe, small-wall your wood
         and gold lines"
-      tr: "Feodal Çağ: odundan 3 köylüyü çek → Pazar + Demirci; +2 → odun. Daha güvende olmak istersen odun ve altın hatlarını
-        kısmen duvarla"
+      tr: >-
+        Feodal Çağ: odundan 3 köylü çek → Market + Blacksmith; +2 → oduna. İşi sağlama almak istersen odun ve altının
+        çevresine küçük duvar ör
     icons:
       - market
       - blacksmith
@@ -105,8 +106,9 @@ steps:
     assign:
       en: "Click Castle Age (do NOT sell stone — you may need a defensive Tower); on landing send all 10 from the Town Center
         → wood + a 2nd Lumber Camp and add 2 Barracks"
-      tr: "Kale Çağı'na tıkla (taşını SATMA — savunma için Gözcü Kulesi gerekebilir); çıkınca Şehir Merkezi'ndeki 10 köylünün
-        tümünü çek → odun + 2. Kereste Kampı ve 2 Kışla ekle"
+      tr: >-
+        Kale Çağı'na tıkla (taşını SATMA — savunma için Watch Tower gerekebilir); çağa varınca Town Center'daki 10
+        köylünün hepsini → oduna ve 2. Lumber Camp'e gönder, 2 Barracks ekle
     icons:
       - watch-tower
       - lumber-camp
@@ -122,8 +124,8 @@ steps:
         Research infantry armor (skip eco techs); pump Fire Lancers from both Barracks; add a forward Siege Workshop;
         seed Farms; research Squires
       tr: >-
-        Piyade zırhını araştır (ekonomi teknolojilerini atla); iki Kışla'dan da Fire Lancer bas; öne bir Kuşatma
-        Atölyesi ekle; Çiftlik dikmeye başla; Squires araştır
+        Piyade zırhını araştır (ekonomi teknolojilerini atla); iki Barracks'tan da Fire Lancer bas; öne bir Siege
+        Workshop ekle; tarla kurmaya başla; Squires araştır
     icons:
       - barracks
       - siege-workshop
@@ -139,8 +141,8 @@ intro:
     A greedy Fast Castle that skips Feudal military and lands on the Jurchens' food-free Fire Lancers and siege for a
     relentless mid-game push.
   tr: >-
-    Feodal Çağ askerini atlayıp Jurchens'in yemek gerektirmeyen Fire Lancer ve kuşatmasına inen, açgözlü bir Fast Castle
-    ile durdurulamaz bir orta oyun baskısı.
+    Feodal Çağ'da asker basmayan açgözlü bir Fast Castle; ardından Jurchens'in yiyecek istemeyen Fire Lancer'ları ve
+    kuşatmasıyla bitmek bilmeyen bir orta oyun baskısı.
 strategy:
   en:
     - >-
@@ -164,21 +166,21 @@ strategy:
     - This rush is only reliable on maps with deer. With chickens it is harder and fails more often.
   tr:
     - >-
-      Karanlık Çağ'da ve Feodal Çağ'da güvenli ve ekonomik oyna — odun ve altın hatlarını kısmen duvarla, baskı görürsen
-      Kale Çağı'ndan önce askere yatırım yapmak yerine savunma Kulesi dik.
+      Karanlık ve Feodal Çağ'ı güvenli, ekonomik oyna — odun ve altının çevresine küçük duvar ör; baskı görürsen Kale
+      Çağı'ndan önce askere yatırım yapmak yerine savunma için bir kule dik.
     - >-
-      Tüm plan ~14:00 Kale Çağı zamanlamasına bağlı. Taşını satmak yerine elinde tut, çünkü bir Kule agresif bir rakibe
-      karşı ihtiyacın olan zamanı kazandırabilir.
+      Bütün plan ~14:00 Kale Çağı zamanlamasına bağlı. Taşını satma, elinde tut; çünkü tek bir kule saldırgan bir rakibe
+      karşı sana gereken zamanı kazandırabilir.
     - >-
-      Çağ atladıktan sonra oduna yüklen: köylüleri Şehir Merkezi'nden çek, 2. Kereste Kampı kur ve 2 Kışla dik ki ikisi
-      de aynı anda Fire Lancer üretsin.
+      Çağ atlayınca oduna yüklen: köylüleri Town Center'dan çek, 2. Lumber Camp'i kur ve 2 Barracks dik ki ikisi aynı
+      anda Fire Lancer bassın.
     - >-
-      Piyade zırhını araştır ve ekonomi yükseltmelerini atla — Fire Lancer ve kuşatma yemek gerektirmediği için ordunu
-      asıl besleyen şey odun ve altındır.
+      Piyade zırhını araştır, ekonomi yükseltmelerini atla — ne Fire Lancer ne kuşatma yiyecek ister, yani ordunu asıl
+      besleyen odun ve altındır.
     - >-
-      Fire Lancer'larla birlikte öne bir Kuşatma Atölyesi çıkar; bu kombinasyon binaları ve yığılmış birlikleri
-      eritirken yemeğini bir sonraki hamle için bankada tutar.
+      Fire Lancer'ların yanında öne bir Siege Workshop çıkar; bu ikili binaları ve yığılmış birlikleri eritirken
+      yiyeceğin de sonraki hamle için birikir.
     - >-
-      Bu agresif ama tam bir all-in değil — yaklaşık 5 köylüyü yemekte tut ki rush takılırsa toparlanıp geçiş
-      yapabilesin.
-    - Bu baskın yalnızca geyikli haritalarda güvenilirdir. Tavuklu haritada daha zordur ve daha sık başarısız olur.
+      Agresif ama tam bir all-in değil — yaklaşık 5 köylüyü yiyecekte tut ki rush tıkanırsa toparlanıp başka plana
+      geçebilesin.
+    - Bu rush yalnızca geyikli haritalarda güvenilir. Tavuklu haritalarda daha zor ve daha sık başarısız olur.

@@ -12,7 +12,7 @@ steps:
   - villagers: 6
     assign:
       en: 6 → sheep under TC
-      tr: 6 → TC altında koyunda
+      tr: 6 → TC altındaki koyunlara
     icons:
       - food
     resources:
@@ -49,7 +49,7 @@ steps:
   - villagers: 13
     assign:
       en: +1 (12) → build House + Mill on berries; +1 (13) → berries
-      tr: +1 (12) → House + Mill kur, meyvede; +1 (13) → meyveye
+      tr: +1 (12) → çileklerin yanına ev + Mill kur; +1 (13) → çileklere
     icons:
       - house
       - mill
@@ -75,7 +75,7 @@ steps:
   - villagers: 18
     assign:
       en: +4 → berries; add a House (no second Mill needed)
-      tr: +4 → meyveye; bir House ekle (ikinci Mill gerekmez)
+      tr: +4 → çileklere; bir ev ekle (ikinci Mill gerekmez)
     icons:
       - food
       - house
@@ -88,7 +88,7 @@ steps:
   - villagers: 20
     assign:
       en: +1 (19) → wood; +1 (20) → build a Farm
-      tr: +1 (19) → oduna; +1 (20) → bir Farm kur
+      tr: +1 (19) → oduna; +1 (20) → bir tarla kur
     icons:
       - wood
       - farm
@@ -119,10 +119,12 @@ steps:
       builder: 0
   - assign:
       en: "Feudal: seed 3 Farms with hunt villagers, then click Castle instantly — Khmer build NO Feudal buildings"
-      tr: "Feodal Çağ: 3 Farm'ı avcı köylülerle kur, sonra anında Kale Çağı'na tıkla — Khmer Feodal Çağ'da HİÇBİR bina kurmaz"
+      tr: >-
+        Feodal Çağ: avdaki köylülerle 3 tarla kur, sonra hemen Kale Çağı'na tıkla — Khmer Feodal Çağ'da HİÇBİR bina
+        kurmaz
     note:
       en: Khmer need no building to age up; garrison villagers in houses and keep your Scout on defense
-      tr: Khmer çağ atlamak için binaya ihtiyaç duymaz; köylüleri evlere yerleştir ve Scout'u savunmada tut
+      tr: Khmer'in çağ atlamak için binaya ihtiyacı yok; köylüleri evlere sok ve scout'u savunmada tut
     icons:
       - farm
       - scout-cavalry
@@ -135,10 +137,10 @@ steps:
   - villagers: 23
     assign:
       en: 4 hunt/straggler villagers → woodline; 2 more hunt/straggler villagers → gold; research Double-Bit Axe
-      tr: 4 avcı/straggler köylü → ağaç hattına; 2 avcı/straggler köylü daha → altına; Double-Bit Axe araştır
+      tr: Av ve tek ağaçlardaki köylülerden 4'ü → ağaçlığa; 2'si daha → altına; Double-Bit Axe araştır
     note:
       en: Tower the gold or wood only if pressured; when berries run out, send them to stragglers and make Farms
-      tr: Yalnızca baskı varsa altına ya da oduna kule dik; meyve bitince köylüleri straggler ağaçlara gönder ve Farm kur
+      tr: Altına ya da oduna ancak baskı görürsen kule dik; çilek bitince o köylüleri tek ağaçlara gönder ve tarla kur
     icons:
       - wood
       - gold
@@ -153,14 +155,15 @@ steps:
     assign:
       en: "Castle: build Stable + Blacksmith, research +1 cavalry armor and pump Knights immediately; new villagers → farms
         and gold"
-      tr: "Kale Çağı: Stable + Blacksmith kur, +1 süvari zırhı araştır ve hemen Knight üret; yeni köylüler → tarlalara ve
-        altına"
+      tr: >-
+        Kale Çağı: Stable + Blacksmith kur, +1 süvari zırhını araştır ve hemen Knight basmaya başla; yeni köylüler →
+        tarlalara ve altına
     icons:
       - stable
       - blacksmith
   - assign:
       en: With map control, send a vil forward for a Siege Workshop and mix Scorpions with Knights
-      tr: Harita kontrolüyle bir köylüyü ileri gönderip Siege Workshop kur ve Knight'larla birlikte Scorpion üret
+      tr: Harita kontrolü sendeyken bir köylüyü ileri gönderip Siege Workshop kur ve Knight'ların yanına Scorpion ekle
     icons:
       - siege-workshop
 intro:
@@ -168,8 +171,8 @@ intro:
     **Goal:** Exploit Khmer's no-building-prerequisite bonus to skip Feudal structures entirely and slam into Castle Age
     (~13:30) with an aggressive Knight-and-Scorpion push.
   tr: >-
-    **Amaç:** Khmer'in bina ön koşulu gerektirmeyen bonusunu kullanarak Feodal Çağ binalarını tamamen atla ve agresif
-    bir Knight-Scorpion baskısıyla Kale Çağı'na (~13:30) gir.
+    **Hedef:** Khmer'in bina şartı olmadan çağ atlama bonusuyla Feodal binalarını tamamen atla ve agresif bir
+    Knight-Scorpion baskısıyla Kale Çağı'na (~13:30) gir.
 strategy:
   en:
     - >-
@@ -193,21 +196,20 @@ strategy:
       relic-backed Monk play in the late game.
   tr:
     - >-
-      Khmer'in imza numarası: köylülerin çağ atlamak için bir binaya yürümesi gerekmez, bu yüzden Feodal Çağ biter
-      bitmez Barracks ya da Stable için odun harcamadan Kale Çağı'na tıklarsın. Kazanılan bu zaman ve kaynak, build'in
-      tüm mantığını oluşturur.
+      Khmer'in imza numarası: çağ atlamak için hiçbir bina gerekmez; Feodal Çağ'a varır varmaz Barracks ya da Stable'a
+      odun harcamadan Kale Çağı'na tıklarsın. Bu build'in bütün mantığı kazandığın o zaman ve kaynak.
     - >-
-      Tehlikeli Feodal Çağ-Kale Çağı geçiş penceresini gizli evler ve Scout'unla savun — henüz askerin yok, bu yüzden
-      Town Center ve duvarlarını köylü kaybını zorlaştıracak şekilde konumlandır.
+      Feodal'den Kale Çağı'na geçtiğin tehlikeli arayı gizli evler ve scout'unla savun — henüz askerin yok, o yüzden
+      Town Center'ını ve duvarlarını kolay köylü kaybettirmeyecek şekilde yerleştir.
     - >-
-      Kale Çağı'na ulaşır ulaşmaz Stable ve Blacksmith'i birlikte kur, +1 süvari zırhı al ve durmadan Knight üretmeye
-      başla; ileri bir Siege Workshop, Scorpion'ların okçu yığınlarını temizlemesini ve harita baskısı kurmasını sağlar.
+      Kale Çağı'na varır varmaz Stable ve Blacksmith'i birlikte kur, +1 süvari zırhını al ve durmadan Knight bas; öndeki
+      bir Siege Workshop'tan çıkan Scorpion'lar Archer yığınlarını temizler ve haritada baskını artırır.
     - >-
-      Buradaki Khmer güç sıçraması Scorpion'lardır — bonus hasarları piyade ve okçu kümelerini biçerken Knight'lar
-      yaklaşmaya çalışan her şeyi cezalandırır.
+      Burada Khmer'in güç sıçraması Scorpion'lar — bonus hasarlarıyla piyade ve Archer kümelerini biçerler, Knight'lar
+      da yaklaşmaya çalışan her şeyi cezalandırır.
     - >-
-      **Zayıf olduğu:** Süvariyi sert sayan Camel ve Pikeman kompozisyonları; mükemmel duvar çekip Crossbow + Pike ile
-      senin Kale Çağı zamanlamana yetişen rakipler.
+      **Zayıf olduğu durumlar:** Süvariyi sert şekilde yenen Camel ve Pikeman karışımları; kusursuz duvar çekip Crossbow
+      + Pikeman ile senin Kale Çağı zamanlamana yetişen rakipler.
     - >-
-      **Devamı:** Baskı tıkanırsa arkaya ek Town Center kur, ardından geç oyunda Elite Battle Elephant veya relic
-      destekli Monk oyununa geçiş yap.
+      **Devamı:** Baskı tıkanırsa arkada Town Center ekle, sonra geç oyunda Elite Battle Elephant'a ya da relic destekli
+      bir Monk oyununa geç.

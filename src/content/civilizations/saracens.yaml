@@ -12,13 +12,13 @@ bonuses:
     - Galley-line attacks +25% faster
     - Transport Ships +100% HP, +20 carry capacity
   tr:
-    - Markette takas bedeli sadece %5 olur ve Market inşaat maliyeti +100 odun azalır
+    - Markette takas bedeli sadece %5 olur ve Market inşaat maliyeti 100 odun azalır
     - Deve Birimlerinin DP'si %25 artar
     - Kadırga türlerinin saldırıları %25 hızlanır
     - Taşıma Gemilerinin DP'si %100, taşıma kapasitesi +20 artar
 teamBonus:
   en: Foot Archers and Skirmishers +2 attack vs. buildings
-  tr: Yaya Okçular ve Avcı Erleri, binalara karşı +2 saldırı kazanır
+  tr: Yaya Okçular ve Akıncılar, binalara karşı +2 saldırı kazanır
 uniqueTechs:
   castle:
     name:
@@ -39,37 +39,36 @@ strategy:
     ## How to Play Saracens
 
 
-    **Ideal opening (Dark → Castle):** Begin with a single-range Archer opening in Feudal, then leverage the dirt-cheap
-    5% Market to fast-Castle. From there you have two strong directions — keep applying pressure with an
-    Archer-and-Siege push, or transition into Crossbows backed by Camels to stay flexible against cavalry.
+    **Opening (Dark Age to Castle Age):** In the Feudal Age, open with Archers from one Archery Range. Then use your
+    very cheap Market, with its 5% fee, to reach the Castle Age fast. From there you have two strong directions. Keep up
+    the pressure with Archers and siege, or move into Crossbows backed by Camels to stay flexible against cavalry.
 
 
-    **Ideal late-game composition:** A practical Imperial army pairs Arbalests with Hussars for the trash backbone,
-    though Heavy Camels with Skirmishers (or even a pure Mameluke mass) are viable swaps; round it out with Siege
-    Onagers or Trebuchets for the siege punch.
+    **Late game army:** A practical Imperial army is Arbalests with Hussars, which cost no gold. Heavy Camels with
+    Skirmishers, or even only Mamelukes, also work instead. Add Siege Onagers or Trebuchets for siege damage.
 
 
-    **Deathball composition (closed maps / team games):** Stack Mamelukes with Siege Onagers and Trebuchets, adding a
-    few Hussars to deal with enemy Monks.
+    **Closed maps and team games:** Build up Mamelukes with Siege Onagers and Trebuchets, adding a few Hussars to deal
+    with enemy Monks.
 
 
-    **Recommended build:** [19 Pop 1-Range Archers](/en/builds/19pop-archers/)
+    **Build order to use:** [19 Pop 1-Range Archers](/en/builds/19pop-archers/)
   tr: >-
     ## Saracens Nasıl Oynanır
 
 
-    **İdeal açılış (Karanlık → Kale):** Feodal Çağ'da tek Archery Range'la Archer açılışı yap, ardından son derece ucuz
-    %5 Market'i kullanarak hızlı Kale Çağı'na geç. Oradan iki güçlü yol açılıyor — Archer ve Siege baskısını sürdür ya
-    da süvari karşısında esnek kalmak için Camel desteğiyle Crossbow'lara geç.
+    **Açılış (Karanlık Çağ - Kale Çağı):** Feodal Çağ'da tek Archery Range'den Archer basarak aç. Sonra %5 kesintili,
+    çok ucuz Market'ini kullanıp hızlıca Kale Çağı'na geç. Buradan iki güçlü yol çıkar. Ya Archer ve kuşatma
+    silahlarıyla baskıyı sürdürürsün ya da süvariye karşı esnek kalmak için Camel destekli Crossbowman'a geçersin.
 
 
-    **İdeal geç oyun kompozisyonu:** Pratik bir İmparatorluk Çağı ordusu için trash omurgası olarak Arbalest'leri
-    Hussar'larla eşleştir; Heavy Camel'ları Skirmisher'larla (ya da saf Mameluke kalabalığıyla) takas edebilirsin.
-    Kuşatma gücü için Siege Onager veya Trebuchet ekleyerek tamamla.
+    **Geç oyun ordusu:** İmparatorluk Çağı'nda kullanışlı bir ordu, Arbalest ile altın istemeyen Hussar'dır. Bunun
+    yerine Skirmisher destekli Heavy Camel'lar, hatta yalnızca Mameluke de iş görür. Kuşatma hasarı için Siege Onager
+    veya Trebuchet ekle.
 
 
-    **Deathball kompozisyonu (kapalı haritalar / takım oyunları):** Mameluke'ları Siege Onager'lar ve Trebuchet'lerle
-    yığ; düşman Monk'larıyla başa çıkmak için birkaç Hussar ekle.
+    **Kapalı haritalar ve takım maçları:** Mameluke'ları Siege Onager ve Trebuchet ile birlikte çoğalt. Rakibin
+    Monk'larını halletmek için de birkaç Hussar ekle.
 
 
-    **Önerilen build:** [19 Pop 1-Range Archers](/tr/builds/19pop-archers/)
+    **Önerilen build order:** [19 Pop 1-Range Archers](/tr/builds/19pop-archers/)

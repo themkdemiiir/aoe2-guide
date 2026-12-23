@@ -28,7 +28,7 @@ uniqueTechs:
       tr: Andean Sling
     effect:
       en: Skirmishers and Slingers no minimum range; Slingers +1 attack
-      tr: Avcı Erlerinin ve Sapancıların minimum menzili yoktur; Sapancılar +1 saldırı kazanır
+      tr: Akıncıların ve Sapancıların minimum menzili yoktur; Sapancılar +1 saldırı kazanır
   imperial:
     name:
       en: Fabric Shields
@@ -41,40 +41,40 @@ strategy:
     ## How to Play Incas
 
 
-    **Ideal opening (Dark → Castle):** Lean on the cheaper food economy to mix Champi Warriors with a Skirmisher-heavy
-    Archery Range — Champi Warriors pressure the enemy and pick off vulnerable units while Skirmishers shred any archer
-    response. A defensive Skirmisher-plus-Spearman setup is a solid alternative when you simply need to hold ground
-    before transitioning into the Castle Age.
+    **Opening (Dark Age to Castle Age):** Your units cost less food, so mix Champi Warriors with an Archery Range that
+    makes mostly Skirmishers. Champi Warriors pressure the enemy and pick off weak units, while Skirmishers shred any
+    archers sent against you. If you only need to hold ground before Castle Age, a defence of Skirmishers and Spearmen
+    also works well.
 
 
-    **Ideal late-game composition:** Pair Kamayuks (or Elite Champi Warriors) as your gold-and-melee core with mass
-    Skirmishers as the cheap trash backbone, then add Trebuchets or Siege Rams to crack buildings and break stalemates.
+    **Late game army:** Use Kamayuks (or Elite Champi Warriors) as your main melee unit, which costs gold. Mass
+    Skirmishers beside them, because they cost no gold. Then add Trebuchets or Siege Rams to crack buildings and break
+    stalemates.
 
 
-    **Deathball composition (closed maps / team games):** Stack Kamayuks for their reach against cavalry and stacked
-    formations, support them with Monks for relics and conversions, and roll Trebuchets forward to demolish fortified
-    positions.
+    **Closed maps and team games:** Stack Kamayuks, whose long reach helps against cavalry and in tight formations.
+    Support them with Monks for relics and conversions. Move Trebuchets forward to demolish fortified positions.
 
 
-    **Recommended build:** [18 Pop Spear-Skirm](/en/builds/korean-spear-skirm/)
+    **Build order to use:** [18 Pop Spear-Skirm](/en/builds/korean-spear-skirm/)
   tr: >-
     ## Incas Nasıl Oynanır
 
 
-    **İdeal açılış (Karanlık → Kale):** Ucuzlayan Yiyecek ekonomisine yaslanarak Champi Warrior'ları Skirmisher
-    ağırlıklı Archery Range ile karıştır — Champi Warrior'lar düşmanı baskılar ve savunmasız birimleri etkisiz hale
-    getirirken Skirmisher'lar okçu yanıtını parçalar. Kale Çağı'na geçmeden önce sadece tutunman gerekiyorsa Skirmisher
-    ve Spearman'dan oluşan savunma kurulumu sağlam bir alternatiftir.
+    **Açılış (Karanlık Çağ - Kale Çağı):** Birimlerin daha az yiyecek istiyor; bundan yararlanıp Champi Warrior'ların
+    yanında Archery Range'den ağırlıklı olarak Skirmisher çıkar. Champi Warrior'lar rakibi sıkıştırır ve zayıf birimleri
+    tek tek avlar. Skirmisher'lar da üstüne gelen okçuları eritir. Kale Çağı'na geçmeden önce sadece yerini koruman
+    gerekiyorsa Skirmisher ve Spearman ile savunma kurmak da iyi iş görür.
 
 
-    **İdeal geç oyun kompozisyonu:** Kamayuk'ları (ya da Elite Champi Warrior'ları) altın-yakın dövüş çekirdeği olarak
-    kullan, ucuz trash omurgası için toplu Skirmisher ekle; binaları kırmak ve durgunluğu kırmak için Trebuchet'ler ya
-    da Siege Ram kullan.
+    **Geç oyun ordusu:** Altın harcayan yakın dövüş birimin Kamayuk (ya da Elite Champi Warrior) olsun. Yanlarına bol
+    bol Skirmisher bas, çünkü altın istemezler. Binaları kırmak ve kilitlenen oyunu açmak için de Trebuchet veya Siege
+    Ram ekle.
 
 
-    **Deathball kompozisyonu (kapalı haritalar / takım maçları):** Kamayuk'ları süvariye ve yığılmış düzenlere karşı
-    olan menzilleri için yığ, kutsal emanetler ve dönüştürme için Monk'larla destekle, ardından tahkimatlı mevzileri
-    yerle bir etmek için Trebuchet'leri ilerlet.
+    **Kapalı haritalar ve takım maçları:** Kamayuk'ları üst üste yığ; uzun menzilli vuruşları süvariye karşı ve sıkışık
+    dizilişte çok işe yarar. Relic toplamak ve birim dönüştürmek için Monk ile destekle. Sonra Trebuchet'leri ileri sür
+    ve tahkimli mevzileri yerle bir et.
 
 
-    **Önerilen build:** [18 Pop Spear-Skirm](/tr/builds/korean-spear-skirm/)
+    **Önerilen build order:** [18 Pop Spear-Skirm](/tr/builds/korean-spear-skirm/)

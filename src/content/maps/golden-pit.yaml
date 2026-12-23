@@ -16,9 +16,9 @@ teamComps:
           Archer flank pressures the enemy while the team fights for the pit. Mayan Foot Archers cost less, Britons get
           more Foot Archer range, Ethiopian Foot Archers attack faster and Mongol Cavalry Archers attack 25% faster.
         tr: >-
-          Takım pit için savaşırken Archer flank'ı düşmana baskı yapar. Mayans Foot Archer'ları daha ucuzdur, Britons
-          Foot Archer menzili kazanır, Ethiopians Foot Archer'ları daha hızlı saldırır ve Mongols Cavalry Archer'ları
-          %25 daha hızlı saldırır.
+          Takım pit için savaşırken flank Archer'larla düşmana bastırır. Mayans'ın Foot Archer'ları daha ucuzdur,
+          Britons'ın Foot Archer'ları daha uzun menzil kazanır, Ethiopians'ın Foot Archer'ları daha hızlı saldırır
+          ve Mongols'un Cavalry Archer'ları %25 daha hızlı saldırır.
     pocket:
       civs:
         - franks
@@ -31,9 +31,9 @@ teamComps:
           Lithuanian Knights gain attack from relics, Magyars get free melee attack upgrades and Cuman mounted units
           move faster.
         tr: >-
-          Süvari pocket'ı pit'i alır ve altının yakınına ileri bir Castle kurar. Franks atlı birimleri +%20 cana
-          sahiptir, Lithuanians Knight'ları relic'lerden saldırı kazanır, Magyars yakın dövüş saldırı yükseltmelerini
-          bedava alır ve Cumans atlı birimleri daha hızlıdır.
+          Süvari pocket'ı pit'i alır ve altının yanına bir Castle diker. Franks'ın atlı birimlerinde %20 fazla can
+          vardır, Lithuanians'ın Knight'ları relic'lerden saldırı kazanır, Magyars yakın dövüş saldırı
+          yükseltmelerini bedava alır ve Cumans'ın atlı birimleri daha hızlıdır.
   4v4:
     flank:
       civs:
@@ -46,8 +46,9 @@ teamComps:
           Flanks apply ranged pressure so that the pockets can claim the pit. Mayan archers cost less, Britons have more
           range, Mongol Cavalry Archers attack faster and Ethiopian archers attack faster.
         tr: >-
-          Flank'lar, pocket'lar pit'i alabilsin diye menzilli baskı kurar. Mayans Archer'ları daha ucuzdur, Britons daha
-          uzun menzillidir, Mongols Cavalry Archer'ları ve Ethiopians Archer'ları daha hızlı saldırır.
+          Pocket'lar pit'i alabilsin diye flank'lar menzilli birimlerle bastırır. Mayans'ın Archer'ları daha
+          ucuzdur, Britons'ın okçuları daha uzun menzillidir, Mongols'un Cavalry Archer'ları ve Ethiopians'ın
+          Archer'ları daha hızlı saldırır.
     pocket:
       civs:
         - franks
@@ -59,9 +60,9 @@ teamComps:
           Pockets fight for the pit and fortify it. Frank mounted units have +20% HP, Lithuanian Knights gain attack
           from relics, Cumans can build a second Town Center in Feudal Age and Magyars get free melee attack upgrades.
         tr: >-
-          Pocket'lar pit için savaşır ve onu tahkim eder. Franks atlı birimleri +%20 cana sahiptir, Lithuanians
-          Knight'ları relic'lerden saldırı kazanır, Cumans Feodal Çağ'da ikinci bir Town Center kurabilir ve Magyars
-          yakın dövüş saldırı yükseltmelerini bedava alır.
+          Pocket'lar pit için savaşır ve orayı sağlamlaştırır. Franks'ın atlı birimlerinde %20 fazla can vardır,
+          Lithuanians'ın Knight'ları relic'lerden saldırı kazanır, Cumans Feodal Çağ'da ikinci bir Town Center
+          kurabilir ve Magyars yakın dövüş saldırı yükseltmelerini bedava alır.
 body:
   en: >-
     Golden Pit has a large ravine filled with gold between the two sides. You also start with some gold of your own, but
@@ -91,28 +92,29 @@ body:
 
     - **Neglecting your own gold** — your starting gold is safer than the pit.
   tr: >-
-    Golden Pit'te iki taraf arasında altınla dolu büyük bir çukur vardır. Kendi başlangıç altının da bulunur, ama asıl
-    ödül pit'tir; bu yüzden iki takım da onun için savaşmak zorundadır.
+    Golden Pit'te iki taraf arasında altınla dolu büyük bir çukur vardır. Kendi üssünde de altın vardır, ama
+    asıl ödül pit'tir; bu yüzden iki takım da onun için savaşmak zorundadır.
 
 
     ## Açılış
 
 
-    Feodal Çağ'a geç, pit'i ve oraya giden yolları keşfet. Erken askerlerini düşmanın ne yaptığını görmek ve köylülerini
-    pit'ten uzak tutmak için kullan.
+    Feodal Çağ'a geç, pit'i ve oraya giden yolları keşfet. Erken askerlerini düşmanın ne yaptığını görmek ve
+    köylülerini pit'ten uzak tutmak için kullan.
 
 
     ## Orta Oyun
 
 
-    Kale Çağı pit etrafında döner. Pit için Knight veya Cavalry Archer'lar savaşır. Altının yanına kurulan ileri bir
-    Castle onu tutmana yardım eder. Mangonel ve Knight birlikte pit'i tekrarlayan saldırılara karşı savunabilir.
+    Kale Çağı'nda her şey pit etrafında döner. Pit için Knight'lar ya da Cavalry Archer'lar dövüşür. Altının yanına
+    dikeceğin bir Castle orayı elde tutmana yardım eder. Mangonel ve Knight birlikte pit'i üst üste gelen
+    saldırılara karşı savunabilir.
 
 
     ## Dikkat Edilecekler
 
 
-    - **Geç kalmak** — pit'teki bir düşman Castle'ını sökmek zordur.
+    - **Geç kalmak** — pit'e dikilmiş bir düşman Castle'ını sökmek zordur.
 
     - **Pit'i kaybetmek** — kendi Castle'ın için taş biriktir; bu sırada diğer altınını ve relic'leri kullan.
 

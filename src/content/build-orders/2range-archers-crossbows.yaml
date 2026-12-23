@@ -1,7 +1,7 @@
 slug: 2range-archers-crossbows
 name:
   en: 2-Range Archers into Crossbows
-  tr: 2 Okçuluk Binası Archer, sonra Crossbow
+  tr: 2 Archery Range Archer, sonra Crossbow
 difficulty: intermediate
 targetAge: castle
 durationMin: 19
@@ -53,7 +53,7 @@ steps:
   - villagers: 14
     assign:
       en: +3 → berries; build 2 Houses and a Mill
-      tr: +3 → böğürtlene; 2 ev ve bir Mill kur
+      tr: "+3 → meyveye; 2 ev ve bir Mill kur"
     icons:
       - house
       - mill
@@ -79,7 +79,7 @@ steps:
   - villagers: 18
     assign:
       en: +1 → berries, +2 → food under the TC
-      tr: +1 → böğürtlene, +2 → TC altındaki yiyeceğe
+      tr: "+1 → meyveye, +2 → TC altında yiyeceğe"
     icons:
       - food
     resources:
@@ -93,7 +93,7 @@ steps:
     time: "10:05"
     assign:
       en: +3 → wood; research Loom, then click Feudal Age
-      tr: +3 → oduna; Loom araştır, sonra Feodal Çağ'a tıkla
+      tr: "+3 → oduna; Loom'u araştır, sonra Feodal Çağ'a tıkla"
     icons:
       - wood
       - loom
@@ -120,7 +120,7 @@ steps:
   - villagers: 25
     assign:
       en: "Feudal: build 2 Archery Ranges and train Archers without a pause; research Double-Bit Axe; +4 → gold"
-      tr: "Feodal Çağ: 2 Archery Range kur ve durmadan Archer üret; Double-Bit Axe araştır; +4 → altına"
+      tr: "Feodal Çağ: 2 Archery Range kur ve hiç ara vermeden Archer bas; Double-Bit Axe'ı araştır; +4 → altına"
     icons:
       - archery-range
       - archer
@@ -134,7 +134,7 @@ steps:
   - villagers: 35
     assign:
       en: Build a Blacksmith and research Fletching; +10 → farms
-      tr: Bir Blacksmith kur ve Fletching araştır; +10 → tarlalara
+      tr: Bir Blacksmith kur ve Fletching'i araştır; +10 → tarlalara
     icons:
       - blacksmith
       - fletching
@@ -150,7 +150,7 @@ steps:
     time: "19:00"
     assign:
       en: +1 → gold; research Wheelbarrow, then click Castle Age
-      tr: +1 → altına; Wheelbarrow araştır, sonra Kale Çağı'na tıkla
+      tr: "+1 → altına; Wheelbarrow'u araştır, sonra Kale Çağı'na tıkla"
     icons:
       - gold
       - wheelbarrow
@@ -163,7 +163,7 @@ steps:
   - villagers: 36
     assign:
       en: "While you age up: research Horse Collar, Padded Archer Armor and Gold Mining"
-      tr: "Çağ atlarken: Horse Collar, Padded Archer Armor ve Gold Mining araştır"
+      tr: "Çağ atlarken: Horse Collar, Padded Archer Armor ve Gold Mining'i araştır"
     icons:
       - horse-collar
       - padded-archer-armor
@@ -176,7 +176,7 @@ steps:
       builder: 0
   - assign:
       en: "Castle: research Crossbowman, Bodkin Arrow and Bow Saw, then attack"
-      tr: "Kale Çağı: Crossbowman, Bodkin Arrow ve Bow Saw araştır, sonra saldır"
+      tr: "Kale Çağı: Crossbowman, Bodkin Arrow ve Bow Saw'u araştır, sonra saldır"
     icons:
       - crossbowman
       - bodkin-arrow
@@ -184,7 +184,7 @@ steps:
 intro:
   en: "**Goal:** Train Archers from two Ranges at once in Feudal Age and turn all of them into Crossbowmen near minute 19.
     **Recommended civs:** Britons, Ethiopians, Mayans and Vietnamese."
-  tr: "**Hedef:** Feodal Çağ'da aynı anda iki Archery Range'den Archer üret ve 19. dakika civarında hepsini Crossbowman'a
+  tr: "**Hedef:** Feodal Çağ'da iki Archery Range'den aynı anda Archer bas ve 19. dakika civarında hepsini Crossbowman'a
     yükselt. **Önerilen uygarlıklar:** Britons, Ethiopians, Mayans ve Vietnamese."
 strategy:
   en:
@@ -195,9 +195,10 @@ strategy:
     - "Civ notes: Ethiopians' Archers attack 18% faster, Mayans' cost less, Vietnamese ones have 20% more HP, and
       Britons' gain range from Castle Age."
   tr:
-    - Archer'larını hayatta tut. Crossbowman yükseltmesi elindeki her Archer'a işler; bu yüzden büyük ve sağ bir grup,
-      erken bir takastan daha değerlidir.
-    - İki Range odun ve altın yer. Double-Bit Axe'i hemen al, Horse Collar'ı Kale Çağı'na tıklayana kadar beklet.
-    - Rakip Scout ile açarsa birkaç Spearman ekle ve üssünü House ve Palisade Wall ile kapat.
+    - Archer'larını hayatta tut. Crossbowman yükseltmesi elinde kalan her Archer'a işler; bu yüzden büyük ve sağ kalmış
+      bir grup, erken bir takastan daha değerli.
+    - İki Archery Range odun ve altın yer. Double-Bit Axe'ı hemen al, Horse Collar'ı Kale Çağı'na tıklayana kadar
+      beklet.
+    - Rakip Scout'larla açarsa birkaç Spearman ekle ve üssünü ev ve Palisade Wall ile kapat.
     - "Uygarlık notları: Ethiopians'ın Archer'ları %18 daha hızlı saldırır, Mayans'ınkiler daha ucuzdur,
       Vietnamese'inkilerin canı %20 fazladır, Britons'ınkiler Kale Çağı'ndan itibaren menzil kazanır."

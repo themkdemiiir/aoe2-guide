@@ -1,48 +1,48 @@
 ---
 slug: 06-continuous-production
 title: "Sürekli Üretim ve Lanchester Yasası"
-description: "Sürekli üretim ve Lanchester Kare Yasası: askeri binaları asla boş bırakma, Range başına gereken köylü sayısı ve küçük öndeliğin kartopu etkisi."
+description: "AoE2'de sürekli üretim: askeri binaları boş bırakma, bir Range'i kaç köylü besler ve küçük bir üstünlüğü büyüten Lanchester Kare Yasası."
 order: 6
 prereq: [01-resources]
 ---
 
-Town Center'ın nasıl asla köylü üretimini durdurmaması gerekiyorsa, askeri binalarının da asla birim üretimini durdurmaması gerekir. Bir 1v1'de **Barracks, Archery Range ve Stable** binalarını durmadan çalıştıran oyuncu sahada daha fazla birime sahip olur — daha fazla birim daha fazla harita kontrolü, daha fazla harita kontrolü daha büyük bir ekonomi demektir ve öndelik kartopu gibi büyür.
+Town Center'ın nasıl köylü üretmeyi hiç bırakmaması gerekiyorsa, askeri binaların da birim üretmeyi bırakmamalı. 1v1'de her **Barracks, Archery Range ve Stable**'ı durmadan çalıştıran oyuncunun sahada daha çok birimi olur. Daha çok birim daha çok harita kontrolü, daha çok harita kontrolü daha büyük ekonomi demektir ve üstünlük kartopu gibi büyür.
 
 ## Üretim binasını asla boş bırakma
 
-Bir birime karar verdikten sonra sürekli kuyruğa al. 60 saniye boş kalan bir Range, altın kontrolünü belirleyen çatışmada eksik kalan bir okçudur. Disiplin köylü üretimiyle aynıdır: **kuyruğu dolu tut, kaynak akışını sürdür.**
+Bir birime karar verdin mi sürekli sıraya ekle. Bir Range'in 60 saniye boş kalması, altın madeninin kimde kalacağını belirleyen savaşta bir okçunun eksik olması demektir. Disiplin köylü üretimindekiyle aynı: **sırayı dolu tut, kaynak akışını kesme.**
 
-Tek sorun, sürekli üretimin bir maliyeti olmasıdır. Ekonomin kuyruğu besleyemiyorsa, bina yine boş kalır. Bu yüzden asıl beceri, köylü dağılımını binanın kaynak tüketme hızıyla dengelemektir.
+Dikkat etmen gereken şu: sürekli üretim kaynak ister. Ekonomin sırayı besleyemiyorsa bina yine boş kalır. Yani asıl beceri, köylü dağılımını binanın kaynak yeme hızına göre ayarlamaktır.
 
-## Bir binayı beslemek için kaç köylü gerekir
+## Bir binayı kaç köylü besler
 
 Feodal Çağ okçuları için kabaca bir başlangıç kuralı:
 
 | İstediğin | Gereken köylü |
 |---|---|
-| Durmadan bir Range dolusu okçu | altında **~3,5 köylü** (yani **4**) |
-| Artı okçular için gereken odun | birkaç köylü odunda |
+| Durmadan okçu basan bir Range | altında **~3,5 köylü** (yani **4**) |
+| Üstüne okçuların odunu | odunda birkaç köylü |
 
-Okçular hem odun hem altın maliyetlidir, bu yüzden köylüleri ikisine bölersin. Öne çıkan rakam **altında ~3,5 köylü**: kuyruğu aç bırakmak yerine küçük bir fazlayla çalışmak için bunu 4'e yuvarla. Altın birikiyorsa fazla madencin var demektir; bina altın bekleyerek boş kalıyorsa az madencin vardır.
+Okçular hem odun hem altın ister, o yüzden köylüleri ikisine bölersin. Akılda tutman gereken sayı **altında ~3,5 köylü**: sırayı aç bırakmamak için 4'e yuvarla ve azıcık fazlayla çalış. Altın birikiyorsa madencin fazla; bina altın beklerken boş kalıyorsa madencin az.
 
-Çevrimiçi **"villagers required" (gereken köylü) hesaplayıcıları**, bir birim ve bina sayısı girdiğinde her kaynağa kaç toplayıcı koyman gerektiğini sana tam olarak söyler. Öğrenirken birini kullan — sezgiyi hızla oturtur.
+İnternetteki **"villagers required" (gereken köylü) hesaplayıcılarına** bir birim ve bina sayısı girersin, her kaynağa kaç toplayıcı koyman gerektiğini söyler. Öğrenirken birini kullan; el alışkanlığı hızla oturur.
 
-## Lanchester'ın Kare Yasası: küçük bir öndelik neden kartopu gibi büyür
+## Lanchester'ın Kare Yasası: küçük üstünlük neden kartopu gibi büyür
 
-Sürekli üretimi bu denli belirleyici yapan matematik şudur. Her birimin her düşmana vurabildiği bir herkes-herkese çatışmada, **savaş gücü birim sayısının karesiyle ölçeklenir**, sadece sayıyla değil. Buna **Lanchester'ın Kare Yasası** denir.
+Sürekli üretimi bu kadar belirleyici yapan hesap şu. Herkesin herkese vurabildiği bir kapışmada **savaş gücü birim sayısının karesiyle artar**, sadece sayıyla değil. Buna **Lanchester'ın Kare Yasası** denir.
 
-Pratikte anlamı şu: biraz daha büyük bir ordu kıl payı kazanmaz — artakalan birimlerle kazanır.
+Pratikte anlamı: biraz daha büyük olan ordu kıl payı kazanmaz, elinde birim kalarak kazanır.
 
-- **10'a karşı 11** okçu: 11'lik taraf kabaca **3 hayatta kalanla** kazanır, 1 değil.
-- O 3 hayatta kalan bir sonraki çatışmaya katılır. Artık **10'a karşı 13** olur ve büyük taraf yaklaşık **7 hayatta kalanla** çıkar.
+- **10'a karşı 11** okçu: 11'lik taraf 1 değil, **4 ya da 5 okçu sağ kalarak** kazanır.
+- Sağ kalanlar sonraki kapışmaya katılır. Sadece 3 tanesi yetişse bile durum **10'a karşı 13** olur ve büyük taraf **yaklaşık 8 okçu sağ kalarak** çıkar.
 
-Her çatışma aradaki farkı açar. İki birimlik üstünlük üç birimlik galibiyete, o da yedi birimlik galibiyete döner. Küçük şeylerin bu kadar önemli olmasının nedeni tam da budur:
+Her kapışma farkı açar. Bir birimlik fazlalık 4 ya da 5 birimlik bir galibiyete, üç birimlik fazlalık yaklaşık 8 birimlik bir galibiyete dönüşür. Küçük şeyler tam da bu yüzden bu kadar önemli:
 
-- Bir binayı boş bırakarak **2-3 birim kaybetmek** yuvarlama hatası değildir — bir çatışmayı tersine çevirebilir.
-- Rakibini her döngüde tek bir birimle bile **geçmek (out-produce)**, birkaç dakika içinde ezici bir üstünlüğe dönüşür.
+- Binayı boş bırakıp **2–3 birim eksik çıkarmak** ufak bir şey değildir; bir savaşın sonucunu çevirebilir.
+- Rakibinden her turda tek bir birim bile **fazla üretmek**, birkaç dakikada ezici bir üstünlüğe dönüşür.
 
-## Sonuç
+## Kısacası
 
-Sürekli üretim ve Lanchester Yasası tek bir fikrin iki yüzüdür: bu oyunda **sayılar katlanarak büyür.** Her askeri binayı çalışır tut, kuyruğu doğru köylü dengesiyle besle (Range başına altında ~4 köylüyle başla) ve birimleri asla bedava feda etme. Kâğıt üzerinde minik görünen bir öndelik, savaş alanında kazanılmış bir oyuna dönüşür.
+Sürekli üretim ve Lanchester Yasası aynı fikrin iki yüzü: bu oyunda **sayı üstünlüğü katlanarak büyür.** Her askeri binayı çalışır tut, sırayı doğru köylü dengesiyle besle (Range başına altında ~4 köylüyle başla) ve birimlerini asla bedavaya verme. Kâğıt üstünde ufacık görünen bir üstünlük, savaş alanında kazanılmış bir oyuna döner.
 
 _ptee'nin AoE2 Noob Rehberi'nden uyarlanmıştır._

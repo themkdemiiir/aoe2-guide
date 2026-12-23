@@ -1,7 +1,7 @@
 slug: 19pop-archers
 name:
   en: 19 Pop 1-Range Archers
-  tr: "19 Köylü 1 Okçuluk Binası Archer"
+  tr: "19 Köylü 1 Archery Range Archer"
 difficulty: intermediate
 targetAge: feudal
 durationMin: 9
@@ -16,7 +16,7 @@ steps:
   - villagers: 6
     assign:
       en: 6 → sheep under the TC
-      tr: 6 → TC altında koyunda
+      tr: 6 → TC altındaki koyunlara
     icons:
       - food
       - town-center
@@ -24,7 +24,7 @@ steps:
   - villagers: 9
     assign:
       en: +3 → wood, build a lumber camp
-      tr: +3 → oduna, lumber camp kur
+      tr: "+3 → oduna, Lumber Camp kur"
     icons:
       - wood
       - lumber-camp
@@ -39,10 +39,10 @@ steps:
   - villagers: 11
     assign:
       en: +1 → build a house, then mill on berries
-      tr: +1 → house kur, sonra meyvede mill kur
+      tr: "+1 → ev kur, sonra meyveye Mill"
     note:
       en: Lure deer with your scout once you find all your sheep
-      tr: Tüm koyunları bulunca scout ile geyik çek
+      tr: Tüm koyunlarını bulunca scout ile geyikleri TC'ye sür
     icons:
       - house
       - mill
@@ -54,7 +54,7 @@ steps:
       tr: +6 → TC altında ava
     note:
       en: Lure the second boar during this time
-      tr: Bu sırada ikinci domuzu çek
+      tr: Bu arada ikinci domuzu çek
     icons:
       - food
       - town-center
@@ -62,7 +62,7 @@ steps:
   - villagers: 19
     assign:
       en: +2 → wood, then research Loom
-      tr: +2 → oduna, sonra Loom araştır
+      tr: "+2 → oduna, sonra Loom'u araştır"
     icons:
       - wood
       - loom
@@ -72,14 +72,14 @@ steps:
     time: "9:15"
     assign:
       en: Click up to Feudal at 19 pop
-      tr: 19 köylüde Feodal Çağ'a tıkla
+      tr: 19 nüfusta Feodal Çağ'a tıkla
     icons:
       - loom
     resources: { food: 14, wood: 5, gold: 0, stone: 0, builder: 0 }
   - villagers: 19
     assign:
       en: From the TC — 5 → 2nd lumber camp, 2 → straggler trees
-      tr: TC'den — 5 → 2. lumber camp, 2 → straggler ağaçlar
+      tr: "TC'den: 5 → 2. Lumber Camp'e, 2 → tek ağaçlara"
     icons:
       - lumber-camp
       - wood
@@ -87,10 +87,10 @@ steps:
   - villagers: 19
     assign:
       en: From the TC — 1 → house then barracks, then back to food; 2 → mining camp on gold
-      tr: TC'den — 1 → house sonra barracks, sonra yine yiyeceğe; 2 → altında mining camp
+      tr: "TC'den: 1 → ev, sonra Barracks, sonra yine yiyeceğe; 2 → altına Mining Camp"
     note:
       en: Research Double-Bit Axe; skip Horse Collar for now
-      tr: Double-Bit Axe araştır; şimdilik Horse Collar'ı atla
+      tr: Double-Bit Axe'ı araştır; Horse Collar'ı şimdilik atla
     icons:
       - house
       - barracks
@@ -105,7 +105,7 @@ steps:
   - villagers: 21
     assign:
       en: Build an Archery Range and start Archers; +2 → gold (4 total)
-      tr: Archery Range kur ve Archer üret; +2 → altına (toplam 4)
+      tr: Archery Range kur ve Archer basmaya başla; +2 → altına (toplam 4)
     icons:
       - archery-range
       - archer
@@ -120,11 +120,11 @@ steps:
     assign:
       en: Build a Blacksmith and research Fletching; move 4 → berries (5 total), start farms; start walling with 2-3 villagers
         using Houses and Palisade Walls
-      tr: Blacksmith kur ve Fletching araştır; 4 → meyveye (toplam 5), tarla ekmeye başla; 2-3 köylüyle House ve Palisade Wall
-        kullanarak duvar örmeye başla
+      tr: Blacksmith kur ve Fletching'i araştır; 4 → meyveye (toplam 5), tarla ekmeye başla; 2-3 köylüyle ev ve Palisade
+        Wall kullanarak etrafını kapatmaya başla
     note:
       en: Optional — 1-4 Spearmen from the barracks if you fear enemy Scouts
-      tr: İsteğe bağlı — rakip Scout'tan korkarsan barracks'tan 1-4 Spearman
+      tr: "İsteğe bağlı: rakip Scout'larından çekiniyorsan Barracks'tan 1-4 Spearman"
     icons:
       - blacksmith
       - fletching
@@ -136,8 +136,8 @@ intro:
     Land in Feudal at 19 pop, throw down a single Archery Range, and pump Fletching-backed Archers before your opponent
     has a counter ready.
   tr: >-
-    19 köylüde Feodal Çağ'a çık, tek bir Archery Range kur ve rakip karşılığını hazırlayamadan Fletching destekli
-    Archer'ları üretmeye başla.
+    19 nüfusta Feodal Çağ'a geç, tek bir Archery Range kur ve rakip karşılığını hazırlayamadan
+    Fletching'li Archer'ları bas.
 strategy:
   en:
     - >-
@@ -157,17 +157,17 @@ strategy:
       Britons suit this build well: their foot Archers gain extra range from Castle Age.
   tr:
     - >-
-      Bu, menzilli açılışın temel kalıbıdır: tek range, oduna akan üretimi besleyen Double-Bit Axe ve ilk yaylım ateşin
-      hedefe varmadan Fletching'i bitirecek kadar erken bir Blacksmith. Feodal Çağ'da Horse Collar'ı atla — odun ve
-      yiyecek tarla yükseltmesine değil askere gitsin.
+      Menzilli açılışın temeli budur: tek Archery Range, Archer'lara odun yetiştiren Double-Bit Axe ve ilk
+      oklar hedefe varmadan Fletching'i bitirecek kadar erken bir Blacksmith. Feodal Çağ'da Horse Collar'ı
+      atla; odun ve yiyecek henüz tarla yükseltmesine değil askere gitsin.
     - >-
-      Altını sağlam tut. İki madenci tıklamada, iki madenci hemen ardından iner; oduncuları aç bırakmadan sürekli Archer
-      üretimini sürdürmek için altında dört köylü yeterli.
+      Altını boş bırakma. İki madenci çağ atlamaya tıklarken, iki tanesi de hemen ardından altına geçer;
+      odun tarafını aç bırakmadan Archer üretimini kesintisiz sürdürmeye altında dört köylü yeter.
     - >-
-      Gördüğüne göre tepki ver. Rakip Scout'a yüklenirse birkaç Spearman açığı ucuza kapatır. Duvarların bitmeden çok
-      sayıda Skirmisher gelirse bir Stable ekle ve birkaç Scout ile Archer'larının yanında savun.
+      Gördüğüne göre davran. Rakip Scout'a yüklenirse birkaç Spearman açığı ucuza kapatır. Duvarların
+      bitmeden çok Skirmisher saldırırsa bir Stable kur ve birkaç Scout ile Archer'larının yanında savun.
     - >-
-      Varsayılan devamı, 10-15 Archer'la Kale Çağı'na çıkmak, ardından sert bir timing saldırısı için Crossbow ve Bodkin
-      Arrow'dur. Eşleşmeye göre ikinci bir Archery Range veya Stable ekle.
+      Standart devamı: 10-15 Archer'la Kale Çağı'na geç, sonra sert bir timing saldırısı için Crossbow ve
+      Bodkin Arrow al. Eşleşmeye göre ikinci bir Archery Range ya da bir Stable ekle.
     - >-
-      Britons bu build'e çok uygundur: yaya Archer'ları Kale Çağı'ndan itibaren ekstra menzil kazanır.
+      Britons bu build'e çok uygun: yaya Archer'ları Kale Çağı'ndan itibaren fazladan menzil kazanır.

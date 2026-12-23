@@ -16,7 +16,7 @@ steps:
   - villagers: 3
     assign:
       en: First 3 villagers → 2 Houses, then sheep under the TC
-      tr: İlk 3 köylü → 2 ev, sonra TC altında koyunlar
+      tr: İlk 3 köylü → 2 ev, sonra TC altındaki koyunlara
     icons:
       - house
       - food
@@ -29,7 +29,7 @@ steps:
   - villagers: 6
     assign:
       en: +3 → sheep under TC (6 on food)
-      tr: +3 → TC altında koyunlar (6 yiyecekte)
+      tr: +3 → TC altındaki koyunlara (yiyecekte 6)
     icons:
       - food
     resources:
@@ -41,7 +41,7 @@ steps:
   - villagers: 10
     assign:
       en: +4 → wood; build Lumber Camp
-      tr: +4 → odun; Lumber Camp kur
+      tr: +4 → oduna; Lumber Camp kur
     icons:
       - wood
       - lumber-camp
@@ -66,7 +66,9 @@ steps:
   - villagers: 12
     assign:
       en: +1 → a House by the water, a Dock near deep fish and a 2nd House, then back to food; queue 4 Fishing Ships
-      tr: +1 → su kenarına bir ev, derin balık yanına Dock ve 2. bir ev kurar, sonra yiyeceğe döner; 4 Fishing Ship sıraya al
+      tr: >-
+        +1 → su kenarına bir ev, derin balığın yanına Dock ve 2. bir ev kurar, sonra yiyeceğe döner; 4 Fishing Ship
+        sıraya al
     icons:
       - dock
       - fishing-ship
@@ -79,7 +81,7 @@ steps:
   - villagers: 14
     assign:
       en: +2 → wood
-      tr: +2 → odun
+      tr: +2 → oduna
     icons:
       - wood
     resources:
@@ -103,7 +105,7 @@ steps:
   - villagers: 20
     assign:
       en: +5 → sheep / boar under TC
-      tr: +5 → TC altında koyun / yaban domuzu
+      tr: +5 → TC altında koyuna / domuza
     icons:
       - food
     resources:
@@ -117,7 +119,7 @@ steps:
     time: "10:05"
     assign:
       en: +1 → food; research Loom, then click Feudal Age
-      tr: +1 → yiyecek; Loom araştır, sonra Feodal Çağ'a tıkla
+      tr: +1 → yiyeceğe; Loom araştır, sonra Feodal Çağ'a tıkla
     icons:
       - loom
       - food
@@ -131,8 +133,9 @@ steps:
     assign:
       en: 'While advancing: 7 → 2nd Lumber Camp, 4 → gold (Mining Camp), 1 → 2nd Dock + House, 2 → straggler trees, 1 → wood.
         Wall your base'
-      tr: 'Çağ atlarken: 7 → 2. Lumber Camp, 4 → altın (Mining Camp), 1 → 2. Dock + ev, 2 → tek ağaçlar, 1 → odun. Üssünü
-        duvarla'
+      tr: >-
+        Çağ atlarken: 7 → 2. Lumber Camp'e, 4 → altına (Mining Camp), 1 → 2. Dock + ev, 2 → tek ağaçlara, 1 → oduna.
+        Üssünü duvarla
     icons:
       - gold
       - dock
@@ -145,7 +148,7 @@ steps:
   - villagers: 23
     assign:
       en: 'Feudal: research Double-Bit Axe; queue Fire Galleys from both Docks; build a 3rd Dock and a House; +2 → gold'
-      tr: 'Feodal Çağ: Double-Bit Axe araştır; iki Dock''tan Fire Galley üret; 3. Dock ve bir ev kur; +2 → altın'
+      tr: "Feodal Çağ: Double-Bit Axe araştır; iki Dock'tan Fire Galley üret; 3. Dock'u ve bir ev kur; +2 → altına"
     icons:
       - fire-galley
       - dock
@@ -158,7 +161,7 @@ steps:
   - villagers: 25
     assign:
       en: +1 builds a Mill → berries; the 2 straggler-tree villagers and +1 → berries; expand the navy and fight for the water
-      tr: +1 Mill kurar → böğürtlen; tek ağaçlardaki 2 köylü ve +1 → böğürtlen; donanmayı büyüt ve su için savaş
+      tr: +1 Mill kurar → çileklere; tek ağaçlardaki 2 köylü ve +1 → çileklere; donanmayı büyüt ve su için savaş
     icons:
       - fire-galley
       - gold
@@ -175,10 +178,11 @@ intro:
     civs:** Vikings (cheaper warships), Portuguese (ships die slower), Italians (cheaper Dock techs + Fishing Ships),
     Byzantines (Greek Fire in Castle Age), Malay (+66% faster Age advance).
   tr: >-
-    **Hedef:** 21 köylüde Feodal Çağ'a ulaş ve birden çok Dock'tan Fire Galley üreterek düşmanın Fishing Ship'lerini
-    batır, suyu kontrol et. Karanlık Çağ'daki dört Fishing Ship, gemi üretimini sürdüren odun-altın ekonomisini fonlar.
-    **Önerilen uygarlıklar:** Vikings (daha ucuz savaş gemileri), Portuguese (gemiler daha yavaş ölür), Italians (daha
-    ucuz Dock teknolojileri + Fishing Ship), Byzantines (Kale Çağı'nda Greek Fire), Malay (%66 daha hızlı çağ atlama).
+    **Hedef:** 21 köylüyle Feodal Çağ'a ulaş ve birkaç Dock'tan Fire Galley basarak rakibin Fishing Ship'lerini batır,
+    suyu ele geçir. Karanlık Çağ'da üretilen dört Fishing Ship, gemi basmaya devam etmeni sağlayan odun-altın
+    ekonomisini besler. **Önerilen uygarlıklar:** Vikings (daha ucuz savaş gemileri), Portuguese (gemileri daha zor
+    batar), Italians (daha ucuz Dock teknolojileri + Fishing Ship), Byzantines (Kale Çağı'nda Greek Fire), Malay (%66
+    daha hızlı çağ atlama).
 strategy:
   en:
     - Use the ship group to kill enemy Fishing Ships and deny their Dock
@@ -189,9 +193,12 @@ strategy:
     - Fishing Ships feed you while no villager works on food, so guard them. A Dock no longer shoots arrows in the Dark
       Age.
   tr:
-    - Gemi grubuyla düşman Fishing Ship'lerini öldür ve Dock'larını engelle
+    - Gemi grubunla rakibin Fishing Ship'lerini batır ve Dock'unu kullandırma
     - >-
-      **Zayıf yönü:** Rakip de çift Dock açar ve gemi sayısını tutturur; askeriyeye fazla yüklenince balıkta geride
-      kalmak.
-    - '**Güçlü yönü:** Suya zorla sürülen kara uygarlıkları; Dock kurmayan rakipler; Fishing Ship''e bağımlı ekonomiler.'
-    - Hiçbir köylü yiyecekte çalışmazken seni Fishing Ship'ler besler; onları koru. Dock artık Karanlık Çağ'da ok atmaz.
+      **Zayıf yönü:** Rakip de iki Dock açıp senin kadar gemi basabilir; bir de askere fazla yüklenirsen balıkta geri kalırsın.
+    - >-
+      **Güçlü olduğu durumlar:** Suya çıkmak zorunda kalan kara uygarlıkları; Dock kurmayan rakipler; Fishing Ship'e bağımlı
+      ekonomiler.
+    - >-
+      Hiçbir köylün yiyecekte çalışmazken seni Fishing Ship'ler besler; onları koru. Dock artık Karanlık Çağ'da ok
+      atmıyor.

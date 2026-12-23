@@ -34,6 +34,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import yaml from "js-yaml";
+import { repairStrings } from "./lib/turkish-errors.mjs";
 
 const REFDATA_OUT = path.resolve(process.env.REFDATA_OUT || ".cache/refdata-out");
 const DATA_OUT = path.resolve("src/data/civilizations.json");
@@ -126,12 +127,33 @@ function buildMarkdown(entry, help, displayName, existing) {
   return yaml.dump(fm, { lineWidth: 120 });
 }
 
+const TR_ERRORS = [
+  // Saxons: the English text and the game give 35 food.
+  ["+50 yemek ve +10 taş sağlar", "+35 yiyecek ve +10 taş sağlar"],
+  // Saracens: a lower cost had a plus sign.
+  ["+100 odun azalır", "100 odun azalır"],
+  // Persians: castles receive less bonus damage, they do not deal it.
+  ["-%25 bonus hasar verir", "%25 daha az bonus hasar alır"],
+  // Wei and Wu: the name of another unit.
+  ["Binekli Okçular +4 yakın dövüş zırhı", "Binekli birimler +4 yakın dövüş zırhı"],
+  ["Mancınıklar ve Lou Chuanlar %25", "Traction Trebuchet ve Lou Chuan %25"],
+  ["Mancınıklar ve Lou Chuan katapult", "Traction Trebuchet ve Lou Chuan katapult"],
+  // The game has two names for the Skirmisher. The unit itself is an "Akıncı".
+  ["Avcı Erlerinin", "Akıncıların"],
+  ["Avcı Erleri eğitebilir", "Akıncıları eğitebilir"],
+  ["Avcı Erleri", "Akıncılar"],
+  // "Delici" is the word for pierce damage. Pass through damage is another kind.
+  ["delici hasar", "delip geçen hasar"],
+  ["İmparatolruk", "İmparatorluk"],
+];
+
 async function run() {
-  const [civilizations, helpStrings, iconMapText] = await Promise.all([
+  const [civilizations, gameStrings, iconMapText] = await Promise.all([
     readJson(REFDATA_OUT, "civilizations.json"),
     readJson(REFDATA_OUT, "civ-help-strings.json"),
     readFile(ICON_MAP, "utf8"),
   ]);
+  const helpStrings = repairStrings(gameStrings, TR_ERRORS);
   const iconUnits = JSON.parse(iconMapText).units || {};
 
   await mkdir(CONTENT_CIVS, { recursive: true });

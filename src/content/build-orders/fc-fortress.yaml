@@ -11,10 +11,10 @@ steps:
   - villagers: 4
     assign:
       en: "Fortress start (10 vils): 4 → berries and build a Mill"
-      tr: "Fortress başlangıcı (10 köylü): 4 → meyveye ve bir Değirmen (Mill) kur"
+      tr: "Fortress başlangıcı (10 köylü): 4 → çileklere ve bir Mill kur"
     note:
       en: Keep the Town Center queuing villagers throughout
-      tr: Şehir Merkezi build boyunca sürekli köylü üretmeye devam etsin
+      tr: Town Center'da köylü üretimi hiç durmasın
     icons:
       - food
       - mill
@@ -23,7 +23,7 @@ steps:
   - villagers: 7
     assign:
       en: 3 → wood, drop a Lumber Camp
-      tr: 3 → oduna, bir Kereste Kampı (Lumber Camp) bırak
+      tr: 3 → oduna, bir Lumber Camp kur
     icons:
       - wood
       - lumber-camp
@@ -31,13 +31,13 @@ steps:
   - villagers: 10
     assign:
       en: 3 → farms; use the 5 pre-built farms by the Town Center
-      tr: 3 → tarlalara; ŞM yanındaki 5 hazır tarlayı kullan
+      tr: 3 → tarlalara; TC yanındaki 5 hazır tarlayı kullan
     icons:
       - farm
     resources: { food: 7, wood: 3, gold: 0, stone: 0, builder: 0 }
   - assign:
       en: Lure the first boar with the scout; eat it under the TC
-      tr: İlk yaban domuzunu scout ile çek; ŞM altında ye
+      tr: İlk yaban domuzunu scout ile çek; TC altında ye
     note:
       en: Send the first 1-2 trained villagers onto farms while you wait for the boar
       tr: Domuz gelene kadar üretilen ilk 1-2 köylüyü tarlalara gönder
@@ -47,32 +47,32 @@ steps:
   - villagers: 16
     assign:
       en: +6 → food under the TC (9 on food, 4 on berries)
-      tr: +6 → ŞM altında yiyeceğe (9'u yiyecekte, 4'ü meyvede)
+      tr: +6 → TC altında yiyeceğe (9'u yiyecekte, 4'ü çilekte)
     icons:
       - food
     resources: { food: 13, wood: 3, gold: 0, stone: 0, builder: 0 }
   - assign:
       en: Lure the second boar to keep food flowing
-      tr: Yiyeceği akışta tutmak için ikinci domuzu çek
+      tr: Yiyecek kesilmesin diye ikinci domuzu çek
     note:
       en: No new pop — keep eco vils busy
-      tr: Yeni nüfus yok — eko köylülerini meşgul tut
+      tr: Yeni nüfus yok — ekonomi köylülerin boş durmasın
     icons:
       - food
     resources: { food: 13, wood: 3, gold: 0, stone: 0, builder: 0 }
   - villagers: 20
     assign:
       en: +4 → wood as the wood economy tightens
-      tr: +4 → oduna, çünkü odun ekonomisi sıkışmaya başlar
+      tr: +4 → oduna, çünkü odun yetişmemeye başlar
     icons:
       - wood
     resources: { food: 13, wood: 7, gold: 0, stone: 0, builder: 0 }
   - assign:
       en: When the boar is gone, push food villagers onto farms (seed 4)
-      tr: Domuz bitince yiyecek köylülerini tarlalara aktar (4 tarla aç)
+      tr: Domuz bitince yiyecekteki köylüleri tarlalara al (4 tarla kur)
     note:
       en: Reassignment, not new pop
-      tr: Yeni nüfus değil, görev değişimi
+      tr: Yeni nüfus değil, sadece görev değişimi
     icons:
       - farm
     resources: { food: 13, wood: 7, gold: 0, stone: 0, builder: 0 }
@@ -91,14 +91,14 @@ steps:
   - villagers: 24
     assign:
       en: "Feudal: heal the scout, then scout relics and the opponent; move +2 → wood"
-      tr: "Feodal Çağ: scout'u iyileştir, sonra kalıntıları ve rakibi keşfet; +2 → oduna kaydır"
+      tr: "Feodal Çağ: scout'u iyileştir, sonra relic'leri ve rakibi keşfet; +2 → oduna kaydır"
     icons:
       - scout-cavalry
       - wood
     resources: { food: 13, wood: 9, gold: 2, stone: 0, builder: 0 }
   - assign:
       en: Pull 3 wood villagers → Market (2) and Blacksmith (1)
-      tr: 3 odun köylüsünü çek → Pazar (Market) (2) ve Demirci (Blacksmith) (1)
+      tr: Odundan 3 köylü çek → Market (2) ve Blacksmith (1)
     icons:
       - market
       - blacksmith
@@ -115,7 +115,7 @@ steps:
     resources: { food: 13, wood: 6, gold: 2, stone: 0, builder: 3 }
   - assign:
       en: "Castle: as the berries run out, send those villagers to your first extra Town Center spot"
-      tr: "Kale: meyve biterken o köylüleri ilk ek Şehir Merkezi noktasına gönder"
+      tr: "Kale Çağı: çilek biterken o köylüleri ilk ek Town Center'ın yerine gönder"
     icons:
       - town-center
       - farm
@@ -124,8 +124,8 @@ intro:
     Reach Castle Age around 10:40 from the Fortress map's pre-built start, using its free walls and towers as cover
     while your eco snowballs.
   tr: >-
-    Fortress haritasının hazır başlangıcından, bedava sur ve kulelerini siper alarak yaklaşık 10:40'ta Kale Çağı'na ulaş
-    ve ekonomini büyüt.
+    Fortress haritasının hazır başlangıcında bedava surları ve kuleleri siper al, yaklaşık 10:40'ta Kale Çağı'na ulaş ve
+    ekonomini büyüt.
 strategy:
   en:
     - >-
@@ -150,22 +150,22 @@ strategy:
     - This order is for civs with a standard start. Cumans, Mayans and Chinese need a different approach.
   tr:
     - >-
-      Fortress haritası sana hazır bir üs verir — 10 köylü, bir scout, beş tarla, bir kışla, bir kale, dört ev, dört
-      kule ve taş surlar — yani güvenli başlarsın ve savunmaya hiç odun harcamazsın. Bunu kullanıp tamamen ekonomiye
-      odaklan.
+      Fortress haritası sana hazır bir üs verir — 10 köylü, bir scout, beş tarla, bir Barracks, bir Castle, dört ev,
+      dört kule ve taş surlar. Güvenle başlarsın, savunmaya hiç odun harcamazsın. Buna yaslan ve tamamen ekonomiye
+      yüklen.
     - >-
-      Yaban domuzunu ve geyikleri sürekli Şehir Merkezi'ne akıt: sıkı yiyecek yönetimi, bu build'in oduna sadece yedi
-      köylü koyarak Feodal Çağ'a 7:10 civarında ulaşmasını sağlayan şeydir.
+      Domuz ve geyikleri Town Center'a akıtmaya devam et: oduna sadece yedi köylü koyup Feodal Çağ'a 7:10 civarında
+      ulaşmanın sırrı sıkı yiyecek yönetimi.
     - >-
-      Feodal Çağ sadece bir geçiş çağıdır. Üç odun köylüsüyle Pazar ve Demirci kur, scout'unu iyileştir ve hemen Kale
-      Çağı'na tıkla — Double-Bit Axe ve Horse Collar geldiğin an araştırılır.
-    - Kale Çağı'nda meyve tükenirken o köylüleri doğrudan ilk ek Şehir Merkezi noktasına yürüt ki boom'un asla durmasın.
+      Feodal Çağ sadece bir geçiş. Üç odun köylüsüyle Market ve Blacksmith kur, scout'unu iyileştir ve hemen Kale
+      Çağı'na tıkla — Double-Bit Axe ve Horse Collar'ı çağa varır varmaz araştır.
+    - Kale Çağı'nda çilek tükenirken o köylüleri doğrudan ilk ek Town Center'ın yerine yürüt ki boom'un hiç durmasın.
     - >-
-      Bedava kale ve kuleleri akınları caydırmak için kullanırken rakibi ekonomide geç; erken saldırganlığı, Kale
-      Çağı'nda paraya çevirmen gereken bir avantajla takas ediyorsun.
+      Bedava Castle ve kulelerle akınları caydır, bu arada ekonomide rakibi geç; erken saldırıdan vazgeçip aldığın bu
+      avantajı Kale Çağı'nda oyuna çevirmen gerekiyor.
     - >-
-      Buradan sonra uygarlığının Kale Çağı güç patlamasına yüklen — Franks veya Persians için şövalyeler (knight),
-      surların ardında keşişler ve kalıntılar, ya da oyun uzarsa İmparatorluk Çağı'na doğru ek Şehir Merkezleri.
-    - Bu düzen standart başlangıçlı uygarlıklar içindir. Cumans, Mayans ve Chinese farklı bir yaklaşım ister.
+      Buradan sonra uygarlığının Kale Çağı'ndaki güçlü yanına yüklen — Franks ya da Persians ile Knight, surların
+      arkasında Monk ve relic'ler, oyun uzarsa da İmparatorluk Çağı'na giderken ek Town Center'lar.
+    - Bu sıra standart başlangıçlı uygarlıklar içindir. Cumans, Mayans ve Chinese farklı bir yol ister.
 source:
   author: "Hera — Strategy Guide (December 2025)"

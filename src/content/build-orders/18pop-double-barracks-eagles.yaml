@@ -1,7 +1,7 @@
 slug: 18pop-double-barracks-eagles
 name:
   en: 18 Pop Double Barracks Eagles
-  tr: "18 Köylü 2 Kışla Eagle Rush"
+  tr: "18 Köylü 2 Barracks Eagle Rush"
 difficulty: intermediate
 targetAge: feudal
 durationMin: 9
@@ -13,7 +13,7 @@ steps:
   - villagers: 6
     assign:
       en: 6 → sheep under the Town Center
-      tr: 6 → Şehir Merkezi altındaki koyunlara
+      tr: 6 → TC altındaki koyunlara
     icons:
       - food
       - town-center
@@ -29,21 +29,21 @@ steps:
   - villagers: 9
     assign:
       en: +1 → lure the first boar to the TC
-      tr: +1 → ilk domuzu Şehir Merkezi'ne çek
+      tr: "+1 → ilk domuzu TC'ye çek"
     icons:
       - food
     resources: { food: 7, wood: 2, gold: 0, stone: 0, builder: 0 }
   - villagers: 10
     assign:
       en: +1 → hunt the boar under the TC
-      tr: +1 → domuzu Şehir Merkezi altında avla
+      tr: "+1 → TC altında domuzu ye"
     icons:
       - food
     resources: { food: 8, wood: 2, gold: 0, stone: 0, builder: 0 }
   - villagers: 11
     assign:
       en: +1 → build a House, then a Mill on berries
-      tr: +1 → önce House, sonra meyvelere Mill kur
+      tr: "+1 → ev kur, sonra meyveye Mill"
     icons:
       - house
       - mill
@@ -55,7 +55,7 @@ steps:
       tr: +1 → ikinci domuzu çek
     note:
       en: Optional - push deer to the TC with the Scout once all sheep are found
-      tr: İsteğe bağlı - tüm koyunları bulunca Scout ile geyiği TC'ye sür
+      tr: "İsteğe bağlı: tüm koyunlar bulununca Scout ile geyikleri TC'ye sür"
     icons:
       - food
     resources: { food: 10, wood: 2, gold: 0, stone: 0, builder: 0 }
@@ -64,10 +64,10 @@ steps:
     time: "8:50"
     assign:
       en: +6 → hunt under the TC (16 on food), then click up to Feudal
-      tr: +6 → TC altında ava (16 yemekte), sonra Feodal Çağ'a tıkla
+      tr: "+6 → TC altında ava (yiyecekte 16), sonra Feodal Çağ'a tıkla"
     note:
       en: "Aztecs: research Loom before aging up"
-      tr: "Aztecs: çağ atlamadan önce Loom araştır"
+      tr: "Aztecs: çağ atlamadan önce Loom'u araştır"
     icons:
       - food
       - loom
@@ -85,7 +85,7 @@ steps:
   - villagers: 18
     assign:
       en: 2 hunters build a Barracks + House; send 3 hunters → berries
-      tr: 2 avcı Barracks + House kurar; 3 avcıyı → meyveye gönder
+      tr: 2 avcı Barracks + ev kurar; 3 avcıyı → meyveye gönder
     icons:
       - barracks
       - house
@@ -94,31 +94,31 @@ steps:
   - villagers: 18
     assign:
       en: Research Double-Bit Axe (Horse Collar optional)
-      tr: Double-Bit Axe araştır (Horse Collar isteğe bağlı)
+      tr: Double-Bit Axe'ı araştır (Horse Collar isteğe bağlı)
     icons:
       - double-bit-axe
     resources: { food: 7, wood: 7, gold: 2, stone: 0, builder: 2 }
   - villagers: 22
     assign:
       en: Send the next 4 villagers → gold, then build a 2nd Barracks
-      tr: Sonraki 4 köylüyü → altına gönder, sonra 2. Barracks kur
+      tr: Sonraki 4 köylüyü → altına gönder, sonra 2. Barracks'ı kur
     icons:
       - gold
       - barracks
     resources: { food: 7, wood: 7, gold: 6, stone: 0, builder: 2 }
   - assign:
       en: Train Eagle Scouts from both Barracks (2 Spearmen first vs a Scout opening)
-      tr: Her iki Barracks'tan Eagle Scout bas (Scout açılışına karşı önce 2 Spearman)
+      tr: İki Barracks'tan da Eagle Scout bas (Scout açılışına karşı önce 2 Spearman)
     note:
       en: Add Farms and straggler-tree workers behind the army; Blacksmith for Eagle armor/attack if needed
-      tr: Ordu arkasına Farm ve straggler ağacı köylüsü ekle; gerekirse Eagle zırh/saldırı için Blacksmith
+      tr: Ordunun arkasında tarla ve tek ağaçlara köylü ekle; gerekirse Eagle zırhı/saldırısı için Blacksmith
     icons:
       - eagle-scout
       - spearman
     resources: { food: 7, wood: 7, gold: 6, stone: 0, builder: 2 }
 intro:
   en: Land Feudal fast off heavy hunt, then flood the enemy with Eagle Scouts trained from two Barracks at once.
-  tr: Yoğun av ile hızlıca Feodal Çağ'a çık, ardından iki Barracks'tan aynı anda bastığın Eagle Scout'larla rakibi boğ.
+  tr: Bol avla Feodal Çağ'a hızlı çık, sonra iki Barracks'tan aynı anda bastığın Eagle Scout'ları rakibin üstüne yağdır.
 strategy:
   en:
     - >-
@@ -139,20 +139,22 @@ strategy:
       tech-and-eco lead into Castle Age.
   tr:
     - >-
-      Bu açılış Mezoamerika medeniyetlerine (Aztecs, Mayans) özeldir — Eagle Scout'a sahip tek medeniyetler onlardır ve
-      ekonomi bonusları sayesinde bu yoğun av açılışı 8:50 civarında sorunsuzca Feodal Çağ'a oturur.
+      Bu açılış Mezoamerika uygarlıklarına (Aztecs, Mayans) özel: Eagle Scout yalnızca onlarda var ve
+      ekonomi bonusları sayesinde bu bol avlı açılış 8:50 civarında rahatça Feodal Çağ'a çıkar.
     - >-
-      İki Barracks sürekli Eagle baskısı sağlar: Eagle'ların hızı ve dönüştürülmeye karşı direnci, köylü avlamayı ve
-      harita kontrolünü çığ gibi büyütmeyi kolaylaştırır; bu yüzden savunmaya çekilmek yerine baskıya yüklen.
-    - Scout Rush gördüysen önce 2 Spearman aç, süvari tehdidi geçtikten sonra tamamen Eagle üretimine dön.
+      İki Barracks Eagle baskısını hiç kesmemeni sağlar. Eagle'lar hızlıdır ve zor dönüştürülür; köylü
+      avlamak ve haritayı ele geçirip farkı büyütmek kolaydır. Kabuğuna çekilme, rakibi sürekli rahatsız
+      et.
+    - Scout Rush görürsen önce 2 Spearman bas, süvari tehdidi geçince tamamen Eagle'a dön.
     - >-
-      Scout, Spear ve Skirmisher açılışlarına karşı güçlü, Man-at-Arms ve Archer'a karşı zayıfsın. Yoğun Archer'a karşı
-      bir Archery Range açıp Fletching ve okçu zırhıyla Skirmisher bas, üssünü de duvarlı tut.
+      Scout, Spearman ve Skirmisher açılışlarına karşı güçlüsün, Man-at-Arms ve Archer'a karşı zayıfsın.
+      Rakip çok Archer basıyorsa Archery Range kur, Fletching ve okçu zırhıyla Skirmisher bas, üssünü de
+      duvarlı tut.
     - >-
-      Altın akışını sürdür: her Eagle'ı o besler, bu yüzden üssü wall'la ve mining camp'in üstüne bir Watch Tower
-      kurmayı düşün; burada altını kaybetmek genelde oyunu bitirir.
+      Altın akışı kesilmesin, her Eagle'ı o besliyor. Üssünü duvarla çevir, Mining Camp'in yanına bir
+      Watch Tower dikmeyi düşün; burada altını kaybedersen oyun genelde biter.
     - >-
-      Geçiş için ordu arkasına Farm ekle, altın biriktir ve bir Market kullanarak (gerekirse taş satarak) teknoloji ve
-      ekonomi avantajını Kale Çağı'na taşı.
+      Sonraki aşamaya geçmek için ordunun arkasına tarla ekle, altın biriktir ve Market'i kullanarak
+      (gerekirse taş satarak) teknoloji ve ekonomi üstünlüğünü Kale Çağı'na taşı.
 source:
   author: Hera

@@ -17,9 +17,9 @@ teamComps:
           Castle and Imperial Age, Cuman mounted units move faster, Huns need no houses and Berber Stable units are
           cheaper.
         tr: >-
-          Scout, ardından Knight yapıp her yandan akın eden süvari flank'ı. Mongols Scout Cavalry'si Kale ve
-          İmparatorluk Çağı'nda ek can alır, Cumans atlı birimleri daha hızlıdır, Huns eve ihtiyaç duymaz ve Berbers
-          Stable birimleri daha ucuzdur.
+          Süvari flank'ı: önce Scout, sonra Knight basıp her yandan akın eder. Mongols'un Scout Cavalry'si Kale ve
+          İmparatorluk Çağı'nda ek can alır, Cumans'ın atlı birimleri daha hızlıdır, Huns eve ihtiyaç duymaz ve
+          Berbers'ın Stable birimleri daha ucuzdur.
     pocket:
       civs:
         - cumans
@@ -30,8 +30,9 @@ teamComps:
           Pocket booms and turns the lead into Knights and Cavalry Archers. Cumans can build a second Town Center in
           Feudal Age, Mongol hunters work 40% faster and Magyars get free melee attack upgrades.
         tr: >-
-          Pocket boom yapar ve üstünlüğü Knight ve Cavalry Archer'a çevirir. Cumans Feodal Çağ'da ikinci bir Town Center
-          kurabilir, Mongols avcıları %40 daha hızlı çalışır ve Magyars yakın dövüş saldırı yükseltmelerini bedava alır.
+          Pocket boom yapar ve bu üstünlüğü Knight ile Cavalry Archer'a çevirir. Cumans Feodal Çağ'da ikinci bir
+          Town Center kurabilir, Mongols'un avcıları %40 daha hızlı çalışır ve Magyars yakın dövüş saldırı
+          yükseltmelerini bedava alır.
   4v4:
     flank:
       civs:
@@ -44,9 +45,9 @@ teamComps:
           Flanks ride out early to control the map and the way to the relics. Cuman mounted units move faster, Mongol
           Scout Cavalry gets more HP later, Huns need no houses and Berber Stable units are cheaper.
         tr: >-
-          Flank'lar haritayı ve relic yollarını kontrol etmek için erken çıkar. Cumans atlı birimleri daha hızlıdır,
-          Mongols Scout Cavalry'si ileride ek can alır, Huns eve ihtiyaç duymaz ve Berbers Stable birimleri daha
-          ucuzdur.
+          Flank'lar haritayı ve Relic yollarını tutmak için erkenden dışarı çıkar. Cumans'ın atlı birimleri daha
+          hızlıdır, Mongols'un Scout Cavalry'si ileride ek can alır, Huns eve ihtiyaç duymaz ve Berbers'ın Stable
+          birimleri daha ucuzdur.
     pocket:
       civs:
         - cumans
@@ -57,8 +58,9 @@ teamComps:
           Pockets boom hard and mass Knights or Mangudai. Cumans add a second Town Center early, Magyars get free melee
           attack upgrades and Mongol hunters feed the economy faster.
         tr: >-
-          Pocket'lar yoğun boom yapar ve Knight veya Mangudai yığar. Cumans erkenden ikinci bir Town Center ekler,
-          Magyars yakın dövüş saldırı yükseltmelerini bedava alır ve Mongols avcıları ekonomiyi daha hızlı besler.
+          Pocket'lar sıkı boom yapar ve Knight ya da Mangudai yığar. Cumans erkenden ikinci bir Town Center ekler,
+          Magyars yakın dövüş saldırı yükseltmelerini bedava alır ve Mongols'un avcıları ekonomiyi daha hızlı
+          besler.
 body:
   en: >-
     Steppe is a land map with a nomadic start: you begin without a Town Center. Your first job is to choose a spot and
@@ -89,29 +91,29 @@ body:
 
     - **Unguarded siege** — Scorpions and Mangonels fall quickly to cavalry that reaches them.
   tr: >-
-    Steppe, göçebe başlangıçlı bir kara haritasıdır: Town Center olmadan başlarsın. İlk işin bir yer seçip onu
-    kurmaktır. Açık arazi hızlı akınları kolaylaştırır.
+    Steppe, göçebe başlayan bir kara haritasıdır: Town Center olmadan başlarsın. İlk işin bir yer seçip onu
+    kurmaktır. Arazi açık olduğu için hızlı akın yapmak kolaydır.
 
 
     ## Açılış
 
 
-    Nomad'daki gibi harita, başlangıç kaynaklarına bir Town Center'ın maliyetini ekler. Onu odun ve yiyeceğe yakın kur.
-    Bir ateşkes, tüm oyuncular Town Center kurana kadar, en fazla 5 dakika boyunca savaşı engeller. Ardından Feodal Çağ
-    Scout'ları duvar örmemiş düşmana akın edebilir.
+    Nomad'daki gibi bir Town Center'ın parası başlangıç kaynaklarına eklenir. Onu odun ve yiyeceğe yakın kur. Herkes
+    Town Center'ını kurana kadar ateşkes vardır; bu en fazla 5 dakika sürer. Ardından Feodal Çağ Scout'ları duvar
+    örmemiş düşmana akın edebilir.
 
 
     ## Orta Oyun
 
 
-    Kale Çağı süvari akınlarıyla doludur. Relic'ler için Monk'larla savaş ve onları hızlı süvariyle koru. Süvari
-    kuşatmanın çevresinden dolaşabilir; bu yüzden kuşatman eskort ister.
+    Kale Çağı'nda süvari akınları hiç bitmez. Relic'ler için Monk'larla savaş ve onları hızlı süvariyle koru. Süvari
+    kuşatmanın çevresinden dolaşabilir; o yüzden kuşatmanın yanında koruma ister.
 
 
     ## Dikkat Edilmesi Gerekenler
 
 
-    - **Açıkta kalan ekonomi** — akın bekle, köylülerini duvarla veya koru.
+    - **Açıkta kalan ekonomi** — akın gelecek, köylülerini duvarla ya da koru.
 
     - **Relic'leri boş vermek** — sürekli altın verirler.
 

@@ -5,17 +5,19 @@ description: "Uptimes and timings in AoE2: the 25-second pop math behind Feudal 
 order: 8
 ---
 
-Your **uptime** is the in-game clock when you click up to the next age. It is not a vibe — it is arithmetic. Because every villager and the **Loom** each take exactly **25 seconds** to produce, your Feudal uptime is a direct function of how many things you queue before clicking up.
+Your **uptime** is the in-game clock at the moment you reach the next age. It is not a vibe — it is arithmetic. Because every villager and the **Loom** each take exactly **25 seconds** to produce, your Feudal uptime is a direct function of how many things you queue before clicking up.
 
 ## Feudal uptime is just pop math
 
-Add up everything the Town Center makes before you age up, multiply by 25 seconds, and you have a hard floor on your uptime.
+Count the things the Town Center makes before you click Feudal Age, multiply by 25 seconds, add 130 seconds for the age-up itself, and you have a hard floor on your uptime. You start with 3 villagers, so those are not counted.
 
-| Plan | What you make | Realistic uptime |
+| Plan | What you have | Earliest possible uptime |
 |---|---|---|
 | 22 pop (lean) | 21 vils + scout + Loom | ~10:05 |
 | 23 pop + Loom | 22 vils + scout + Loom | ~10:30 |
-| 18 pop (fast) | fewer vils, no Loom | ~8:25 |
+| 18 pop (fast) | 17 vils + scout + Loom | ~8:25 |
+
+These are the earliest possible times. A normal 18-pop game arrives a little later, about 8:50.
 
 Lower pop means a faster, more aggressive uptime but a thinner economy. Higher pop means a slower clock but more villagers waiting in Feudal. Neither is "correct" — they are different gameplans. What matters is that you **know your number** and hit it consistently.
 

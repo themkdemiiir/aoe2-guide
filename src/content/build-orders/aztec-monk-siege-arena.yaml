@@ -50,7 +50,7 @@ steps:
   - villagers: 12
     assign:
       en: +1 → build a House and a Mill, then berries; push the deer to the TC with your scout
-      tr: +1 → bir ev ve bir Mill kur, sonra böğürtlene; scout ile geyikleri TC'ye sür
+      tr: "+1 → bir ev ve bir Mill kur, sonra meyveye; scout ile geyikleri TC'ye sür"
     icons:
       - house
       - mill
@@ -76,7 +76,7 @@ steps:
   - villagers: 22
     assign:
       en: +4 → wood, build a new Lumber Camp; 3 food villagers → berries
-      tr: +4 → oduna, yeni bir Lumber Camp kur; yiyecekten 3 köylü → böğürtlene
+      tr: "+4 → oduna, yeni bir Lumber Camp kur; yiyecekten 3 köylü → meyveye"
     icons:
       - wood
       - lumber-camp
@@ -146,7 +146,7 @@ steps:
   - villagers: 26
     assign:
       en: "While you age up: research Double-Bit Axe; 3 berry villagers → gold"
-      tr: "Çağ atlarken: Double-Bit Axe araştır; böğürtlenden 3 köylü → altına"
+      tr: "Çağ atlarken: Double-Bit Axe'ı araştır; meyveden 3 köylü → altına"
     icons:
       - double-bit-axe
       - gold
@@ -159,7 +159,7 @@ steps:
   - villagers: 26
     assign:
       en: "Castle: build a Monastery and a Siege Workshop; train Monks and Battering Rams and attack together"
-      tr: "Kale Çağı: bir Monastery ve bir Siege Workshop kur; Monk ve Battering Ram üret, birlikte saldır"
+      tr: "Kale Çağı: bir Monastery ve bir Siege Workshop kur; Monk ve Battering Ram bas, birlikte saldır"
     icons:
       - monastery
       - monk
@@ -186,7 +186,7 @@ steps:
 intro:
   en: "**Goal:** Reach Castle Age at 14:25 on Arena and break in with Monks and Rams before the enemy has an army.
     **Recommended civs:** Aztecs."
-  tr: "**Hedef:** Arena'da 14:25'te Kale Çağı'na var, rakibin ordusu olmadan Monk ve Ram ile içeri gir. **Önerilen
+  tr: "**Hedef:** Arena'da 14:25'te Kale Çağı'na geç ve rakibin ordusu olmadan Monk ve Ram'lerle içeri gir. **Önerilen
     uygarlıklar:** Aztecs."
 strategy:
   en:
@@ -197,9 +197,9 @@ strategy:
       of your own when you see them.
     - If the attack does not get in, pick up the relics with the Monks and add Town Centers.
   tr:
-    - Ram'ler duvarı açar ve okları üstüne çeker. Monk'lar Ram'leri durdurmaya gelen birimleri çevirir.
-    - "Aztecs bu plana uyar: askerî birimleri %15 daha hızlı üretir ve her Monastery teknolojisi Monk'larına 5 can
+    - Ram'ler duvarı açar ve okları üstüne çeker. Monk'lar, Ram'leri durdurmaya gelen birimleri dönüştürür.
+    - "Aztecs bu plana çok uyar: askeri birimlerini %15 daha hızlı basar ve her Monastery teknolojisi Monk'larına 5 can
       ekler."
-    - Light Cavalry ve Eagle Scout, Monk'ları hızlı öldürür. Monk'ları Ram'lerin arkasında tut; bunları görürsen sen de
-      birkaç Spearman ya da Eagle ekle.
-    - Saldırı içeri giremezse Monk'larla kutsal emanetleri topla ve Town Center ekle.
+    - Light Cavalry ve Eagle Scout, Monk'ları çabuk öldürür. Monk'ları Ram'lerin arkasında tut; bu birimleri görünce sen
+      de birkaç Spearman ya da Eagle ekle.
+    - Saldırı içeri giremezse Monk'larla relic'leri topla ve Town Center ekle.

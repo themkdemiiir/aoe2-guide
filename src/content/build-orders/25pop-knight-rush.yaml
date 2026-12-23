@@ -16,7 +16,7 @@ steps:
   - villagers: 6
     assign:
       en: Build 2 Houses with the first 3, then all 6 onto sheep under the TC
-      tr: İlk 3 köylüyle 2 Ev dik, sonra 6 köylüyü de TC altındaki koyunlara al
+      tr: İlk 3 köylüyle 2 ev kur, sonra 6'sını da TC altındaki koyunlara al
     icons:
       - house
       - food
@@ -30,7 +30,7 @@ steps:
   - villagers: 9
     assign:
       en: +3 → build Lumber Camp, then chop wood
-      tr: +3 → Kereste Kampı dik, ardından odun kes
+      tr: "+3 → Lumber Camp kur, sonra odun kes"
     icons:
       - lumber-camp
       - wood
@@ -55,7 +55,7 @@ steps:
   - villagers: 11
     assign:
       en: +1 → build 2 Houses, then a Mill on the berries and start gathering
-      tr: +1 → 2 Ev dik, sonra meyvelere Değirmen kur ve toplamaya başla
+      tr: "+1 → 2 ev kur, sonra meyveye Mill kurup toplamaya başla"
     icons:
       - house
       - mill
@@ -69,7 +69,7 @@ steps:
   - villagers: 13
     assign:
       en: "+2 → 12th villager to the hunt under the TC, 13th lures the 2nd boar"
-      tr: "+2 → 12. köylü TC altındaki ava, 13. köylü 2. yaban domuzunu çeker"
+      tr: "+2 → 12. köylü TC altındaki ava, 13. köylü 2. domuzu çeker"
     icons:
       - food
     resources:
@@ -81,7 +81,7 @@ steps:
   - villagers: 17
     assign:
       en: +4 → berries
-      tr: +4 → meyveler
+      tr: "+4 → meyveye"
     icons:
       - food
     resources:
@@ -93,7 +93,7 @@ steps:
   - villagers: 22
     assign:
       en: +5 → wood, building a House when housed
-      tr: +5 → odun; nüfus dolunca araya bir Ev dik
+      tr: "+5 → oduna; nüfus dolunca ev kur"
     icons:
       - wood
       - house
@@ -108,10 +108,10 @@ steps:
     time: "11:45"
     assign:
       en: +3 → build Mining Camp and mine gold, then research Loom and click Feudal
-      tr: +3 → Maden Kampı dik ve altın çıkar, ardından Loom araştır ve Feodal Çağ'a tıkla
+      tr: "+3 → Mining Camp kur ve altın kaz, sonra Loom'u araştır ve Feodal Çağ'a tıkla"
     note:
       en: "Perfect landing 11:45 — distribution: 8 wood, 14 food, 3 gold"
-      tr: "İdeal varış 11:45 — dağılım: 8 odun, 14 yiyecek, 3 altın"
+      tr: "İdeal geçiş 11:45; dağılım: 8 odun, 14 yiyecek, 3 altın"
     icons:
       - mining-camp
       - gold
@@ -125,8 +125,8 @@ steps:
   - assign:
       en: "In Feudal: build Barracks + House, optionally wall; shift depleted food vils to Farms and wood, then 2 vils →
         Stable and Market"
-      tr: "Feodal Çağ'da: Kışla + Ev dik, istersen duvar ör; tükenen yiyecek köylülerini Tarlalara ve oduna kaydır, sonra 2
-        köylüyle Ahır ve Pazar dik"
+      tr: "Feodal Çağ'da: Barracks + ev kur, istersen duvar ör; yiyeceği biten köylüleri tarlalara ve oduna kaydır,
+        sonra 2 köylüyle Stable ve Market kur"
     icons:
       - barracks
       - house
@@ -138,11 +138,12 @@ steps:
     time: "16:05"
     assign:
       en: +4 → gold; click Castle Age, then research Double-Bit Axe and Horse Collar
-      tr: +4 → altın; Kale Çağı'nı tıkla, ardından Double-Bit Axe ve Horse Collar araştır
+      tr: "+4 → altına; Kale Çağı'na tıkla, sonra Double-Bit Axe ve Horse Collar'ı araştır"
     note:
       en: "Perfect Castle landing 16:05; add a 2nd Stable as you advance, then research Bow Saw and pump Knights from both
         Stables"
-      tr: "İdeal Kale Çağı varışı 16:05; çağ atlarken 2. Ahırı dik, ardından Bow Saw araştır ve iki Ahırdan da Knight bas"
+      tr: "İdeal Kale Çağı geçişi 16:05; çağ atlarken 2. Stable'ı kur, sonra Bow Saw'u araştır ve iki Stable'dan da
+        Knight bas"
     icons:
       - gold
       - double-bit-axe
@@ -151,7 +152,8 @@ steps:
       - knight
 intro:
   en: Reach Castle Age on a clean economy and flood Knights from two Stables for a forgiving, high-impact attack.
-  tr: Temiz bir ekonomiyle Kale Çağı'na geç ve iki Ahırdan Knight yağdırarak affedici, yüksek etkili bir saldırı kur.
+  tr: "Temiz bir ekonomiyle Kale Çağı'na geç ve iki Stable'dan Knight yağdır: hatanı affeden ama çok can yakan bir
+    saldırı."
 strategy:
   en:
     - >-
@@ -175,25 +177,25 @@ strategy:
     - "Upgrade your Knights when you can afford it: Bloodlines, Husbandry and Blacksmith upgrades."
   tr:
     - >-
-      Bu, yeni başlayanlar için en uygun saldırı açılışıdır: ekonomin düzenli bir koyun-domuz-meyve-sonra-tarla
-      döngüsünde döner, böylece Kale Çağı'na para biriktirirken mikro yerine makroya odaklanabilirsin.
+      Yeni başlayanlar için en kolay saldırı açılışı bu: ekonomin koyun, domuz, meyve, sonra tarla diye
+      düzenli döner; Kale Çağı'na kaynak biriktirirken micro yerine macro'ya odaklanabilirsin.
     - >-
-      İki Ahır, Şövalyelerin durmadan gelmesini sağlar. Şövalyeler dayanıklı ve hızlıdır; duvarsız kereste kamplarını ve
-      altın madencilerini cezalandırır, bu yüzden ilk Şövalye çıkar çıkmaz baskına git.
+      İki Stable Knight akışını hiç kesmez. Knight'lar dayanıklı ve hızlıdır, duvarsız Lumber Camp'leri ve
+      altın kazanları fena cezalandırır; ilk Knight çıkar çıkmaz baskına git.
     - >-
-      Odun ve tarla gelirini sağlam tutmak için Double-Bit Axe ile Horse Collar al, ardından Bow Saw ekle — burada
-      ekstra askeri bina dikmekten çok sürekli ekonomi yükseltmeleri önemlidir.
+      Odun ve tarla gelirin düşmesin diye Double-Bit Axe ve Horse Collar al, sonra Bow Saw ekle; burada
+      ekonomi yükseltmelerini aksatmamak, fazladan askeri bina dikmekten daha önemli.
     - >-
-      Bloodlines çoğu uygarlık için büyük bir Şövalye güç sıçramasıdır; Franks'te bu yoktur ama binekli birimlere gelen
-      +%20 can bonusu bu açığı zaten kapatır.
+      Bloodlines bu uygarlıkların çoğunda Knight'ları çok güçlendirir; Franks'ta yok ama atlı birimlerine
+      gelen +%20 can bonusu bu açığı zaten kapatır.
     - >-
-      Şövalyeler Mızraklılara (Pikeman) ve Develilere (Camel Rider) karşı erir, bu yüzden mızrak birimleri için keşif
-      yap. Yığınla süvari karşıtı birim görünce Şövalye basmayı zorlamayı bırak; Skirmisher, bir Kuşatma Atölyesi ya da
-      ikinci bir Ana Bina ile booma geçerek üstünlük kur.
+      Knight'lar Pikeman'lara ve Camel Rider'lara karşı erir, o yüzden mızraklı var mı diye keşif yap. Çok
+      sayıda süvari karşıtı birim görürsen Knight'ta inat etme: Skirmisher ve Siege Workshop ekle ya da
+      ikinci bir Town Center kurup rakibi boom ile geç.
     - >-
-      Magyars, Slavs, Berbers ve Huns'un her biri planı tatlandırır (bedava yakın dövüş saldırı geliştirmeleri, daha
-      hızlı çiftçiler, daha ucuz Ahır birimleri, Ev ihtiyacının olmaması), ama düzen beşinde de aynıdır; yalnızca Huns
-      ev adımlarını atlar.
-    - "Gücün yettikçe Knight'larını geliştir: Bloodlines, Husbandry ve Blacksmith yükseltmeleri."
+      Magyars, Slavs, Berbers ve Huns bu planda ayrı birer avantaj getirir (bedava yakın dövüş saldırı
+      yükseltmeleri, daha hızlı çiftçiler, daha ucuz Stable birimleri, ev derdi olmaması), ama sıra
+      hepsinde aynı; yalnızca Huns ev adımlarını atlar.
+    - "Gücün yettikçe Knight'larını güçlendir: Bloodlines, Husbandry ve Blacksmith yükseltmeleri."
 source:
   author: Hera

@@ -12,7 +12,7 @@ steps:
   - villagers: 7
     assign:
       en: 7 → sheep under the TC
-      tr: 7 → TC altında koyunlar
+      tr: 7 → TC altındaki koyunlara
     icons:
       - food
       - town-center
@@ -55,7 +55,7 @@ steps:
       tr: Scout ile geyikleri çek; Mule Cart keşfe devam etsin
     note:
       en: No new villager — the TC stays on food
-      tr: Yeni köylü yok — TC yemekte kalsın
+      tr: Yeni köylü yok — TC'deki köylüler yiyecekte kalsın
     icons:
       - food
     resources:
@@ -67,7 +67,7 @@ steps:
   - villagers: 12
     assign:
       en: +1 → build a house, then a mill on berries
-      tr: +1 → bir ev yap, sonra meyvelere değirmen kur
+      tr: +1 → bir ev kur, sonra çileklere Mill kur
     icons:
       - house
       - mill
@@ -92,7 +92,7 @@ steps:
   - villagers: 16
     assign:
       en: +3 → hunt under the TC
-      tr: +3 → TC altında ava
+      tr: +3 → TC altındaki ava
     icons:
       - food
     resources:
@@ -109,7 +109,7 @@ steps:
       tr: Loom araştır, ya da bir köylü daha üretip Loom'u Feodal Çağ'da ilk iş olarak al; sonra Feodal Çağ'a tıkla
     note:
       en: Land at 16 pop on a pure 0-wood / 16-food split
-      tr: 16 nüfusta saf 0 odun / 16 yemek dağılımıyla geç
+      tr: "16 nüfusta geç: 0 odun / 16 yiyecek, yani herkes yiyecekte"
     icons:
       - loom
     resources:
@@ -121,7 +121,7 @@ steps:
   - villagers: 16
     assign:
       en: "Feudal: send 8 off hunt to a woodline with the Mule Cart; move 3 to berries (4 total)"
-      tr: "Feodal Çağ: avdan 8 köylüyü Mule Cart ile bir odun hattına gönder; 3 köylüyü meyvelere taşı (toplam 4)"
+      tr: "Feodal Çağ: avdan 8 köylüyü Mule Cart ile bir ağaçlığa gönder; 3 köylüyü çileklere kaydır (toplam 4)"
     icons:
       - wood
       - mule-cart
@@ -135,32 +135,33 @@ steps:
   - assign:
       en: Send 2 villagers to build a Barracks at ~50–60% of the age-up; then build a Stable, research Double-Bit Axe and wall
         both sides of your base
-      tr: Çağ atlamanın ~%50–60'ında 2 köylüyle bir Kışla kur; sonra Ahır yap, Double-Bit Axe araştır ve üssünün iki tarafını
-        da duvarla
+      tr: >-
+        Çağ atlamanın ~%50–60'ında 2 köylüyle bir Barracks kur; sonra Stable yap, Double-Bit Axe araştır ve üssünün iki
+        tarafını da duvarla
     icons:
       - barracks
       - stable
       - double-bit-axe
   - assign:
       en: Harass with 3 scouts, research Horse Collar, and seed farms with all new villagers
-      tr: 3 scout ile taciz et, Horse Collar araştır ve tüm yeni köylülerle tarlalar ek
+      tr: 3 scout ile taciz et, Horse Collar araştır ve bütün yeni köylülerle tarla kur
     icons:
       - scout-cavalry
       - horse-collar
       - farm
   - assign:
       en: At 13–14 farms send the next 7 villagers to gold and build a Mule Cart; add a blacksmith
-      tr: 13–14 tarlada sonraki 7 köylüyü altına gönder ve bir Mule Cart kur; bir demirci ekle
+      tr: 13–14 tarlada sonraki 7 köylüyü altına gönder ve bir Mule Cart kur; bir Blacksmith ekle
     icons:
       - gold
       - blacksmith
 intro:
   en: >-
     Land in Feudal at 16 pop around 8:00 and abuse the Georgian self-healing cavalry — 2 HP per minute in Feudal, 8 in
-    Castle — to harass relentlessly without ever paying for repairs.
+    Castle — to harass relentlessly.
   tr: >-
-    Yaklaşık 8:00'de 16 nüfusla Feodal Çağ'a geç ve Georgians'ın kendini iyileştiren süvarisini — Feodal Çağ'da dakikada
-    2, Kale Çağı'nda 8 HP — kullanarak hiç tamir maliyeti ödemeden durmak bilmeyen bir taciz uygula.
+    Yaklaşık 8:00'de 16 nüfusla Feodal Çağ'a geç ve Georgians'ın kendi kendine iyileşen süvarisiyle — Feodal Çağ'da
+    dakikada 2, Kale Çağı'nda 8 can — durmadan taciz et.
 strategy:
   en:
     - >-
@@ -181,19 +182,18 @@ strategy:
       second TC — the healing cavalry keeps the map contested the whole time.
   tr:
     - >-
-      İyileştirme bonusu sürekli vur-kaç taktiğini ödüllendirir: köylü hattına dal, scout'larını tehlikeden çekip
-      canlarının dolmasını bekle, sonra tekrar dal. Başka her rush'ta ölecek yaralı scout'lar burada hayatta kalır,
-      böylece çok daha agresif baskı yapabilirsin.
+      İyileşme bonusu sürekli vur-kaç yapanı ödüllendirir: köylü hattına dal, scout'larını tehlikeden çekip canları
+      dolsun diye bekle, sonra tekrar dal. Başka bir rush'ta ölecek yaralı scout'lar burada hayatta kalır, o yüzden çok
+      daha agresif basabilirsin.
     - >-
-      Mule Cart senin tempo hilen. İstediğin yere "odun kampı" bırakmanı ve toplama noktalarını anında taşımanı sağlar;
-      bu yüzden avdan oduna geçerken köylülerinle birlikte taşı, altına açarken bir kez daha taşı.
+      Mule Cart senin tempo hilen. İstediğin yere "Lumber Camp" bırakmanı ve toplama noktasını anında değiştirmeni
+      sağlar; avdan oduna geçerken onu köylülerinle birlikte götür, altına geçerken yine yerini değiştir.
     - >-
-      Süvarin döndükçe teknolojini geliştir: Forging, Scale Barding Armor ve Bloodlines içeren bir demirci her scout'u
-      daha sert vurdurur ve daha uzun yaşatır; bu da iyileştirme avantajını katlar.
+      Süvarin savaşırken onu geliştir: Blacksmith'te Forging ve Scale Barding Armor, bir de Bloodlines ile her scout
+      daha sert vurur ve daha uzun yaşar; iyileşme avantajın da katlanır.
     - >-
-      Ekonomi izin verir vermez Kale Çağı'nı hedefle. İki temiz devam yolu var: sürekli harita kontrolü için 2 ahırdan
-      Knight, ya da daha ağır bir benzersiz birim baskısı istiyorsan Monaspa için bir Castle.
+      Ekonomi izin verir vermez Kale Çağı'nı hedefle. İki temiz devam yolu var: kalıcı harita kontrolü için 2 Stable
+      Knight ya da Unique Unit ile daha ağır basmak istiyorsan Monaspa için bir Castle.
     - >-
-      İşler oturunca Bow Saw ve altın madenciliğini ekle, bir Fortified Church kur ve relic toplamak için keşişler
-      çıkar; bu sırada ikinci bir TC dik — iyileştiren süvari bu süre boyunca haritanın kontrolünü sürekli çekişmeli
-      tutar.
+      Düzen oturunca Bow Saw'u ve altın madenciliğini ekle, bir Fortified Church kur ve relic toplamak için Monk çıkar;
+      bu arada ikinci TC'ni dik — iyileşen süvarin haritada kontrolü hiç bırakmaz.

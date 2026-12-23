@@ -17,9 +17,9 @@ teamComps:
           +20% HP. The Celt team bonus speeds up Siege Workshops. Slav Siege Workshop units cost 15% less. Chinese
           technologies cost less.
         tr: >-
-          Flank Fast Castle yapar ve düşman duvarlarına Knight veya Battering Ram ile saldırır. Franks atlı birimleri
-          +%20 cana sahiptir. Celts takım bonusu Siege Workshop'ları hızlandırır. Slavs Siege Workshop birimleri %15
-          daha ucuzdur. Chinese teknolojileri daha ucuzdur.
+          Flank Fast Castle yapar ve düşman duvarlarına Knight veya Battering Ram ile saldırır. Franks'ın atlı
+          birimlerinde %20 fazla can vardır. Celts'in takım bonusu Siege Workshop'ları hızlandırır. Slavs'ın Siege
+          Workshop birimleri %15 daha ucuzdur. Chinese'in teknolojileri daha ucuzdur.
     pocket:
       civs:
         - teutons
@@ -32,9 +32,9 @@ teamComps:
           Burgundian gunpowder units have +25% attack, Bohemians get Hand Cannoneers in Castle Age and Turk gunpowder
           units have +25% HP.
         tr: >-
-          Pocket tower'ların arkasında boom yapar, özgün birimler ve barut birimleri yığar. Teutons piyadesi ek yakın
-          dövüş zırhı alır, Burgundians barut birimleri +%25 saldırıya sahiptir, Bohemians Hand Cannoneer'e Kale
-          Çağı'nda erişir ve Turks barut birimleri +%25 cana sahiptir.
+          Pocket tower'ların arkasında boom yapar, sonra özgün birim ve barutlu birim yığar. Teutons'ın piyadesi ek
+          yakın dövüş zırhı alır, Burgundians'ın barut birimlerinde %25 fazla saldırı vardır, Bohemians, Hand
+          Cannoneer'i Kale Çağı'nda alır ve Turks'ün barut birimlerinde %25 fazla can vardır.
   4v4:
     flank:
       civs:
@@ -47,9 +47,9 @@ teamComps:
           Flanks push with Rams and later Trebuchets while Knights raid villagers. Frank mounted units have +20% HP,
           Slav rams cost 15% less, Celt siege attacks faster and Chinese technologies cost less.
         tr: >-
-          Flank'lar Ram'lerle, sonra Trebuchet'lerle baskı yaparken Knight'lar köylülere akın eder. Franks atlı
-          birimleri +%20 cana sahiptir, Slavs ram'leri %15 daha ucuzdur, Celts kuşatması daha hızlı saldırır ve Chinese
-          teknolojileri daha ucuzdur.
+          Flank'lar önce Ram, sonra Trebuchet ile bastırırken Knight'lar da köylülere dalar. Franks'ın atlı
+          birimlerinde %20 fazla can vardır, Slavs'ın Ram'leri %15 daha ucuzdur, Celts'in kuşatma silahları daha
+          hızlı saldırır ve Chinese'in teknolojileri daha ucuzdur.
     pocket:
       civs:
         - teutons
@@ -61,9 +61,9 @@ teamComps:
           Pocket booms deep into Imperial Age gunpowder and unique units. Teuton infantry gets extra melee armor, Turks
           bring Janissaries, Bohemians can upgrade to Houfnice and Burgundian gunpowder units have +25% attack.
         tr: >-
-          Pocket, İmparatorluk Çağı barut ve özgün birimlerine kadar derin boom yapar. Teutons piyadesi ek yakın dövüş
-          zırhı alır, Turks Janissary çıkarır, Bohemians Houfnice yükseltmesi yapabilir ve Burgundians barut birimleri
-          +%25 saldırıya sahiptir.
+          Pocket, İmparatorluk Çağı'na kadar uzun boom yapıp barut birimlerine ve özgün birimlere geçer. Teutons'ın
+          piyadesi ek yakın dövüş zırhı alır, Turks Janissary çıkarır, Bohemians Houfnice yükseltmesini alabilir ve
+          Burgundians'ın barut birimlerinde %25 fazla saldırı vardır.
 body:
   en: >-
     Fortress is a closed map. Each player starts inside stone walls with Watch Towers and a Barracks already built. The
@@ -95,23 +95,23 @@ body:
     - **Running out of stone** — Castles use a lot of stone, so plan your stone mining.
   tr: >-
     Fortress kapalı bir haritadır. Her oyuncu, Watch Tower'ları ve bir Barracks'ı hazır olan taş duvarların içinde
-    başlar. Savunmalar erken saldırıyı zorlaştırır; bu yüzden oyuncular genellikle önce boom yapar, sonra kuşatmayla
+    başlar. Bu savunma erken saldırıyı zorlaştırır; o yüzden oyuncular genelde önce boom yapar, sonra kuşatmayla
     saldırır.
 
 
     ## Açılış
 
 
-    Olağan plan Fast Castle'dır. Fortress build order'ı 22 köylüde Feodal Çağ'a geçer. Relic'ler duvarların dışındadır
-    ve onları yalnızca Monk'lar taşıyabilir; bu yüzden Kale Çağı'nda erkenden bir Monastery kur. Oraya vardığında ek
-    Town Center'lar ekle.
+    Normal plan Fast Castle'dır. Fortress build order'ı 22 köylüde Feodal Çağ'a geçer. Relic'ler duvarların
+    dışındadır ve onları yalnızca Monk'lar taşıyabilir; bu yüzden Kale Çağı'nda erkenden bir Monastery kur. Kale
+    Çağı'na varınca yeni Town Center'lar kur.
 
 
     ## Orta Oyun
 
 
-    Kuşatma şarttır. Düşman duvar ve tower'larını aşmak için Ram'lere ve sonra Trebuchet'lere ihtiyacın var. Duvarların
-    arkasında özgün birimleri karşılayabilirsin. Monk ve kuşatma yaygın bir kombinasyondur.
+    Kuşatma şarttır. Düşman duvar ve tower'larını aşmak için Ram'lere ve sonra Trebuchet'lere ihtiyacın var.
+    Duvarların arkasında özgün birim basacak kaynağın olur. Monk ile kuşatma sık görülen bir ikilidir.
 
 
     ## Dikkat Et
@@ -119,6 +119,6 @@ body:
 
     - **Masonry ve Architecture'ı unutmak** — duvar ve tower'larına daha fazla can ve zırh verirler.
 
-    - **Sahte güvenlik** — duvarına yakın ileri bir Castle mevziini kırabilir.
+    - **Sahte güvenlik** — duvarının dibine dikilen bir Castle savunmanı çökertebilir.
 
-    - **Taşın tükenmesi** — Castle'lar çok taş harcar; taş madenciliğini planla.
+    - **Taşın tükenmesi** — Castle'lar çok taş harcar; taş toplamayı buna göre planla.

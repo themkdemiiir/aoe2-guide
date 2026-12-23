@@ -13,7 +13,7 @@ bonuses:
   tr:
     - Araştırılan her ekonomi geliştirmesi için ücretsiz bir Köylü verir
     - Hei Guang Süvarisi ve Siyenpi Akıncıları, Kale Çağı'nda %20 ve İmparatorluk Çağı'nda %30 DP kazanır
-    - Mancınıklar ve Lou Chuanlar %25 daha ucuzdur
+    - Traction Trebuchet ve Lou Chuan %25 daha ucuzdur
 teamBonus:
   en: Cavalry +2 attack vs. Siege Weapons
   tr: Süvariler, Kuşatma Silahlarına karşı +2 saldırı kazanır
@@ -31,23 +31,24 @@ uniqueTechs:
       tr: Ming Guang Armor
     effect:
       en: Mounted Units +4 melee armor
-      tr: Binekli Okçular +4 yakın dövüş zırhı kazanır
+      tr: Binekli birimler +4 yakın dövüş zırhı kazanır
 strategy:
   en: >
     ## How to Play Wei
 
 
-    **Ideal opening (Dark → Castle):** Open with a Scout Rush. Each economic upgrade you research gives a free Villager.
-    In the Castle Age move to Hei Guang Cavalry, which get +20% HP (+30% in Imperial). Wei have no Knights.
+    **Opening (Dark Age to Castle Age):** Go for a Scout Rush first. Each economic upgrade you research gives a free
+    Villager. In the Castle Age move to Hei Guang Cavalry, which get +20% HP (+30% in Imperial). Wei have no Knights.
 
 
-    **Recommended build:** [18 Pop Scout Rush](/en/builds/18pop-scouts/)
+    **Build order to use:** [18 Pop Scout Rush](/en/builds/18pop-scouts/)
   tr: >
     ## Wei Nasıl Oynanır
 
 
-    **İdeal açılış (Karanlık → Kale):** Scout Rush ile aç. Araştırdığın her ekonomi yükseltmesi ücretsiz bir köylü
-    verir. Kale Çağı'nda Hei Guang Cavalry'ye geç; %20 (İmparatorluk'ta %30) ekstra can alırlar. Wei'de Knight yoktur.
+    **Açılış (Karanlık Çağ - Kale Çağı):** Scout Rush ile aç. Araştırdığın her ekonomi yükseltmesi sana bedava bir köylü
+    verir. Kale Çağı'nda Hei Guang Cavalry'ye geç; canları %20 fazladır, İmparatorluk Çağı'nda bu %30 olur. Wei'de
+    Knight yoktur.
 
 
-    **Önerilen build:** [18 Pop Scout Rush](/tr/builds/18pop-scouts/)
+    **Önerilen build order:** [18 Pop Scout Rush](/tr/builds/18pop-scouts/)

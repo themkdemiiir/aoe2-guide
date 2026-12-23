@@ -12,7 +12,7 @@ steps:
   - villagers: 6
     assign:
       en: 6 → sheep under the Town Center
-      tr: 6 → Şehir Merkezi altındaki koyunlar
+      tr: 6 → TC altındaki koyunlara
     icons:
       - food
       - town-center
@@ -20,7 +20,7 @@ steps:
   - villagers: 8
     assign:
       en: +2 → wood, drop a Lumber Camp
-      tr: +2 → oduna git, Kereste Kampı kur
+      tr: "+2 → oduna, Lumber Camp kur"
     icons:
       - wood
       - lumber-camp
@@ -28,7 +28,7 @@ steps:
   - villagers: 10
     assign:
       en: +1 → first boar, +1 → second boar under the Town Center
-      tr: +1 → ilk yaban domuzunu çek, +1 → ikinci domuzu Şehir Merkezi altına çek
+      tr: "+1 → ilk domuzu çek, +1 → ikinci domuzu TC altına çek"
     note:
       en: Lure at least 2 deer — this is mandatory
       tr: En az 2 geyik çek — bu zorunlu
@@ -38,7 +38,7 @@ steps:
   - villagers: 11
     assign:
       en: +1 → build a House, then back to the hunt
-      tr: +1 → Ev yap, sonra ava dön
+      tr: "+1 → ev kur, sonra ava dön"
     icons:
       - house
       - food
@@ -46,14 +46,14 @@ steps:
   - villagers: 13
     assign:
       en: +2 → hunt (eat through the second boar)
-      tr: +2 → av (ikinci yaban domuzunu yiyerek bitir)
+      tr: "+2 → ava (ikinci domuzu yiyip bitir)"
     icons:
       - food
     resources: { food: 11, wood: 2, gold: 0, stone: 0, builder: 0 }
   - villagers: 16
     assign:
       en: +1 → Barracks at the front, +2 → food under the Town Center
-      tr: +1 → öne Kışla kur, +2 → Şehir Merkezi altında yiyecek
+      tr: "+1 → öne Barracks kur, +2 → TC altında yiyeceğe"
     icons:
       - barracks
       - food
@@ -63,10 +63,10 @@ steps:
     time: "8:25"
     assign:
       en: +1 → wood, research Loom, then click up to Feudal
-      tr: +1 → oduna git, Loom'u araştır, sonra Feodal Çağ'a tıkla
+      tr: "+1 → oduna, Loom'u araştır, sonra Feodal Çağ'a tıkla"
     note:
       en: Land with roughly 3 on wood and 13 on food
-      tr: Yaklaşık 3 odunda, 13 yiyecekte iken çağ atla
+      tr: Tıklarken odunda yaklaşık 3, yiyecekte 13 köylün olsun
     icons:
       - wood
       - loom
@@ -74,7 +74,7 @@ steps:
   - villagers: 17
     assign:
       en: 2 from the hunt → gold with a Mining Camp; pump 3 Militia and send them across the map
-      tr: Avdan 2 kişi → Maden Kampı ile altına; 3 Militia bas ve haritanın karşısına yolla
+      tr: Avdan 2 köylü → Mining Camp kurup altına; 3 Militia bas ve haritanın karşı tarafına yolla
     icons:
       - gold
       - mining-camp
@@ -83,7 +83,7 @@ steps:
   - villagers: 17
     assign:
       en: 4 off the Town Center → wood; build an Archery Range, start Archers, research Man-at-Arms
-      tr: Şehir Merkezi'nden 4 kişi → oduna; Okçuluk Binası kur, Archer bas, Man-at-Arms'ı araştır
+      tr: TC'den 4 köylü → oduna; Archery Range kur, Archer basmaya başla, Man-at-Arms yükseltmesini yap
     icons:
       - archery-range
       - archer
@@ -92,7 +92,7 @@ steps:
   - villagers: 19
     assign:
       en: +2 → gold; add a Blacksmith and research Double-Bit Axe
-      tr: +2 → altın; Demirci ekle ve Double-Bit Axe'ı araştır
+      tr: "+2 → altına; Blacksmith kur ve Double-Bit Axe'ı araştır"
     icons:
       - gold
       - blacksmith
@@ -101,10 +101,10 @@ steps:
   - villagers: 20
     assign:
       en: +1 → berries and build a Mill; research Fletching and push Archers + Man-at-Arms together
-      tr: +1 → çileklere ve Değirmen kur; Fletching'i araştır ve Archer + Man-at-Arms'ı birlikte ileri sür
+      tr: "+1 → meyveye, Mill kur; Fletching'i araştır ve Archer'larla Man-at-Arms'ı birlikte ileri sür"
     note:
       en: Slowly move villagers to farms before the sheep run out
-      tr: Koyunlar bitmeden köylüleri yavaşça tarlalara geçir
+      tr: Koyunlar bitmeden köylüleri yavaş yavaş tarlalara geçir
     icons:
       - food
       - mill
@@ -115,8 +115,8 @@ intro:
     Reach Feudal Age around 8:25 and apply the fastest possible Man-at-Arms pressure, layering in Archers right behind
     the Militia.
   tr: >-
-    Yaklaşık 8:25'te Feodal Çağ'a ulaş ve mümkün olan en hızlı Man-at-Arms baskısını uygula; Militia'ların hemen
-    arkasına Archer'ları da ekle.
+    Feodal Çağ'a yaklaşık 8:25'te ulaş ve Man-at-Arms baskısını olabildiğince erken kur; Militia'ların
+    hemen arkasından Archer ekle.
 strategy:
   en:
     - >-
@@ -138,21 +138,21 @@ strategy:
       defend with your Archers, plus a Watch Tower if needed.
   tr:
     - >-
-      Bu, oyundaki en hızlı Man-at-Arms zamanlamasıdır — Japon piyadeleri daha hızlı saldırdığı için küçük bir Milis ve
-      Man-at-Arms grubu bile duvarsız bir rakibi ağır cezalandırır.
+      Bu, oyundaki en hızlı Man-at-Arms zamanlaması: Japanese piyadeleri daha hızlı saldırır, bu yüzden
+      küçük bir Militia ve Man-at-Arms grubu bile duvarsız rakibe ağır hasar verir.
     - >-
-      Plan tüm ağırlığını erken saldırıya verir: çağ atlamaya tıklar tıklamaz 3 Militia üret ve hemen yola çıkar,
-      ardından Man-at-Arms yükseltmesini yap ve Archer ile Fletching ekleyerek baskıyı sürdür.
+      Plan ağırlığı erken saldırıya verir: çağ atlamaya tıklar tıklamaz 3 Militia bas ve hemen yola çıkar,
+      sonra Man-at-Arms yükseltmesini yap, baskı sürsün diye Archer ve Fletching ekle.
     - >-
-      Ekonomin bilerek zayıf tutulur, bu yüzden erken hasarın kendini ödemesi gerekir; aradığın şey tam olarak boşta
-      duran düşman köylüleri ve yavaş örülen duvardır.
+      Ekonomin bilerek zayıf kalıyor, bu yüzden erken verdiğin hasar masrafını çıkarmalı; aradığın şey
+      boşta kalan düşman köylüleri ve ağır örülen duvar.
     - >-
-      Bu açılışın zayıf noktası geç oyundur — savuşturulan bir baskı seni ekonomide geride bırakacağından, oyalanmak
-      yerine savaşı Feodal Çağ'da bitirmeye odaklan.
+      Bu açılışın zayıf yanı geç oyun. Rush'ın durdurulursa ekonomide geride kalırsın, o yüzden işi
+      uzatma, savaşı Feodal Çağ'da bitirmeye bak.
     - >-
-      Rakip hızlı duvar örerse veya Scout'larla karşılık verirse baskıyı gevşet, altın ve odununu güvene al ve
-      birlikleri ziyan etmek yerine temiz bir şekilde Kale Çağı Crossbow'larına geçiş yap.
-    - Scout'lara karşı gücün yettiğinde birkaç Spearman ekle ve duvar çek. Archer'lara karşı hemen duvar çek ve
-      Archer'larınla, gerekirse bir Watch Tower ile savun.
+      Rakip hızlı duvar örer ya da Scout'larla karşılık verirse gevşet, altınını ve odununu sağlama al ve
+      asker harcamak yerine düzgünce Kale Çağı Crossbow'larına geç.
+    - Scout'lara karşı gücün yetince birkaç Spearman ekle ve duvar ör. Archer'lara karşı hemen duvar ör, Archer'larınla,
+      gerekirse bir Watch Tower da kurarak savun.
 source:
   author: Hera

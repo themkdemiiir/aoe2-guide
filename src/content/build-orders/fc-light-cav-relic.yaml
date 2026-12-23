@@ -11,7 +11,7 @@ steps:
   - villagers: 6
     assign:
       en: 6 → sheep under the Town Center
-      tr: 6 → Şehir Merkezi'nin altındaki koyunlara
+      tr: 6 → Town Center altındaki koyunlara
     icons:
       - food
       - town-center
@@ -24,7 +24,7 @@ steps:
   - villagers: 9
     assign:
       en: +3 → wood, drop a Lumber Camp
-      tr: +3 → oduna, bir Kereste Kampı kur
+      tr: +3 → oduna, bir Lumber Camp kur
     icons:
       - wood
       - lumber-camp
@@ -49,7 +49,7 @@ steps:
   - villagers: 11
     assign:
       en: +1 → build a House, then a Mill on the berries
-      tr: +1 → bir Ev kur, ardından çileklere bir Değirmen
+      tr: +1 → bir ev kur, ardından çileklere bir Mill
     icons:
       - house
       - mill
@@ -62,10 +62,10 @@ steps:
       builder: 0
   - assign:
       en: Lure all 3 deer to the Town Center with your scout
-      tr: Atlı kâşifinle 3 geyiği de Şehir Merkezi'ne çek
+      tr: Scout'unla 3 geyiği de Town Center'a sür
     note:
       en: No new villager — stretch food while eco vils stay on resources
-      tr: Yeni köylü yok — ekonomi köylülerini kaynakta tutarak yiyeceği uzat
+      tr: Yeni köylü yok — ekonomi köylüleri işine devam ederken yiyeceği uzat
     icons:
       - food
       - scout-cavalry
@@ -90,10 +90,10 @@ steps:
   - villagers: 18
     assign:
       en: +4 → berries and add a House; once the boars run out, seed 3 farms with the freed-up sheep villagers
-      tr: +4 → çileklere ve bir Ev ekle; yaban domuzları bitince boşalan koyun köylüleriyle 3 tarla kur
+      tr: +4 → çileklere ve bir ev ekle; domuzlar bitince boşa çıkan koyun köylüleriyle 3 tarla kur
     note:
       en: The farm villagers are a reassignment, not new pop
-      tr: Tarla köylüleri yeni pop değil, yeniden görevlendirme
+      tr: Tarla köylüleri yeni nüfus değil, sadece görev değiştiriyorlar
     icons:
       - food
       - house
@@ -107,7 +107,7 @@ steps:
   - villagers: 23
     assign:
       en: +5 → wood on a single Lumber Camp
-      tr: +5 → tek bir Kereste Kampı'nda oduna
+      tr: +5 → oduna, tek bir Lumber Camp'e
     icons:
       - wood
       - lumber-camp
@@ -125,7 +125,7 @@ steps:
       tr: +2 → altına, ardından Feodal Çağ'a tıkla (8 odun, 15 yiyecek, 2 altın)
     note:
       en: Keep your gold income flowing for the Monastery
-      tr: Manastır için altın gelirini akışta tut
+      tr: Monastery için altın gelirin kesilmesin
     icons:
       - gold
     resources:
@@ -138,11 +138,12 @@ steps:
     assign:
       en: "Feudal: food-out vils → straggler trees; build a Barracks; make a Stable and a Market (2 vils each); +2 → wood on
         the single Lumber Camp"
-      tr: "Feodal Çağ: yiyeceği biten köylüler → tek ağaçlara; bir Kışla kur; bir Ahır ve bir Pazar yap (her birine 2 köylü);
-        tek Kereste Kampı'nda +2 → oduna"
+      tr: >-
+        Feodal Çağ: yiyeceği biten köylüler → tek ağaçlara; bir Barracks kur; bir Stable ve bir Market yap (her birine 2
+        köylü); tek Lumber Camp'te +2 → oduna
     note:
       en: Balance wood and gold for the Castle click
-      tr: Kale tıklaması için odun ve altını dengele
+      tr: Kale Çağı'na tıklayabilmek için odunu ve altını dengele
     icons:
       - barracks
       - stable
@@ -163,8 +164,8 @@ steps:
         Castle: 4 builders → straggler trees; seed more farms; train 2-3 scouts and drop a Monastery immediately; Bow
         Saw; add a TC when you can afford it; build Light Cav only if contested
       tr: >-
-        Kale: 4 inşaatçı → tek ağaçlara; daha fazla tarla kur; 2-3 atlı kâşif eğit ve hemen bir Manastır kur; Bow Saw;
-        gücün yettiğinde bir ŞM ekle; yalnızca rekabet varsa Light Cav üret
+        Kale Çağı: 4 inşaatçı → tek ağaçlara; daha çok tarla kur; 2-3 Scout Cavalry üret ve hemen bir Monastery dik; Bow
+        Saw araştır; gücün yetince bir TC ekle; Light Cavalry'yi ancak rakip relic için çekişiyorsa üret
     icons:
       - monastery
       - bow-saw
@@ -182,8 +183,8 @@ intro:
     Race to Castle Age behind your walls, then flood the center with monks and a handful of Light Cavalry to scoop up
     every relic before your opponent reacts.
   tr: >-
-    Surlarının arkasında Kale Çağı'na koş, ardından merkezi Monk ve birkaç Light Cavalry ile doldurup rakip daha tepki
-    veremeden tüm kalıntıları kap.
+    Surlarının arkasında Kale Çağı'na koş, sonra ortayı Monk'lar ve bir avuç Light Cavalry ile doldurup rakip tepki
+    veremeden bütün relic'leri topla.
 strategy:
   en:
     - >-
@@ -206,22 +207,22 @@ strategy:
       or a straight boom into Imperial if the game has gone quiet.
   tr:
     - >-
-      Bu her şeyden önce bir Arena build order'ıdır: tüm Feodal Çağ askerini atladığın için geçidini erken çevir ve açık
-      merkezi tek çekişme alanı olarak gör.
+      Bu her şeyden önce bir Arena build'i: Feodal Çağ'da hiç asker basmıyorsun, o yüzden geçidini erkenden duvarla ve
+      tek çekişme alanı olarak açık ortayı gör.
     - >-
-      Feodal Çağ'daki Ahır ve Kışla esas olarak Kale Çağı'nı açmak ve sana hızlı bir askeri seçenek sunmak için var —
-      fazla yatırım yapma, sadece 14:50'ye doğru tıklamaya devam et.
+      Feodal Çağ'daki Stable ve Barracks esas olarak Kale Çağı'nın kapısını açmak ve sana hızlı bir asker seçeneği
+      vermek için var — fazla yatırım yapma, 14:50'deki tıklamaya odaklan.
     - >-
-      Kale iner inmez hemen bir Manastır kur ve keşiş basmaya başla. Asıl mesele kalıntılar: her biri, geç oyununu
-      finanse eden yavaş bir altın akışı sağlarken rakibi de bu gelirden mahrum bırakır.
+      Kale Çağı'na geçer geçmez bir Monastery dik ve Monk basmaya başla. Bütün mesele relic'ler: her biri geç oyununu
+      besleyen yavaş bir altın akışı sağlar ve rakibi bu gelirden mahrum bırakır.
     - >-
-      Light Cavalry'yi yalnızca kalıntı yarışı çekişmeliyse üret. Küçük bir grup, keşişlerine eşlik eder ve düşman
-      keşişlerini ya da kâşiflerini avlar; merkez sakinse onları atla ve kaynakları ekonomine yatır.
+      Light Cavalry'yi yalnızca relic için çekişme varsa üret. Küçük bir grup Monk'larına eşlik eder, rakibin
+      Monk'larını ve scout'larını avlar; orta sakinse hiç üretme, kaynağı ekonomine yatır.
     - >-
-      Bow Saw ve yeni bir Şehir Merkezi, keşişler çalışırken odununu ve köylü sayını artırmaya devam eder; böylece hiç
+      Bow Saw ve yeni bir Town Center, Monk'lar çalışırken odununu ve köylü sayını artırmayı sürdürür; böylece hiç
       aksamadan boom'a geçersin.
     - >-
-      Dört veya daha fazla kalıntıyı kontrol etmeyi hedefle, sonra devamını seç: harita kontrolünü ele geçirdiysen
-      şövalye-kuşatma baskısı ya da oyun sakinleştiyse doğrudan İmparatorluk Çağı'na boom.
+      Dört ya da daha fazla relic'i tutmayı hedefle, sonra devamını seç: harita kontrolü sendeyse Knight ve kuşatmayla
+      bas, oyun sakinleştiyse doğrudan boom yapıp İmparatorluk Çağı'na geç.
 source:
   author: "Hera — Strategy Guide (December 2025)"

@@ -64,24 +64,24 @@ steps:
   - villagers: 18
     assign:
       en: +4 → berries
-      tr: +4 → meyvelere
+      tr: "+4 → meyveye"
     icons:
       - food
     resources: { food: 15, wood: 3, gold: 0, stone: 0, builder: 0 }
   - villagers: 18
     assign:
       en: Seed 3 farms with villagers freed from depleted food
-      tr: Tükenen yiyecekten boşalan köylülerle 3 tarla aç
+      tr: "Biten yiyecekten boşalan köylülerle 3 tarla aç"
     note:
       en: No new pop — re-task existing food gatherers
-      tr: Yeni pop yok — mevcut yiyecek köylüleri yönlendirilir
+      tr: "Yeni nüfus yok: yiyecekteki köylüleri başka işe kaydır"
     icons:
       - farm
     resources: { food: 15, wood: 3, gold: 0, stone: 0, builder: 0 }
   - villagers: 23
     assign:
       en: +5 → wood (only 1 Lumber Camp)
-      tr: +5 → oduna (yalnızca 1 Lumber Camp)
+      tr: "+5 → oduna (yalnızca 1 Lumber Camp)"
     icons:
       - wood
       - lumber-camp
@@ -91,7 +91,7 @@ steps:
     time: "11:20"
     assign:
       en: +2 → gold (build a Gold Mining Camp), then click Feudal at 25 pop
-      tr: +2 → altına (Gold Mining Camp kur), sonra 25 popta Feodal Çağ'a tıkla
+      tr: "+2 → altına (altının yanına Mining Camp kur), sonra 25 nüfusta Feodal Çağ'a tıkla"
     note:
       en: "Eco at age-up: 8 wood / 15 food / 2 gold"
       tr: "Çağ atlarken ekonomi: 8 odun / 15 yiyecek / 2 altın"
@@ -105,8 +105,8 @@ steps:
         Feudal — when sheep run out, send 4 villagers to stone and build a Mining Camp. Move the other 3 to straggler
         trees, then have 1 build a Blacksmith and 2 build a Market. Add +2 to stone (now 27).
       tr: >-
-        Feodal Çağ — koyunlar bitince 4 köylüyü taşa gönderip Mining Camp kur. Diğer 3'ünü straggler ağaçlarına al,
-        sonra 1'i Blacksmith, 2'si Market kursun. +2 köylüyü taşa ekle (artık 27).
+        Feodal Çağ: koyunlar bitince 4 köylüyü taşa yolla ve Mining Camp kur. Diğer 3'ünü tek ağaçlara al,
+        sonra 1'i Blacksmith, 2'si Market kursun. Taşa +2 köylü ekle (artık 27).
     icons:
       - stone
       - mining-camp
@@ -120,7 +120,7 @@ steps:
     time: "14:50"
     assign:
       en: Click Castle Age, then research Double-Bit Axe and Horse Collar
-      tr: Kale Çağı'na tıkla, sonra Double-Bit Axe ve Horse Collar araştır
+      tr: "Kale Çağı'na tıkla, sonra Double-Bit Axe ve Horse Collar'ı araştır"
     icons:
       - double-bit-axe
       - horse-collar
@@ -135,8 +135,8 @@ steps:
         Castle Age: drop a Castle with the stone villagers and start massing Unique Units. Research Bow Saw, and send
         idle berry villagers to whatever resource you need.
       tr: >-
-        Kale Çağı: taş köylüleriyle bir Castle kur ve Özel Birimleri yığmaya başla. Bow Saw araştır ve boşa çıkan meyve
-        köylülerini ihtiyacın olan kaynağa gönder.
+        Kale Çağı: taştaki köylülerle Castle dik ve Özgün Birim biriktirmeye başla. Bow Saw'u araştır,
+        meyvede boşa çıkan köylüleri hangi kaynak lazımsa oraya gönder.
     icons:
       - stone
       - castle
@@ -144,9 +144,11 @@ steps:
     resources: { food: 8, wood: 11, gold: 2, stone: 0, builder: 6 }
 intro:
   en: >-
-    Rush to Castle Age at 25 pop, immediately drop a Castle, and flood Unique Units while the opponent is still
-    scrambling for an answer.
-  tr: 25 popta Kale Çağı'na koş, hemen bir Castle kur ve rakip henüz cevap ararken Özel Birimleri akıt.
+    Click Feudal Age at 25 villagers and Castle Age at 27, build a Castle at once, and make Unique Units before the
+    opponent has an answer.
+  tr: >-
+    25 köylüyle Feodal Çağ'a, 27 köylüyle Kale Çağı'na tıkla, hemen Castle dik ve rakip cevap bulamadan
+    Özgün Birim bas.
 strategy:
   en:
     - >-
@@ -170,24 +172,23 @@ strategy:
       terms rather than booming passively.
   tr:
     - >-
-      Asıl güç zamanlamada: 15. dakika civarında bir Castle ve sürekli akan Özel Birimler, çoğu rakibin takas
-      edebileceği kendi Castle'ı olmadan önce gelir.
+      Her şey zamanlamada: 15. dakika civarında Castle'ın ve sürekli akan Özgün Birim'lerin olursa,
+      rakiplerin çoğu daha karşılarına koyacak kendi Castle'ını kuramamış olur.
     - >-
-      Bu build, üretim binasından çıkar çıkmaz, yükseltilmemiş haliyle bile güçlü olan bir Özel Birime sahip medeniyet
-      ister — Conquistador, Janissary, Plumed Archer, Coustillier veya Mangudai, Castle dikilir dikilmez sert bir baskı
-      yaratır.
+      Bu build, Özgün Birim'i yükseltmesiz haliyle bile güçlü olan bir uygarlık ister: Conquistador,
+      Janissary, Plumed Archer, Coustillier ya da Mangudai, Castle dikilir dikilmez çok sert vurur.
     - >-
-      Feodal Çağ'da taşı agresif biriktir. Kale Çağı'na ulaşıp Castle'ı hemen karşılayamazsan tüm plan çöker; bu yüzden
-      taş köylülerini koru.
+      Feodal Çağ'da taşı bol biriktir. Kale Çağı'na geçip Castle'ı hemen kuramazsan bütün plan çöker, o
+      yüzden taş kazan köylülerini koru.
     - >-
-      İlk Castle üretime geçince bir yol seç: Town Center ekle (2-3 köylüyü taşa geri yolla, kalanını tarla ve oduna);
-      taş kazmaya devam edip 2-3 dakika sonra ileriye ikinci bir Castle dik; ya da taşı bırakıp tek Town Center'dan Özel
-      Birim ve kuşatma ile bas.
+      İlk Castle üretime başlayınca bir yol seç: Town Center ekle (2-3 köylüyü taşa geri yolla, kalanları
+      tarla ve oduna); taş kazmaya devam edip 2-3 dakika sonra ileriye ikinci bir Castle dik; ya da taşı
+      bırak ve tek Town Center'dan Özgün Birim ve siege ile yüklen.
     - >-
-      Castle bitene kadar askeri açıdan zayıfsın; bu yüzden taşını ve altınını duvarla, scout'unu hayatta tut ve erken
-      Feodal Çağ saldırılarını gözle.
+      Castle bitene kadar askerin az; taşını ve altınını duvarla çevir, erken bir Feodal Çağ saldırısını
+      görmek için scout'unu hayatta tut.
     - >-
-      Rakip de Hızlı Kale yapıyorsa avantajın Özel Birimin kendisidir — pasifçe boom yapmak yerine ondan daha fazla üret
-      ve dövüşleri kendi şartlarında zorla.
+      Rakip de Fast Castle yapıyorsa kozun Özgün Birim'in: pasif pasif boom yapmak yerine ondan daha çok
+      bas ve dövüşü kendi istediğin yerde kur.
 source:
   author: Hera

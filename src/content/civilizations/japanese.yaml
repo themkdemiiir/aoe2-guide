@@ -14,7 +14,7 @@ bonuses:
   tr:
     - Değirmenler, Kereste ve Maden Kampları %50 daha ucuzdur
     - Piyade saldırıları Feodal Çağ'dan itibaren %33 daha hızlı olur
-    - Atlı Okçular, Menzilli Askerlere (Avcı Erleri hariç) karşı +2 saldırı kazanır
+    - Atlı Okçular, Menzilli Askerlere (Akıncılar hariç) karşı +2 saldırı kazanır
     - >-
       Balıkçı gemileri Karanlık Çağ'da %5, Feodal Çağ'da %10, Kale Çağı'nda %15, İmparatorluk Çağı'nda %20 daha hızlı
       çalışır; ayrıca %100 DP kazanır
@@ -41,37 +41,36 @@ strategy:
     ## How to Play Japanese
 
 
-    **Ideal opening (Dark → Castle):** Lean on the fast-attacking infantry bonus and open with a Man-at-Arms rush,
-    then transition straight into an early Archery Range to keep the pressure on.
+    **Opening (Dark Age to Castle Age):** Your infantry attacks faster, so open with a Man-at-Arms rush. Then move
+    straight into an early Archery Range to keep the pressure on.
 
 
-    **Ideal late-game composition:** Pair Halberdiers (your trash anti-cavalry line) with Arbalest as the gold-spending
-    core, and back them up with Trebuchets. Yasama makes your Towers fire extra arrows, helping you hold positions while
-    the Arbalest fire.
+    **Late game army:** Pair Halberdiers, which stop cavalry and cost no gold, with Arbalest as your main gold unit.
+    Back them up with Trebuchets. Yasama makes your Towers fire extra arrows, which helps you hold positions while the
+    Arbalest fire.
 
 
-    **Deathball composition (closed maps / team games):** Mass Halberdier and Arbalest behind a wall of Onagers, with
-    Trebuchets to crack buildings. Siege Engineers gives Onagers and Trebuchets +1 range and +20% attack against
-    buildings.
+    **Closed maps and team games:** Mass Halberdier and Arbalest behind a wall of Onagers, with Trebuchets to crack
+    buildings. Siege Engineers gives Onagers and Trebuchets +1 range and +20% attack against buildings.
 
 
-    **Recommended build:** [17 Pop Japanese Man-at-Arms Rush](/en/builds/17pop-japanese-maa-rush/)
+    **Build order to use:** [17 Pop Japanese Man-at-Arms Rush](/en/builds/17pop-japanese-maa-rush/)
   tr: >-
     ## Japanese Nasıl Oynanır
 
 
-    **İdeal açılış (Karanlık → Kale):** Hızlı saldıran piyade bonusuna yaslan ve Man-at-Arms rush ile aç, ardından
-    baskıyı sürdürmek için erken bir Archery Range'e geç.
+    **Açılış (Karanlık Çağ - Kale Çağı):** Piyaden daha hızlı saldırıyor, o yüzden Man-at-Arms rush ile başla. Ardından
+    baskı kesilmesin diye hemen erken bir Archery Range kur.
 
 
-    **İdeal geç oyun kompozisyonu:** Halberdier'ları (altın harcamayan anti-süvari hattın) Arbalest ile eşleştir ve
-    Trebuchet'lerle destekle. Yasama Tower'larının fazladan ok atmasını sağlar; Arbalest ateş ederken pozisyonları
-    tutmana yardımcı olur.
+    **Geç oyun ordusu:** Süvariyi durduran ve altın istemeyen Halberdier'ın yanına, asıl altın birimin olarak Arbalest
+    koy. Trebuchet ile de destekle. Yasama sayesinde Tower'ların fazladan ok atar; Arbalest'ler ateş ederken bulunduğun
+    yeri tutman kolaylaşır.
 
 
-    **Deathball kompozisyonu (kapalı haritalar / takım oyunları):** Onager duvarının arkasında kalabalık Halberdier ve
-    Arbalest yığ; binaları yıkmak için Trebuchet ekle. Siege Engineers, Onager ve Trebuchet'lere +1 menzil ve binalara
-    karşı +%20 saldırı verir.
+    **Kapalı haritalar ve takım maçları:** Onager'lardan bir duvar kur, arkasında bol bol Halberdier ve Arbalest
+    biriktir. Binaları yıkmak için Trebuchet ekle. Siege Engineers, Onager ve Trebuchet'lere +1 menzil ve binalara karşı
+    +%20 saldırı verir.
 
 
-    **Önerilen build:** [17 Pop Japanese Man-at-Arms Rush](/tr/builds/17pop-japanese-maa-rush/)
+    **Önerilen build order:** [17 Pop Japanese Man-at-Arms Rush](/tr/builds/17pop-japanese-maa-rush/)

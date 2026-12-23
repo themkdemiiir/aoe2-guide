@@ -64,12 +64,15 @@ Each value is `civs.<civ>.<bracket> = [win rate, games]`. The source is the `dur
 The source is the tree files of aoe2techtree at the pinned commit. `pnpm data:slice` writes it.
 It lists only the entries that two or more civilizations share.
 
+`techs.json` holds the cost, research time, effect and civs of each technology.
+The source is the same commit of aoe2techtree, and `pnpm data:slice` writes it.
+
 ## Pictures
 
 - `public/images/game/` holds art of the game: map pictures, minimaps, unit portraits, civilization drawings and the parchment.
   `node scripts/import-game-art.mjs <game folder>` copies it from an installed game. The Game Content Usage Rules of Microsoft apply.
 - `public/images/paintings/` holds the header paintings. They are AI pictures (GPT Image 2.6), and each file says so in its metadata.
-  `node scripts/import-paintings.mjs <folder with PNG files>` writes the three widths.
+  `node scripts/import-paintings.mjs <folder with PNG files>` writes AVIF in three widths and one WebP for old browsers.
 
 ## Generated data files (do not edit by hand)
 

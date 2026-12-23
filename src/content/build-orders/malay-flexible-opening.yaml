@@ -12,7 +12,7 @@ steps:
   - villagers: 6
     assign:
       en: 6 → sheep under the Town Center
-      tr: 6 → Town Center altında koyunda
+      tr: 6 → Town Center altındaki koyunlara
     icons:
       - food
       - town-center
@@ -25,7 +25,7 @@ steps:
   - villagers: 9
     assign:
       en: +3 → wood, drop a lumber camp
-      tr: +3 → oduna, lumber camp kur
+      tr: +3 → oduna, bir Lumber Camp kur
     icons:
       - wood
       - lumber-camp
@@ -50,7 +50,7 @@ steps:
   - villagers: 11
     assign:
       en: +1 → build a house, then a mill on berries
-      tr: +1 → bir ev, sonra meyvenin yanına mill kur
+      tr: +1 → bir ev, sonra çileklere bir Mill kur
     icons:
       - house
       - mill
@@ -64,7 +64,7 @@ steps:
   - villagers: 16
     assign:
       en: +5 → hunt under the Town Center
-      tr: +5 → Town Center altında avda
+      tr: +5 → Town Center altında ava
     note:
       en: Lure the deer with your scout and bring in the second boar to stretch your food
       tr: Yiyeceği uzatmak için scout ile geyikleri sür ve ikinci domuzu da getir
@@ -79,7 +79,7 @@ steps:
   - villagers: 19
     assign:
       en: +3 → berries
-      tr: +3 → meyveye
+      tr: +3 → çileklere
     icons:
       - food
     resources:
@@ -93,12 +93,12 @@ steps:
     time: "9:13"
     assign:
       en: +2 → wood; research Loom and click up to Feudal
-      tr: +2 → oduna; Loom araştır ve Feodal Çağ'a çağ atla
+      tr: +2 → oduna; Loom araştır ve Feodal Çağ'a tıkla
     note:
       en: Perfect Feudal landing 9:13 on 5 wood / 16 food — Malay's faster age-up keeps you roughly 2 villagers ahead
       tr: >-
-        Mükemmel Feodal Çağ inişi 9:13, 5 odun / 16 yiyecek ile — Malay'ın hızlı çağ atlaması seni kabaca 2 köylü önde
-        tutar
+        9:13'te, 5 odun / 16 yiyecek ile kusursuz bir Feodal geçişi — Malay'ın hızlı çağ atlaması seni kabaca 2 köylü
+        önde tutar
     icons:
       - wood
       - loom
@@ -112,8 +112,9 @@ steps:
     assign:
       en: Send 5 from hunt → wood for a second lumber camp, and pull 1 from hunt to build a Barracks so it is ready the moment
         you hit Feudal — earlier than other civs
-      tr: Avdan 5 köylüyü → oduna gönderip ikinci bir lumber camp kur ve avdan 1 köylü alıp bir Barracks dik, böylece Feodal
-        Çağ'a ulaştığın an hazır olur — diğer uygarlıklardan önce
+      tr: >-
+        Avdan 5 köylüyü → oduna gönderip ikinci bir Lumber Camp kur ve avdan 1 köylüyle Barracks dik; Feodal Çağ'a
+        vardığın an hazır olur — diğer uygarlıklardan erken
     icons:
       - wood
       - lumber-camp
@@ -126,29 +127,32 @@ steps:
       builder: 1
   - assign:
       en: "Fork A — Archers: build one Archery Range and start Archers, moving 4 villagers → gold"
-      tr: "Yol A — Archers: bir Archery Range kur ve Archers üret, 4 köylüyü → altına taşı"
+      tr: "Yol A — Archer: bir Archery Range kur ve Archer üret, 4 köylüyü → altına kaydır"
     icons:
       - archery-range
       - archer
       - gold
   - assign:
       en: "Fork B — Scouts: build a Stable and pump Scout Cavalry to harass the eco"
-      tr: "Yol B — Scouts: bir Stable kur ve rakibin ekonomisini taciz etmek için Scout Cavalry bas"
+      tr: "Yol B — Scout: bir Stable kur ve rakibin ekonomisini taciz etmek için Scout Cavalry bas"
     icons:
       - stable
       - scout-cavalry
   - assign:
       en: "Fork C — Spear-Skirm: build an Archery Range and produce Spearmen and Skirmishers, leaning on Malay's free infantry
         armor"
-      tr: "Yol C — Spear-Skirm: bir Archery Range kur; Malay'ın bedava piyade zırhına dayanarak Spearman ve Skirmisher üret"
+      tr: >-
+        Yol C — Spearman + Skirmisher: bir Archery Range kur; Malay'ın bedava piyade zırhına güvenip Spearman ve
+        Skirmisher üret
     icons:
       - spearman
       - skirmisher
   - assign:
       en: Add farms as the hunt runs out and research Double-Bit Axe (Horse Collar optional); once your chosen military is
         online, build a Blacksmith and research Fletching
-      tr: Av tükenirken tarla ekle ve Double-Bit Axe araştır (Horse Collar isteğe bağlı); seçtiğin ordu hazır olunca bir
-        Blacksmith kur ve Fletching araştır
+      tr: >-
+        Av bittikçe tarla ekle ve Double-Bit Axe araştır (Horse Collar isteğe bağlı); seçtiğin ordu çıkmaya başlayınca
+        bir Blacksmith kur ve Fletching araştır
     icons:
       - farm
       - double-bit-axe
@@ -159,8 +163,8 @@ intro:
     Reach Feudal a step ahead of the field on Malay's faster age-up, then commit to Archers, Scouts, or Spear-Skirm only
     after you read what the opponent is doing.
   tr: >-
-    Malay'ın hızlı çağ atlamasıyla Feodal Çağ'a rakiplerinden bir adım önde ulaş, ardından rakibin ne yaptığını
-    okuduktan sonra Archers, Scouts ya da Spear-Skirm'e karar ver.
+    Malay'ın hızlı çağ atlamasıyla Feodal Çağ'a herkesten bir adım önde ulaş; Archer mı, Scout mu, Spearman + Skirmisher
+    mı, rakibin ne yaptığını gördükten sonra karar ver.
 strategy:
   en:
     - >-
@@ -184,21 +188,20 @@ strategy:
       spike into a faster Castle or Imperial Age than your opponent can match.
   tr:
     - >-
-      Malay'ın daha hızlı çağ atlaması işin tüm özüdür: aynı köylü akışı Feodal Çağ'a yaklaşık 9:13'te indirir ve seni
-      standart bir açılışa göre kabaca iki köylü önde bırakır; bu fazlalık erken Barracks'ı ve seçtiğin devamı finanse
-      eder.
+      Bütün olay Malay'ın hızlı çağ atlaması: aynı köylü akışıyla yaklaşık 9:13'te Feodal Çağ'a varırsın ve standart bir
+      açılıştan kabaca iki köylü önde olursun; erken Barracks'ı ve sonrasında seçtiğin yolu bu fazlalık öder.
     - >-
-      Seçeneklerini erken Barracks ile açık tut — daha hiçbir şeye karar vermeden kurulur, böylece hangi yolu seçersen
-      seç rakibin planını gördüğün an üretim başlar.
+      Barracks'ı erkenden kurup seçeneklerini açık tut — daha hiçbir şeye karar vermeden hazır olur, böylece rakibin
+      planını gördüğün an seçtiğin yolda üretmeye başlarsın.
     - >-
-      Yol A (Archers): tek bir Range kur ve temiz bir Archer hattı için dört köylüyü altına kaydır; bu, rakip piyadeye
-      yaslandığında ya da pasif kaldığında varsayılan yanıttır.
+      Yol A (Archer): tek bir Range kur ve temiz bir Archer hattı için dört köylüyü altına kaydır; rakip piyadeye
+      yükleniyorsa ya da pasif kalıyorsa standart cevap budur.
     - >-
-      Yol B (Scouts): bir Stable ve Scout Cavalry, açgözlü ekonomileri ve duvarsız kanatları cezalandırır; taciz işini
-      görene kadar geçiş için zaman kazandırır.
+      Yol B (Scout): Stable ve Scout Cavalry, açgözlü ekonomileri ve duvarsız flank'ları cezalandırır; taciz işini
+      yaparken başka bir şeye geçmek için zaman kazanırsın.
     - >-
-      Yol C (Spear-Skirm): Malay'ın bedava piyade zırhı, Spearman artı Skirmisher kombinasyonunu olağandışı derecede
-      dayanıklı kılar; rakip Archers ve Scouts'a karşı ucuz, az altın gerektiren bir duvardır.
+      Yol C (Spearman + Skirmisher): Malay'ın bedava piyade zırhı bu ikiliyi alışılmadık derecede dayanıklı yapar; rakip
+      Archer ve Scout'lara karşı ucuz, az altın isteyen bir duvar.
     - >-
-      Hangi yolu seçersen seç, +2 köylü avantajı katlanarak büyür: hızlı bir Blacksmith ve Fletching arkasına ekilen
-      tarlalar, rakibinin yetişemeyeceği kadar hızlı bir Kale Çağı veya İmparatorluk Çağı sıçraması yapmanı sağlar.
+      Hangi yolu seçersen seç, +2 köylü farkı katlanarak büyür: hızlı bir Blacksmith ve Fletching'in arkasına tarlaları
+      dizince Kale ya da İmparatorluk Çağı'na rakibinin yetişemeyeceği kadar erken sıçrarsın.

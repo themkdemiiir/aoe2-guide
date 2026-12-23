@@ -18,4 +18,6 @@ upgrades:
   en: >-
     attack, armor (Blacksmith); speed, HP, to Cavalier (Stable); creation speed (Castle); more resistant to Monks
     (Monastery).
-  tr: saldırı, zırh (Demirci); hız, DP, Süvariye yükseltme (Ahır); Keşişlere karşı daha fazla direnç (Manastır).
+  tr: >-
+    saldırı, zırh (Demirci); hız, DP, Süvariye yükseltme (Ahır); oluşturma hızı (Kale); Keşişlere karşı daha fazla
+    direnç (Manastır).

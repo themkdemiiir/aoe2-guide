@@ -16,9 +16,9 @@ teamComps:
           Archer flank defends behind the walls. Britons get more Foot Archer range, Ethiopian Foot Archers attack
           faster, Mayan Foot Archers cost less and Koreans get free tower upgrades.
         tr: >-
-          Archer flank'ı duvarların arkasında savunma yapar. Britons Foot Archer menzili kazanır, Ethiopians Foot
-          Archer'ları daha hızlı saldırır, Mayans Foot Archer'ları daha ucuzdur ve Koreans tower yükseltmelerini bedava
-          alır.
+          Flank Archer'larla duvarın arkasından savunur. Britons'ın Foot Archer'ları daha uzun menzil kazanır,
+          Ethiopians'ın Foot Archer'ları daha hızlı saldırır, Mayans'ın Foot Archer'ları daha ucuzdur ve Koreans
+          tower yükseltmelerini bedava alır.
     pocket:
       civs:
         - bohemians
@@ -29,9 +29,9 @@ teamComps:
           Pocket booms behind the walls and masses unique units or gunpowder. Bohemians get Hand Cannoneers in Castle
           Age, Portuguese units cost 20% less gold and Spanish gunpowder units attack 18% faster.
         tr: >-
-          Pocket duvarların arkasında boom yapar, özgün birimler veya barut birimleri yığar. Bohemians Hand Cannoneer'e
-          Kale Çağı'nda erişir, Portuguese birimleri %20 daha az altın ister ve Spanish barut birimleri %18 daha hızlı
-          saldırır.
+          Pocket duvarın arkasında boom yapar, sonra özgün birim ya da barutlu birim yığar. Bohemians, Hand
+          Cannoneer'i Kale Çağı'nda alır, Portuguese'in birimleri %20 daha az altın ister ve Spanish'in barut
+          birimleri %18 daha hızlı saldırır.
   4v4:
     flank:
       civs:
@@ -44,9 +44,9 @@ teamComps:
           Flanks hold their side with massed archers, towers and Mangonels. Britons have more range, Ethiopian archers
           attack faster, Mayan archers cost less and Koreans get free tower upgrades.
         tr: >-
-          Flank'lar kendi taraflarını toplu Archer, tower ve Mangonel ile tutar. Britons daha uzun menzillidir,
-          Ethiopians Archer'ları daha hızlı saldırır, Mayans Archer'ları daha ucuzdur ve Koreans tower yükseltmelerini
-          bedava alır.
+          Flank'lar kendi taraflarını kalabalık Archer, tower ve Mangonel ile tutar. Britons'ın okçuları daha uzun
+          menzillidir, Ethiopians'ın Archer'ları daha hızlı saldırır, Mayans'ın Archer'ları daha ucuzdur ve Koreans
+          tower yükseltmelerini bedava alır.
     pocket:
       civs:
         - bohemians
@@ -57,9 +57,9 @@ teamComps:
           Pockets boom deep into Imperial Age, then break out with siege and gunpowder. Bohemians get Hand Cannoneers
           early, Portuguese units cost less gold and Spanish gunpowder units attack faster.
         tr: >-
-          Pocket'lar İmparatorluk Çağı'na derin boom yapar, sonra kuşatma ve barutla dışarı çıkar. Bohemians Hand
-          Cannoneer'i erken alır, Portuguese birimleri daha az altın ister ve Spanish barut birimleri daha hızlı
-          saldırır.
+          Pocket'lar İmparatorluk Çağı'na kadar uzun boom yapar, sonra kuşatma ve barutla dışarı çıkar. Bohemians,
+          Hand Cannoneer'i erken alır, Portuguese'in birimleri daha az altın ister ve Spanish'in barut birimleri
+          daha hızlı saldırır.
 body:
   en: >-
     Hideout is a closed map. Each player starts inside a ring of palisade walls. They are weaker than the stone walls of
@@ -101,16 +101,16 @@ body:
     ## Açılış
 
 
-    Güvenli plan, Palisade arkasında Fast Castle'dır. Saldırgan plan, Watch Tower ve Archer'larla Feodal baskıdır;
-    düşmanı savunmaya harcama yapmaya zorlar. Relic konumlarını Karanlık Çağ'da keşfet. Relic'leri yalnızca Monk'lar
-    taşıyabilir; bu yüzden Kale Çağı'na ulaşınca bir Monastery kur.
+    Güvenli plan, Palisade arkasında Fast Castle'dır. Saldırgan plan, Feodal Çağ'da Watch Tower ve Archer'larla
+    bastırmaktır; böylece düşman savunmaya kaynak harcamak zorunda kalır. Relic konumlarını Karanlık Çağ'da keşfet.
+    Relic'leri yalnızca Monk'lar taşıyabilir; bu yüzden Kale Çağı'na ulaşınca bir Monastery kur.
 
 
     ## Orta Oyun
 
 
-    Düşman duvarlarını açmak için kuşatma, özellikle Ram ve Onager gerekir. Archer, Crossbowman ve Skirmisher'lar dar
-    bir gedikte iyi savaşır. Uzun oyunları Relic altını belirleyebilir.
+    Düşman duvarlarını açmak için kuşatma, özellikle Ram ve Onager gerekir. Archer, Crossbowman ve Skirmisher'lar
+    dar bir gedikte iyi savaşır. Uzun oyunlarda sonucu Relic altını belirleyebilir.
 
 
     ## Dikkat Et
@@ -118,10 +118,10 @@ body:
 
     - **Palisade'e güvenmek** — Feodal Archer'lar ve Watch Tower kuran köylüler ekonomine girebilir.
 
-    - **Tek duvar katmanı** — ilkinin içine ikinci bir duvar zaman kazandırır.
+    - **Tek kat duvar** — ilk duvarın içine ikinci bir tane örmek zaman kazandırır.
 
     - **Relic'leri kaptırmak** — düşmana sürekli altın verir.
 
     - **Çatışma sırasında boş Town Center** — köylü üretmeyi sürdür.
 
-    - **Castle olmaması** — özgün birimin ve gedikte güçlü bir noktan olmaz.
+    - **Castle olmaması** — ne özgün birimin olur ne de gedikte sağlam bir dayanağın.

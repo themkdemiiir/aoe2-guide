@@ -33,10 +33,10 @@ Here is the math that makes continuous production so decisive. In an all-vs-all 
 
 What it means in practice: a slightly bigger army doesn't win by a slim margin — it wins with units to spare.
 
-- **10 vs 11** archers: the side of 11 wins with roughly **3 survivors**, not 1.
-- Those 3 survivors roll into the next fight. Now it's **10 vs 13**, and the bigger side comes out with about **7 survivors**.
+- **10 vs 11** archers: the side of 11 wins with **4 or 5 survivors**, not 1.
+- Those survivors roll into the next fight. Even if only 3 of them get there, it's now **10 vs 13**, and the bigger side comes out with **about 8 survivors**.
 
-Each engagement widens the gap. A two-unit edge becomes a three-unit win becomes a seven-unit win. This is exactly why the small things matter so much:
+Each engagement widens the gap. A one-unit edge becomes a win by 4 or 5 units, and a three-unit edge becomes a win by about 8. This is exactly why the small things matter so much:
 
 - **Idling 2–3 units** by letting a building sit empty isn't a rounding error — it can flip a fight.
 - **Out-producing** your opponent by even one unit per cycle compounds into a crushing advantage over a few minutes.

@@ -14,7 +14,7 @@ bonuses:
   tr:
     - Oyun başlangıcında düşman Şehir Merkezleri görünür olur
     - Ekonomik yükseltmeler odun gerektirmez ve araştırmalar %100 daha hızlı olur
-    - Yaya Okçuların ve Avcı Erlerinin %20 daha fazla DP'si olur
+    - Yaya Okçuların ve Akıncıların %20 daha fazla DP'si olur
     - Zorunlu Askerlik ücretsizdir
 teamBonus:
   en: Imperial Skirmisher upgrade available in Imperial Age
@@ -39,37 +39,35 @@ strategy:
     ## How to Play Vietnamese
 
 
-    **Ideal opening (Dark → Castle):** Lean on a Scouts opening that flows into Skirmishers, or run a
-    Spearman-Skirmisher mix to apply early pressure cheaply. A Scouts-into-Cavalry-Archer line is also viable.
+    **Opening (Dark Age to Castle Age):** Start with Scouts and move into Skirmishers, or use a mix of Spearmen and
+    Skirmishers to apply early pressure cheaply. Going from Scouts into Cavalry Archers is also viable.
 
 
-    **Ideal late-game composition:** Center your army on Rattan Archers (their pierce armor shrugs off enemy archer
-    fire) supported by Halberdiers as your trash anti-cavalry, with Bombard Cannons for siege and demolition. If you
-    need to economize on gold, Arbalests can stand in for some of the Rattan Archers.
+    **Late game army:** Build your army around Rattan Archers (their pierce armor shrugs off enemy archer fire). Support
+    them with Halberdiers, which cost no gold, against cavalry, and use Bombard Cannons for siege and demolition. If
+    wood is short, train some Arbalesters instead: they cost the same gold and half the wood.
 
 
-    **Deathball composition (closed maps / team games):** Mass Rattan Archers as the ranged core, screen them with
-    Battle Elephants as a durable frontline meatshield, and add Bombard Cannons to clear buildings and enemy siege as
-    you push.
+    **Closed maps and team games:** Mass Rattan Archers as your main ranged units. Put Battle Elephants in front of them
+    as a tough front line, and add Bombard Cannons to clear buildings and enemy siege as you push.
 
 
-    **Recommended build:** [Scouts into Skirmishers](/en/builds/scouts-into-skirms/)
+    **Build order to use:** [Scouts into Skirmishers](/en/builds/scouts-into-skirms/)
   tr: >-
     ## Vietnamese Nasıl Oynanır
 
 
-    **İdeal açılış (Karanlık → Kale):** Scout'larla aç ve Skirmisher'lara geç ya da ucuz baskı için
-    Spearman-Skirmisher karışımı kullan. Scout'tan Cavalry Archer hattına geçiş de işe yarar.
+    **Açılış (Karanlık Çağ - Kale Çağı):** Scout ile açıp Skirmisher'a geçebilirsin ya da Spearman ve Skirmisher
+    karışımıyla ucuza erken baskı yaparsın. Scout'tan Cavalry Archer'a geçmek de olur.
 
 
-    **İdeal geç oyun kompozisyonu:** Ordunu Rattan Archer'lar üzerine kur (delici zırhları düşman okçu saldırılarını
-    göğüsler); süvariye karşı trash olarak Halberdier ekle, kuşatma ve yıkım için Bombard Cannon kullan. Altın tasarrufu
-    gerekiyorsa Arbalest'ler bazı Rattan Archer'ların yerini alabilir.
+    **Geç oyun ordusu:** Ordunu Rattan Archer üzerine kur; delici zırhları sayesinde rakip okçuların oklarını pek
+    umursamazlar. Süvariye karşı altın istemeyen Halberdier ile destek ver. Kuşatma ve bina yıkmak için Bombard Cannon
+    kullan. Odunun azsa Rattan Archer'ların bir kısmı yerine Arbalester bas: altını aynı, odunu yarısı kadardır.
 
 
-    **Deathball kompozisyonu (kapalı haritalar / takım maçları):** Menzilli çekirdek olarak kalabalık Rattan Archer kur,
-    önlerine dayanıklı bir ön hat olarak Battle Elephant'lar diz ve ilerleme sırasında bina ile düşman kuşatma
-    makinelerini temizlemek için Bombard Cannon ekle.
+    **Kapalı haritalar ve takım maçları:** Asıl menzilli birimin olarak Rattan Archer çoğalt. Önlerine sağlam bir ön saf
+    olarak Battle Elephant koy. İlerlerken binaları ve rakibin kuşatma silahlarını temizlemek için Bombard Cannon ekle.
 
 
-    **Önerilen build:** [Scouts into Skirmishers](/tr/builds/scouts-into-skirms/)
+    **Önerilen build order:** [Scouts into Skirmishers](/tr/builds/scouts-into-skirms/)

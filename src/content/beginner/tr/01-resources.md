@@ -1,50 +1,50 @@
 ---
 slug: 01-resources
 title: "Kaynaklar ve Köylüler"
-description: "AoE2 kaynakları ve köylüler: dört kaynağın kullanımı, kesintisiz köylü üretimi, erken oyun köylü dağılımı ve boşta kalma süresinin maliyeti."
+description: "AoE2 kaynakları ve köylüler: dört kaynak ne işe yarar, hiç durmadan köylü üretmek, oyun başında köylü dağılımı ve boşta geçen sürenin bedeli."
 order: 1
 ---
 
-Age of Empires II'de dört kaynak vardır: **Yemek, Odun, Altın ve Taş**. Bunları köylüler toplar. Şehir Merkezi hiç durmadan yeni köylü ürettiğinde ekonominiz en hızlı şekilde büyür.
+Age of Empires II'de dört kaynak vardır: **Yiyecek, Odun, Altın ve Taş**. Bunları köylüler toplar. Town Center (şehir merkezi) hiç durmadan yeni köylü ürettiğinde ekonomin en hızlı şekilde büyür.
 
 ## Dört kaynak
 
 | Kaynak | Nereden | Ne için kullanılır |
 |---|---|---|
-| Yemek | Koyun, yaban domuzu, geyik, çalı, tarla, balık | Köylüler, piyade, süvari, çağ atlama |
-| Odun | Ormanlar ve Şehir Merkezi yakınındaki tek ağaçlar | Binalar, gemiler, okçular, tarlalar |
-| Altın | Altın madenleri, ticaret, market satışı, kalıntılar | Kale Çağı birimleri, Şövalyeler, barut, çağ atlama |
-| Taş | Taş madenleri | Şehir Merkezleri, duvarlar, kaleler, kuleler |
+| Yiyecek | Koyun, yaban domuzu, geyik, çalı, tarla, balık | Köylüler, piyade, süvari, çağ atlama |
+| Odun | Ormanlar ve Town Center'ın yakınındaki tek tek ağaçlar | Binalar, gemiler, okçular, tarlalar |
+| Altın | Altın madenleri, ticaret, Market'te satış, Relic'ler | Kale Çağı birimleri, Knight'lar, barutlu birimler, çağ atlama |
+| Taş | Taş madenleri | Town Center, duvar, Castle ve kule |
 
-## Köylüler — temel taşı
+## Köylüler — her şeyin temeli
 
-Ürettiğiniz her köylü saniyede ~0,4 birim kaynak toplar. İkinci bir köylü bu hızı ikiye katlar. 20 dakikalık bir oyunda 40 köylü ile 50 köylü arasındaki fark devasadır — kabaca %25 daha fazla toplam kaynak.
+Ürettiğin her köylü saniyede ~0,4 birim kaynak toplar. İkinci bir köylü bunu ikiye katlar. 20 dakikalık bir oyunda 40 köylü ile 50 köylü arasındaki fark çok büyüktür: toplamda kabaca %25 daha fazla kaynak.
 
-### Kesintisiz üretim kuraldır
+### Kesintisiz üretim şart
 
-Şehir Merkezi'nizi asla boş bırakmayın. İlk 8–10 dakika boyunca ~25 saniyede bir köylü, oyundaki her stratejinin temelidir. Bir köylünün maliyeti: 50 yemek. Stoğunuz 50 yemeğin altına düşerse Şehir Merkezi'niz boştadır — rakibinizin ekonomisi artık daha hızlı büyüyor.
+Town Center'ı asla boş bırakma. İlk 8–10 dakika boyunca her ~25 saniyede bir köylü çıkarmak, oyundaki bütün stratejilerin temelidir. Bir köylü 50 yiyecek tutar. Stoğun 50 yiyeceğin altına düşerse Town Center'ın boş kalır ve rakibinin ekonomisi artık seninkinden hızlı büyür.
 
 ### Köylüler nereye gitmeli
 
-Erken oyun dağılımı kabaca şöyledir:
-- **6 köylü** koyunda (yemek)
-- **2–4 köylü** odunda (bir Oduncu Kampı gerekir)
+Oyun başındaki dağılım kabaca şöyle:
+- **6 köylü** koyuna (yiyecek)
+- **2–4 köylü** oduna (bunun için Lumber Camp (oduncu kampı) lazım)
 - **1 köylü** yaban domuzunu çeker
-- **3–6 köylü** çalılarda / ikinci domuzda / geyikte
-- **2 köylü** Feodal Çağ'a tıkladığınızda altına geçiş yapar
+- **3–6 köylü** çalıya / ikinci domuza / geyiğe
+- **2 köylü** Feodal Çağ'a tıkladığın sırada altına geçer
 
-Kesin dağılımlar yapım sırasına bağlıdır — ama köylü sayısı ve Şehir Merkezi boşta kalma süresi, iyi oyuncuları yeni başlayanlardan ayıran iki ölçüttür.
+Tam dağılım build order'a göre değişir. Ama iyi oyuncuyu yeni başlayandan ayıran iki şey köylü sayısı ve Town Center'ın boşta kaldığı süredir.
 
-## Boşta kalma süresi
+## Boşta geçen süre
 
-Boşta kalma süresi sessiz katildir. Bir köylünün üretimi 25 saniye sürer. Şehir Merkezi bu kadar beklerse bir köylünüz eksik kalır. O köylü saniyede yaklaşık 0,4 kaynak toplar, yani beş dakika sonra yaklaşık 120 kaynak eksiğiniz olur. İstediğiniz sayıya ulaşana kadar **köylü üretmeye devam edin**.
+Boşta geçen süre sessiz katildir. Yeni bir köylü 25 saniyede çıkar. Town Center'ın bu kadar beklerse bir köylün eksik kalır. O köylü saniyede yaklaşık 0,4 kaynak toplayacaktı, yani beş dakika sonra yaklaşık 120 kaynağın eksik olur. İstediğin sayıya ulaşana kadar **köylü üretmeye devam et**.
 
 ## Kaç köylü gerekir?
 
-- Tipik bir 1v1'de köylü üretimini yaklaşık **120–140** köylüde durdurun (küçük haritalarda daha erken).
-- Varsayılan nüfus sınırı 200'dür. Köylüler ve ordu bu sınırı paylaşır. Evler bu sınıra kadar yer açar.
-- Yaklaşık 60–80 kişilik yeri ordunuza ayırın.
+- Normal bir 1v1'de köylü üretimini **120–140** civarında durdur (küçük haritalarda daha erken).
+- Nüfus sınırı normalde 200'dür. Köylüler ve ordu bu sınırı paylaşır. Ev kurdukça bu sınıra kadar yer açılır.
+- Orduna 60–80 kadar yer ayır.
 
 ## Sonraki bölüm
 
-Şehir Merkezi'ni düşünmeden çalışır tutabildiğinizde **yapım sıralarına** geçin — köylülerinizin doğru kaynaklara gitmesini garantileyen, ilk 8–10 dakikanın yapılandırılmış dizileri.
+Town Center'ı düşünmeden çalıştırabildiğinde **build order**'lara geç: köylülerinin doğru kaynaklara gitmesini sağlayan, ilk 8–10 dakikanın adım adım planları.

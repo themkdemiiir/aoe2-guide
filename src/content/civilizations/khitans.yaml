@@ -14,7 +14,7 @@ bonuses:
   tr:
     - Çiftliklerin yerini Meralar alır
     - Yakın dövüş saldırısının yükseltme etkileri iki katına çıkar
-    - Avcı Erleri, Mızraklı Askerler ve Atlı Gözcü türleri %15 daha hızlı eğitilir ve yükseltilir
+    - Akıncılar, Mızraklı Askerler ve Atlı Gözcü türleri %15 daha hızlı eğitilir ve yükseltilir
     - Ağır Atlı Okçu yükseltmesi Kale Çağı'nda açılır ve %50 daha az maliyetli olur
 teamBonus:
   en: Infantry +2 attack vs. Ranged Soldiers
@@ -26,7 +26,7 @@ uniqueTechs:
       tr: Lamellar Armor
     effect:
       en: Infantry and Skirmishers reflect 25% melee damage back to the attacker
-      tr: Piyadeler ve Avcı Erleri, yakın dövüş hasarının %25'ini saldırgana geri yansıtır
+      tr: Piyadeler ve Akıncılar, yakın dövüş hasarının %25'ini saldırgana geri yansıtır
   imperial:
     name:
       en: Ordo Cavalry
@@ -39,29 +39,29 @@ strategy:
     ## How to Play Khitans
 
 
-    **Ideal opening (Dark → Castle):** Open with Scouts: the Scout Cavalry, Spearman and Skirmisher lines train and
+    **Opening (Dark Age to Castle Age):** Open with Scouts: the Scout Cavalry, Spearman and Skirmisher lines train and
     upgrade 15% faster. Melee attack upgrades have double effect, and Pastures replace your Farms.
 
 
-    **Ideal late-game composition:** Use Liao Dao against cavalry and infantry, backed by Heavy Cavalry Archers, whose
-    upgrade comes in the Castle Age at half cost, or by Hussars. Mounted Trebuchets answer siege and tight groups.
-    Lamellar Armor reflects melee damage and Ordo Cavalry lets cavalry regenerate. Khitans have no Knights or
-    Halberdiers.
+    **Late game army:** Use Liao Dao against cavalry and infantry. Back them with Hussars or with Heavy Cavalry Archers,
+    whose upgrade comes in the Castle Age at half cost. Mounted Trebuchets answer siege and tight groups. Lamellar Armor
+    reflects melee damage and Ordo Cavalry lets cavalry regenerate. Khitans have no Knights or Halberdiers.
 
 
-    **Recommended build:** [Jurchens Fast Castle Fire Lancer Rush](/en/builds/jurchens-fc-fire-lancer/)
+    **Build order to use:** [Jurchens Fast Castle Fire Lancer Rush](/en/builds/jurchens-fc-fire-lancer/)
   tr: >
     ## Khitans Nasıl Oynanır
 
 
-    **İdeal açılış (Karanlık → Kale):** Scout'larla aç: Scout Cavalry, Spearman ve Skirmisher hatları %15 daha hızlı
-    üretilir ve yükseltilir. Yakın dövüş saldırı yükseltmeleri iki kat etki eder; tarlaların yerini Pasture alır.
+    **Açılış (Karanlık Çağ - Kale Çağı):** Scout'larla başla: Scout Cavalry, Spearman ve Skirmisher hatları %15 daha
+    hızlı üretilir ve yükseltilir. Yakın dövüş saldırı yükseltmelerin iki kat etki eder. Farm yerine de Pasture
+    kurarsın.
 
 
-    **İdeal geç oyun kompozisyonu:** Süvariye ve piyadeye karşı Liao Dao kullan; yükseltmesi Kale Çağı'nda yarı fiyata
-    açılan Heavy Cavalry Archer ya da Hussar ile destekle. Mounted Trebuchet, kuşatma silahlarına ve sıkışık gruplara
-    karşılık verir. Lamellar Armor yakın dövüş hasarını yansıtır, Ordo Cavalry süvarine can yeniletir. Khitans'ta Knight
-    ve Halberdier yoktur.
+    **Geç oyun ordusu:** Süvariye ve piyadeye karşı Liao Dao kullan. Onları Hussar ile ya da yükseltmesi Kale Çağı'nda
+    yarı fiyata gelen Heavy Cavalry Archer ile destekle. Kuşatma silahlarına ve sıkışık gruplara Mounted Trebuchet ile
+    karşılık ver. Lamellar Armor yakın dövüş hasarını saldırana geri yansıtır, Ordo Cavalry de süvarinin canını yeniler.
+    Khitans'ta Knight ve Halberdier yoktur.
 
 
-    **Önerilen build:** [Jurchens Fast Castle Fire Lancer Rush](/tr/builds/jurchens-fc-fire-lancer/)
+    **Önerilen build order:** [Jurchens Fast Castle Fire Lancer Rush](/tr/builds/jurchens-fc-fire-lancer/)

@@ -11,7 +11,7 @@ steps:
   - villagers: 6
     assign:
       en: Villagers 1-6 → sheep under the Town Center
-      tr: Köylü 1-6 → Town Center altındaki koyunlara
+      tr: Köylü 1-6 → TC altındaki koyunlara
     icons:
       - food
       - town-center
@@ -35,7 +35,7 @@ steps:
       tr: Köylü 21-28 → yiyeceğe (domuz, geyik, koyun)
     note:
       en: When the hunt runs out, move these villagers to farms; push deer to the TC with the scout
-      tr: Av bitince bu köylüleri tarlaya geçir; izciyle geyikleri merkeze sür
+      tr: Av bitince bu köylüleri tarlaya geçir; scout ile geyikleri TC'ye sür
     icons:
       - food
   - villagers: 30
@@ -51,7 +51,7 @@ steps:
     phase: feudal
     assign:
       en: Feudal arrives — 1 villager builds the Blacksmith, 2 build the Market then return to wood
-      tr: Feodal Çağ gelir — 1 köylü Blacksmith kurar, 2 köylü Market kurup oduna döner
+      tr: "Feodal Çağ geldi: 1 köylü Blacksmith kurar, 2 köylü Market kurup oduna döner"
     icons:
       - blacksmith
       - market
@@ -67,7 +67,7 @@ steps:
     phase: castle
     assign:
       en: Castle arrives — build a Monastery and a Siege Workshop; +2 villagers → wood
-      tr: Kale Çağı gelir — Monastery ve Siege Workshop kur; +2 köylü → oduna
+      tr: "Kale Çağı geldi: Monastery ve Siege Workshop kur; +2 köylü → oduna"
     icons:
       - monastery
       - siege-workshop
@@ -84,7 +84,7 @@ steps:
     phase: imperial
     assign:
       en: Click Imperial Age; aim for ~12 food / 9 wood / 8 gold
-      tr: İmparatorluk Çağı'na tıkla; hedef ~12 yiyecek / 9 odun / 8 altın
+      tr: İmparatorluk Çağı'na tıkla; hedefin ~12 yiyecek / 9 odun / 8 altın
     icons:
       - food
       - wood
@@ -94,8 +94,9 @@ intro:
     **Goal:** Reach Imperial Age at ~21 minutes through a balanced economy with no Feudal military investment.
     **Recommended civs:** Any civ with strong Imperial Age units.
   tr: >-
-    **Amaç:** Feodal Çağ'da hiç asker yatırımı yapmadan, dengeli bir ekonomiyle ~21. dakikada İmparatorluk Çağı'na
-    ulaşmak. **Önerilen medeniyetler:** Güçlü İmparatorluk Çağı birimlerine sahip herhangi bir medeniyet.
+    **Hedef:** Feodal Çağ'da askere hiç yatırım yapmadan, dengeli bir ekonomiyle ~21. dakikada
+    İmparatorluk Çağı'na ulaşmak. **Önerilen uygarlıklar:** İmparatorluk Çağı birimleri güçlü olan her
+    uygarlık.
 strategy:
   en:
     - No military production in Feudal Age — speed is the priority
@@ -111,17 +112,17 @@ strategy:
       **Strong against:** Boom strategies that reach Imperial Age at the same time but with a weaker military; opponents
       who invest heavily in Castle Age units.
   tr:
-    - Feodal Çağ'da asker üretme — öncelik hız
-    - İmparatorluk Çağı'na geçerken ordunu kur (okçu, kuşatma, rahip)
+    - Feodal Çağ'da asker basma; öncelik hız
+    - İmparatorluk Çağı'na geçerken ordunu kur (Archer, siege, Monk)
     - Ekonomiyi genişlet ve üretim binalarını çoğalt
     - >-
       30 Köylü Fast Imp uzun vadeli bir yatırım stratejisidir. Feodal Çağ baskısının pasif ekonomiyi sekteye
       uğratamadığı kapalı haritalarda en iyi çalışır.
     - >-
-      **Zayıf olduğu:** Sen duvarlanmayı tamamlamadan üssüne ulaşan Feodal Çağ veya Kale Çağı saldırıları; sürekli baskı
-      uygulayabilen her rakip.
+      **Zayıf olduğu:** Duvarın bitmeden üssüne ulaşan Feodal Çağ ya da Kale Çağı saldırıları; sürekli
+      baskı kurabilen her rakip.
     - >-
-      **Güçlü olduğu:** Aynı anda İmparatorluk Çağı'na ulaşan ama daha zayıf orduya sahip boom stratejileri; Kale Çağı
-      birimlerine ağır yatırım yapan rakipler.
+      **Güçlü olduğu:** İmparatorluk Çağı'na aynı anda ulaşan ama ordusu daha zayıf olan boom
+      stratejileri; Kale Çağı birimlerine ağır yatırım yapan rakipler.
 source:
   author: Hera

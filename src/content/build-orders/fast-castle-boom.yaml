@@ -53,10 +53,10 @@ steps:
   - villagers: 11
     assign:
       en: +1 → build a house, then a Mill on the berries
-      tr: +1 → House kur, sonra meyvelerin üstüne Mill
+      tr: "+1 → ev kur, sonra meyveye Mill"
     note:
       en: Lure 3 deer into the TC with your scout
-      tr: Scout ile 3 geyiği TC'ye çek
+      tr: Scout ile 3 geyiği TC'ye sür
     icons:
       - house
       - mill
@@ -82,7 +82,7 @@ steps:
   - villagers: 17
     assign:
       en: +4 → berries; seed 4 farms with sheep vils as the boars run out
-      tr: +4 → meyveye; domuzlar bitince koyun köylüleriyle 4 Farm ek
+      tr: "+4 → meyveye; domuzlar bitince koyundaki köylülerle 4 tarla ek"
     icons:
       - food
       - farm
@@ -109,7 +109,7 @@ steps:
     time: "10:30"
     assign:
       en: +2 → gold (build the gold mining camp), then click Feudal Age
-      tr: +2 → altına (altın Mining Camp kur), sonra Feodal Çağ'a tıkla
+      tr: "+2 → altına (altının yanına Mining Camp kur), sonra Feodal Çağ'a tıkla"
     icons:
       - gold
       - mining-camp
@@ -143,7 +143,7 @@ steps:
       tr: +2 → oduna, sonra Kale Çağı'na tıkla
     note:
       en: After clicking, research Double-Bit Axe and Horse Collar
-      tr: Tıkladıktan sonra Double-Bit Axe ve Horse Collar araştır
+      tr: Tıkladıktan sonra Double-Bit Axe ve Horse Collar'ı araştır
     icons:
       - wood
     resources:
@@ -156,11 +156,11 @@ steps:
     assign:
       en: "Castle: 1 straggler villager → main Lumber Camp, the rest seed farms; build a 2nd TC on a woodline, then a 3rd on
         second gold or main stone; research Bow Saw"
-      tr: "Kale Çağı: 1 dağınık ağaç köylüsü → ana Lumber Camp, kalanlar tarla eksin; bir odun hattına 2. TC, sonra ikinci
-        altına veya ana taşa 3. TC kur; Bow Saw araştır"
+      tr: "Kale Çağı: tek ağaçlardaki 1 köylü → ana Lumber Camp'e, kalanlar tarla eksin; bir ormanın yanına 2. TC, sonra
+        ikinci altına ya da ana taşa 3. TC kur; Bow Saw'u araştır"
     note:
       en: Buy food or wood at the Market whenever you can afford it
-      tr: Gücün yettikçe Market'ten food veya wood al
+      tr: Gücün yettikçe Market'ten yiyecek ya da odun al
     icons:
       - town-center
       - bow-saw
@@ -176,15 +176,15 @@ intro:
     upgrades. Only run this when you are safe from early pressure (Arena, Hideout, walls). **Recommended civs:**
     Burgundians, Poles, Bohemians, Portuguese, Bengalis
   tr: >-
-    **Amaç:** Mümkün olan en hızlı şekilde Kale Çağı'na ulaşıp ek Town Center'lar ve ekonomi yükseltmeleriyle boom
-    yapacak kadar kaynak biriktirmek. Bunu yalnızca erken baskıdan güvendeysen oyna (Arena, Hideout, duvarlar).
-    **Önerilen medeniyetler:** Burgundians, Poles, Bohemians, Portuguese, Bengalis
+    **Hedef:** Ek Town Center'lara ve ekonomi yükseltmelerine yetecek, yani boom yapacak kadar kaynakla olabildiğince
+    hızlı Kale Çağı'na ulaşmak. Bunu yalnızca erken baskıdan güvendeysen oyna (Arena, Hideout,
+    duvarlar). **Önerilen uygarlıklar:** Burgundians, Poles, Bohemians, Portuguese, Bengalis
 strategy:
   en:
     - When food under the TC runs out, send spare vils to straggler trees
     - Keep booming a few minutes — get Wheelbarrow around 18 farms, then Handcart
     - Mine stone and add a 4th TC whenever you want, then head to Imperial Age
   tr:
-    - TC altındaki yiyecek bitince fazla köylüleri tek tük ağaçlara gönder
-    - Birkaç dakika daha boom yap — ~18 Farm'da Wheelbarrow, sonra Handcart al
-    - İstediğin zaman taş çıkarıp 4. TC ekle, ardından İmparatorluk Çağı'na geç
+    - TC altındaki yiyecek bitince boşa çıkan köylüleri tek ağaçlara gönder
+    - "Birkaç dakika daha boom yap: ~18 tarlada Wheelbarrow, sonra Hand Cart al"
+    - İstediğin zaman taş kazıp 4. TC'yi ekle, sonra İmparatorluk Çağı'na geç

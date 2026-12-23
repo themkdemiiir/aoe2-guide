@@ -1,7 +1,7 @@
 slug: scouts-into-knights
 name:
   en: Scouts into 2-Stable Knights
-  tr: Scout, sonra 2 Ahır Knight
+  tr: Scout, sonra 2 Stable Knight
 difficulty: intermediate
 targetAge: castle
 durationMin: 18
@@ -55,7 +55,7 @@ steps:
   - villagers: 14
     assign:
       en: +4 → berries; the first one builds a House and a Mill
-      tr: +4 → böğürtlene; ilki bir ev ve bir Mill kurar
+      tr: +4 → çileklere; ilki bir ev ve bir Mill kurar
     icons:
       - house
       - mill
@@ -193,8 +193,9 @@ steps:
 intro:
   en: "**Goal:** Slow the enemy with a few Scouts in Feudal Age, then attack with Knights from two Stables soon after
     minute 18. **Recommended civs:** Franks, Lithuanians, Magyars, Huns, Persians and Mongols."
-  tr: "**Hedef:** Feodal Çağ'da birkaç Scout ile rakibi yavaşlat, 18. dakikadan hemen sonra iki Stable'dan Knight ile
-    saldır. **Önerilen uygarlıklar:** Franks, Lithuanians, Magyars, Huns, Persians ve Mongols."
+  tr: >-
+    **Hedef:** Feodal Çağ'da birkaç Scout ile rakibi yavaşlat, 18. dakikadan hemen sonra iki Stable'dan Knight'larla
+    saldır. **Önerilen uygarlıklar:** Franks, Lithuanians, Magyars, Huns, Persians ve Mongols.
 strategy:
   en:
     - Three Scouts are enough. Use them to see the enemy plan and to chase villagers who work alone. Every other bit of
@@ -205,10 +206,13 @@ strategy:
     - "Civ notes: Franks have no Bloodlines, but their mounted units get +20% HP from Feudal Age. Magyars get the melee
       attack upgrades for free. Huns need no Houses."
   tr:
-    - Üç Scout yeter. Onlarla rakibin planını gör ve yalnız çalışan köylüleri kovala. Kalan bütün yiyecek Kale Çağı'na
+    - >-
+      Üç Scout yeter. Onlarla rakibin planını gör ve tek çalışan köylüleri kovala. Kalan bütün yiyecek Kale Çağı'na
       gider.
-    - Rakip çok Spearman yaparsa Scout'ları eve çek. Rakip savunmaya harcadıysa işlerini yaptılar.
-    - Bu düzeni tarlalar belirler. Bir Knight 60 yiyecek ve 75 altın ister; Kale Çağı'na vardığında yaklaşık 19 köylü
-      yiyecekte, 8 köylü altında olsun.
-    - "Uygarlık notları: Franks'te Bloodlines yoktur, ama binekli birimleri Feodal Çağ'dan itibaren +%20 can alır.
-      Magyars yakın dövüş saldırı geliştirmelerini bedava alır. Huns'a ev gerekmez."
+    - Rakip çok Spearman basarsa Scout'ları eve çek. Rakip savunmaya harcama yaptıysa scout'ların işini yapmış demektir.
+    - >-
+      Bu build'i tarlalar belirler. Bir Knight 60 yiyecek ve 75 altın ister; o yüzden Kale Çağı'na vardığında yiyecekte
+      yaklaşık 19, altında 8 köylün olsun.
+    - >-
+      Uygarlık notları: Franks'ta Bloodlines yoktur, ama binekli birimleri Feodal Çağ'dan itibaren +%20 can alır.
+      Magyars yakın dövüş saldırı yükseltmelerini bedava alır. Huns'a ev gerekmez.

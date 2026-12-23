@@ -20,7 +20,7 @@ steps:
   - villagers: 10
     assign:
       en: +4 → wood (deposit at a Mule Cart and keep it close to the trees)
-      tr: +4 → oduna (Mule Cart'a bırak ve Mule Cart'ı ağaçlara yakın tut)
+      tr: "+4 → oduna (Mule Cart'a bırak, Mule Cart'ı da ağaçların yakınında tut)"
     icons:
       - wood
       - lumber-camp
@@ -35,10 +35,10 @@ steps:
   - villagers: 12
     assign:
       en: +1 → House, then a front Barracks, then a House; start a slow wall
-      tr: +1 → House, ardından öne bir Barracks, sonra bir House; yavaş duvar örmeye başla
+      tr: "+1 → ev, sonra öne Barracks, sonra bir ev; yavaş yavaş duvar örmeye başla"
     note:
       en: Front-place the Barracks for the Spear pressure
-      tr: Spear baskısı için Barracks'ı öne kur
+      tr: Spearman baskısı için Barracks'ı öne kur
     icons:
       - house
       - barracks
@@ -70,7 +70,7 @@ steps:
       tr: 2-3 Spearman üret ve Scout ile birlikte baskı yap
     note:
       en: Spears deny enemy Scouts while you keep climbing
-      tr: Spear'ler sen yükselişe devam ederken düşman Scout'larını engeller
+      tr: Sen yükselmeye devam ederken Spearman'lar rakibin Scout'larını engeller
     icons:
       - spearman
       - scout-cavalry
@@ -78,7 +78,7 @@ steps:
   - villagers: 23
     assign:
       en: +6 → berries (build a Mill); pull 2 hunters onto the wall (3 walling vils total)
-      tr: +6 → meyveye (bir Mill kur); 2 avcıyı duvara çek (toplam 3 duvar köylüsü)
+      tr: "+6 → meyveye (bir Mill kur); 2 avcıyı duvara al (toplam 3 köylü duvarda)"
     icons:
       - food
       - mill
@@ -86,7 +86,7 @@ steps:
   - villagers: 26
     assign:
       en: +3 → gold; move 5 food villagers to wood (9 on wood); seed Farms
-      tr: +3 → altına; 5 yemek köylüsünü oduna kaydır (odunda 9); Farm ek
+      tr: "+3 → altına; yiyecekten 5 köylüyü oduna kaydır (odunda 9); tarla ek"
     icons:
       - gold
       - wood
@@ -94,7 +94,7 @@ steps:
     resources: { food: 11, wood: 9, gold: 3, stone: 0, builder: 3 }
   - assign:
       en: Research Loom
-      tr: Loom araştır
+      tr: Loom'u araştır
     icons:
       - loom
     resources: { food: 11, wood: 9, gold: 3, stone: 0, builder: 3 }
@@ -106,14 +106,14 @@ steps:
       tr: Feodal Çağ'a tıkla
     note:
       en: Eco split ~9 wood / 11 food / 3 gold
-      tr: Ekonomi dağılımı ~9 odun / 11 yemek / 3 altın
+      tr: Ekonomi dağılımı ~9 odun / 11 yiyecek / 3 altın
     icons:
       - food
     resources: { food: 11, wood: 9, gold: 3, stone: 0, builder: 3 }
   - villagers: 26
     assign:
       en: "Feudal: send walling villagers to stragglers; build a Market + Blacksmith with 3 of them"
-      tr: "Feodal Çağ: duvar köylülerini straggler'lara gönder; 3'üyle bir Market + Blacksmith kur"
+      tr: "Feodal Çağ: duvar ören köylüleri tek ağaçlara gönder; 3'üyle bir Market + Blacksmith kur"
     icons:
       - market
       - blacksmith
@@ -123,7 +123,7 @@ steps:
     time: "15:40"
     assign:
       en: +2 → gold; click Castle Age. Research Double-Bit Axe and Horse Collar
-      tr: +2 → altına; Kale Çağı'na tıkla. Double-Bit Axe ve Horse Collar araştır
+      tr: "+2 → altına; Kale Çağı'na tıkla. Double-Bit Axe ve Horse Collar'ı araştır"
     icons:
       - gold
       - double-bit-axe
@@ -137,8 +137,8 @@ steps:
   - assign:
       en: "Castle: build a Fortified Church in a strong defensive spot, spam Warrior Priests for relics, research Bow Saw; get
         Squires if pressured, then add Town Centers"
-      tr: "Kale Çağı: güçlü bir savunma noktasına Fortified Church kur, kalıntılar için Warrior Priest yığ, Bow Saw araştır;
-        baskı varsa Squires al, sonra Town Center ekle"
+      tr: "Kale Çağı: savunması güçlü bir noktaya Fortified Church kur, relic'ler için bol Warrior Priest bas, Bow Saw'u
+        araştır; baskı yersen Squires al, sonra Town Center ekle"
     icons:
       - warrior-priest
       - bow-saw
@@ -148,8 +148,8 @@ intro:
     Poke with early Spearmen to deny the enemy opening, then Fast Castle into a Fortified Church that floods the map
     with Warrior Priests and locks down the relics.
   tr: >-
-    Erken Spearman'lerle dürterek düşmanın açılışını engelle, ardından Fast Castle yaparak haritayı Warrior Priest'lerle
-    dolduran ve kalıntıları (relic) kilitleyen bir Fortified Church'e geç.
+    Erken Spearman'larla dürterek rakibin açılışını boz, sonra Fast Castle yapıp haritayı Warrior
+    Priest'lerle dolduran ve relic'leri kilitleyen bir Fortified Church'e geç.
 strategy:
   en:
     - >-
@@ -173,20 +173,21 @@ strategy:
       steady gold into whatever Castle Age army your matchup demands.
   tr:
     - >-
-      İki-üç erken Spearman ve Scout, düşük maliyetli bir sigorta paketi oluşturur: rakibin Scout açılışını durdurur ve
-      Fast Castle'ın ihtiyaç duyduğu zamanı kazandırırlar, üstelik yükselişten gerçek kaynak çekmeden.
+      İki üç erken Spearman ve scout'un ucuz bir sigortadır: rakibin Scout açılışını durdurur ve Fast
+      Castle için gereken zamanı kazandırır, üstelik çağ atlamandan ciddi kaynak götürmez.
     - >-
-      İlerledikçe duvar ör. Önde House, Barracks, House ile başla, sonra rakip giremeyene kadar 3 köylüyle palisade ör.
+      Oynarken duvarını da ör. Önde ev, Barracks, ev ile başla, sonra rakip içeri giremez hale gelene
+      kadar 3 köylüyle Palisade Wall ör.
     - >-
-      Kale Çağı'na geçince savunmaya uygun bir noktaya Fortified Church kur ve Warrior Priest yığ. Onlarla olabildiğince
-      erken kalıntı topla; Feodal ordulara karşı da çok güçlüler, Church'ün yanında onlarla savun. Altı kalıntıya kadar
-      hedefle.
+      Kale Çağı'na geçince savunması kolay bir noktaya Fortified Church kur ve bol Warrior Priest bas.
+      Onlarla relic'leri olabildiğince erken topla; Feodal Çağ ordularına karşı da çok güçlüler, o yüzden
+      Church'ün yanında onlarla savun. Altı relic'e kadar hedefle.
     - >-
-      Bow Saw'u erken al ki odun ekonomisi durmaksızın süren Warrior Priest ve bina üretimine yetişsin; bunun üstüne
-      yükselirken sıraya aldığın Double-Bit Axe ve Horse Collar da gelir.
+      Bow Saw'u erken al ki odun gelirin durmadan basılan Warrior Priest'lere ve binalara yetişsin; bu,
+      çağ atlarken sıraya aldığın Double-Bit Axe ve Horse Collar'a ek.
     - >-
-      Bu yalnızca Armenian'a özel bir plandır: kalıntı kilidini mümkün kılan şey onların Fortified Church'ü ve Warrior
-      Priest'leridir, dolayısıyla build başka medeniyetlere aktarılamaz.
+      Bu plan yalnızca Armenians'a özel: relic'leri kilitlemeyi mümkün kılan şey Fortified Church ve
+      Warrior Priest, bu yüzden build başka uygarlıklarda oynanmaz.
     - >-
-      Kalıntı geliri yavaş yanan bir ateş gibidir — Church'ü ve rahipleri duvarlar ve birkaç Spearman ile koru,
-      istikrarlı altını matchup'ının gerektirdiği Kale Çağı ordusuna çevir.
+      Relic geliri yavaş birikir: Church'ü ve Warrior Priest'leri duvarlarla ve birkaç Spearman ile koru,
+      düzenli gelen altını da eşleşmenin istediği Kale Çağı ordusuna çevir.

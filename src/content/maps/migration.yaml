@@ -16,9 +16,9 @@ teamComps:
           Navy flank controls the water and hunts Transport Ships. Viking warships are cheaper, Italian Fishing Ships
           are cheaper, Malay Fish Traps are cheaper and give more food and Portuguese ships have more HP.
         tr: >-
-          Donanma flank'ı suyu kontrol eder ve Transport Ship avlar. Vikings savaş gemileri daha ucuzdur, Italians
-          Fishing Ship'leri daha ucuzdur, Malay Fish Trap'leri daha ucuzdur ve daha çok yiyecek verir, Portuguese
-          gemileri ise daha fazla cana sahiptir.
+          Flank donanmayla suyu tutar ve Transport Ship avlar. Vikings'in savaş gemileri daha ucuzdur, Italians'ın
+          Fishing Ship'leri daha ucuzdur, Malay'ın Fish Trap'leri daha ucuzdur ve daha çok yiyecek verir,
+          Portuguese'in gemilerinin canı daha fazladır.
     pocket:
       civs:
         - lithuanians
@@ -29,8 +29,8 @@ teamComps:
           Pocket moves to the mainland, booms and pushes with Knights. Lithuanians get +100 food for each Town Center,
           Berber Stable units are cheaper and Persian Town Centers work faster.
         tr: >-
-          Pocket anakaraya geçer, boom yapar ve Knight'larla baskı kurar. Lithuanians her Town Center için +100 yiyecek
-          alır, Berbers Stable birimleri daha ucuzdur ve Persians Town Center'ları daha hızlı çalışır.
+          Pocket anakaraya geçer, boom yapar ve Knight'larla bastırır. Lithuanians her Town Center için +100 yiyecek
+          alır, Berbers'ın Stable birimleri daha ucuzdur ve Persians'ın Town Center'ları daha hızlı çalışır.
   4v4:
     flank:
       civs:
@@ -44,9 +44,10 @@ teamComps:
           fishing. Viking warships are cheaper, Italian Fishing Ships are cheaper, Portuguese ships have more HP and
           Malay Fish Traps give more food.
         tr: >-
-          Flank'lar takımın Transport Ship'leri güvenle karaya çıksın diye su için savaşır; düşman taşımasını ve
-          balıkçılığını engeller. Vikings savaş gemileri daha ucuzdur, Italians Fishing Ship'leri daha ucuzdur,
-          Portuguese gemileri daha fazla cana sahiptir ve Malay Fish Trap'leri daha çok yiyecek verir.
+          Flank'lar takımın Transport Ship'leri sağ salim karaya çıksın diye suyu almaya çalışır; düşmanın asker
+          taşımasını ve balık tutmasını engeller. Vikings'in savaş gemileri daha ucuzdur, Italians'ın Fishing
+          Ship'leri daha ucuzdur, Portuguese'in gemileri daha fazla cana sahiptir ve Malay'ın Fish Trap'leri daha
+          çok yiyecek verir.
     pocket:
       civs:
         - lithuanians
@@ -57,8 +58,9 @@ teamComps:
           Pockets move to the mainland and boom into a massed cavalry push. Lithuanians get extra food from each Town
           Center, Berber Stable units are cheaper and Persian Town Centers work faster.
         tr: >-
-          Pocket'lar anakaraya göç eder ve boom yapıp toplu süvari baskısına geçer. Lithuanians her Town Center'dan ek
-          yiyecek alır, Berbers Stable birimleri daha ucuzdur ve Persians Town Center'ları daha hızlı çalışır.
+          Pocket'lar anakaraya göç eder ve boom yapıp kalabalık süvariyle bastırır. Lithuanians her Town Center'dan
+          ek yiyecek alır, Berbers'ın Stable birimleri daha ucuzdur ve Persians'ın Town Center'ları daha hızlı
+          çalışır.
 body:
   en: >-
     Migration starts each player on a tiny island that cannot support an economy for long. You have to move to the
@@ -94,22 +96,22 @@ body:
     - **A weak navy** — plan an early landing before the enemy controls the water.
   tr: >-
     Migration'da her oyuncu, ekonomiyi uzun süre besleyemeyen küçük bir adada başlar. Çatışmaların çoğunun yaşandığı
-    anakaraya göç etmen gerekir. Harita donanmanı ve göç zamanlamanı sınar.
+    anakaraya göç etmen gerekir. Bu harita donanmanı ve ne zaman göç ettiğini sınar.
 
 
     ## Açılış
 
 
-    Erken bir Dock kur ve yiyecek için Fishing Ship üret. Onları korumak için Galley ekle. Cumans Feodal Çağ'da ikinci
-    bir Town Center kurabildiği için anakaraya erken yerleşebilir. Diğer uygarlıklar ancak Kale Çağı'ndan itibaren Town
-    Center ekleyebilir. Savunabileceğin, altın ve taşa erişimin olan bir yere çık.
+    Erken bir Dock kur ve yiyecek için Fishing Ship üret. Onları korumak için Galley ekle. Cumans Feodal Çağ'da
+    ikinci bir Town Center kurabildiği için anakaraya erken yerleşebilir. Diğer uygarlıklar ancak Kale Çağı'ndan
+    itibaren Town Center ekleyebilir. Savunabileceğin, altın ve taşa erişimin olan bir yere çık.
 
 
     ## Orta Oyun
 
 
-    Göçten sonra oyun kara oyununa döner. Takımlar anakaradaki konumlar için savaşır. Erken varan oyuncular daha iyi
-    yerleri alır. Çatışmaları genellikle Knight veya Archer orduları yürütür.
+    Göçten sonra oyun kara oyununa döner. Takımlar anakaradaki yerler için savaşır. Erken varan oyuncular daha iyi
+    yerleri alır. Dövüşlerin başını genelde Knight ya da Archer orduları çeker.
 
 
     ## Dikkat Et
@@ -123,4 +125,4 @@ body:
 
     - **Kötü çıkış yeri** — altından uzak ya da düşmana çok yakın.
 
-    - **Zayıf donanma** — düşman suyu kontrol etmeden erken bir çıkarma planla.
+    - **Zayıf donanma** — düşman suyu ele geçirmeden erken bir çıkarma planla.

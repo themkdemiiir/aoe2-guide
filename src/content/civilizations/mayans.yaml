@@ -24,7 +24,7 @@ uniqueTechs:
       tr: Hul'che Javelineers
     effect:
       en: Skirmishers fire an additional projectile
-      tr: Avcı Erleri ek bir cisim fırlatır
+      tr: Akıncılar ek bir cisim fırlatır
   imperial:
     name:
       en: Holcans
@@ -37,42 +37,40 @@ strategy:
     ## How to Play Mayans
 
 
-    **Ideal opening (Dark → Castle):** Lean on your archer discount and start with a Feudal pressure mix of Eagle Scouts
-    and Archers, since your foot archers are cheaper from that age. Transition into Castle Age and ramp into Crossbows
-    backed by Eagle Warriors, using the early raiding from Eagles to disrupt the enemy economy while your ranged core
-    builds up.
+    **Opening (Dark Age to Castle Age):** Your foot archers are cheaper from Feudal Age, so put pressure on early with
+    Eagle Scouts and Archers. In Castle Age, build up Crossbowmen backed by Eagle Warriors. Raid early with the Eagles
+    to disrupt the enemy economy while your ranged army grows.
 
 
-    **Ideal late-game composition:** Field your signature Plumed Archers (or Arbalests) as the gold-line ranged
-    backbone, screen them with Halberdiers as the cheap trash anti-cavalry line, and add Siege Rams or Trebuchets to
-    crack buildings. This gives you the realistic one-trash, one-gold, one-siege army while spending two gold-heavy
-    lines is supported by your cost reductions.
+    **Late game army:** Use your signature Plumed Archers (or Arbalests) as your main ranged unit, which costs gold.
+    Protect them with Halberdiers, which stop cavalry and cost no gold. Add Siege Rams or Trebuchets to crack buildings.
+    This gives you a realistic army, and your cost discounts let you afford two gold-hungry unit lines.
 
 
-    **Deathball composition (closed maps / team games):** Build around Elite Eagle Warriors with +40 HP from Holcans for
-    durable, hard-hitting raiders, massed Plumed Archers for ranged firepower, and Siege Rams or Trebuchets to push
-    through walls and fortifications.
+    **Closed maps and team games:** Use Elite Eagle Warriors, which get +40 HP from Holcans, as tough, hard-hitting
+    raiders. Add a mass of Plumed Archers for ranged firepower, and Siege Rams or Trebuchets to push through walls and
+    fortifications.
 
 
-    **Recommended build:** [Eagle Range Feudal](/en/builds/eagle-range-feudal/)
+    **Build order to use:** [Eagle Range Feudal](/en/builds/eagle-range-feudal/)
   tr: >-
     ## Mayans Nasıl Oynanır
 
 
-    **İdeal açılış (Karanlık → Kale):** Okçu indirimini kullan ve Feodal baskıda Eagle Scout'lar ile Archer'ları
-    birleştir; yaya okçuların o çağdan itibaren daha ucuz. Kale Çağı'na geç ve Eagles'dan gelen erken baskınlar düşman
-    ekonomisini aksatırken Crossbow'larını Eagle Warrior desteğiyle çoğalt.
+    **Açılış (Karanlık Çağ - Kale Çağı):** Yaya okçuların Feodal Çağ'dan itibaren daha ucuz; Eagle Scout ve Archer ile
+    erkenden baskı kur. Kale Çağı'na geçince Eagle Warrior desteğiyle Crossbowman sayını artır. Menzilli ordun büyürken
+    Eagle'larla erken baskın yapıp rakibin ekonomisini aksat.
 
 
-    **İdeal geç oyun kompozisyonu:** Altın hattının menzilli omurgası olarak imza birimin Plumed Archer'ları (ya da
-    Arbalest'leri) çıkar, düşük maliyetli trash olarak Halberdier'larla korudur ve binaları kırmak için Siege Ram ya da
-    Trebuchet ekle. Bu sana bir trash, bir altın birimi ve bir kuşatma aracından oluşan dengeli bir ordu verir; maliyet
-    indirimlerin iki altın ağır hat kullanmayı destekler.
+    **Geç oyun ordusu:** Altın harcayacağın asıl menzilli birim, uygarlığının özel birimi Plumed Archer (ya da Arbalest)
+    olsun. Onları, süvariyi durduran ve altın istemeyen Halberdier'larla koru. Binaları kırmak için Siege Ram veya
+    Trebuchet ekle. Böylece sürdürülebilir bir ordun olur; indirimlerin sayesinde altın yiyen iki birim hattını birden
+    karşılayabilirsin.
 
 
-    **Deathball kompozisyonu (kapalı haritalar / takım maçları):** Holcans ile +40 can kazanan Elite Eagle Warrior'ları
-    dayanıklı ve etkili akıncı olarak kullan, yığın Plumed Archer'larla menzilli ateş gücü ekle ve duvarlarla
-    tahkimatları aşmak için Siege Ram ya da Trebuchet koy.
+    **Kapalı haritalar ve takım maçları:** Holcans ile +40 can kazanan Elite Eagle Warrior'ları dayanıklı ve sert vuran
+    akıncılar olarak kullan. Menzilli ateş gücü için bol Plumed Archer ekle. Duvarları ve tahkimatları aşmak için de
+    Siege Ram veya Trebuchet getir.
 
 
-    **Önerilen build:** [Eagle Range Feudal](/tr/builds/eagle-range-feudal/)
+    **Önerilen build order:** [Eagle Range Feudal](/tr/builds/eagle-range-feudal/)

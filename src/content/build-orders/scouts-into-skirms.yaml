@@ -15,7 +15,7 @@ steps:
   - villagers: 6
     assign:
       en: 6 → sheep under the Town Center
-      tr: 6 → Town Center altında koyunda
+      tr: 6 → Town Center altındaki koyunlara
     icons:
       - food
       - town-center
@@ -28,7 +28,7 @@ steps:
   - villagers: 8
     assign:
       en: +2 → wood, drop a lumber camp
-      tr: +2 → oduna, lumber camp kur
+      tr: +2 → oduna, bir Lumber Camp kur
     icons:
       - wood
       - lumber-camp
@@ -53,7 +53,7 @@ steps:
   - villagers: 10
     assign:
       en: +1 → hunt under the Town Center
-      tr: +1 → Town Center altında avda
+      tr: +1 → Town Center altında ava
     icons:
       - food
     resources:
@@ -65,7 +65,7 @@ steps:
   - villagers: 11
     assign:
       en: +1 → build a house, then a mill on berries
-      tr: +1 → önce bir ev, sonra meyvenin yanına mill kur
+      tr: +1 → önce bir ev, sonra çileklere bir Mill kur
     icons:
       - house
       - mill
@@ -82,7 +82,7 @@ steps:
       tr: +1 → ikinci domuzu çek
     note:
       en: Once all sheep are found, lure deer with your scout to stretch the food
-      tr: Tüm koyunları bulunca, yiyeceği uzatmak için scout ile geyikleri çek
+      tr: Bütün koyunları bulunca yiyeceği uzatmak için scout ile geyik sür
     icons:
       - food
     resources:
@@ -96,10 +96,10 @@ steps:
     time: "8:50"
     assign:
       en: +6 → hunt under the Town Center; research Loom and click up
-      tr: +6 → Town Center altında avda; Loom araştır ve çağ atla
+      tr: +6 → Town Center altında ava; Loom araştır ve Feodal Çağ'a tıkla
     note:
       en: Feudal landing ~8:50 on 2 wood / 16 food
-      tr: Feodal Çağ'a ~8:50'de iniş, 2 odun / 16 yiyecek ile
+      tr: Yaklaşık 8:50'de, 2 odun / 16 yiyecek ile Feodal Çağ'a geçersin
     icons:
       - food
       - loom
@@ -115,8 +115,8 @@ steps:
         Move 6 hunters → wood (8 on one lumber camp) and 4 more → berries; then 2 hunters build a Barracks + a House,
         then a Stable with the same 2 before walling or going to wood
       tr: >-
-        6 avcıyı → oduna taşı (tek lumber camp'te 8), 4 avcıyı → meyveye; sonra 2 avcı bir Barracks + House, ardından
-        aynı 2'si Stable kursun; sonra duvar örsünler ya da oduna geçsinler
+        6 avcıyı → oduna al (tek Lumber Camp'te 8), 4 köylü daha → çileklere; sonra 2 avcı bir Barracks + bir ev,
+        ardından aynı 2'si bir Stable kursun; sonra duvar örsünler ya da oduna geçsinler
     note:
       en: Ends on 8 wood / 8 food
       tr: 8 odun / 8 yiyecekte biter
@@ -133,30 +133,30 @@ steps:
       builder: 2
   - assign:
       en: Start Scout Cavalry; research Double-Bit Axe (Horse Collar optional); seed farms as the hunt runs dry
-      tr: Scout Cavalry üretmeye başla; Double-Bit Axe araştır (Horse Collar isteğe bağlı); av tükenirken tarla ek
+      tr: Scout Cavalry üretmeye başla; Double-Bit Axe araştır (Horse Collar isteğe bağlı); av azalınca tarla kur
     icons:
       - scout-cavalry
       - double-bit-axe
       - farm
   - assign:
       en: When the opponent commits to Archers, drop a Range fast, move 2 to the woodline, and start Skirmishers
-      tr: Rakip Archers'a tam yöneldiğinde hızlıca Range kur, 2 köylüyü odun hattına taşı ve Skirmisher üretmeye başla
+      tr: Rakip Archer'lara ağırlık verince hemen Range kur, 2 köylüyü ağaçlığa kaydır ve Skirmisher basmaya başla
     icons:
       - archery-range
       - skirmisher
       - wood
   - assign:
       en: Build a Blacksmith; research Fletching and archer armor ASAP to power your Skirmishers
-      tr: Blacksmith kur; Skirmisher'larını güçlendirmek için Fletching ve okçu zırhını mümkün olan en kısa sürede araştır
+      tr: Blacksmith kur; Skirmisher'larını güçlendirmek için Fletching ve Archer zırhını olabildiğince çabuk araştır
     note:
       en: Keep adding farms until about 13-15, then click up after Wheelbarrow
-      tr: Yaklaşık 13-15 tarlaya kadar tarla eklemeye devam et, sonra Wheelbarrow sonrası çağ atla
+      tr: Yaklaşık 13-15 tarlaya kadar tarla ekle, sonra Wheelbarrow'u araştırıp çağ atla
     icons:
       - blacksmith
       - fletching
   - assign:
       en: Berries out → 2nd lumber camp; move 6 → gold with a Mining Camp; research Wheelbarrow
-      tr: Meyve bitince → ikinci lumber camp; 6 köylüyü → altına ve Mining Camp'e taşı; Wheelbarrow araştır
+      tr: Çilek bitince → 2. Lumber Camp; bir Mining Camp ile 6 köylüyü → altına al; Wheelbarrow araştır
     icons:
       - lumber-camp
       - gold
@@ -167,8 +167,8 @@ intro:
     Open with Scout Cavalry off an 18-pop Feudal landing, then layer in Skirmishers the moment the opponent shows
     Archers, giving you a cheap answer to both ranged play and Spearman responses.
   tr: >-
-    18 köylülük bir Feodal Çağ inişiyle Scout Cavalry baskısı başlat, ardından rakip Archers gösterir göstermez
-    Skirmisher ekleyerek hem menzilli oyuna hem de Spearman tepkisine ucuz bir yanıt elde et.
+    18 nüfusla Feodal Çağ'a geçip Scout Cavalry ile başla, rakip Archer gösterdiği an Skirmisher ekle; hem menzilli
+    oyuna hem de Spearman cevabına ucuz bir karşılık.
 strategy:
   en:
     - >-
@@ -192,21 +192,20 @@ strategy:
       Crossbows while the Knights provide the punch your gold-light Feudal lacked.
   tr:
     - >-
-      Önce Scouts gelir; köylülere baskı yapıp rakibi tepki vermeye zorlar. Skirmisher geçişi tepkiseldir, bu yüzden
-      Range'i ancak rakibin gerçekten Archers'a yaslandığını gördüğünde kur.
+      Önce Scout'lar çıkar, köylülere baskı yapıp rakibi tepki vermeye zorlar. Skirmisher geçişi tepkiye bağlı; Range'i
+      ancak rakibin Archer'a yaslandığını gördüğünde kur.
     - >-
-      Skirmisher'lar altın gerektirmez ve Archers'ı sert şekilde sayar; böylece bu açılış en yaygın Feodal Çağ
-      saldırısını rahatça savuşturur, bu sırada Scouts duvar dışına çıkan her şeyi cezalandırmaya devam eder.
+      Skirmisher'lar altın istemez ve Archer'ları sert şekilde yener; böylece bu açılış en yaygın Feodal saldırısını
+      kolayca savuşturur, Scout'ların da duvar dışına çıkan her şeyi cezalandırır.
     - >-
-      Ekonomiyi erken dönemde odun ve yiyecekte tut. Skirmisher ve Scout hiç altın harcamaz; bu yüzden 6 köylüyü Mining
-      Camp'e ancak yeterli tarlan olunca gönderirsin.
+      Başta ekonomiyi odun ve yiyecekte tut. Skirmisher ve Scout altın istemez; o yüzden 6 köylüyü Mining Camp'e ancak
+      yeterince tarlan olunca gönder.
     - >-
-      Blacksmith'in ardından Fletching ve okçu zırhı asıl güç sıçramasıdır: Skirmisher'larını rakibin Archers'ının
-      üzerine çıkarır ve çatışmada Scouts'unu hayatta tutar.
+      Blacksmith'te Fletching ve Archer zırhı asıl güç sıçraması: Skirmisher'larını rakibin Archer'larının üstüne
+      çıkarır, Scout'larını da çatışmada hayatta tutar.
     - >-
-      Franks, Huns, Malians ve Lithuanians bu açılışa uyar: Franks daha dayanıklı süvari ve bedava tarla yükseltmeleri
-      için, Huns ev kurmayı atladığı için, Malians ucuz binaları için, Lithuanians ise tüm açılışı hızlandıran erken
-      yiyecek bonusu için.
+      Franks, Huns, Malians ve Lithuanians buna uyar: Franks daha dayanıklı süvari ve bedava tarla yükseltmeleri, Huns
+      ev kurmaması, Malians ucuz binaları, Lithuanians da bütün açılışı hızlandıran erken yiyecek bonusu sayesinde.
     - >-
-      Kale Çağı'nda bu, Knights destekli Elite Skirmisher'a temiz şekilde geçer — Skirmisher'lar Crossbow'lara karşı
-      perde olurken, Knights altın-fakiri Feodal Çağ'da eksik kalan vurucu gücü sağlar.
+      Kale Çağı'nda Knight destekli Elite Skirmisher'a temiz bir geçiş olur — Skirmisher'lar Crossbow'lara karşı perde
+      olur, Knight'lar da altınsız Feodal ordunda eksik kalan vurucu gücü verir.

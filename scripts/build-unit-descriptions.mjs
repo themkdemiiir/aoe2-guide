@@ -22,6 +22,7 @@
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import yaml from "js-yaml";
+import { repairStrings } from "./lib/turkish-errors.mjs";
 
 const REFDATA_OUT = path.resolve(process.env.REFDATA_OUT || ".cache/refdata-out");
 const CONTENT_UNITS = path.resolve("src/content/units");
@@ -44,8 +45,32 @@ async function readUnitDescriptions() {
   return JSON.parse(text).units;
 }
 
+const ARCHER_UPGRADES =
+  'to Crossbowman (Archery Range); creation speed (Castle); more resistant to Monks (Monastery).","tr":"saldırı, menzil, zırh (Demirci); saldırı, isabet (Üniversite); isabet, ';
+const TR_ERRORS = [
+  ["Akıncılarave", "Akıncılara ve"],
+  // The game has two names for the Skirmisher. The unit itself is an "Akıncı".
+  ["Avcı Erleri", "Akıncılar"],
+  // "Hurda" is scrap. The Hulk is a type of ship.
+  ["Hurda Gemi türlerine", "Hulk türlerine"],
+  ["Akıncıyayükseltme", "Akıncıya yükseltme"],
+  ["oluşturma hızı, (Kale)", "oluşturma hızı (Kale)"],
+  // Archer: the text names the Arbalester. The English text in front tells the two apart.
+  [`${ARCHER_UPGRADES}Arbaletçiye`, `${ARCHER_UPGRADES}Kundaklı Yaycıya`],
+  // Heavy Scorpion, Knight and Cavalier: a part is missing.
+  ["(Üniversite); (Kuşatma Atölyesi); Keşişlere", "(Üniversite); Keşişlere"],
+  [
+    "Süvariye yükseltme (Ahır); Keşişlere",
+    "Süvariye yükseltme (Ahır); oluşturma hızı (Kale); Keşişlere",
+  ],
+  [
+    "Savar'a yükseltme (Ahır).",
+    "Savar'a yükseltme (Ahır); oluşturma hızı (Kale); Keşişlere karşı daha fazla direnç (Manastır).",
+  ],
+];
+
 async function run() {
-  const descriptions = await readUnitDescriptions();
+  const descriptions = repairStrings(await readUnitDescriptions(), TR_ERRORS);
 
   const files = (await readdir(CONTENT_UNITS)).filter((f) => /\.ya?ml$/.test(f)).sort();
   let updated = 0;

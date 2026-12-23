@@ -18,7 +18,7 @@ steps:
   - villagers: 6
     assign:
       en: First 3 → 2 houses, then sheep; villagers 4–6 → sheep; queue villagers non-stop at the TC
-      tr: İlk 3 köylü → 2 ev, sonra koyunlar; 4–6. köylüler → koyun; TC'de köylü üretimini durdurma
+      tr: İlk 3 köylü → 2 ev, sonra koyunlara; 4–6. köylüler → koyunlara; TC'de köylü üretimini hiç durdurma
     icons:
       - food
       - house
@@ -31,7 +31,7 @@ steps:
   - villagers: 10
     assign:
       en: 7 builds Lumber Camp; 7–10 → wood
-      tr: 7. köylü Lumber Camp kurar; 7–10 → odun
+      tr: 7. köylü Lumber Camp kurar; 7–10 → oduna
     icons:
       - wood
       - lumber-camp
@@ -44,8 +44,9 @@ steps:
   - villagers: 12
     assign:
       en: 11 lures the 1st boar; 12 builds a house by the water, a Dock near deep fish and a 2nd house, then goes to the sheep
-      tr: 11. köylü 1. domuzu çeker; 12. köylü su kenarına bir ev, derin balık yanına Dock ve 2. bir ev kurar, sonra koyunlara
-        gider
+      tr: >-
+        11. köylü 1. domuzu çeker; 12. köylü su kenarına bir ev, derin balığın yanına Dock ve 2. bir ev kurar, sonra
+        koyunlara gider
     icons:
       - food
       - dock
@@ -71,7 +72,7 @@ steps:
   - villagers: 15
     assign:
       en: 13–14 → wood; 15 lures 2nd boar
-      tr: 13–14 → odun; 15. köylü 2. domuzu çeker
+      tr: 13–14 → oduna; 15. köylü 2. domuzu çeker
     icons:
       - wood
       - food
@@ -86,7 +87,7 @@ steps:
     time: "10:05"
     assign:
       en: 16–21 → sheep/boar; research Loom, then click up to Feudal
-      tr: 16–21 → koyun/domuz; Loom araştır, sonra Feodal Çağ'a tıkla
+      tr: 16–21 → koyuna/domuza; Loom araştır, sonra Feodal Çağ'a tıkla
     icons:
       - food
       - loom
@@ -100,8 +101,9 @@ steps:
     assign:
       en: "While advancing: from the sheep and boar, 2 → straggler trees, 7 → a 2nd Lumber Camp, 1 → the first Lumber Camp, 4
         → gold (Mining Camp), 1 → builds a Barracks at the front"
-      tr: "Çağ atlarken: koyun ve domuzdan 2 köylü → tek ağaçlar, 7 → 2. Lumber Camp, 1 → ilk Lumber Camp, 4 → altın (Mining
-        Camp), 1 → öne bir Barracks kurar"
+      tr: >-
+        Çağ atlarken: koyun ve domuzdan 2 köylü → tek ağaçlara, 7 → 2. Lumber Camp'e, 1 → ilk Lumber Camp'e, 4 → altına
+        (Mining Camp), 1 → öne bir Barracks kurar
     icons:
       - wood
       - gold
@@ -128,7 +130,7 @@ steps:
   - villagers: 21
     assign:
       en: build a house + 2 Archery Ranges next to your Barracks; train Archers
-      tr: ev + Barracks'ın yanına 2 Archery Range kur; Archer üret
+      tr: bir ev + Barracks'ın yanına 2 Archery Range kur; Archer üret
     icons:
       - archery-range
       - archer
@@ -141,7 +143,7 @@ steps:
   - villagers: 24
     assign:
       en: 22–24 → gold
-      tr: 22–24 → altın
+      tr: 22–24 → altına
     icons:
       - gold
     resources:
@@ -153,7 +155,7 @@ steps:
   - villagers: 28
     assign:
       en: 25 builds Mill next to berries; 26–28 → berries
-      tr: 25. köylü çileklerin yanına Mill kurar; 26–28 → çilek
+      tr: 25. köylü çileklerin yanına Mill kurar; 26–28 → çileklere
     icons:
       - mill
       - food
@@ -167,7 +169,8 @@ steps:
     assign:
       en: Build a Blacksmith; move 2 villagers from each Lumber Camp and the 2 on straggler trees → farms; 29–34 → farms;
         research Fletching and Wheelbarrow
-      tr: Blacksmith kur; her Lumber Camp'ten 2 köylüyü ve tek ağaçlardaki 2 köylüyü → tarlalara al; 29–34 → tarlalar;
+      tr: >-
+        Blacksmith kur; her Lumber Camp'ten 2 köylüyü ve tek ağaçlardaki 2 köylüyü → tarlalara al; 29–34 → tarlalara;
         Fletching ve Wheelbarrow araştır
     icons:
       - farm
@@ -183,7 +186,7 @@ steps:
     phase: castle
     assign:
       en: 35 → gold; queue Castle Age with Fire Galleys + Archers pushing
-      tr: 35. köylü → altın; Fire Galley ve Archer baskısıyla Kale Çağı'na tıkla
+      tr: 35. köylü → altına; Fire Galley ve Archer ile bastırırken Kale Çağı'na tıkla
     icons:
       - gold
       - fire-galley
@@ -200,11 +203,11 @@ intro:
     Fishing Ships, cheaper Age-ups), Japanese (faster-working, double-HP Fishing Ships), Vikings (cheaper warships),
     Byzantines (cheap counter-units, strong Fire Ship line), Portuguese (+HP ships, gold discount)
   tr: >-
-    **Hedef:** Fire Galley'lerle suyu kontrol ederken Archer'larla karada baskı kur; iki cepheli bu hamleyi Kale Çağı'na
-    kadar finanse etmek için Fishing Ship ekonomisini kullan. **Önerilen uygarlıklar:** Italians (daha ucuz Dock
-    teknolojileri ve Fishing Ship'ler, daha ucuz Çağ atlama), Japanese (daha hızlı çalışan, çift canlı Fishing
-    Ship'ler), Vikings (daha ucuz savaş gemileri), Byzantines (ucuz counter birimleri, güçlü Fire Ship hattı),
-    Portuguese (+can gemiler, altın indirimi)
+    **Hedef:** Fire Galley'lerle suyu tutarken Archer'larla karada bastır; Fishing Ship ekonomisiyle bu iki cepheli
+    baskıyı besleyip rahatça Kale Çağı'na geç. **Önerilen uygarlıklar:** Italians (daha ucuz Dock teknolojileri, Fishing
+    Ship ve çağ atlama), Japanese (daha hızlı toplayan, iki kat canlı Fishing Ship'ler), Vikings (daha ucuz savaş
+    gemileri), Byzantines (ucuz counter birimleri, güçlü Fire Ship hattı), Portuguese (gemilerine ek can, altın
+    indirimi)
 strategy:
   en:
     - >-
@@ -217,10 +220,13 @@ strategy:
       Age.
   tr:
     - >-
-      **Zayıf olduğu durumlar:** Galley seli ile Fire Galley'lerini teknik geliştirme yapamadan bastıran rakipler;
-      karadaki Archer yarısını kapatan ağır Skirmisher medeniyetleri; deniz kuvvetlerinin pek katkı sunmadığı kapalı
-      haritalarda daha hızlı boom yapan rakipler.
+      **Zayıf olduğu durumlar:** Sen yükseltmeleri alamadan Fire Galley'lerini sayıyla boğan Galley yığınları; karadaki
+      Archer'larını durduran, Skirmisher'ı güçlü uygarlıklar; donanmanın pek işe yaramadığı kapalı haritalarda senden
+      hızlı boom yapan rakipler.
     - >-
-      **Güçlü olduğu durumlar:** Feodal askeri atlayan açgözlü Fast Castle oyuncuları; Fire Ship counter'ı olmadan
-      yakalanan saf su yapıları; sahil ve cephe arasında dikkat bölmek zorunda kalan kara odaklı medeniyetler.
-    - Hiçbir köylü yiyecekte çalışmazken seni Fishing Ship'ler besler; onları koru. Dock artık Karanlık Çağ'da ok atmaz.
+      **Güçlü olduğu durumlar:** Feodal Çağ'da asker basmayan açgözlü Fast Castle oyuncuları; Fire Ship'e karşı
+      hazırlıksız yakalanan, sadece suya oynayan rakipler; dikkatini kıyı ile cephe arasında bölmek zorunda kalan kara
+      uygarlıkları.
+    - >-
+      Hiçbir köylün yiyecekte çalışmazken seni Fishing Ship'ler besler; onları koru. Dock artık Karanlık Çağ'da ok
+      atmıyor.

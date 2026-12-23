@@ -35,42 +35,43 @@ uniqueTechs:
       tr: Citadels
     effect:
       en: Castles +4 attack, +3 vs. Rams, +3 vs. Infantry and receive -25% bonus damage
-      tr: Kaleler normalde 4, Koçbaşlarına ve Piyadelere karşı 3 saldırı kazanır ve -%25 bonus hasar verir
+      tr: Kaleler normalde 4, Koçbaşlarına ve Piyadelere karşı 3 saldırı kazanır ve %25 daha az bonus hasar alır
 strategy:
   en: >-
     ## How to Play Persians
 
 
-    **Ideal opening (Dark → Castle):** Lean on the bonus economy and open with a Scout Rush, then transition into
-    Knights, camels, or light cavalry as the matchup demands. The faster Town Centers let you boom hard on the way to
-    Savar in the late game.
+    **Opening (Dark Age to Castle Age):** Your economy bonuses support a Scout Rush. Then move into Knights, camels, or
+    light cavalry, depending on the matchup. Your faster Town Centers let you boom hard on the way to Savar in the late
+    game.
 
 
-    **Ideal late-game composition:** Pair Savar with Trash-Bows for a Halberdier, Trash-Bow, and Skirmisher core, adding
-    Hussar when you need to clear out enemy Monks. Round it out with Bombard Cannons or Trebuchets for siege.
+    **Late game army:** Pair Savar with Archer-line units, which cost no gold after Kamandaran. Add Halberdiers and
+    Skirmishers beside them, and bring Hussar when you need to clear out enemy Monks. Finish the army with Bombard
+    Cannons or Trebuchets for siege.
 
 
-    **Deathball composition (closed maps / team games):** Mass War Elephants behind a wall of Trash-Bows and Hussar,
-    supported by Siege Rams or Bombard Cannons to crack fortified positions.
+    **Closed maps and team games:** Mass War Elephants behind a wall of Hussars and those Archer-line units that cost no
+    gold. Support them with Siege Rams or Bombard Cannons to crack fortified positions.
 
 
-    **Recommended build:** [Scout Rush](/en/builds/18pop-scouts/)
+    **Build order to use:** [Scout Rush](/en/builds/18pop-scouts/)
   tr: >-
     ## Persians Nasıl Oynanır
 
 
-    **İdeal açılış (Karanlık → Kale):** Bonus ekonomiye yaslan ve Scout Rush ile aç; ardından maça göre Knight, Camel
-    Rider ya da hafif süvariye geç. Hızlı Town Center'lar, geç oyunda Savar'a giden yolda güçlü bir boom yapmanı
-    sağlar.
+    **Açılış (Karanlık Çağ - Kale Çağı):** Ekonomi bonusların sayesinde Scout Rush yapabilirsin. Sonra eşleşmeye göre
+    Knight'a, Camel'a ya da hafif süvariye geç. Town Center'ların daha hızlı çalıştığı için geç oyunda Savar'a giderken
+    güçlü bir boom yaparsın.
 
 
-    **İdeal geç oyun kompozisyonu:** Savar'ları Trash okçularıyla eşleştirerek Halberdier, Trash okçusu ve Skirmisher
-    çekirdeği kur; düşman Monk'larını temizlemen gerektiğinde Hussar ekle. Kuşatma için Bombard Cannon veya Trebuchet
-    ile tamamla.
+    **Geç oyun ordusu:** Savar'ın yanına Archer hattını koy; Kamandaran'dan sonra bu birimler altın istemez. Halberdier
+    ve Skirmisher ile de destekle, düşmanın Monk'larını temizlemen gerekirse Hussar ekle. Kuşatma silahı olarak da
+    Bombard Cannon veya Trebuchet ile orduyu tamamla.
 
 
-    **Deathball kompozisyonu (kapalı haritalar / takım maçları):** Trash okçusu ve Hussar duvarının arkasında kitlesel
-    War Elephant kullan; tahkimli mevzileri kırmak için Siege Ram veya Bombard Cannon ekle.
+    **Kapalı haritalar ve takım maçları:** Hussar'lardan ve altın istemeyen Archer hattından bir duvar kur, arkasında
+    bol bol War Elephant biriktir. Tahkimli mevzileri kırmak için Siege Ram veya Bombard Cannon ile destekle.
 
 
-    **Önerilen build:** [Scout Rush](/tr/builds/18pop-scouts/)
+    **Önerilen build order:** [Scout Rush](/tr/builds/18pop-scouts/)

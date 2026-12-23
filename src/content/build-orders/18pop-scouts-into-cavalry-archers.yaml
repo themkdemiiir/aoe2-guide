@@ -16,7 +16,7 @@ steps:
   - villagers: 6
     assign:
       en: 6 → sheep under TC
-      tr: 6 → TC altında koyuna
+      tr: 6 → TC altındaki koyunlara
     icons:
       - food
       - town-center
@@ -39,7 +39,7 @@ steps:
   - villagers: 10
     assign:
       en: +1 → build House, then Mill on berries
-      tr: +1 → House kur, ardından meyvelerin yanına Mill kur
+      tr: "+1 → ev kur, sonra meyveye Mill"
     icons:
       - house
       - mill
@@ -48,7 +48,7 @@ steps:
   - villagers: 16
     assign:
       en: +6 → hunt (lure 2nd boar); push deer to the TC with the Scout
-      tr: +6 → avda (2. domuzu çek); Scout ile geyikleri TC'ye sür
+      tr: "+6 → ava (2. domuzu çek); Scout ile geyikleri TC'ye sür"
     icons:
       - food
     resources: { food: 14, wood: 2, gold: 0, stone: 0, builder: 0 }
@@ -57,10 +57,10 @@ steps:
     time: "8:50"
     assign:
       en: +2 → wood (4 lumberjacks); research Loom; click Feudal
-      tr: +2 → oduna (4 oduncu); Loom araştır; Feodal Çağ'a tıkla
+      tr: "+2 → oduna (odunda 4); Loom'u araştır; Feodal Çağ'a tıkla"
     note:
       en: Perfect Feudal landing around 8:50
-      tr: Mükemmel Feodal Çağ varışı yaklaşık 8:50
+      tr: 8:50 civarında kusursuz Feodal Çağ geçişi
     icons:
       - wood
       - loom
@@ -68,7 +68,7 @@ steps:
   - villagers: 18
     assign:
       en: "Feudal: 5 hunt vils → wood, build 2nd Lumber Camp (9 on wood)"
-      tr: "Feodal Çağ: 5 av köylüsü → oduna, 2. Lumber Camp kur (odunda 9)"
+      tr: "Feodal Çağ: avdan 5 köylü → oduna, 2. Lumber Camp'i kur (odunda 9)"
     icons:
       - wood
       - lumber-camp
@@ -76,7 +76,7 @@ steps:
   - villagers: 18
     assign:
       en: 5 hunt vils → berries; 1 builds Barracks; 2 build Stable
-      tr: 5 av köylüsü → meyveye; 1 köylü Barracks; 2 köylü Stable kurar
+      tr: Avdan 5 köylü → meyveye; 1 köylü Barracks kurar; 2 köylü Stable kurar
     icons:
       - food
       - barracks
@@ -84,10 +84,10 @@ steps:
     resources: { food: 6, wood: 9, gold: 0, stone: 0, builder: 3 }
   - assign:
       en: Make Scout Cavalry; Double-Bit Axe; wall with the Stable builders; seed Farms toward ~15
-      tr: Scout Cavalry üret; Double-Bit Axe; Stable kuranlarla duvar ör; ~15'e doğru Farm ek
+      tr: Scout Cavalry bas; Double-Bit Axe; Stable'ı kuran köylülerle duvar ör; tarlaları ~15'e doğru ek
     note:
       en: Horse Collar always on closed maps; optional 1-4 Spearmen vs Scouts
-      tr: Kapalı haritada Horse Collar şart; Scout'a karşı isteğe bağlı 1-4 Spearman
+      tr: Kapalı haritada Horse Collar'ı hep al; Scout'lara karşı istersen 1-4 Spearman
     icons:
       - scout-cavalry
       - double-bit-axe
@@ -95,7 +95,7 @@ steps:
     resources: { food: 7, wood: 9, gold: 0, stone: 0, builder: 2 }
   - assign:
       en: +5 → gold, build Mining Camp; build Blacksmith; finish walling
-      tr: +5 → altına, Mining Camp kur; Blacksmith kur; duvarı tamamla
+      tr: "+5 → altına, Mining Camp kur; Blacksmith kur; duvarı bitir"
     icons:
       - gold
       - mining-camp
@@ -104,24 +104,24 @@ steps:
   - phase: castle
     assign:
       en: Click Castle Age; redistribute eco, add gold; build 2 Archery Ranges and research Gold Mining
-      tr: Kale Çağı'na tıkla; ekonomiyi yeniden dağıt, altın ekle; 2 Archery Range kur ve Gold Mining araştır
+      tr: Kale Çağı'na tıkla; ekonomiyi yeniden dağıt, altına köylü ekle; 2 Archery Range kur ve Gold Mining'i araştır
     note:
       en: Research Fletching + Bloodlines first
-      tr: Önce Fletching + Bloodlines araştır
+      tr: Önce Fletching + Bloodlines'ı araştır
     icons:
       - archery-range
     resources: { food: 15, wood: 12, gold: 8, stone: 0, builder: 0 }
   - assign:
       en: Pump Cavalry Archers from both Ranges; research Bow Saw, Bodkin Arrow, Husbandry
-      tr: Her iki Range'den Cavalry Archers bas; Bow Saw, Bodkin Arrow, Husbandry araştır
+      tr: İki Archery Range'den Cavalry Archer bas; Bow Saw, Bodkin Arrow, Husbandry araştır
     resources: { food: 15, wood: 12, gold: 8, stone: 0, builder: 0 }
 intro:
   en: >-
     Open with Scouts for map control, wall up safely behind them, then hide a Cavalry Archer mass behind your walls in
     Castle Age.
   tr: >-
-    Harita kontrolü için Scout ile aç, onların arkasında güvenle duvarlan, ardından Kale Çağı'nda duvarlarının arkasına
-    bir Cavalry Archer yığını gizle.
+    Harita kontrolü için Scout'larla başla, arkalarında rahatça duvar çek, sonra Kale Çağı'nda
+    duvarlarının ardında gizlice Cavalry Archer biriktir.
 strategy:
   en:
     - >-
@@ -143,21 +143,23 @@ strategy:
       Skirmishers, using a tower or Town Watch to defend."
   tr:
     - >-
-      Feodal Çağ'daki Scout'lar kazanma koşulu değil, bir perdedir; tam duvarlanıp asıl ödüle doğru tech basarken sana
-      zaman ve harita kontrolü kazandırırlar.
+      Feodal Çağ'daki Scout'lar oyunu kazanmak için değil, perde olsun diye var: sen etrafını tamamen
+      kapatıp asıl hedefe doğru teknoloji basarken sana zaman ve harita kontrolü kazandırırlar.
     - >-
-      Duvarlanmak tartışmaya kapalıdır: kapalı bir üs, karşı saldırıya yenilmeden Cavalry Archers'a açgözlüce geçiş
-      yapmanı sağlar.
+      Duvar şart: üssün kapalıysa karşı saldırıda ölmeden, gözü kara bir şekilde Cavalry Archer'a
+      geçebilirsin.
     - >-
-      Kale Çağı'nda ekonomini yeniden dağıt, altın ekle, 2 Archery Range kur; Gold Mining, Bow Saw, Bodkin Arrow ve
-      Husbandry araştır ki Cavalry Archers sert vursun ve hızlı koşsun.
+      Kale Çağı'nda ekonomini yeniden dağıt, altına köylü ekle, 2 Archery Range kur; Gold Mining, Bow Saw,
+      Bodkin Arrow ve Husbandry'yi araştır ki Cavalry Archer'ların sert vursun ve hızlı koşsun.
     - >-
-      Statik rakiplere ve yavaş ordulara karşı güçlü; erken Skirmisher yanıtına karşı zayıftır. 1-4 Spearman'i yalnızca
-      rakip Scout'larından korkuyorsan yap ve kendi Scout'larını asla fazla riske atma.
+      Yerinde duran rakiplere ve yavaş ordulara karşı güçlü; erken gelen Skirmisher cevabına karşı zayıf.
+      Yalnızca rakip Scout'larından çekiniyorsan 1-4 Spearman bas ve kendi Scout'larınla gereğinden fazla
+      risk alma.
     - >-
-      Geç oyunda Cavalry Archers + Hussar ya da Cavalry Archers + Halberdier (uygarlığında hangisi varsa) kompozisyonuna
-      geç; Siege ile desteklersen esnek bir orta ve imparatorluk sonrası gücün olur.
-    - "Feodal Çağ'da tamamen duvarlanamıyorsan bu build'i bırak: Bloodlines'la daha çok Scout bas ya da Archer veya
-      Skirmisher'a geç; savunmada Tower ya da Town Watch kullan."
+      Geç oyunda Cavalry Archer + Hussar ya da Cavalry Archer + Halberdier'a (uygarlığında hangisi varsa)
+      dön; arkasına siege koyarsan hem İmparatorluk Çağı'nın ortasında hem de sonrasında esnek bir ordun
+      olur.
+    - "Feodal Çağ'da etrafını tamamen kapatamıyorsan bu build'den vazgeç: Bloodlines alıp daha çok Scout bas ya da
+      Archer veya Skirmisher'a geç; savunmada kule ya da Town Watch kullan."
 source:
   author: Hera
