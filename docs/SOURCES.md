@@ -39,6 +39,9 @@ It downloads the two aoestats.io files of the last full week and writes the site
 Then it runs the checks of CI and opens a pull request on a `weekly-stats/<date>` branch.
 A person reviews and merges it. The merge puts the numbers live.
 
+The job uses the standard machines of GitHub, which cost nothing for a public repository.
+Its first part runs the packages and cannot write to the repository. The second part only opens the pull request.
+
 The author of aoestats.io allows this job. It takes two files, once a week, and the site gives credit.
 Never download more files or run it more often without a new permission.
 
