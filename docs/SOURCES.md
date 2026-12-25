@@ -31,6 +31,7 @@ It compares the pin with the newest upstream commit.
 When the game data changes, it opens a pull request on a `game-update/<sha>` branch.
 The pull request holds the report of `scripts/report-game-update.mjs`.
 A person reviews and merges it. The job does not refresh statistics.
+The part that runs the packages cannot write to the repository. The last part only opens the pull request.
 
 ## Weekly statistics job
 
