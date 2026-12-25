@@ -156,6 +156,7 @@ jobs:
           LATEST: ${{ needs.pin.outputs.latest }}
           PINNED: ${{ needs.pin.outputs.pinned }}
         run: |
+          set -o pipefail
           git apply --index "$RUNNER_TEMP/update/update.patch"
           allowed=(
             'reference-data/*.json' 'reference-data/*.tsv' 'src/data/*.json' 'src/content/*.yaml'
@@ -163,8 +164,11 @@ jobs:
             'public/images/aoe2/README'
           )
           other=$(git diff --cached --name-only --no-renames -- . "${allowed[@]/#/:!}")
-          if [ -n "$other" ]; then
-            printf '::error::The patch holds files that this job does not take. See the log.\n%s\n' "$other"
+          # A link with the name of an icon can publish a file of the build machine.
+          links=$(git diff --cached --raw --no-renames | awk '$2 !~ /^(100644|100755|000000)$/')
+          if [ -n "$other$links" ]; then
+            printf '::error::The patch holds files that this job does not take. See the log.\n%s\n%s\n' \
+              "$other" "$links"
             exit 1
           fi
           # The pin stands in code files, so this job moves it and takes no code from the patch.
