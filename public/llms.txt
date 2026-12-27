@@ -2,7 +2,7 @@
 
 > Free, bilingual (English/Turkish) Age of Empires II: Definitive Edition strategy reference covering all 56 civilizations, 49 build orders, 13 maps, 100 units, and 20 glossary terms — plus a free in-browser replay analyzer.
 
-Current game update: 188329. Head-line civilization win rates come from ranked matches of 2026-12-13 to 2026-12-19.
+Current game update: 188329. Head-line civilization win rates come from ranked matches of 2026-12-20 to 2026-12-26.
 
 AOE2 Guide provides step-by-step build orders with villager counts, civilization strategy, map guides, unit counters, and a WebAssembly replay coach that runs entirely client-side. Every page is available in English (`/en/…`) and Turkish (`/tr/…`); the URLs below show the English path.
 
