@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22",
+  "generated": "2026-12-27",
   "elos": [
     "<1000",
     "1000-1199",
@@ -40,8 +40,8 @@
     "migration",
     "goldenswamp",
     "graveyards",
-    "islands",
     "kawasan",
+    "islands",
     "marketplace",
     "fortifiedclearing",
     "mediterranean",

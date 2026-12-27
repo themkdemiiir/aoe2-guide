@@ -1,15 +1,15 @@
 {
   "/": {
-    "hash": "e810c1ca4ad96be8",
-    "date": "2026-12-23"
+    "hash": "99a4d89418c223c6",
+    "date": "2026-12-27"
   },
   "/builds/": {
     "hash": "f3cbc770f5c108b6",
     "date": "2026-12-23"
   },
   "/builds/17pop-japanese-maa-rush/": {
-    "hash": "a43e93968ab9ab60",
-    "date": "2026-12-23"
+    "hash": "6d3410cc2c670333",
+    "date": "2026-12-27"
   },
   "/builds/17pop-teuton-tower-rush/": {
     "hash": "6596143d0b0bf591",
@@ -24,36 +24,36 @@
     "date": "2026-12-23"
   },
   "/builds/18pop-feudal-drush/": {
-    "hash": "543a87fc590edc63",
-    "date": "2026-12-23"
+    "hash": "2eead7f48c412760",
+    "date": "2026-12-27"
   },
   "/builds/18pop-scouts-into-archers/": {
     "hash": "e723357b632ff491",
     "date": "2026-12-23"
   },
   "/builds/18pop-scouts-into-cavalry-archers/": {
-    "hash": "d10fabcfcb66ce50",
-    "date": "2026-12-23"
+    "hash": "af8f0b5319e36038",
+    "date": "2026-12-27"
   },
   "/builds/18pop-scouts/": {
     "hash": "07084850c5a7b802",
     "date": "2026-12-23"
   },
   "/builds/19pop-archers/": {
-    "hash": "fd52c4607698e518",
-    "date": "2026-12-23"
+    "hash": "ac25e987d9ef1b3c",
+    "date": "2026-12-27"
   },
   "/builds/23pop-fast-castle-boom-arena/": {
-    "hash": "ec3abac6bedd802f",
-    "date": "2026-12-23"
+    "hash": "410d42906c7ad7b6",
+    "date": "2026-12-27"
   },
   "/builds/25pop-fast-castle-unique-unit/": {
-    "hash": "d3064ed5cf1cc0ef",
-    "date": "2026-12-23"
+    "hash": "494c847f14f0ae70",
+    "date": "2026-12-27"
   },
   "/builds/25pop-knight-rush/": {
-    "hash": "4875072f205d8bc7",
-    "date": "2026-12-23"
+    "hash": "5fdea5739f566914",
+    "date": "2026-12-27"
   },
   "/builds/28pop-turks-fast-imp/": {
     "hash": "983d6c087798c0b1",
@@ -72,28 +72,28 @@
     "date": "2026-12-23"
   },
   "/builds/armenian-spear-fc-relic/": {
-    "hash": "6459be0366dd3b2c",
-    "date": "2026-12-23"
+    "hash": "d2fda171ecc75d81",
+    "date": "2026-12-27"
   },
   "/builds/aztec-monk-siege-arena/": {
     "hash": "53f0e26ff9ddfad8",
     "date": "2026-12-23"
   },
   "/builds/champi-rush/": {
-    "hash": "15220acc0191960a",
-    "date": "2026-12-23"
+    "hash": "2bc6573d2f2736a6",
+    "date": "2026-12-27"
   },
   "/builds/chinese-fast-feudal/": {
     "hash": "b578248730eb82dd",
     "date": "2026-12-23"
   },
   "/builds/double-stable-scouts/": {
-    "hash": "99fea3155b8d708f",
-    "date": "2026-12-23"
+    "hash": "9ed5637812cfc12f",
+    "date": "2026-12-27"
   },
   "/builds/drush-fc/": {
-    "hash": "de27394fd744e809",
-    "date": "2026-12-23"
+    "hash": "0115aa6392f739f8",
+    "date": "2026-12-27"
   },
   "/builds/eagle-range-feudal/": {
     "hash": "00229163aa852b67",
@@ -104,8 +104,8 @@
     "date": "2026-12-23"
   },
   "/builds/fast-castle-boom/": {
-    "hash": "8742362d22ba9eed",
-    "date": "2026-12-23"
+    "hash": "89379391eaaabfe7",
+    "date": "2026-12-27"
   },
   "/builds/fast-chickens-dark-age/": {
     "hash": "78948d4e3cf94c8d",
@@ -116,32 +116,32 @@
     "date": "2026-12-23"
   },
   "/builds/fc-knights-pocket/": {
-    "hash": "c356746511f9aa67",
-    "date": "2026-12-23"
+    "hash": "ebda9dc8b4da3068",
+    "date": "2026-12-27"
   },
   "/builds/fc-light-cav-relic/": {
     "hash": "6b5c375150d8e405",
     "date": "2026-12-23"
   },
   "/builds/fire-galleys-and-archers/": {
-    "hash": "cf3d69bf8c804695",
-    "date": "2026-12-23"
+    "hash": "18a8b461b0ba8ef3",
+    "date": "2026-12-27"
   },
   "/builds/fishing-ship-build/": {
-    "hash": "a7c7f20953a04d3c",
-    "date": "2026-12-23"
+    "hash": "be9e4ea2a7d2ed70",
+    "date": "2026-12-27"
   },
   "/builds/galley-rush/": {
-    "hash": "a43123841bff9dc2",
-    "date": "2026-12-23"
+    "hash": "74604cc1542df4ff",
+    "date": "2026-12-27"
   },
   "/builds/georgians-healing-scouts/": {
     "hash": "139948546d958ff9",
     "date": "2026-12-23"
   },
   "/builds/jurchens-fc-fire-lancer/": {
-    "hash": "c33dc0f250012d16",
-    "date": "2026-12-23"
+    "hash": "a02d612151df22ed",
+    "date": "2026-12-27"
   },
   "/builds/khmer-fast-scouts/": {
     "hash": "6b1d85e4eef98c66",
@@ -152,8 +152,8 @@
     "date": "2026-12-23"
   },
   "/builds/korean-spear-skirm/": {
-    "hash": "78c86172faa63ea9",
-    "date": "2026-12-23"
+    "hash": "f2d33d387910f8d5",
+    "date": "2026-12-27"
   },
   "/builds/maa-archers/": {
     "hash": "2a3695b367314de9",
@@ -168,12 +168,12 @@
     "date": "2026-12-23"
   },
   "/builds/men-at-arms-towers/": {
-    "hash": "28fc237ac17e6deb",
-    "date": "2026-12-23"
+    "hash": "597ddb8703527dac",
+    "date": "2026-12-27"
   },
   "/builds/mongol-scouts-ca/": {
-    "hash": "84ba779025deb905",
-    "date": "2026-12-23"
+    "hash": "8bf6a39b56129a5c",
+    "date": "2026-12-27"
   },
   "/builds/portuguese-arena-castle-drop/": {
     "hash": "cb6a7cf743e8ec03",
@@ -184,252 +184,252 @@
     "date": "2026-12-23"
   },
   "/builds/romans-5-maa/": {
-    "hash": "4d5c3083a47a44b9",
-    "date": "2026-12-23"
+    "hash": "fb457962a15cf02a",
+    "date": "2026-12-27"
   },
   "/builds/saxons-archers-tower/": {
-    "hash": "e84d721112481eed",
-    "date": "2026-12-23"
+    "hash": "9d6b2c68bb1e567f",
+    "date": "2026-12-27"
   },
   "/builds/scouts-into-knights/": {
-    "hash": "856a0f6a2b07de8f",
-    "date": "2026-12-23"
+    "hash": "7b88ae61bff8f805",
+    "date": "2026-12-27"
   },
   "/builds/scouts-into-skirms/": {
     "hash": "bf23d5f35cf72006",
     "date": "2026-12-23"
   },
   "/builds/varangian-scouts-bloodlines/": {
-    "hash": "aa3f5d0f74bd26c8",
-    "date": "2026-12-23"
+    "hash": "40d8e04562407723",
+    "date": "2026-12-27"
   },
   "/civs/": {
-    "hash": "9bae7cf091b0d366",
-    "date": "2026-12-22"
+    "hash": "646ce405b3328dbd",
+    "date": "2026-12-27"
   },
   "/civs/armenians/": {
-    "hash": "acbd8592887fcdcd",
-    "date": "2026-12-23"
+    "hash": "c4ba8406700f92e8",
+    "date": "2026-12-27"
   },
   "/civs/aztecs/": {
-    "hash": "d08ef4a46f23f6ad",
-    "date": "2026-12-23"
+    "hash": "1be1142df57d1cb6",
+    "date": "2026-12-27"
   },
   "/civs/bengalis/": {
-    "hash": "d9ceb5201bb3d544",
-    "date": "2026-12-23"
+    "hash": "efe4ec2211a68838",
+    "date": "2026-12-27"
   },
   "/civs/berbers/": {
-    "hash": "fb59a77326e9c7c4",
-    "date": "2026-12-23"
+    "hash": "cc04ce6190f59c05",
+    "date": "2026-12-27"
   },
   "/civs/bohemians/": {
-    "hash": "e5b20b90fae2278d",
-    "date": "2026-12-23"
+    "hash": "efa2b1e0131c27e1",
+    "date": "2026-12-27"
   },
   "/civs/britons/": {
-    "hash": "b8dc11815dbff164",
-    "date": "2026-12-23"
+    "hash": "cd21b3c6dc979958",
+    "date": "2026-12-27"
   },
   "/civs/bulgarians/": {
-    "hash": "78544d522f11c5a1",
-    "date": "2026-12-23"
+    "hash": "e8b8b8ab2b0d2675",
+    "date": "2026-12-27"
   },
   "/civs/burgundians/": {
-    "hash": "8c2ef021b553a68a",
-    "date": "2026-12-23"
+    "hash": "a4ffd67d1fb19f58",
+    "date": "2026-12-27"
   },
   "/civs/burmese/": {
-    "hash": "87cd525f5ec0063c",
-    "date": "2026-12-23"
+    "hash": "70987e33d1f3287d",
+    "date": "2026-12-27"
   },
   "/civs/byzantines/": {
-    "hash": "840a6570cd4f9c92",
-    "date": "2026-12-23"
+    "hash": "0ac2625440cf5c06",
+    "date": "2026-12-27"
   },
   "/civs/celts/": {
-    "hash": "46cc19564aaa33d6",
-    "date": "2026-12-23"
+    "hash": "52daca6492002a19",
+    "date": "2026-12-27"
   },
   "/civs/chinese/": {
-    "hash": "897cf551c61fea52",
-    "date": "2026-12-23"
+    "hash": "f1cb71436b452bba",
+    "date": "2026-12-27"
   },
   "/civs/cumans/": {
-    "hash": "9475b99155a7add5",
-    "date": "2026-12-23"
+    "hash": "0eadd1aae86f8515",
+    "date": "2026-12-27"
   },
   "/civs/danes/": {
-    "hash": "ede011ae6da05347",
-    "date": "2026-12-23"
+    "hash": "3a5dede3d0cb0b3f",
+    "date": "2026-12-27"
   },
   "/civs/dravidians/": {
-    "hash": "b316f4ae88fc56e2",
-    "date": "2026-12-23"
+    "hash": "98068618884ecf9e",
+    "date": "2026-12-27"
   },
   "/civs/ethiopians/": {
-    "hash": "15d74f180a32a0e5",
-    "date": "2026-12-23"
+    "hash": "6c20d6aa64b90169",
+    "date": "2026-12-27"
   },
   "/civs/franks/": {
-    "hash": "be0f94412d38e475",
-    "date": "2026-12-23"
+    "hash": "effc32e2d5a1c9e9",
+    "date": "2026-12-27"
   },
   "/civs/georgians/": {
-    "hash": "24a0e6e6915c8094",
-    "date": "2026-12-23"
+    "hash": "6349de9105264aad",
+    "date": "2026-12-27"
   },
   "/civs/goths/": {
-    "hash": "74140e401ed2bc7c",
-    "date": "2026-12-23"
+    "hash": "84bf107263fd50e6",
+    "date": "2026-12-27"
   },
   "/civs/gurjaras/": {
-    "hash": "7d4c08f031a22383",
-    "date": "2026-12-23"
+    "hash": "b90b88982b832f70",
+    "date": "2026-12-27"
   },
   "/civs/hindustanis/": {
-    "hash": "e44568d4552d2ee3",
-    "date": "2026-12-23"
+    "hash": "64f4e4982744372a",
+    "date": "2026-12-27"
   },
   "/civs/huns/": {
-    "hash": "7e63abc52e39026a",
-    "date": "2026-12-23"
+    "hash": "fc7fba8c9a3e72ce",
+    "date": "2026-12-27"
   },
   "/civs/incas/": {
-    "hash": "9cf8b1d4bb86afb3",
-    "date": "2026-12-23"
+    "hash": "10bfdc8bad2c8ea8",
+    "date": "2026-12-27"
   },
   "/civs/italians/": {
-    "hash": "21b617603cf90df9",
-    "date": "2026-12-23"
+    "hash": "b10d8d47dc2321aa",
+    "date": "2026-12-27"
   },
   "/civs/japanese/": {
-    "hash": "ce27331b6952024c",
-    "date": "2026-12-23"
+    "hash": "458165aebfbeb558",
+    "date": "2026-12-27"
   },
   "/civs/jurchens/": {
-    "hash": "67d743f922a3088c",
-    "date": "2026-12-23"
+    "hash": "facb71363a63124f",
+    "date": "2026-12-27"
   },
   "/civs/khitans/": {
-    "hash": "6a77abe8c62bb955",
-    "date": "2026-12-23"
+    "hash": "d3e952104a12c5ce",
+    "date": "2026-12-27"
   },
   "/civs/khmer/": {
-    "hash": "d6ed266437d39ded",
-    "date": "2026-12-23"
+    "hash": "854c1c8603bc9d5c",
+    "date": "2026-12-27"
   },
   "/civs/koreans/": {
-    "hash": "f8c6e1735af36683",
-    "date": "2026-12-23"
+    "hash": "8ac7a9dc300ffef5",
+    "date": "2026-12-27"
   },
   "/civs/lithuanians/": {
-    "hash": "491bc66d1daec111",
-    "date": "2026-12-23"
+    "hash": "dbabecae3e321e7a",
+    "date": "2026-12-27"
   },
   "/civs/magyars/": {
-    "hash": "1cb2da491fa3f8e3",
-    "date": "2026-12-23"
+    "hash": "0fdfb2244e19020d",
+    "date": "2026-12-27"
   },
   "/civs/malay/": {
-    "hash": "08e3911e31a15622",
-    "date": "2026-12-23"
+    "hash": "89a2d365c9abc224",
+    "date": "2026-12-27"
   },
   "/civs/malians/": {
-    "hash": "122731cb354a4642",
-    "date": "2026-12-23"
+    "hash": "0efda798b9df530b",
+    "date": "2026-12-27"
   },
   "/civs/mapuche/": {
-    "hash": "c2a834b3801efd98",
-    "date": "2026-12-23"
+    "hash": "082398874df527da",
+    "date": "2026-12-27"
   },
   "/civs/mayans/": {
-    "hash": "634efafa9c758e97",
-    "date": "2026-12-23"
+    "hash": "51c63f1fc39ce6bc",
+    "date": "2026-12-27"
   },
   "/civs/mongols/": {
-    "hash": "80be677e84fe88ce",
-    "date": "2026-12-23"
+    "hash": "916d680cd385f8a1",
+    "date": "2026-12-27"
   },
   "/civs/muisca/": {
-    "hash": "724fdce0dcd7bafc",
-    "date": "2026-12-23"
+    "hash": "f50c36a5cd949e3e",
+    "date": "2026-12-27"
   },
   "/civs/persians/": {
-    "hash": "cce8c91481429624",
-    "date": "2026-12-23"
+    "hash": "47b460c2a916504a",
+    "date": "2026-12-27"
   },
   "/civs/poles/": {
-    "hash": "6399beacb83a0cd8",
-    "date": "2026-12-23"
+    "hash": "7c18bc1350363564",
+    "date": "2026-12-27"
   },
   "/civs/portuguese/": {
-    "hash": "d7da288f2ba8d547",
-    "date": "2026-12-23"
+    "hash": "aad09b0cf36ceeff",
+    "date": "2026-12-27"
   },
   "/civs/romans/": {
-    "hash": "3746de46e114b7e4",
-    "date": "2026-12-23"
+    "hash": "146b7012ee86d7fd",
+    "date": "2026-12-27"
   },
   "/civs/saracens/": {
-    "hash": "1f0ee93ca5ed3c1b",
-    "date": "2026-12-23"
+    "hash": "f8ac9c226216796b",
+    "date": "2026-12-27"
   },
   "/civs/saxons/": {
-    "hash": "6bc44fe9b9f26ca4",
-    "date": "2026-12-23"
+    "hash": "63109761b647c693",
+    "date": "2026-12-27"
   },
   "/civs/shu/": {
-    "hash": "2dbdea1666bd3409",
-    "date": "2026-12-23"
+    "hash": "5c7b8cc68d032bef",
+    "date": "2026-12-27"
   },
   "/civs/sicilians/": {
-    "hash": "b9be258165b36c2d",
-    "date": "2026-12-23"
+    "hash": "e37f3e104a4e084d",
+    "date": "2026-12-27"
   },
   "/civs/slavs/": {
-    "hash": "f5b9ef9882b48b22",
-    "date": "2026-12-23"
+    "hash": "f04978985527be9e",
+    "date": "2026-12-27"
   },
   "/civs/spanish/": {
-    "hash": "5cb42b6c9478315e",
-    "date": "2026-12-23"
+    "hash": "2a8f14bfda073c31",
+    "date": "2026-12-27"
   },
   "/civs/tatars/": {
-    "hash": "f62d447b157daa5f",
-    "date": "2026-12-23"
+    "hash": "dc7f1ecb028f3194",
+    "date": "2026-12-27"
   },
   "/civs/teutons/": {
-    "hash": "f0009e8630ec1d1f",
-    "date": "2026-12-23"
+    "hash": "6eca1b96394413d1",
+    "date": "2026-12-27"
   },
   "/civs/tupi/": {
-    "hash": "90c0c1d1451982c1",
-    "date": "2026-12-23"
+    "hash": "2054c13cc646f3dd",
+    "date": "2026-12-27"
   },
   "/civs/turks/": {
-    "hash": "228fd715fa9e6889",
-    "date": "2026-12-23"
+    "hash": "9757bdff820ae53a",
+    "date": "2026-12-27"
   },
   "/civs/varangians/": {
-    "hash": "d15571b402634f26",
-    "date": "2026-12-23"
+    "hash": "30d6929af64109bb",
+    "date": "2026-12-27"
   },
   "/civs/vietnamese/": {
-    "hash": "57af14381d4d1d5e",
-    "date": "2026-12-23"
+    "hash": "55ed172411ac1612",
+    "date": "2026-12-27"
   },
   "/civs/vikings/": {
-    "hash": "22d0f3b9c37d52ab",
-    "date": "2026-12-23"
+    "hash": "b560b77b04975227",
+    "date": "2026-12-27"
   },
   "/civs/wei/": {
-    "hash": "62e198297af64c68",
-    "date": "2026-12-23"
+    "hash": "1cda5ba8751f28d0",
+    "date": "2026-12-27"
   },
   "/civs/wu/": {
-    "hash": "d81cbd82ff9c40cd",
-    "date": "2026-12-23"
+    "hash": "15b61edeb621b642",
+    "date": "2026-12-27"
   },
   "/counters/": {
     "hash": "88874501cc05f0c5",
@@ -484,8 +484,8 @@
     "date": "2026-12-23"
   },
   "/explorer/": {
-    "hash": "5ebac6ce4c613a04",
-    "date": "2026-12-22"
+    "hash": "24ec6e340a711fdc",
+    "date": "2026-12-27"
   },
   "/glossary/": {
     "hash": "6ee9b9d022dcce60",
@@ -516,20 +516,20 @@
     "date": "2026-12-22"
   },
   "/maps/arabia/": {
-    "hash": "384887c74679716c",
-    "date": "2026-12-23"
+    "hash": "fb4f7a9a6ae4a5ed",
+    "date": "2026-12-27"
   },
   "/maps/arabian-desert/": {
-    "hash": "b98fcea492265140",
-    "date": "2026-12-22"
+    "hash": "30fc0b1aa20349ff",
+    "date": "2026-12-27"
   },
   "/maps/archipelago/": {
     "hash": "236a2df3376cbaed",
     "date": "2026-12-22"
   },
   "/maps/arena/": {
-    "hash": "1c9dc7008799229e",
-    "date": "2026-12-23"
+    "hash": "f5992fdd290ec03a",
+    "date": "2026-12-27"
   },
   "/maps/atacama/": {
     "hash": "467887261b383b72",
@@ -540,8 +540,8 @@
     "date": "2026-12-22"
   },
   "/maps/black-forest/": {
-    "hash": "9af5174e547a44ed",
-    "date": "2026-12-23"
+    "hash": "7fba7c07e05fa2d1",
+    "date": "2026-12-27"
   },
   "/maps/bog-islands/": {
     "hash": "b9d203e0c70e63fd",
@@ -604,12 +604,12 @@
     "date": "2026-12-22"
   },
   "/maps/fortress/": {
-    "hash": "034d1dfc95960ac1",
-    "date": "2026-12-23"
+    "hash": "a57da46c511e0bf7",
+    "date": "2026-12-27"
   },
   "/maps/four-lakes/": {
-    "hash": "e937fdedd2440fec",
-    "date": "2026-12-23"
+    "hash": "d9c6b9df82a37d4f",
+    "date": "2026-12-27"
   },
   "/maps/frigid-lake/": {
     "hash": "08f0493dddd9ab7b",
@@ -664,8 +664,8 @@
     "date": "2026-12-23"
   },
   "/maps/islands/": {
-    "hash": "543e25c5b7dd0436",
-    "date": "2026-12-23"
+    "hash": "dc65f72163926750",
+    "date": "2026-12-27"
   },
   "/maps/kawasan/": {
     "hash": "db5272e9e7b49d7f",
@@ -684,8 +684,8 @@
     "date": "2026-12-22"
   },
   "/maps/lombardia/": {
-    "hash": "db5ba2cdacc0d935",
-    "date": "2026-12-22"
+    "hash": "3c0f10f8a049f209",
+    "date": "2026-12-27"
   },
   "/maps/lowland/": {
     "hash": "27ff0db100b02def",
@@ -696,16 +696,16 @@
     "date": "2026-12-22"
   },
   "/maps/mediterranean/": {
-    "hash": "d8e6b8a6d1d0e3aa",
-    "date": "2026-12-22"
+    "hash": "91bfa50ad89f1c25",
+    "date": "2026-12-27"
   },
   "/maps/mega-random/": {
-    "hash": "b7d09da148834ea9",
-    "date": "2026-12-22"
+    "hash": "bd104f085d29d296",
+    "date": "2026-12-27"
   },
   "/maps/michi/": {
-    "hash": "ad18e48729264e91",
-    "date": "2026-12-22"
+    "hash": "5c3d40217062ac0f",
+    "date": "2026-12-27"
   },
   "/maps/migration/": {
     "hash": "7a20684c527757b0",
@@ -736,8 +736,8 @@
     "date": "2026-12-22"
   },
   "/maps/nomad/": {
-    "hash": "ef16783da6dc1271",
-    "date": "2026-12-23"
+    "hash": "b0e3251da5a4db84",
+    "date": "2026-12-27"
   },
   "/maps/northern-isles/": {
     "hash": "f3d43e88d99a50fc",
@@ -760,8 +760,8 @@
     "date": "2026-12-22"
   },
   "/maps/pilgrims/": {
-    "hash": "715fdf2865854565",
-    "date": "2026-12-22"
+    "hash": "773c15b03a70fedb",
+    "date": "2026-12-27"
   },
   "/maps/prairie/": {
     "hash": "283c60234a78b0bc",
@@ -848,8 +848,8 @@
     "date": "2026-12-22"
   },
   "/matchups/": {
-    "hash": "f235f135a3a98448",
-    "date": "2026-12-23"
+    "hash": "8d8aeec6560bd5bd",
+    "date": "2026-12-27"
   },
   "/techs/": {
     "hash": "fcd3725eea6fc3bf",
